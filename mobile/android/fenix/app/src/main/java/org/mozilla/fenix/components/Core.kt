@@ -121,6 +121,7 @@ import org.mozilla.fenix.dejavu.browser.CallsAndLocation
 import org.mozilla.fenix.dejavu.browser.DejavuMouse
 import org.mozilla.fenix.dejavu.browser.GoogleSafeBrowsing
 import org.mozilla.fenix.dejavu.browser.JitAndWebGl
+import org.mozilla.fenix.dejavu.browser.LongDataUrlMiddleware
 import org.mozilla.fenix.dejavu.browser.PdfScripts
 import org.mozilla.fenix.dejavu.browser.SavePage
 import org.mozilla.fenix.dejavu.browser.SearchTelemetryExtensions
@@ -352,6 +353,8 @@ class Core(
 
         val middlewareList =
             listOf(
+                // Dejavu: before any other middleware keeps the address of a page, a long data: address is made short.
+                LongDataUrlMiddleware(),
                 PrivateNewTabMiddleware(),
                 // Dejavu: before the recently closed tabs are saved, the workspaces that save no history leave theirs.
                 NoHistoryClosedTabsMiddleware(),

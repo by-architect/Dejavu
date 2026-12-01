@@ -24,6 +24,7 @@ import org.mozilla.fenix.GleanMetrics.Events
 import org.mozilla.fenix.HomeActivity.Companion.PRIVATE_BROWSING_MODE
 import org.mozilla.fenix.components.IntentProcessorType
 import org.mozilla.fenix.components.getType
+import org.mozilla.fenix.dejavu.browser.HtmlFileIntentProcessor
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isIntentInternal
 import org.mozilla.fenix.perf.MarkersActivityLifecycleCallbacks
@@ -151,6 +152,13 @@ class IntentReceiverActivity : Activity() {
             components.intentProcessors.externalDeepLinkIntentProcessor +
             components.intentProcessors.webNotificationsIntentProcessor +
             components.intentProcessors.passwordManagerIntentProcessor +
+            // Dejavu: HTML files of other apps, which the tab intent processors' tabs cannot read.
+            HtmlFileIntentProcessor(
+                applicationContext,
+                components.useCases.tabsUseCases,
+                components.useCases.sessionUseCases,
+                components.applicationScope,
+            ) +
             modeDependentProcessors +
             NewTabShortcutIntentProcessor(components.settings.enableHomepageAsNewTab) +
             UninstallShortcutIntentProcessor()

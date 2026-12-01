@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import mozilla.components.browser.state.action.BrowserAction
 import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.action.TabListAction
+import mozilla.components.browser.state.engine.DeferredInitialLoads
 import mozilla.components.browser.state.engine.EngineObserver
 import mozilla.components.browser.state.selector.findTabOrCustomTab
 import mozilla.components.browser.state.state.BrowserState
@@ -84,7 +85,8 @@ internal class LinkingMiddleware(private val scope: CoroutineScope) : Middleware
         val observer = EngineObserver(tab.id, store, scope)
         engineSession.register(observer)
 
-        if (skipLoading) {
+        // Dejavu: a tab whose page the app loads later loads nothing here, see DeferredInitialLoads.
+        if (skipLoading || DeferredInitialLoads.consume(tab.id)) {
             return Pair(tab.id, observer)
         }
 

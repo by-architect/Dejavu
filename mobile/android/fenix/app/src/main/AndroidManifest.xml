@@ -704,6 +704,16 @@
                 <data android:scheme="content" />
             </intent-filter>
 
+            <!-- Dejavu: HTML files that file managers and other apps open with Dejavu, see
+                 org.mozilla.fenix.dejavu.browser.HtmlFileIntentProcessor. Not BROWSABLE: no web page opens them. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="text/html" />
+                <data android:mimeType="application/xhtml+xml" />
+            </intent-filter>
+
             <meta-data
                 android:name="com.android.systemui.action_assist_icon"
                 android:resource="@mipmap/dejavu_launcher" />

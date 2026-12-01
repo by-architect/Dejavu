@@ -12,6 +12,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.action.TabListAction
+import mozilla.components.browser.state.engine.DeferredInitialLoads
 import mozilla.components.browser.state.selector.findTab
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.createTab
@@ -216,6 +217,29 @@ class LinkingMiddlewareTest {
         testDispatcher.scheduler.advanceUntilIdle()
 
         verify(engineSession, never()).loadUrl(anyString(), any(), any(), any(), any(), anyBoolean())
+    }
+
+    @Test
+    fun `Dejavu - a tab whose first load waits loads nothing when linked, then its address when linked again`() {
+        val middleware = LinkingMiddleware(scope)
+        val tab = createTab("https://www.mozilla.org", id = "file")
+        val store =
+            BrowserStore(
+                initialState = BrowserState(tabs = listOf(tab)),
+                middleware = listOf(middleware),
+            )
+        DeferredInitialLoads.add(tab.id)
+
+        val first: EngineSession = mock()
+        store.dispatch(EngineAction.LinkEngineSessionAction(tab.id, first))
+        testDispatcher.scheduler.advanceUntilIdle()
+        verify(first, never()).loadUrl(anyString(), any(), any(), any(), any(), anyBoolean())
+
+        store.dispatch(EngineAction.UnlinkEngineSessionAction(tab.id))
+        val second: EngineSession = mock()
+        store.dispatch(EngineAction.LinkEngineSessionAction(tab.id, second))
+        testDispatcher.scheduler.advanceUntilIdle()
+        verify(second).loadUrl(tab.content.url)
     }
 
     @Test
