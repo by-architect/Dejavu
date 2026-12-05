@@ -139,14 +139,24 @@ object DejavuMouse {
         val components = fragment.requireComponents
         if (!components.settings.isMouseSupportEnabled) return
         val hovered = mutableStateOf<Hovered?>(null)
+        val corner = PillCorner()
         val pill = ComposeView(fragment.requireContext()).apply {
             // Like on a computer, the pill moves to the other corner when the mouse reaches it, so it never covers
             // the link it shows the address of.
-            setContent { FirefoxTheme { AddressPill(hovered, onMouseOver = { this@apply.switchCorner() }) } }
+            setContent {
+                FirefoxTheme {
+                    AddressPill(
+                        hovered,
+                        onMouseOver = {
+                            updateLayoutParams<CoordinatorLayout.LayoutParams> { gravity = corner.dodge() }
+                        },
+                    )
+                }
+            }
             layoutParams = CoordinatorLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
-            ).apply { gravity = PILL_CORNER }
+            ).apply { gravity = corner.gravity }
         }
         browserLayout.addView(pill)
 
@@ -162,7 +172,7 @@ object DejavuMouse {
                             hovered.value = Hovered(url, tab.id)
                         } else {
                             hovered.value = null
-                            pill.updateLayoutParams<CoordinatorLayout.LayoutParams> { gravity = PILL_CORNER }
+                            pill.updateLayoutParams<CoordinatorLayout.LayoutParams> { gravity = corner.reset() }
                         }
                     }
                     val onOpen = { url: String, source: EngineSession? ->
@@ -174,19 +184,13 @@ object DejavuMouse {
                 override fun onStop(owner: LifecycleOwner) {
                     callbacks.clear(this)
                     hovered.value = null
+                    pill.updateLayoutParams<CoordinatorLayout.LayoutParams> { gravity = corner.reset() }
                 }
 
                 override fun onDestroy(owner: LifecycleOwner) = browserLayout.removeView(pill)
             },
         )
     }
-
-    /** Moves [this] pill to the bottom corner it is not in. */
-    private fun View.switchCorner() = updateLayoutParams<CoordinatorLayout.LayoutParams> {
-        gravity = if (gravity == PILL_CORNER) Gravity.BOTTOM or Gravity.END else PILL_CORNER
-    }
-
-    private const val PILL_CORNER = Gravity.BOTTOM or Gravity.START
 
     /** What the started fragment does with the messages of the pages. */
     private class Callbacks(val onHover: (String, EngineSession?) -> Unit, val onOpen: (String, EngineSession?) -> Unit)
@@ -318,4 +322,27 @@ internal class Registrations<T : Any> {
 
     /** Whether [session] is new, and remembers it. */
     fun add(session: T): Boolean = seen.add(session)
+}
+
+/** Tracks which bottom corner the address pill rests in: start by default, opposite when dodged, reset when hidden. */
+internal class PillCorner {
+    var gravity: Int = START
+        private set
+
+    /** Moves the pill to the opposite bottom corner. */
+    fun dodge(): Int {
+        gravity = if (gravity == START) END else START
+        return gravity
+    }
+
+    /** Returns the pill to its default bottom-start corner. */
+    fun reset(): Int {
+        gravity = START
+        return gravity
+    }
+
+    companion object {
+        const val START = Gravity.BOTTOM or Gravity.START
+        const val END = Gravity.BOTTOM or Gravity.END
+    }
 }
