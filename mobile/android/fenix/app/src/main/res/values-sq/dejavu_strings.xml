@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">E çaktivizuar. Dejavu s\'grumbullon të dhëna përdorimi dhe s\'dërgon njoftime vithisjesh.</string>
     <string name="dejavu_protection_tracking_content_off">Aktivizojeni, që reklamat, videot dhe lënda tjetër që ju gjurmon të mos ngarkohen.</string>
     <string name="dejavu_protection_direct_calls_off">Aktivizojeni, që sajtet dhe njerëzit që thirrni të mos e shohin dot adresën tuaj IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Aktivizojeni, që Dejavu t\'ju paralajmërojë, para se të kalojë te DNS-ja e rrjetit tuaj, e cila mund të shohë sajtet që vizitoni.</string>
+    <string name="dejavu_protection_doh_strict_off">Aktivizojeni që Dejavu të provojë furnizues të tjerë DNS-je të siguruar përpara se të kthehet te DNS-ja e rrjetit tuaj, e cila mund të shohë sajtet që vizitoni.</string>
     <string name="dejavu_protection_suspected">Blloko krijues shenjash gishtash të dyshuar</string>
-    <string name="dejavu_protection_doh_strict_on">Nëse shërbimi %1$s s\'mund të kapet, Dejavu ju paralajmëron, para se të përdorë DNS-në e rrjetit tuaj, e cila mund të shohë sajtet që vizitoni.</string>
+    <string name="dejavu_protection_doh_strict_on">Nëse %1$s nuk mund të arrihet, Dejavu kalon te një tjetër furnizues DNS-je të siguruar dhe ju njofton. Vetëm kur asnjë s’mund të arrihet, e çaktivizon DNS-në e siguruar dhe përdor DNS-në e rrjetit tuaj, e cila mund të shohë sajtet që vizitoni.</string>
     <string name="dejavu_protection_section_security">Siguri</string>
     <string name="dejavu_protection_links">Hiq gjurmimin nga lidhjet</string>
     <string name="dejavu_protection_hint">Një mbrojtje e aktivizuar ju mban më të sigurt. Secila thotë nga çfarë ju mbron dhe çfarë mund të ndalë së punuari për shkak të saj.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Në tabletë, kërkimi pluskon sipër faqes</string>
     <string name="dejavu_feature_settings_panes">Shihni rregullimet në dy kolona në tabletë</string>
     <string name="dejavu_feature_search_keywords">Kërkoni me cilindo motor përmes @ ose një fjalëkyçi</string>
+    <string name="dejavu_secure_dns_switched">%1$s s’u arrit dot, ndaj DNS-ja e siguruar tani përdor %2$s</string>
+    <string name="dejavu_secure_dns_off">S’u arrit dot asnjë furnizues DNS-je të siguruar, ndaj DNS-ja e siguruar tani është çaktivizuar</string>
 </resources>

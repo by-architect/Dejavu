@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Dizativou. Dejavu o no recuggie dæti d\'uso e o no manda segnalaçioin de cheite.</string>
     <string name="dejavu_protection_tracking_content_off">Ativa, coscì anonçi, video e âtri contegnui che te tracian no se caregan.</string>
     <string name="dejavu_protection_direct_calls_off">Ativa, coscì i sciti e e personn-e che ti ciammi no peuan vedde o teu indirisso IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Ativa, coscì Dejavu o t\'avertisce primma de tornâ a-o DNS da teu ræ, che o peu vedde i sciti che ti vixiti.</string>
+    <string name="dejavu_protection_doh_strict_off">Ativa perché Dejavu o preuve atri fornitoî de DNS seguo primma de tornâ a-o DNS da teu ræ, ch’o peu vedde i sciti che ti vixiti.</string>
     <string name="dejavu_protection_suspected">Blòcca i fingerprinter sospetti</string>
-    <string name="dejavu_protection_doh_strict_on">Se %1$s o no risponde, Dejavu o t\'avertisce primma d\'adeuviâ o DNS da teu ræ, che o peu vedde i sciti che ti vixiti.</string>
+    <string name="dejavu_protection_doh_strict_on">Se %1$s o no se peu razonze, Dejavu o passa a un atro fornitô de DNS seguo e o te l’avvisa. Solo quande no se peu razonze nisciun o dizativa o DNS seguo e o deuvia o DNS da teu ræ, ch’o peu vedde i sciti che ti vixiti.</string>
     <string name="dejavu_protection_section_security">Seguessa</string>
     <string name="dejavu_protection_links">Leva o traciamento da-i ligammi</string>
     <string name="dejavu_protection_hint">Unna proteçion ativa a te mantegne ciù seguo. Ògnunn-a a dixe da cöse a te protezze e cöse o peu no fonçionâ ciù pe caxon sò.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">In sci tablet a çerca a galezza in sciâ pagina</string>
     <string name="dejavu_feature_settings_panes">Amia e inpostaçioin in doî panelli in sci tablet</string>
     <string name="dejavu_feature_search_keywords">Çerca in qualonque motô con @ ò \'na paròlla ciave</string>
+    <string name="dejavu_secure_dns_switched">%1$s o no se peu razonze, coscì o DNS seguo o deuvia oua %2$s</string>
+    <string name="dejavu_secure_dns_off">Nisciun fornitô de DNS seguo o se peu razonze, coscì o DNS seguo o l’é dizativou</string>
 </resources>

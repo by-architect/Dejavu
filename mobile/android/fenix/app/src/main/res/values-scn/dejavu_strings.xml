@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Disattivata. Dejavu nun arricogghi dati d\'usu e nun manna signalijazzioni di scasciu.</string>
     <string name="dejavu_protection_tracking_content_off">Attiva pi fari ca pubblicità, vidiu e àutri cuntinuti ca ti tràzzanu nun si càricanu.</string>
     <string name="dejavu_protection_direct_calls_off">Attiva pi fari ca i siti e i pirsuni ca chiami nun ponnu vìdiri u to nnirizzu IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Attiva pi fari ca Dejavu t\'avvisa prima di passari ô DNS dâ to riti, ca pò vìdiri i siti ca vìsiti.</string>
+    <string name="dejavu_protection_doh_strict_off">Attivalu pi fari ca Dejavu prova àutri furnitura di DNS sicuru prima di turnari ô DNS dâ to riti, ca pò vìdiri li siti ca visiti.</string>
     <string name="dejavu_protection_suspected">Blocca i giniratura di griffi nfurmàtichi suspetti</string>
-    <string name="dejavu_protection_doh_strict_on">Si %1$s nun è dispunìbbili, Dejavu t\'avvisa prima d\'usari u DNS dâ to riti, ca pò vìdiri i siti ca vìsiti.</string>
+    <string name="dejavu_protection_doh_strict_on">Si nun si pò raggiùnciri %1$s, Dejavu passa a n’àutru furnituri di DNS sicuru e t’avvisa. Sulu quannu nun si pò raggiùnciri nuddu, astuta lu DNS sicuru e usa lu DNS dâ to riti, ca pò vìdiri li siti ca visiti.</string>
     <string name="dejavu_protection_section_security">Sicurizza</string>
     <string name="dejavu_protection_links">Leva u trazzamentu dî lijami</string>
     <string name="dejavu_protection_hint">Na prutizzioni attiva ti teni cchiù sicuru. Ognuna dici di chi cosa ti prutegi e chi cosa pò smèttiri di funziunari pi causa sò.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">A ricerca galleggia supra a pàggina nnê tablet</string>
     <string name="dejavu_feature_settings_panes">Vidi i mpustazzioni nta dui pannelli nnê tablet</string>
     <string name="dejavu_feature_search_keywords">Cerca nta qualunqui muturi cu @ o na palora chiavi</string>
+    <string name="dejavu_secure_dns_switched">Nun si potti raggiùnciri %1$s, accussì lu DNS sicuru ora usa %2$s</string>
+    <string name="dejavu_secure_dns_off">Nun si potti raggiùnciri nuddu furnituri di DNS sicuru, accussì lu DNS sicuru ora è astutatu</string>
 </resources>

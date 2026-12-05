@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">オフ。Dejavu は使用状況データを収集せず、クラッシュレポートも送信しません。</string>
     <string name="dejavu_protection_tracking_content_off">オンにすると、あなたを追跡する広告、動画などのコンテンツが読み込まれなくなります。</string>
     <string name="dejavu_protection_direct_calls_off">オンにすると、サイトや通話相手にあなたの IP アドレスが見えなくなります。</string>
-    <string name="dejavu_protection_doh_strict_off">オンにすると、Dejavu はネットワークの DNS に切り替える前に警告します。ネットワークの DNS には、アクセスしたサイトが見えます。</string>
+    <string name="dejavu_protection_doh_strict_off">オンにすると、Dejavu は閲覧したサイトを把握できるネットワークの DNS に戻る前に、ほかの安全な DNS プロバイダーを試します。</string>
     <string name="dejavu_protection_suspected">疑わしいフィンガープリント採取をブロックする</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s に接続できない場合、Dejavu はネットワークの DNS を使用する前に警告します。ネットワークの DNS には、アクセスしたサイトが見えます。</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s に接続できない場合、Dejavu は別の安全な DNS プロバイダーに切り替えてお知らせします。どれにも接続できないときにだけ、安全な DNS をオフにして、閲覧したサイトを把握できるネットワークの DNS を使います。</string>
     <string name="dejavu_protection_section_security">セキュリティ</string>
     <string name="dejavu_protection_links">リンクからトラッキングを削除する</string>
     <string name="dejavu_protection_hint">保護機能をオンにすると、より安全になります。それぞれの説明に、何から守るか、そのせいで何が動かなくなる可能性があるかが書かれています。</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">タブレットでは検索がページの上に浮かぶ</string>
     <string name="dejavu_feature_settings_panes">タブレットでは設定を2ペインで表示</string>
     <string name="dejavu_feature_search_keywords">\@やキーワードでどの検索エンジンでも検索</string>
+    <string name="dejavu_secure_dns_switched">%1$s に接続できなかったため、安全な DNS は %2$s を使うようになりました</string>
+    <string name="dejavu_secure_dns_off">どの安全な DNS プロバイダーにも接続できなかったため、安全な DNS をオフにしました</string>
 </resources>

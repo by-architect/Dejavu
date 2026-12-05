@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Desaktibatuta. Dejavuk ez du erabilera-daturik biltzen, ezta hutsegite-txostenik bidaltzen ere.</string>
     <string name="dejavu_protection_tracking_content_off">Aktibatu zure jarraipena egiten duten iragarkiak, bideoak eta bestelako edukiak karga ez daitezen.</string>
     <string name="dejavu_protection_direct_calls_off">Aktibatu guneek eta deitzen diezun pertsonek zure IP helbidea ikus ez dezaten.</string>
-    <string name="dejavu_protection_doh_strict_off">Aktibatu Dejavuk ohartaraz diezazun zure sarearen DNSera itzuli aurretik, horrek bisitatzen dituzun guneak ikus baititzake.</string>
+    <string name="dejavu_protection_doh_strict_off">Aktibatu Dejavu-k DNS seguruaren beste hornitzaile batzuk proba ditzan zure sareko DNSra itzuli aurretik, bisitatzen dituzun guneak ikus ditzakeena.</string>
     <string name="dejavu_protection_suspected">Blokeatu susmopeko hatz-marka bidezko jarraipen-elementuak</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s ezin bada atzitu, Dejavuk ohartarazi egiten dizu zure sarearen DNSa erabili aurretik, eta horrek bisitatzen dituzun guneak ikus ditzake.</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s eskuratu ezin bada, Dejavu-k DNS seguruaren beste hornitzaile batera aldatzen du eta jakinarazten dizu. Bat ere eskuratu ezin denean bakarrik desaktibatzen du DNS segurua eta zure sareko DNSa erabiltzen du, bisitatzen dituzun guneak ikus ditzakeena.</string>
     <string name="dejavu_protection_section_security">Segurtasuna</string>
     <string name="dejavu_protection_links">Kendu jarraipena esteketatik</string>
     <string name="dejavu_protection_hint">Aktibatuta dagoen babes batek seguruago mantentzen zaitu. Bakoitzak esaten du zeren aurka babesten duen eta haren ondorioz zerk utz diezaiokeen funtzionatzeari.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Bilaketa orriaren gainean flotatzen da tabletetan</string>
     <string name="dejavu_feature_settings_panes">Ikusi ezarpenak bi paneletan tabletetan</string>
     <string name="dejavu_feature_search_keywords">Bilatu edozein motorrekin @ edo gako-hitz bat erabiliz</string>
+    <string name="dejavu_secure_dns_switched">Ezin izan da %1$s eskuratu, beraz DNS seguruak %2$s erabiltzen du orain</string>
+    <string name="dejavu_secure_dns_off">Ezin izan da DNS seguruaren hornitzailerik eskuratu, beraz DNS segurua desaktibatuta dago orain</string>
 </resources>

@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">बन्द। Dejavu ले कुनै प्रयोग डाटा सङ्कलन गर्दैन र कुनै क्र्यास रिपोर्ट पठाउँदैन।</string>
     <string name="dejavu_protection_tracking_content_off">तपाईंलाई ट्र्याक गर्ने विज्ञापन, भिडियो र अन्य सामग्री लोड नहोस् भनेर सक्रिय गर्नुहोस्।</string>
     <string name="dejavu_protection_direct_calls_off">साइटहरू र तपाईंले कल गर्ने मानिसहरूले तपाईंको IP ठेगाना देख्न नसकून् भनेर सक्रिय गर्नुहोस्।</string>
-    <string name="dejavu_protection_doh_strict_off">Dejavu ले तपाईंको नेटवर्कको DNS मा फर्किनुअघि तपाईंलाई चेतावनी देओस् भनेर सक्रिय गर्नुहोस्, जसले तपाईंले हेर्ने साइटहरू देख्न सक्छ।</string>
+    <string name="dejavu_protection_doh_strict_off">सक्रिय गर्नुहोस् ताकि Dejavu ले तपाईंको नेटवर्कको DNS मा फर्कनुअघि अन्य सुरक्षित DNS प्रदायकहरू प्रयास गरोस्, जसले तपाईंले हेर्नुभएका साइटहरू देख्न सक्छ।</string>
     <string name="dejavu_protection_suspected">शङ्कास्पद फिंगरप्रिन्टरहरू रोक्नुहोस्</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s मा पुग्न नसकिएमा, Dejavu ले तपाईंको नेटवर्कको DNS प्रयोग गर्नुअघि तपाईंलाई चेतावनी दिन्छ, जसले तपाईंले हेर्ने साइटहरू देख्न सक्छ।</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s सम्म पुग्न सकिएन भने Dejavu अर्को सुरक्षित DNS प्रदायकमा जान्छ र तपाईंलाई जानकारी दिन्छ। कुनै पनि सम्म पुग्न नसकिएमा मात्र यसले सुरक्षित DNS बन्द गर्छ र तपाईंको नेटवर्कको DNS प्रयोग गर्छ, जसले तपाईंले हेर्नुभएका साइटहरू देख्न सक्छ।</string>
     <string name="dejavu_protection_section_security">सुरक्षा</string>
     <string name="dejavu_protection_links">लिङ्कहरूबाट ट्र्याकिङ हटाउनुहोस्</string>
     <string name="dejavu_protection_hint">सक्रिय रहेको सुरक्षाले तपाईंलाई अझ सुरक्षित राख्छ। प्रत्येकले यो केबाट जोगाउँछ र यसका कारण के काम गर्न छोड्न सक्छ भनी बताउँछ।</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">ट्याब्लेटमा खोजी पृष्ठमाथि तैरिन्छ</string>
     <string name="dejavu_feature_settings_panes">ट्याब्लेटमा सेटिङ्गहरु दुई प्यानलमा हेर्नुहोस्</string>
     <string name="dejavu_feature_search_keywords">\@ वा किवर्डले जुनसुकै खोजी इन्जिनमा खोज्नुहोस्</string>
+    <string name="dejavu_secure_dns_switched">%1$s सम्म पुग्न सकिएन, त्यसैले सुरक्षित DNS ले अब %2$s प्रयोग गर्छ</string>
+    <string name="dejavu_secure_dns_off">कुनै पनि सुरक्षित DNS प्रदायकसम्म पुग्न सकिएन, त्यसैले सुरक्षित DNS अब बन्द छ</string>
 </resources>

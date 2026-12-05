@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Disativade. Dejavu nol racuei dâts di utilizazion e nol mande segnalazions di colàs.</string>
     <string name="dejavu_protection_tracking_content_off">Ativile par che lis publicitâts, i videos e i altris contignûts che ti spiin no vegnin cjariâts.</string>
     <string name="dejavu_protection_direct_calls_off">Ativile par che i sîts e lis personis che tu clamis no puedin viodi la tô direzion IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Ativile par che Dejavu ti visi prime di tornâ al DNS de tô rêt, che al pues viodi i sîts che tu visitis.</string>
+    <string name="dejavu_protection_doh_strict_off">Impiile par che Dejavu al provi altris furnidôrs di DNS sigûr prime di tornâ al DNS de tô rêt, che al pues viodi i sîts che tu visitis.</string>
     <string name="dejavu_protection_suspected">Bloche i rilevadôrs di stamp numeric suspiets</string>
-    <string name="dejavu_protection_doh_strict_on">Se no si rive a contatâ %1$s, Dejavu ti vise prime di doprâ il DNS de tô rêt, che al pues viodi i sîts che tu visitis.</string>
+    <string name="dejavu_protection_doh_strict_on">Se no si rive a contatâ %1$s, Dejavu al passe a un altri furnidôr di DNS sigûr e tal dîs. Dome cuant che no si rive a contatânt nissun, al distude il DNS sigûr e al dopre il DNS de tô rêt, che al pues viodi i sîts che tu visitis.</string>
     <string name="dejavu_protection_section_security">Sigurece</string>
     <string name="dejavu_protection_links">Gjave il tracament dai colegaments</string>
     <string name="dejavu_protection_hint">Une protezion ative ti ten plui al sigûr. Ognidune e dîs di ce che ti protêç e ce che al podarès smeti di funzionâ par colpe sô.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">La ricercje e galegje parsore de pagjine sui tablet</string>
     <string name="dejavu_feature_settings_panes">Viôt lis impostazions in doi panei sui tablet</string>
     <string name="dejavu_feature_search_keywords">Cîr in cualsisei motôr cun @ o une peraule clâf</string>
+    <string name="dejavu_secure_dns_switched">No si è rivâts a contatâ %1$s, duncje il DNS sigûr cumò al dopre %2$s</string>
+    <string name="dejavu_secure_dns_off">No si è rivâts a contatâ nissun furnidôr di DNS sigûr, duncje il DNS sigûr cumò al è distudât</string>
 </resources>

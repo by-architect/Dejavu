@@ -431,9 +431,9 @@
     <string name="dejavu_protection_data_collection">As. Ní bhailíonn Dejavu sonraí úsáide agus ní sheolann sé tuairiscí tuairte.</string>
     <string name="dejavu_protection_tracking_content_off">Cuir ar siúl é ionas nach lódálfar fógraí, físeáin ná ábhar eile a lorgaíonn thú.</string>
     <string name="dejavu_protection_direct_calls_off">Cuir ar siúl é ionas nach féidir leis na suímh ná leis na daoine a nglaonn tú orthu do sheoladh IP a fheiceáil.</string>
-    <string name="dejavu_protection_doh_strict_off">Cuir ar siúl é ionas go dtabharfaidh Dejavu rabhadh duit sula bhfillfidh sé ar DNS do líonra, ar féidir leis na suímh a dtugann tú cuairt orthu a fheiceáil.</string>
+    <string name="dejavu_protection_doh_strict_off">Cas air é ionas go mbainfidh Dejavu triail as soláthraithe DNS slán eile sula n-úsáidfidh sé DNS do líonra, ar féidir leis na suíomhanna a dtugann tú cuairt orthu a fheiceáil.</string>
     <string name="dejavu_protection_suspected">Cuir cosc ar mhéarlorgairí amhrasta</string>
-    <string name="dejavu_protection_doh_strict_on">Mura féidir teacht ar %1$s, tugann Dejavu rabhadh duit sula n-úsáideann sé DNS do líonra, ar féidir leis na suímh a dtugann tú cuairt orthu a fheiceáil.</string>
+    <string name="dejavu_protection_doh_strict_on">Mura féidir teacht ar %1$s, aistríonn Dejavu chuig soláthraí DNS slán eile agus cuireann sé in iúl duit é. Ní mhúchann sé DNS slán agus ní úsáideann sé DNS do líonra, ar féidir leis na suíomhanna a dtugann tú cuairt orthu a fheiceáil, ach amháin nuair nach féidir teacht ar aon cheann.</string>
     <string name="dejavu_protection_section_security">Slándáil</string>
     <string name="dejavu_protection_links">Bain lorgaireacht de naisc</string>
     <string name="dejavu_protection_hint">Coinníonn cosaint atá ar siúl níos sábháilte thú. Insíonn gach ceann acu cad a gcosnaíonn sé thú air, agus cad a d\'fhéadfadh stopadh ag obair dá bharr.</string>
@@ -711,4 +711,6 @@
     <string name="dejavu_feature_floating_search">Snámhann an cuardach os cionn an leathanaigh ar tháibléid</string>
     <string name="dejavu_feature_settings_panes">Féach ar na socruithe in dhá phána ar tháibléid</string>
     <string name="dejavu_feature_search_keywords">Cuardaigh le hinneall ar bith trí @ nó eochairfhocal</string>
+    <string name="dejavu_secure_dns_switched">Níorbh fhéidir teacht ar %1$s, mar sin úsáideann DNS slán %2$s anois</string>
+    <string name="dejavu_secure_dns_off">Níorbh fhéidir teacht ar aon soláthraí DNS slán, mar sin tá DNS slán múchta anois</string>
 </resources>

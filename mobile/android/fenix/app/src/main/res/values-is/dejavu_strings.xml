@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Óvirkt. Dejavu safnar engum notkunargögnum og sendir engar hrunskýrslur.</string>
     <string name="dejavu_protection_tracking_content_off">Kveiktu á þessu svo auglýsingar, myndskeið og annað efni sem rekur ferðir þínar hlaðist ekki inn.</string>
     <string name="dejavu_protection_direct_calls_off">Kveiktu á þessu svo vefsvæði og fólkið sem þú hringir í geti ekki séð IP-töluna þína.</string>
-    <string name="dejavu_protection_doh_strict_off">Kveiktu á þessu svo Dejavu vari þig við áður en það fellur aftur á DNS netsins þíns, sem getur séð vefsvæðin sem þú heimsækir.</string>
+    <string name="dejavu_protection_doh_strict_off">Kveiktu á þessu svo Dejavu prófi aðrar veitur fyrir öruggt DNS áður en það fellur aftur á DNS netkerfisins þíns, sem getur séð vefsvæðin sem þú heimsækir.</string>
     <string name="dejavu_protection_suspected">Loka á grunaða fingrafarasöfnun</string>
-    <string name="dejavu_protection_doh_strict_on">Ef ekki næst í %1$s varar Dejavu þig við áður en það notar DNS netsins þíns, sem getur séð vefsvæðin sem þú heimsækir.</string>
+    <string name="dejavu_protection_doh_strict_on">Ef ekki næst í %1$s skiptir Dejavu yfir í aðra veitu fyrir öruggt DNS og lætur þig vita. Aðeins þegar ekki næst í neina slekkur það á öruggu DNS og notar DNS netkerfisins þíns, sem getur séð vefsvæðin sem þú heimsækir.</string>
     <string name="dejavu_protection_section_security">Öryggi</string>
     <string name="dejavu_protection_links">Fjarlægja rakningu úr tenglum</string>
     <string name="dejavu_protection_hint">Vörn sem kveikt er á eykur öryggi þitt. Hver og ein segir gegn hverju hún ver og hvað gæti hætt að virka vegna hennar.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Leitin svífur yfir síðunni á spjaldtölvum</string>
     <string name="dejavu_feature_settings_panes">Sjáðu stillingarnar í tveimur dálkum á spjaldtölvum</string>
     <string name="dejavu_feature_search_keywords">Leitaðu í hvaða leitarvél sem er með @ eða lykilorði</string>
+    <string name="dejavu_secure_dns_switched">Ekki náðist í %1$s, svo öruggt DNS notar nú %2$s</string>
+    <string name="dejavu_secure_dns_off">Ekki náðist í neina veitu fyrir öruggt DNS, svo slökkt er á öruggu DNS</string>
 </resources>

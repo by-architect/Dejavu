@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">بند۔ Dejavu کوئی ورتوں ڈیٹا اکٹھا نہیں کردا تے کوئی کریش رپورٹ نہیں گھلدا۔</string>
     <string name="dejavu_protection_tracking_content_off">چالو کرو تاں جو تہانوں ٹریک کرن والے اشتہار، ویڈیوز تے ہور مواد لوڈ نہ ہوون۔</string>
     <string name="dejavu_protection_direct_calls_off">چالو کرو تاں جو سائٹاں تے جنہاں لوکاں نوں تسیں کال کردے او، اوہ تہاڈا IP پتہ نہ ویکھ سکن۔</string>
-    <string name="dejavu_protection_doh_strict_off">چالو کرو تاں جو Dejavu تہاڈے نیٹ ورک دے DNS ول پرتن توں پہلاں تہانوں خبردار کرے، جیہڑا تہاڈیاں ویکھیاں سائٹاں ویکھ سکدا اے۔</string>
+    <string name="dejavu_protection_doh_strict_off">چالو کرو تاں جو Dejavu تہاڈے نیٹ ورک دے DNS ول پرتن توں پہلاں ہور محفوظ DNS دین والے ازماوے، جیہڑا تہاڈیاں ویکھیاں سائٹاں ویکھ سکدا اے۔</string>
     <string name="dejavu_protection_suspected">مشکوک فنگر پرنٹر روکو</string>
-    <string name="dejavu_protection_doh_strict_on">جے %1$s تک پہنچ نہ ہووے، تاں Dejavu تہاڈے نیٹ ورک دا DNS ورتن توں پہلاں تہانوں خبردار کردا اے، جیہڑا تہاڈیاں ویکھیاں سائٹاں ویکھ سکدا اے۔</string>
+    <string name="dejavu_protection_doh_strict_on">جے %1$s تک اپڑ نہ ہو سکے تاں Dejavu کسے ہور محفوظ DNS دین والے ول چلا جاندا اے تے تہانوں دسدا اے۔ جدوں کسے تک وی اپڑ نہ ہووے، تاں ای ایہہ محفوظ DNS بند کردا اے تے تہاڈے نیٹ ورک دا DNS ورتدا اے، جیہڑا تہاڈیاں ویکھیاں سائٹاں ویکھ سکدا اے۔</string>
     <string name="dejavu_protection_section_security">حفاظت</string>
     <string name="dejavu_protection_links">لنکاں توں ٹریکنگ ہٹاؤ</string>
     <string name="dejavu_protection_hint">چالو حفاظت تہانوں ہور محفوظ رکھدی اے۔ ہر اک دسدی اے کہ ایہہ کس توں بچاندی اے تے ایہدی وجہ توں کیہ کم کرنا بند کر سکدا اے۔</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">ٹیبلیٹاں اتے کھوج صفحے اُتے تردی اے</string>
     <string name="dejavu_feature_settings_panes">ٹیبلیٹاں اتے سیٹنگاں نوں دو پینلاں وچ ویکھو</string>
     <string name="dejavu_feature_search_keywords">\@ یا کیورڈ نال کسے وی کھوج انجݨ وچ لبھو</string>
+    <string name="dejavu_secure_dns_switched">%1$s تک اپڑ نہیں ہو سکی، ایس لئی محفوظ DNS ہُن %2$s ورتدا اے</string>
+    <string name="dejavu_secure_dns_off">کسے وی محفوظ DNS دین والے تک اپڑ نہیں ہو سکی، ایس لئی محفوظ DNS ہُن بند اے</string>
 </resources>

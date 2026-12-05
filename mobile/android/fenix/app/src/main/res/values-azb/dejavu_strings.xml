@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">سؤندورولوب. Dejavu هئچ بیر ایشلتمه بیلگیسی توپلامیر و هئچ بیر چؤکمه گزارشی گؤندرمیر.</string>
     <string name="dejavu_protection_tracking_content_off">گوجلندیرین کی، سیزی ایزله‌ین تبلیغلر، ویدئولار و باشقا محتوا یوکلنمه‌سین.</string>
     <string name="dejavu_protection_direct_calls_off">گوجلندیرین کی، سایتلار و زنگ ائتدیگینیز آداملار IP آدرسینیزی گؤره بیلمه‌سین.</string>
-    <string name="dejavu_protection_doh_strict_off">گوجلندیرین کی، Dejavu گیردیگینیز سایتلاری گؤره بیلن شبکه‌نیزین DNS-ینه قاییتمادان اؤنجه سیزی خبردار ائتسین.</string>
+    <string name="dejavu_protection_doh_strict_off">Dejavu گئتدیگینیز سایتلاری گؤره بیلن شبکه‌نیزین DNS-ینه قاییتمامیشدان اؤنجه آیری گوونلی DNS تأمینچیلرینی سینامالی دئیه آچین.</string>
     <string name="dejavu_protection_suspected">مشکوک بارماق ایزی توپلایانلاری مسدود ائله</string>
-    <string name="dejavu_protection_doh_strict_on">اگر %1$s-ه چاتماق اولماسا، Dejavu گیردیگینیز سایتلاری گؤره بیلن شبکه‌نیزین DNS-ینی ایشلتمه‌دن اؤنجه سیزی خبردار ائدیر.</string>
+    <string name="dejavu_protection_doh_strict_on">اگر %1$s-ه چاتماق اولماسا، Dejavu آیری بیر گوونلی DNS تأمینچیسینه کئچیر و سیزه بیلدیریر. یالنیز هئچ بیرینه چاتماق اولمایاندا گوونلی DNS-ی سؤندورور و گئتدیگینیز سایتلاری گؤره بیلن شبکه‌نیزین DNS-ینی ایشلدیر.</string>
     <string name="dejavu_protection_section_security">گوونلیک</string>
     <string name="dejavu_protection_links">لینک‌لردن ایزله‌مه‌نی سیل</string>
     <string name="dejavu_protection_hint">آچیق اولان قوروما سیزی داها گوونلی ساخلاییر. هر بیری نه‌دن قورودوغونو و اونون اوزوندن نه‌یین ایشله‌مه‌یی دایاندیرا بیله‌جگینی دئییر.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">تبلت‌لرده آختاریش صفحه‌نین اوستونده اوزور</string>
     <string name="dejavu_feature_settings_panes">تبلت‌لرده تنظیم‌لری ایکی پانئلده گؤرون</string>
     <string name="dejavu_feature_search_keywords">\@ یا آچار سؤزله هر موتوردا آختارین</string>
+    <string name="dejavu_secure_dns_switched">%1$s-ه چاتماق اولمادی، بونا گؤره گوونلی DNS ایندی %2$s ایشلدیر</string>
+    <string name="dejavu_secure_dns_off">هئچ بیر گوونلی DNS تأمینچیسینه چاتماق اولمادی، بونا گؤره گوونلی DNS ایندی سؤندورولوب</string>
 </resources>

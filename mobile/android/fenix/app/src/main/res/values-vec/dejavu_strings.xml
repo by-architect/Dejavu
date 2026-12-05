@@ -417,9 +417,9 @@
     <string name="dejavu_protection_data_collection">Dexativà. Dejavu no\'l rancura dati de uso e no\'l manda segnałasion de aresto anomało.</string>
     <string name="dejavu_protection_tracking_content_off">Ativa par far che anunci, video e altri contenudi che i te tracia no i se carga.</string>
     <string name="dejavu_protection_direct_calls_off">Ativa par far che i siti e łe persone che te ciami no i posa védar el to indirizo IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Ativa par far che Dejavu el te averta prima de tornar al DNS de ła to rede, che pol védar i siti che te vixiti.</string>
+    <string name="dejavu_protection_doh_strict_off">Ativa parché Dejavu el prova altri fornidori de DNS seguro prima de tornar al DNS de ła to rede, che el pol védar i siti che te visiti.</string>
     <string name="dejavu_protection_suspected">Bloca i fingerprinter sospeti</string>
-    <string name="dejavu_protection_doh_strict_on">Se no xe posibiłe contatar %1$s, Dejavu el te averte prima de doparar el DNS de ła to rede, che pol védar i siti che te vixiti.</string>
+    <string name="dejavu_protection_doh_strict_on">Se no se riese a contatar %1$s, Dejavu el pasa a n’altro fornidor de DNS seguro e el te lo dise. Soło co no se riese a contatarghene nissun, el desativa el DNS seguro e el dòpara el DNS de ła to rede, che el pol védar i siti che te visiti.</string>
     <string name="dejavu_protection_section_security">Seguresa</string>
     <string name="dejavu_protection_links">Cava via el traciamento dai łinchi</string>
     <string name="dejavu_protection_hint">Na protesion ativa ła te tien pì al sicuro. Onji una ła dixe da cosa ła te difende e cosa che podaria smétar de funsionar par via de eła.</string>
@@ -695,4 +695,6 @@
     <string name="dejavu_feature_floating_search">Ła riserca ła resta sospesa sora ła pàgina sui tablet</string>
     <string name="dejavu_feature_settings_panes">Varda łe inpostasion in do cołone sui tablet</string>
     <string name="dejavu_feature_search_keywords">Serca in calsiasi motore co @ o na parola ciave</string>
+    <string name="dejavu_secure_dns_switched">No se ga podesto contatar %1$s, cuindi el DNS seguro deso el dòpara %2$s</string>
+    <string name="dejavu_secure_dns_off">No se ga podesto contatar nissun fornidor de DNS seguro, cuindi el DNS seguro deso el xe desativà</string>
 </resources>

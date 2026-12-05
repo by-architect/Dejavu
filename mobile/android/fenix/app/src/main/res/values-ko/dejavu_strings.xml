@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">꺼짐. Dejavu는 사용 데이터를 수집하지 않고 충돌 보고서도 보내지 않습니다.</string>
     <string name="dejavu_protection_tracking_content_off">켜면 나를 추적하는 광고, 동영상 및 기타 콘텐츠가 로드되지 않습니다.</string>
     <string name="dejavu_protection_direct_calls_off">켜면 사이트와 통화 상대가 내 IP 주소를 볼 수 없습니다.</string>
-    <string name="dejavu_protection_doh_strict_off">켜면 Dejavu가 방문하는 사이트를 볼 수 있는 네트워크의 DNS로 되돌아가기 전에 경고합니다.</string>
+    <string name="dejavu_protection_doh_strict_off">켜면 Dejavu가 방문한 사이트를 볼 수 있는 네트워크의 DNS로 돌아가기 전에 다른 보안 DNS 제공자를 시도합니다.</string>
     <string name="dejavu_protection_suspected">의심되는 디지털 지문 수집기 차단</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s에 연결할 수 없으면, Dejavu는 방문하는 사이트를 볼 수 있는 네트워크의 DNS를 사용하기 전에 경고합니다.</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s에 연결할 수 없으면 Dejavu가 다른 보안 DNS 제공자로 전환하고 알려 드립니다. 어느 곳에도 연결할 수 없을 때만 보안 DNS를 끄고, 방문한 사이트를 볼 수 있는 네트워크의 DNS를 사용합니다.</string>
     <string name="dejavu_protection_section_security">보안</string>
     <string name="dejavu_protection_links">링크에서 추적 요소 제거</string>
     <string name="dejavu_protection_hint">켜져 있는 보호 기능은 나를 더 안전하게 지켜 줍니다. 각 기능마다 무엇을 막아 주는지, 그 때문에 무엇이 작동하지 않을 수 있는지 알려 줍니다.</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">태블릿에서는 검색창이 페이지 위에 떠 있습니다</string>
     <string name="dejavu_feature_settings_panes">태블릿에서는 설정을 두 개의 창으로 보세요</string>
     <string name="dejavu_feature_search_keywords">\@ 또는 키워드로 원하는 엔진에서 검색하세요</string>
+    <string name="dejavu_secure_dns_switched">%1$s에 연결할 수 없어 보안 DNS가 이제 %2$s을(를) 사용합니다</string>
+    <string name="dejavu_secure_dns_off">어떤 보안 DNS 제공자에도 연결할 수 없어 보안 DNS를 껐습니다</string>
 </resources>

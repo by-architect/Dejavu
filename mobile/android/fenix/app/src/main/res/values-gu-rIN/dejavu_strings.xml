@@ -443,9 +443,9 @@
     <string name="dejavu_protection_data_collection">બંધ. Dejavu કોઈ વપરાશ ડેટા એકત્ર કરતું નથી અને ક્રેશ રિપોર્ટ મોકલતું નથી.</string>
     <string name="dejavu_protection_tracking_content_off">ચાલુ કરો જેથી તમને ટ્રેક કરતી જાહેરાતો, વીડિયો અને અન્ય સામગ્રી લોડ ન થાય.</string>
     <string name="dejavu_protection_direct_calls_off">ચાલુ કરો જેથી સાઇટ્સ અને તમે જેમને કૉલ કરો છો તે લોકો તમારું IP સરનામું જોઈ ન શકે.</string>
-    <string name="dejavu_protection_doh_strict_off">ચાલુ કરો જેથી Dejavu તમારા નેટવર્કના DNS પર પાછું જાય તે પહેલાં તમને ચેતવે. આ DNS તમે મુલાકાત લો છો તે સાઇટ્સ જોઈ શકે છે.</string>
+    <string name="dejavu_protection_doh_strict_off">ચાલુ કરો, જેથી Dejavu તમારા નેટવર્કના DNS પર પાછા જતા પહેલાં બીજા સુરક્ષિત DNS પ્રદાતા અજમાવે, જે તમે મુલાકાત લો છો તે સાઇટ જોઈ શકે છે.</string>
     <string name="dejavu_protection_suspected">શંકાસ્પદ ફિંગરપ્રિન્ટર્સ અવરોધિત કરો</string>
-    <string name="dejavu_protection_doh_strict_on">જો %1$s સુધી પહોંચી ન શકાય, તો Dejavu તમારા નેટવર્કનું DNS વાપરે તે પહેલાં તમને ચેતવે છે. આ DNS તમે મુલાકાત લો છો તે સાઇટ્સ જોઈ શકે છે.</string>
+    <string name="dejavu_protection_doh_strict_on">જો %1$s સુધી પહોંચી ન શકાય, તો Dejavu બીજા સુરક્ષિત DNS પ્રદાતા પર જાય છે અને તમને જણાવે છે. જ્યારે કોઈ સુધી પહોંચી ન શકાય ત્યારે જ તે સુરક્ષિત DNS બંધ કરે છે અને તમારા નેટવર્કનો DNS વાપરે છે, જે તમે મુલાકાત લો છો તે સાઇટ જોઈ શકે છે.</string>
     <string name="dejavu_protection_section_security">સુરક્ષા</string>
     <string name="dejavu_protection_links">લિંક્સમાંથી ટ્રેકિંગ દૂર કરો</string>
     <string name="dejavu_protection_hint">ચાલુ હોય તે સુરક્ષા તમને વધુ સુરક્ષિત રાખે છે. દરેક સુરક્ષા જણાવે છે કે તે શેનાથી બચાવે છે અને તેના કારણે શું કામ કરતું બંધ થઈ શકે છે.</string>
@@ -720,4 +720,6 @@
     <string name="dejavu_feature_floating_search">ટૅબ્લેટ પર શોધ પૃષ્ઠની ઉપર તરે છે</string>
     <string name="dejavu_feature_settings_panes">ટૅબ્લેટ પર સેટિંગ્સ બે ભાગમાં જુઓ</string>
     <string name="dejavu_feature_search_keywords">\@ અથવા કીવર્ડ વડે કોઈપણ એન્જિનમાં શોધો</string>
+    <string name="dejavu_secure_dns_switched">%1$s સુધી પહોંચી શકાયું નહીં, તેથી સુરક્ષિત DNS હવે %2$s વાપરે છે</string>
+    <string name="dejavu_secure_dns_off">કોઈ સુરક્ષિત DNS પ્રદાતા સુધી પહોંચી શકાયું નહીં, તેથી સુરક્ષિત DNS હવે બંધ છે</string>
 </resources>

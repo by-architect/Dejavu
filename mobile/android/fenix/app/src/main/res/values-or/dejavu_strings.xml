@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">ବନ୍ଦ। Dejavu କୌଣସି ବ୍ୟବହାର ଡାଟା ସଂଗ୍ରହ କରେ ନାହିଁ ଏବଂ କୌଣସି କ୍ରାସ ରିପୋର୍ଟ ପଠାଏ ନାହିଁ।</string>
     <string name="dejavu_protection_tracking_content_off">ଆପଣଙ୍କୁ ଟ୍ରାକ କରୁଥିବା ବିଜ୍ଞାପନ, ଭିଡିଓ ଓ ଅନ୍ୟ ବିଷୟବସ୍ତୁ ଲୋଡ ନହେବା ପାଇଁ ଚାଲୁ କରନ୍ତୁ।</string>
     <string name="dejavu_protection_direct_calls_off">ସାଇଟ ଏବଂ ଆପଣ କଲ୍ କରୁଥିବା ଲୋକ ଆପଣଙ୍କ IP ଠିକଣା ଦେଖିନପାରିବା ପାଇଁ ଚାଲୁ କରନ୍ତୁ।</string>
-    <string name="dejavu_protection_doh_strict_off">Dejavu ଆପଣଙ୍କ ନେଟୱର୍କର DNSକୁ ଫେରିଯିବା ପୂର୍ବରୁ ଆପଣଙ୍କୁ ସତର୍କ କରିବା ପାଇଁ ଚାଲୁ କରନ୍ତୁ, ଯାହା ଆପଣ ଦେଖୁଥିବା ସାଇଟଗୁଡ଼ିକୁ ଦେଖିପାରେ।</string>
+    <string name="dejavu_protection_doh_strict_off">ଚାଲୁ କରନ୍ତୁ ଯାହାଦ୍ୱାରା Dejavu ଆପଣଙ୍କ ନେଟୱାର୍କର DNSକୁ ଫେରିବା ପୂର୍ବରୁ ଅନ୍ୟ ସୁରକ୍ଷିତ DNS ପ୍ରଦାତା ଚେଷ୍ଟା କରେ, ଯାହା ଆପଣ ଦେଖୁଥିବା ସାଇଟଗୁଡ଼ିକ ଦେଖିପାରେ।</string>
     <string name="dejavu_protection_suspected">ସନ୍ଦେହଜନକ ଫିଙ୍ଗରପ୍ରିଣ୍ଟର ଅବରୋଧ କରନ୍ତୁ</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s ସହ ସଂଯୋଗ ନହେଲେ, Dejavu ଆପଣଙ୍କ ନେଟୱର୍କର DNS ବ୍ୟବହାର କରିବା ପୂର୍ବରୁ ଆପଣଙ୍କୁ ସତର୍କ କରେ, ଯାହା ଆପଣ ଦେଖୁଥିବା ସାଇଟଗୁଡ଼ିକୁ ଦେଖିପାରେ।</string>
+    <string name="dejavu_protection_doh_strict_on">ଯଦି %1$s ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଉନାହିଁ, Dejavu ଅନ୍ୟ ଏକ ସୁରକ୍ଷିତ DNS ପ୍ରଦାତାକୁ ବଦଳାଏ ଏବଂ ଆପଣଙ୍କୁ ଜଣାଏ। କୌଣସିଟି ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ନ ପାରିଲେ ହିଁ ଏହା ସୁରକ୍ଷିତ DNS ବନ୍ଦ କରେ ଏବଂ ଆପଣଙ୍କ ନେଟୱାର୍କର DNS ବ୍ୟବହାର କରେ, ଯାହା ଆପଣ ଦେଖୁଥିବା ସାଇଟଗୁଡ଼ିକ ଦେଖିପାରେ।</string>
     <string name="dejavu_protection_section_security">ସୁରକ୍ଷା</string>
     <string name="dejavu_protection_links">ଲିଙ୍କରୁ ଟ୍ରାକିଂ ହଟାନ୍ତୁ</string>
     <string name="dejavu_protection_hint">ଚାଲୁ ଥିବା ସୁରକ୍ଷା ଆପଣଙ୍କୁ ଅଧିକ ସୁରକ୍ଷିତ ରଖେ। ପ୍ରତ୍ୟେକଟି କହେ ଯେ ଏହା କେଉଁଥିରୁ ରକ୍ଷା କରେ ଏବଂ ଏହା ଯୋଗୁଁ କ\'ଣ କାମ କରିବା ବନ୍ଦ କରିପାରେ।</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">ଟାବଲେଟ୍‌ରେ ସନ୍ଧାନ ପୃଷ୍ଠା ଉପରେ ଭାସେ</string>
     <string name="dejavu_feature_settings_panes">ଟାବଲେଟ୍‌ରେ ସେଟିଂସମୂହକୁ ଦୁଇଟି ପ୍ୟାନେଲ୍‌ରେ ଦେଖନ୍ତୁ</string>
     <string name="dejavu_feature_search_keywords">\@ କିମ୍ବା କୀୱାର୍ଡ ସହ ଯେକୌଣସି ଇଞ୍ଜିନ୍‌ରେ ଖୋଜନ୍ତୁ</string>
+    <string name="dejavu_secure_dns_switched">%1$s ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଲା ନାହିଁ, ତେଣୁ ସୁରକ୍ଷିତ DNS ଏବେ %2$s ବ୍ୟବହାର କରେ</string>
+    <string name="dejavu_secure_dns_off">କୌଣସି ସୁରକ୍ଷିତ DNS ପ୍ରଦାତା ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଲା ନାହିଁ, ତେଣୁ ସୁରକ୍ଷିତ DNS ଏବେ ବନ୍ଦ ଅଛି</string>
 </resources>

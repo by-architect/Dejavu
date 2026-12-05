@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">បិទ។ Dejavu មិនប្រមូលទិន្នន័យការប្រើប្រាស់ ហើយមិនផ្ញើរបាយការណ៍គាំងទេ។</string>
     <string name="dejavu_protection_tracking_content_off">បើកដើម្បីកុំឱ្យការផ្សាយពាណិជ្ជកម្ម វីដេអូ និងខ្លឹមសារផ្សេងទៀតដែលតាមដានអ្នកផ្ទុក។</string>
     <string name="dejavu_protection_direct_calls_off">បើកដើម្បីកុំឱ្យគេហទំព័រ និងមនុស្សដែលអ្នកហៅមើលឃើញអាសយដ្ឋាន IP របស់អ្នក។</string>
-    <string name="dejavu_protection_doh_strict_off">បើកដើម្បីឱ្យ Dejavu ព្រមានអ្នកមុននឹងត្រឡប់ទៅប្រើ DNS របស់បណ្ដាញអ្នក ដែលអាចមើលឃើញគេហទំព័រដែលអ្នកចូល។</string>
+    <string name="dejavu_protection_doh_strict_off">បើកដើម្បីឱ្យ Dejavu សាកល្បងអ្នកផ្ដល់ DNS សុវត្ថិភាពផ្សេងទៀត មុននឹងត្រឡប់ទៅប្រើ DNS របស់បណ្ដាញ ដែលអាចឃើញគេហទំព័រដែលអ្នកចូលមើល។</string>
     <string name="dejavu_protection_suspected">ទប់ស្កាត់កម្មវិធីចាប់ស្នាមម្រាមដៃដែលសង្ស័យ</string>
-    <string name="dejavu_protection_doh_strict_on">ប្រសិនបើមិនអាចភ្ជាប់ទៅ %1$s បានទេ Dejavu ព្រមានអ្នកមុននឹងប្រើ DNS របស់បណ្ដាញអ្នក ដែលអាចមើលឃើញគេហទំព័រដែលអ្នកចូល។</string>
+    <string name="dejavu_protection_doh_strict_on">បើមិនអាចភ្ជាប់ទៅ %1$s បានទេ Dejavu នឹងប្ដូរទៅអ្នកផ្ដល់ DNS សុវត្ថិភាពផ្សេងទៀត ហើយប្រាប់អ្នក។ វានឹងបិទ DNS សុវត្ថិភាព ហើយប្រើ DNS របស់បណ្ដាញ ដែលអាចឃើញគេហទំព័រដែលអ្នកចូលមើល លុះត្រាតែមិនអាចភ្ជាប់ទៅណាមួយបានសោះ។</string>
     <string name="dejavu_protection_section_security">សុវត្ថិភាព</string>
     <string name="dejavu_protection_links">លុបការតាមដានចេញពីតំណភ្ជាប់</string>
     <string name="dejavu_protection_hint">ការការពារដែលបើកធ្វើឱ្យអ្នកមានសុវត្ថិភាពជាងមុន។ ការការពារនីមួយៗប្រាប់ពីអ្វីដែលវាការពារ និងអ្វីដែលអាចឈប់ដំណើរការដោយសារវា។</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">ការស្វែងរកអណ្ដែតលើទំព័រ នៅលើថេប្លេត</string>
     <string name="dejavu_feature_settings_panes">មើលការកំណត់ជាពីរផ្នែក នៅលើថេប្លេត</string>
     <string name="dejavu_feature_search_keywords">ស្វែងរកក្នុងអេនជីនណាមួយដោយប្រើ @ ឬពាក្យគន្លឹះ</string>
+    <string name="dejavu_secure_dns_switched">មិនអាចភ្ជាប់ទៅ %1$s បានទេ ដូច្នេះ DNS សុវត្ថិភាពឥឡូវប្រើ %2$s</string>
+    <string name="dejavu_secure_dns_off">មិនអាចភ្ជាប់ទៅអ្នកផ្ដល់ DNS សុវត្ថិភាពណាមួយបានទេ ដូច្នេះ DNS សុវត្ថិភាពត្រូវបានបិទ</string>
 </resources>

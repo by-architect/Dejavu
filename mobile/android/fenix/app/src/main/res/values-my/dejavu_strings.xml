@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">ပိတ်ထားသည်။ Dejavu သည် အသုံးပြုမှုဒေတာ မစုဆောင်းဘဲ ပျက်ကျမှု အစီရင်ခံစာများလည်း မပို့ပါ။</string>
     <string name="dejavu_protection_tracking_content_off">သင့်ကို ခြေရာခံသော ကြော်ငြာများ၊ ဗီဒီယိုများနှင့် အခြားအကြောင်းအရာများ ပေါ်မလာစေရန် ဖွင့်ပါ။</string>
     <string name="dejavu_protection_direct_calls_off">ဆိုက်များနှင့် သင်ခေါ်ဆိုသူများက သင်၏ IP လိပ်စာကို မမြင်နိုင်စေရန် ဖွင့်ပါ။</string>
-    <string name="dejavu_protection_doh_strict_off">သင့်ကွန်ရက်၏ DNS သို့ ပြန်မပြောင်းမီ Dejavu က သင့်ကို သတိပေးစေရန် ဖွင့်ပါ။ ထို DNS သည် သင်ဝင်ကြည့်သော ဆိုက်များကို မြင်နိုင်သည်။</string>
+    <string name="dejavu_protection_doh_strict_off">သင်ဝင်ကြည့်သော ဆိုက်များကို မြင်နိုင်သည့် ကွန်ရက်၏ DNS သို့ မပြန်မီ Dejavu က အခြား လုံခြုံသော DNS ဝန်ဆောင်မှုပေးသူများကို စမ်းကြည့်ရန် ဖွင့်ပါ။</string>
     <string name="dejavu_protection_suspected">သံသယရှိသော လက်ဗွေရာ ခြေရာခံသူများကို ပိတ်ဆို့ရန်</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s ကို ဆက်သွယ်၍ မရပါက သင့်ကွန်ရက်၏ DNS ကို မသုံးမီ Dejavu က သင့်ကို သတိပေးသည်။ ထို DNS သည် သင်ဝင်ကြည့်သော ဆိုက်များကို မြင်နိုင်သည်။</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s ကို ချိတ်ဆက်၍ မရပါက Dejavu သည် အခြား လုံခြုံသော DNS ဝန်ဆောင်မှုပေးသူသို့ ပြောင်းပြီး သင့်ကို အသိပေးသည်။ မည်သည့်တစ်ခုကိုမျှ ချိတ်ဆက်၍ မရမှသာ လုံခြုံသော DNS ကို ပိတ်ပြီး သင်ဝင်ကြည့်သော ဆိုက်များကို မြင်နိုင်သည့် ကွန်ရက်၏ DNS ကို သုံးသည်။</string>
     <string name="dejavu_protection_section_security">လုံခြုံရေး</string>
     <string name="dejavu_protection_links">လင့်ခ်များမှ ခြေရာခံမှုကို ဖယ်ရှားရန်</string>
     <string name="dejavu_protection_hint">ဖွင့်ထားသော ကာကွယ်မှုသည် သင့်ကို ပိုလုံခြုံစေသည်။ တစ်ခုစီက ဘာကို ကာကွယ်ပေးသည်နှင့် ၎င်းကြောင့် ဘာများ အလုပ်မလုပ်တော့နိုင်သည်ကို ပြောပြသည်။</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">တက်ဘလက်များတွင် ရှာဖွေမှုသည် စာမျက်နှာအထက်တွင် ပေါ်နေသည်</string>
     <string name="dejavu_feature_settings_panes">တက်ဘလက်များတွင် အပြင်အဆင်များကို အကန့်နှစ်ခုဖြင့် ကြည့်ပါ</string>
     <string name="dejavu_feature_search_keywords">\@ သို့မဟုတ် ကီးဝါ့ဖြင့် မည်သည့်အင်ဂျင်တွင်မဆို ရှာပါ</string>
+    <string name="dejavu_secure_dns_switched">%1$s ကို ချိတ်ဆက်၍ မရသဖြင့် လုံခြုံသော DNS သည် ယခု %2$s ကို သုံးသည်</string>
+    <string name="dejavu_secure_dns_off">မည်သည့် လုံခြုံသော DNS ဝန်ဆောင်မှုပေးသူကိုမျှ ချိတ်ဆက်၍ မရသဖြင့် လုံခြုံသော DNS ကို ပိတ်လိုက်သည်</string>
 </resources>

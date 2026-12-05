@@ -438,9 +438,9 @@
     <string name="dejavu_protection_data_collection">I ffwrdd. Nid yw Dejavu yn casglu data defnydd nac yn anfon adroddiadau chwalu.</string>
     <string name="dejavu_protection_tracking_content_off">Trowch ymlaen fel nad yw hysbysebion, fideos a chynnwys arall sy\'n eich tracio yn llwytho.</string>
     <string name="dejavu_protection_direct_calls_off">Trowch ymlaen fel nad yw gwefannau a\'r bobl rydych yn eu galw yn gallu gweld eich cyfeiriad IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Trowch ymlaen fel bod Dejavu yn eich rhybuddio cyn troi\'n ôl at DNS eich rhwydwaith, sy\'n gallu gweld y gwefannau rydych yn ymweld â nhw.</string>
+    <string name="dejavu_protection_doh_strict_off">Trowch ymlaen fel bod Dejavu yn rhoi cynnig ar ddarparwyr DNS diogel eraill cyn troi at DNS eich rhwydwaith, sy’n gallu gweld y gwefannau rydych yn ymweld â nhw.</string>
     <string name="dejavu_protection_suspected">Rhwystro bysbrintwyr dan amheuaeth</string>
-    <string name="dejavu_protection_doh_strict_on">Os nad oes modd cyrraedd %1$s, mae Dejavu yn eich rhybuddio cyn defnyddio DNS eich rhwydwaith, sy\'n gallu gweld y gwefannau rydych yn ymweld â nhw.</string>
+    <string name="dejavu_protection_doh_strict_on">Os nad oes modd cyrraedd %1$s, mae Dejavu yn newid i ddarparwr DNS diogel arall ac yn dweud wrthych. Dim ond pan nad oes modd cyrraedd yr un ohonyn nhw y mae’n diffodd DNS diogel ac yn defnyddio DNS eich rhwydwaith, sy’n gallu gweld y gwefannau rydych yn ymweld â nhw.</string>
     <string name="dejavu_protection_section_security">Diogelwch</string>
     <string name="dejavu_protection_links">Tynnu tracio o ddolenni</string>
     <string name="dejavu_protection_hint">Mae diogelwch sydd ymlaen yn eich cadw\'n fwy diogel. Mae pob un yn dweud rhag beth mae\'n eich diogelu a beth all roi\'r gorau i weithio o\'i herwydd.</string>
@@ -719,4 +719,6 @@
     <string name="dejavu_feature_floating_search">Mae chwilio\'n arnofio dros y dudalen ar lechi</string>
     <string name="dejavu_feature_settings_panes">Gweld gosodiadau mewn dau gwarel ar lechi</string>
     <string name="dejavu_feature_search_keywords">Chwilio unrhyw beiriant gydag @ neu allweddair</string>
+    <string name="dejavu_secure_dns_switched">Doedd dim modd cyrraedd %1$s, felly mae DNS diogel nawr yn defnyddio %2$s</string>
+    <string name="dejavu_secure_dns_off">Doedd dim modd cyrraedd unrhyw ddarparwr DNS diogel, felly mae DNS diogel wedi’i ddiffodd</string>
 </resources>

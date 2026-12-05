@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">Ó wà ní pípa. Dejavu kò gba dátà ìlò kankan, kò sì fi ìròyìn ìjàmbá ránṣẹ́.</string>
     <string name="dejavu_protection_tracking_content_off">Tàn án kí àwọn ìpolówó, fídíò àti àwọn àkóónú mìíràn tí ń tọpasẹ̀ rẹ má ṣe wọlé.</string>
     <string name="dejavu_protection_direct_calls_off">Tàn án kí àwọn sáìtì àti àwọn ènìyàn tí o ń pè má lè rí àdírẹ́sì IP rẹ.</string>
-    <string name="dejavu_protection_doh_strict_off">Tàn án kí Dejavu lè kìlọ̀ fún ọ kí ó tó padà sí DNS nẹ́tíwọ́ọ̀kì rẹ, èyí tí ó lè rí àwọn sáìtì tí o ń ṣàbẹ̀wò sí.</string>
+    <string name="dejavu_protection_doh_strict_off">Tàn án kí Dejavu lè gbìyànjú àwọn olùpèsè DNS tó ní ààbò mìíràn kí ó tó padà sí DNS nẹ́tíwọ̀ọ̀kì rẹ, èyí tó lè rí àwọn ojú-òpó tí o ń bẹ̀wò.</string>
     <string name="dejavu_protection_suspected">Dènà àwọn olùgba ìtẹ̀ka tí a fura sí</string>
-    <string name="dejavu_protection_doh_strict_on">Bí a kò bá lè dé ọ̀dọ̀ %1$s, Dejavu yóò kìlọ̀ fún ọ kí ó tó lo DNS nẹ́tíwọ́ọ̀kì rẹ, èyí tí ó lè rí àwọn sáìtì tí o ń ṣàbẹ̀wò sí.</string>
+    <string name="dejavu_protection_doh_strict_on">Bí a kò bá lè dé %1$s, Dejavu yóò yí padà sí olùpèsè DNS tó ní ààbò mìíràn yóò sì sọ fún ọ. Kìkì nígbà tí a kò bá lè dé ìkankan ni yóò pa DNS tó ní ààbò tí yóò sì lo DNS nẹ́tíwọ̀ọ̀kì rẹ, èyí tó lè rí àwọn ojú-òpó tí o ń bẹ̀wò.</string>
     <string name="dejavu_protection_section_security">Ààbò</string>
     <string name="dejavu_protection_links">Yọ ìtọpasẹ̀ kúrò nínú àwọn líǹkì</string>
     <string name="dejavu_protection_hint">Ààbò tí ó wà ní títàn ń jẹ́ kí o túbọ̀ wà láìléwu. Ọ̀kọ̀ọ̀kan sọ ohun tí ó ń dáàbò bò ọ́ lọ́wọ́ rẹ̀ àti ohun tí ó lè má ṣiṣẹ́ mọ́ nítorí rẹ̀.</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">Lórí tábúlẹ́ẹ̀tì, ìwádìí ń léfòó lórí ojú-ìwé</string>
     <string name="dejavu_feature_settings_panes">Wo àwọn aatò ní apá méjì lórí tábúlẹ́ẹ̀tì</string>
     <string name="dejavu_feature_search_keywords">Wá pẹ̀lú ẹ̀rọ ìwádìí èyíkéyìí nípasẹ̀ @ tàbí ọ̀rọ̀ kọ́kọ́rọ́</string>
+    <string name="dejavu_secure_dns_switched">A kò lè dé %1$s, nítorí náà DNS tó ní ààbò ń lo %2$s báyìí</string>
+    <string name="dejavu_secure_dns_off">A kò lè dé olùpèsè DNS tó ní ààbò kankan, nítorí náà DNS tó ní ààbò ti wà ní pípa báyìí</string>
 </resources>

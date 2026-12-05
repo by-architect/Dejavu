@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Uit. Dejavu verzamelt geen gebruiksgegevens en verstuurt geen crashrapporten.</string>
     <string name="dejavu_protection_tracking_content_off">Schakel in zodat advertenties, video’s en andere inhoud die je volgen niet worden geladen.</string>
     <string name="dejavu_protection_direct_calls_off">Schakel in zodat websites en de mensen die je belt je IP-adres niet kunnen zien.</string>
-    <string name="dejavu_protection_doh_strict_off">Schakel in zodat Dejavu je waarschuwt voordat het terugvalt op de DNS van je netwerk, die de websites kan zien die je bezoekt.</string>
+    <string name="dejavu_protection_doh_strict_off">Zet aan zodat Dejavu andere aanbieders van beveiligde DNS probeert voordat het terugvalt op de DNS van je netwerk, die de sites kan zien die je bezoekt.</string>
     <string name="dejavu_protection_suspected">Verdachte fingerprinters blokkeren</string>
-    <string name="dejavu_protection_doh_strict_on">Als %1$s niet bereikbaar is, waarschuwt Dejavu je voordat het de DNS van je netwerk gebruikt, die de websites kan zien die je bezoekt.</string>
+    <string name="dejavu_protection_doh_strict_on">Als %1$s niet bereikbaar is, schakelt Dejavu over naar een andere aanbieder van beveiligde DNS en laat het je weten. Pas als geen enkele bereikbaar is, zet het beveiligde DNS uit en gebruikt het de DNS van je netwerk, die de sites kan zien die je bezoekt.</string>
     <string name="dejavu_protection_section_security">Beveiliging</string>
     <string name="dejavu_protection_links">Tracking uit links verwijderen</string>
     <string name="dejavu_protection_hint">Een bescherming die aan staat, houdt je veiliger. Bij elke bescherming staat waartegen ze beschermt en wat er daardoor mogelijk niet meer werkt.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">De zoekbalk zweeft boven de pagina op tablets</string>
     <string name="dejavu_feature_settings_panes">Bekijk instellingen in twee panelen op tablets</string>
     <string name="dejavu_feature_search_keywords">Zoek met elke zoekmachine via @ of een trefwoord</string>
+    <string name="dejavu_secure_dns_switched">%1$s was niet bereikbaar, dus beveiligde DNS gebruikt nu %2$s</string>
+    <string name="dejavu_secure_dns_off">Geen enkele aanbieder van beveiligde DNS was bereikbaar, dus beveiligde DNS staat nu uit</string>
 </resources>

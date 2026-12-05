@@ -417,9 +417,9 @@
     <string name="dejavu_protection_data_collection">כבוי. Dejavu לא אוסף נתוני שימוש ולא שולח דוחות קריסה.</string>
     <string name="dejavu_protection_tracking_content_off">יש להפעיל כדי שפרסומות, סרטונים ותוכן אחר שעוקבים אחריך לא ייטענו.</string>
     <string name="dejavu_protection_direct_calls_off">יש להפעיל כדי שאתרים והאנשים שאליהם מתקשרים לא יוכלו לראות את כתובת ה־IP שלך.</string>
-    <string name="dejavu_protection_doh_strict_off">יש להפעיל כדי לקבל אזהרה לפני ש־Dejavu יחזור ל־DNS של הרשת שלך, שיכול לראות את האתרים שבהם ביקרת.</string>
+    <string name="dejavu_protection_doh_strict_off">יש להפעיל כדי ש־Dejavu ינסה ספקי DNS מאובטח אחרים לפני שיחזור ל־DNS של הרשת שלך, שיכול לראות את האתרים שבהם ביקרת.</string>
     <string name="dejavu_protection_suspected">חסימת רכיבי זהות דיגיטלית חשודים</string>
-    <string name="dejavu_protection_doh_strict_on">אם אין גישה ל־%1$s, תוצג אזהרה לפני ש־Dejavu ישתמש ב־DNS של הרשת שלך, שיכול לראות את האתרים שבהם ביקרת.</string>
+    <string name="dejavu_protection_doh_strict_on">אם אין גישה אל %1$s, Dejavu עובר לספק DNS מאובטח אחר ומודיע לך. רק כשאין גישה לאף אחד, הוא מכבה את ה־DNS המאובטח ומשתמש ב־DNS של הרשת שלך, שיכול לראות את האתרים שבהם ביקרת.</string>
     <string name="dejavu_protection_section_security">אבטחה</string>
     <string name="dejavu_protection_links">הסרת מעקב מקישורים</string>
     <string name="dejavu_protection_hint">הגנה פעילה שומרת עליך טוב יותר. כל הגנה מסבירה ממה היא מגנה ומה עלול להפסיק לעבוד בגללה.</string>
@@ -695,4 +695,6 @@
     <string name="dejavu_feature_floating_search">החיפוש מרחף מעל הדף בטאבלטים</string>
     <string name="dejavu_feature_settings_panes">צפו בהגדרות בשתי חלוניות בטאבלטים</string>
     <string name="dejavu_feature_search_keywords">חפשו בכל מנוע עם @ או מילת מפתח</string>
+    <string name="dejavu_secure_dns_switched">אין גישה אל %1$s, ולכן ה־DNS המאובטח משתמש כעת ב־%2$s</string>
+    <string name="dejavu_secure_dns_off">אין גישה לאף ספק DNS מאובטח, ולכן ה־DNS המאובטח כבוי כעת</string>
 </resources>

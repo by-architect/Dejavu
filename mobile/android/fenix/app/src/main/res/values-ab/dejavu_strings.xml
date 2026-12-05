@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Иаҿыхуп. Dejavu ахархәара иазку адыррақәа еизнагаӡом, насгьы аԥҵәарақәа ирызку аҳасабырбақәа идәықәнаҵаӡом.</string>
     <string name="dejavu_protection_tracking_content_off">Иаҿашәкыр, шәышьҭаԥшуа аӡыргақәа, авидеоқәа, егьырҭ аҵакы иҭагалахом.</string>
     <string name="dejavu_protection_direct_calls_off">Иаҿашәкыр, асаитқәеи ишәыԥхьо ауааи шәIP-адрес рбар рылшом.</string>
-    <string name="dejavu_protection_doh_strict_off">Иаҿашәкыр, шәсеть аDNS ахь аиасраанӡа Dejavu иазгәанаҭоит. Уи шәахьнеиуа асаитқәа абар алшоит.</string>
+    <string name="dejavu_protection_doh_strict_off">Включите, чтобы Dejavu пробовал других поставщиков защищённого DNS, прежде чем перейти на DNS вашей сети, который может видеть посещаемые вами сайты.</string>
     <string name="dejavu_protection_suspected">Иҟалар зылшо анацәашьҭақәа реизгаҩцәа раанкылара</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s ахь аидҳәалара ауам акәзар, шәсеть аDNS ахархәаанӡа Dejavu иазгәанаҭоит. Уи шәахьнеиуа асаитқәа абар алшоит.</string>
+    <string name="dejavu_protection_doh_strict_on">Если %1$s недоступен, Dejavu переключается на другого поставщика защищённого DNS и сообщает вам об этом. Только если недоступны все, он отключает защищённый DNS и использует DNS вашей сети, который может видеть посещаемые вами сайты.</string>
     <string name="dejavu_protection_section_security">Ашәарҭадара</string>
     <string name="dejavu_protection_links">Алинкқәа рҟынтә ашьҭаԥшра аныхра</string>
     <string name="dejavu_protection_hint">Иаҿыку ахьчара еиҳа шәахьчоит. Ахьчара цыԥхьаӡа иаҳәоит иззыхьчо, насгьы уи иахҟьаны аус ауамзар ҟалоз.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Аԥшаара адаҟьа хыхь апланшетқәа рҟны</string>
     <string name="dejavu_feature_settings_panes">Апланшетқәа рҟны ҩ-панелк змоу архиарақәа</string>
     <string name="dejavu_feature_search_keywords">\@ ма ацаԥхатә ажәа ала иарбанзаалак аԥшаага аҟны аԥшаара</string>
+    <string name="dejavu_secure_dns_switched">%1$s недоступен, поэтому защищённый DNS теперь использует %2$s</string>
+    <string name="dejavu_secure_dns_off">Ни один поставщик защищённого DNS недоступен, поэтому защищённый DNS отключён</string>
 </resources>

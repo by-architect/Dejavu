@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Naka-off. Hindi nangongolekta ang Dejavu ng data ng paggamit at hindi ito nagpapadala ng mga crash report.</string>
     <string name="dejavu_protection_tracking_content_off">I-on para hindi mag-load ang mga ad, video at iba pang content na sumusubaybay sa iyo.</string>
     <string name="dejavu_protection_direct_calls_off">I-on para hindi makita ng mga site at ng mga taong tinatawagan mo ang iyong IP address.</string>
-    <string name="dejavu_protection_doh_strict_off">I-on para balaan ka ng Dejavu bago ito bumalik sa DNS ng iyong network, na nakakakita ng mga site na binibisita mo.</string>
+    <string name="dejavu_protection_doh_strict_off">I-on para subukan ng Dejavu ang ibang provider ng secure DNS bago ito bumalik sa DNS ng iyong network, na nakakakita ng mga site na binibisita mo.</string>
     <string name="dejavu_protection_suspected">I-block ang mga pinaghihinalaang fingerprinter</string>
-    <string name="dejavu_protection_doh_strict_on">Kung hindi maabot ang %1$s, binabalaan ka ng Dejavu bago nito gamitin ang DNS ng iyong network, na nakakakita ng mga site na binibisita mo.</string>
+    <string name="dejavu_protection_doh_strict_on">Kung hindi maabot ang %1$s, lilipat ang Dejavu sa ibang provider ng secure DNS at sasabihan ka. Kapag wala talagang maabot, saka lang nito papatayin ang secure DNS at gagamitin ang DNS ng iyong network, na nakakakita ng mga site na binibisita mo.</string>
     <string name="dejavu_protection_section_security">Seguridad</string>
     <string name="dejavu_protection_links">Alisin ang tracking sa mga link</string>
     <string name="dejavu_protection_hint">Mas ligtas ka kapag naka-on ang isang proteksyon. Sinasabi ng bawat isa kung laban saan ka nito pinoprotektahan at kung ano ang maaaring hindi gumana dahil dito.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Lumulutang ang paghahanap sa ibabaw ng pahina sa mga tablet</string>
     <string name="dejavu_feature_settings_panes">Tingnan ang mga setting sa dalawang panel sa mga tablet</string>
     <string name="dejavu_feature_search_keywords">Maghanap sa kahit anong search engine gamit ang @ o keyword</string>
+    <string name="dejavu_secure_dns_switched">Hindi maabot ang %1$s, kaya ang secure DNS ay gumagamit na ngayon ng %2$s</string>
+    <string name="dejavu_secure_dns_off">Walang provider ng secure DNS na maabot, kaya naka-off na ang secure DNS</string>
 </resources>

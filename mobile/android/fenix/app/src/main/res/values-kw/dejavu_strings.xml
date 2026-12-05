@@ -438,9 +438,9 @@
     <string name="dejavu_protection_data_collection">Diweythresys. Ny guntell Dejavu data devnydh vyth ha ny dhanvon derivasow droglamm vyth.</string>
     <string name="dejavu_protection_tracking_content_off">Gweythresewgh ha ny vydh kergys argemmynnow, gwydhyow ha dalgh aral a\'gas hol.</string>
     <string name="dejavu_protection_direct_calls_off">Gweythresewgh ha ny yll gwiasvaow ha\'n dus a elwowgh gweles agas trigva IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Gweythresewgh ha Dejavu a\'gas gwarn kyns dehweles dhe DNS agas rosweyth, hag a yll gweles an gwiasvaow a vysytyowgh.</string>
+    <string name="dejavu_protection_doh_strict_off">Gorr yn fyw may hwrello Dejavu assaya proviers DNS diogel erell kyns es koska war DNS dha rosweyth, hag a yll gweles an gwiasvaow a vysydhydh.</string>
     <string name="dejavu_protection_suspected">Lettya kuntelloryon olow bys dowtys</string>
-    <string name="dejavu_protection_doh_strict_on">Mar ny yllir hedhes %1$s, Dejavu a\'gas gwarn kyns usya DNS agas rosweyth, hag a yll gweles an gwiasvaow a vysytyowgh.</string>
+    <string name="dejavu_protection_doh_strict_on">Mar ny yll %1$s bos drehedhys, Dejavu a janj dhe brovier DNS diogel aral ha’th kevarwodh. Unnweyth pan na yll nagonan bos drehedhys y hwra ev diffeudhi DNS diogel hag usya DNS dha rosweyth, hag a yll gweles an gwiasvaow a vysydhydh.</string>
     <string name="dejavu_protection_section_security">Diogeledh</string>
     <string name="dejavu_protection_links">Dilea holya a-dhiworth kevrennow</string>
     <string name="dejavu_protection_hint">Difresyans gweythresys a\'gas gwith moy diogel. Pub huni a lever pyth a wra ev difres orto, ha pyth a yll hedhi a oberi awos ev.</string>
@@ -719,4 +719,6 @@
     <string name="dejavu_feature_floating_search">War skrynyow bras, an whilas a omdhiskwedh a-ugh an folen</string>
     <string name="dejavu_feature_settings_panes">Gweles an settyansow yn dew bannel war skrynyow bras</string>
     <string name="dejavu_feature_search_keywords">Whilas yn jynn vyth gans @ po ger alhwedh</string>
+    <string name="dejavu_secure_dns_switched">Ny allas %1$s bos drehedhys, ytho DNS diogel a usya %2$s lemmyn</string>
+    <string name="dejavu_secure_dns_off">Ny allas proviers DNS diogel vyth bos drehedhys, ytho DNS diogel yw diffeudhys lemmyn</string>
 </resources>

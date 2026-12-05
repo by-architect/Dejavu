@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">بند. Dejavu د کارونې هېڅ معلومات نه راټولوي او د ناڅاپي بندېدو هېڅ راپور نه لېږي.</string>
     <string name="dejavu_protection_tracking_content_off">چالان یې کړئ چې هغه اعلانونه، ویډیوګانې او نوره منځپانګه چې تاسو تعقیبوي، بار نه شي.</string>
     <string name="dejavu_protection_direct_calls_off">چالان یې کړئ چې وېبپاڼې او هغه کسان چې تاسو ورته زنګ وهئ ستاسو IP پته ونه شي لیدلی.</string>
-    <string name="dejavu_protection_doh_strict_off">چالان یې کړئ چې Dejavu تاسو ته ستاسو د شبکې DNS ته له بېرته تګ مخکې خبرداری درکړي، چې هغه وېبپاڼې لیدلی شي چې تاسو یې ګورئ.</string>
+    <string name="dejavu_protection_doh_strict_off">چالان یې کړئ چې Dejavu ستاسو د شبکې DNS ته له ستنېدو مخکې نور خوندي DNS برابرونکي وازمويي، چې کولی شي هغه سایټونه وویني چې تاسو یې ګورئ.</string>
     <string name="dejavu_protection_suspected">شکمن د ګوتو نښو اخیستونکي بندول</string>
-    <string name="dejavu_protection_doh_strict_on">که %1$s ته لاسرسی ونه شي، Dejavu تاسو ته ستاسو د شبکې د DNS له کارولو مخکې خبرداری درکوي، چې هغه وېبپاڼې لیدلی شي چې تاسو یې ګورئ.</string>
+    <string name="dejavu_protection_doh_strict_on">که %1$s ته لاسرسی نه وي، Dejavu بل خوندي DNS برابرونکي ته اوړي او تاسو ته خبر درکوي. یوازې کله چې هیڅ یوه ته لاسرسی نه وي، خوندي DNS بندوي او ستاسو د شبکې DNS کاروي، چې کولی شي هغه سایټونه وویني چې تاسو یې ګورئ.</string>
     <string name="dejavu_protection_section_security">خوندیتوب</string>
     <string name="dejavu_protection_links">له لینکونو تعقیب لرې کول</string>
     <string name="dejavu_protection_hint">چالانه ساتنه تاسو ډېر خوندي ساتي. هره یوه وايي چې د څه پر وړاندې ساتنه کوي او د هغې له امله کېدای شي څه کار پرېږدي.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">په ټابلېټونو کې لټون د پاڼې پر سر ښکاري</string>
     <string name="dejavu_feature_settings_panes">په ټابلېټونو کې امستنې په دوو پینلونو کې وګورئ</string>
     <string name="dejavu_feature_search_keywords">د @ یا کلیدي کلمې په مرسته په هر انجن کې ولټوئ</string>
+    <string name="dejavu_secure_dns_switched">%1$s ته لاسرسی ونه شو، نو خوندي DNS اوس %2$s کاروي</string>
+    <string name="dejavu_secure_dns_off">هیڅ خوندي DNS برابرونکي ته لاسرسی ونه شو، نو خوندي DNS اوس بند دی</string>
 </resources>

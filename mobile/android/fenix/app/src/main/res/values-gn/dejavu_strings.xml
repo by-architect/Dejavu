@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Mboguepyre. Dejavu nombyatýi mba\'ekuaarã jeporu rehegua ha nomondói marandu javygua.</string>
     <string name="dejavu_protection_tracking_content_off">Emyandy ani hag̃ua oñemyanyhẽ ñemurã, ta\'ãngamýi ha ambue tetepy nde rapykuehóva.</string>
     <string name="dejavu_protection_direct_calls_off">Emyandy ani hag̃ua tenda ha umi tapicha rehenóiva ohecha nde IP kundaharape.</string>
-    <string name="dejavu_protection_doh_strict_off">Emyandy Dejavu nemomarandu hag̃ua ojevy mboyve ne ñanduti DNS-pe, ikatúva ohecha umi tenda rehohápe.</string>
+    <string name="dejavu_protection_doh_strict_off">Emyandy Dejavu oñeha’ã hag̃ua ambue DNS hekorosãva me’ẽhára ndive ojevy mboyve nde ñanduti DNS-pe, ikatúva ohecha umi tenda reikeha.</string>
     <string name="dejavu_protection_suspected">Ejoko kuãhũngue ojejuhukuaáva</string>
-    <string name="dejavu_protection_doh_strict_on">Ndaikatúiramo oñembojoaju %1$s ndive, Dejavu nemomarandu oipuru mboyve ne ñanduti DNS, ikatúva ohecha umi tenda rehohápe.</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s ndaikatúiramo ojehupyty, Dejavu ova ambue DNS hekorosãva me’ẽharépe ha omomarandu ndéve. Ni peteĩ ndaikatúiramo ojehupyty añoite, oipe’a DNS hekorosãva ha oipuru nde ñanduti DNS, ikatúva ohecha umi tenda reikeha.</string>
     <string name="dejavu_protection_section_security">Tekorosã</string>
     <string name="dejavu_protection_links">Eipe\'a jehapykueho joapykuéragui</string>
     <string name="dejavu_protection_hint">Ñemo\'ã hendýva nde mo\'ãve. Peteĩteĩ he\'i mba\'égui nde mo\'ã ha mba\'épa ikatu ndoikovéi hese.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Jeheka ovevúi kuatiarogue ári tabletape</string>
     <string name="dejavu_feature_settings_panes">Ehecha ñemboheko mokõi vorépe tabletape</string>
     <string name="dejavu_feature_search_keywords">Eheka oimeraẽ hekaha ndive @ térã ñe\'ẽ ñemigua rupive</string>
+    <string name="dejavu_secure_dns_switched">Ndaikatúi ojehupyty %1$s, upévare DNS hekorosãva oipuru ko’ág̃a %2$s</string>
+    <string name="dejavu_secure_dns_off">Ndaikatúi ojehupyty mavave DNS hekorosãva me’ẽhára, upévare DNS hekorosãva oñembogue ko’ág̃a</string>
 </resources>

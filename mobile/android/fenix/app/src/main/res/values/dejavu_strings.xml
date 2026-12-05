@@ -888,12 +888,16 @@
     <string name="dejavu_protection_doh_on">Dejavu looks up sites through %1$s over an encrypted connection, so your network and internet provider cannot see which sites you visit.</string>
     <!-- Text under DNS over HTTPS when it is off. -->
     <string name="dejavu_protection_doh_off">Turn on so your network and internet provider cannot see which sites you visit.</string>
-    <!-- Switch under DNS over HTTPS that never lets Dejavu fall back to the network's own DNS without a warning (Firefox's Max Protection). -->
+    <!-- Switch under DNS over HTTPS that never lets Dejavu fall back to the network's own DNS while a secure DNS provider can be reached (Firefox's Max Protection). -->
     <string name="dejavu_protection_doh_strict">Only use secure DNS</string>
-    <!-- Text under "Only use secure DNS" when it is on. %1$s is the name of the secure DNS provider, like Quad9, or its address. -->
-    <string name="dejavu_protection_doh_strict_on">If %1$s cannot be reached, Dejavu warns you before it uses your network\'s DNS, which can see the sites you visit.</string>
+    <!-- Text under "Only use secure DNS" when it is on. %1$s is the name of the secure DNS provider, like Quad9, or its address. Dejavu then moves to another provider (Quad9, Mullvad, Cloudflare) and keeps it, and turns secure DNS off only when none can be reached. -->
+    <string name="dejavu_protection_doh_strict_on">If %1$s cannot be reached, Dejavu switches to another secure DNS provider and tells you. Only when none can be reached does it turn secure DNS off and use your network\'s DNS, which can see the sites you visit.</string>
     <!-- Text under "Only use secure DNS" when it is off. -->
-    <string name="dejavu_protection_doh_strict_off">Turn on so Dejavu warns you before it falls back to your network\'s DNS, which can see the sites you visit.</string>
+    <string name="dejavu_protection_doh_strict_off">Turn on so Dejavu tries other secure DNS providers before it falls back to your network\'s DNS, which can see the sites you visit.</string>
+    <!-- Short message shown when the secure DNS provider could not be reached and Dejavu switched to another one for good. %1$s is the provider that failed, like Quad9 or its address; %2$s is the new one, like Mullvad or Cloudflare. -->
+    <string name="dejavu_secure_dns_switched">%1$s couldn’t be reached, so secure DNS now uses %2$s</string>
+    <!-- Short message shown when no secure DNS provider could be reached, so Dejavu turned secure DNS off and now uses the network's own DNS. It can be turned on again in the settings. -->
+    <string name="dejavu_secure_dns_off">No secure DNS provider could be reached, so secure DNS is off now</string>
     <!-- Choice of tracking content: in which tabs ads, videos and other content that track people are blocked. -->
     <string name="dejavu_protection_tracking_content">Block tracking content</string>
     <!-- Text under "Block tracking content" when it is on in all tabs. -->

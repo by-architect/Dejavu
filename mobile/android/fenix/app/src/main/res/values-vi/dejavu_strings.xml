@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">Tắt. Dejavu không thu thập dữ liệu sử dụng và không gửi báo cáo sự cố.</string>
     <string name="dejavu_protection_tracking_content_off">Bật để không tải quảng cáo, video và nội dung khác theo dõi bạn.</string>
     <string name="dejavu_protection_direct_calls_off">Bật để các trang và những người bạn gọi không thể thấy địa chỉ IP của bạn.</string>
-    <string name="dejavu_protection_doh_strict_off">Bật để Dejavu cảnh báo bạn trước khi chuyển sang DNS của mạng, vốn có thể thấy các trang bạn truy cập.</string>
+    <string name="dejavu_protection_doh_strict_off">Bật để Dejavu thử các nhà cung cấp DNS an toàn khác trước khi quay về DNS của mạng, vốn có thể thấy các trang bạn truy cập.</string>
     <string name="dejavu_protection_suspected">Chặn trình lấy dấu vết đáng ngờ</string>
-    <string name="dejavu_protection_doh_strict_on">Nếu không kết nối được tới %1$s, Dejavu sẽ cảnh báo bạn trước khi dùng DNS của mạng, vốn có thể thấy các trang bạn truy cập.</string>
+    <string name="dejavu_protection_doh_strict_on">Nếu không thể kết nối tới %1$s, Dejavu sẽ chuyển sang nhà cung cấp DNS an toàn khác và báo cho bạn. Chỉ khi không kết nối được tới nhà cung cấp nào, Dejavu mới tắt DNS an toàn và dùng DNS của mạng, vốn có thể thấy các trang bạn truy cập.</string>
     <string name="dejavu_protection_section_security">Bảo mật</string>
     <string name="dejavu_protection_links">Xóa phần theo dõi khỏi liên kết</string>
     <string name="dejavu_protection_hint">Một tính năng bảo vệ đang bật giúp bạn an toàn hơn. Mỗi tính năng cho biết nó chống lại điều gì và những gì có thể ngừng hoạt động vì nó.</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">Trên máy tính bảng, tìm kiếm nổi phía trên trang</string>
     <string name="dejavu_feature_settings_panes">Trên máy tính bảng, xem cài đặt ở hai khung</string>
     <string name="dejavu_feature_search_keywords">Tìm kiếm bằng bất kỳ công cụ nào với @ hoặc từ khóa</string>
+    <string name="dejavu_secure_dns_switched">Không thể kết nối tới %1$s, nên DNS an toàn giờ dùng %2$s</string>
+    <string name="dejavu_secure_dns_off">Không thể kết nối tới nhà cung cấp DNS an toàn nào, nên DNS an toàn đã tắt</string>
 </resources>
