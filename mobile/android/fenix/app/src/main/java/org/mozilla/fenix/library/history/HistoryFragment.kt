@@ -80,6 +80,7 @@ import mozilla.components.compose.browser.toolbar.BrowserToolbar
 import mozilla.components.compose.browser.toolbar.store.BrowserEditToolbarAction
 import mozilla.components.compose.browser.toolbar.store.BrowserToolbarState
 import mozilla.components.compose.browser.toolbar.store.BrowserToolbarStore
+import mozilla.components.compose.browser.toolbar.store.EditState
 import mozilla.components.compose.browser.toolbar.store.Mode
 import mozilla.components.compose.browser.toolbar.ui.BrowserToolbarQuery
 import mozilla.components.concept.engine.prompt.ShareData
@@ -776,7 +777,13 @@ class HistoryFragment :
     }
 
     private fun buildToolbarStore() =
-        fragmentStore(BrowserToolbarState(mode = Mode.EDIT)) {
+        // Dejavu: the field starts with a back button that ends the search, see HistorySearchBack.
+        fragmentStore(
+            BrowserToolbarState(
+                mode = Mode.EDIT,
+                editState = EditState(editActionsStart = listOf(HistorySearchBack.button)),
+            )
+        ) {
             val lifecycleScope = viewLifecycleOwner.lifecycle.coroutineScope
 
             BrowserToolbarStore(

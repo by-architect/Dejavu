@@ -8,6 +8,10 @@
 package org.mozilla.fenix.bookmarks
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -126,6 +130,8 @@ import org.mozilla.fenix.compose.list.SelectableFaviconListItem
 import org.mozilla.fenix.compose.list.SelectableIconListItem
 import org.mozilla.fenix.dejavu.keywordFor
 import org.mozilla.fenix.dejavu.keywordOwner
+import org.mozilla.fenix.dejavu.settings.PageSlide
+import org.mozilla.fenix.dejavu.ui.PageSearchBar
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.withDefaultEngineKeywords
 import org.mozilla.fenix.dejavu.withKeyword
@@ -169,6 +175,11 @@ internal fun BookmarksScreen(
     NavHost(
         navController = navController,
         startDestination = startDestination,
+        // Dejavu: its screens slide in from the side like the settings screens, instead of fading slowly.
+        enterTransition = PageSlide.enter,
+        exitTransition = PageSlide.exit,
+        popEnterTransition = PageSlide.popEnter,
+        popExitTransition = PageSlide.popExit,
     ) {
         composable(route = BookmarksDestinations.LIST) {
             BackHandler { store.dispatch(BackClicked) }
@@ -291,9 +302,6 @@ private fun BookmarksList(store: BookmarksStore) {
         )
     }
 
-    var searchBarExpanded by remember { mutableStateOf(false) }
-    val focusRequester = remember { FocusRequester() }
-
     Scaffold(
         snackbarHost = {
             Box(modifier = Modifier.fillMaxWidth()) {
@@ -305,24 +313,12 @@ private fun BookmarksList(store: BookmarksStore) {
                 }
             }
         },
-        floatingActionButton = {
-            if (state.canEnterSearch) {
-                FloatingActionButton(
-                    modifier = Modifier.onPlaced { fabHeight.intValue = it.size.height },
-                    icon = painterResource(iconsR.drawable.mozac_ic_search_24),
-                    contentDescription = stringResource(R.string.bookmark_search_button_content_description),
-                    onClick = { store.dispatch(SearchAction.SearchClicked) },
-                )
-            }
-        },
+        // Dejavu: the search opens from the top bar, as in History and the other pages, see BookmarksSearchTopBar.
         topBar = {
             if (state.isSearching) {
                 BookmarksSearchTopBar(
                     searchQuery = state.searchState?.searchQuery ?: "",
-                    searchBarExpanded = searchBarExpanded,
                     dispatcher = store::dispatch,
-                    onExpandedChange = { searchBarExpanded = it },
-                    focusRequester = focusRequester,
                     focusManager = focusManager,
                     keyboardController = keyboardController,
                 )
@@ -331,36 +327,69 @@ private fun BookmarksList(store: BookmarksStore) {
             }
         },
     ) { paddingValues ->
-        val emptyListState = state.emptyListState()
-        when {
-            state.isLoading -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
+        // Dejavu: a folder opened slides in from the side, and going back up slides back, as pages do.
+        val trail = remember { FolderTrail() }
+        val back = remember(state.currentFolder.guid) { trail.show(state.currentFolder.guid) }
+        AnimatedContent(
+            targetState = state,
+            modifier = Modifier.fillMaxSize(),
+            transitionSpec = {
+                if (initialState.isLoading) {
+                    EnterTransition.None togetherWith ExitTransition.None
+                } else {
+                    PageSlide.between(back)
+                }
+            },
+            contentKey = { it.currentFolder.guid },
+            label = "bookmarksFolder",
+        ) { shown ->
+            val emptyListState = shown.emptyListState()
+            when {
+                shown.isLoading -> {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator()
+                    }
+                }
+                emptyListState != null -> {
+                    EmptyList(
+                        state = emptyListState,
+                        dispatcher = store::dispatch,
+                    )
+                }
+                shown.isSearching -> {
+                    BookmarksSearchListContent(
+                        bookmarkItems = shown.bookmarkItems.bookmarks(),
+                        paddingValues = paddingValues,
+                        onBookmarkClicked = { item -> store.dispatch(BookmarkClicked(item)) },
+                    )
+                }
+                else -> {
+                    BookmarksListContent(
+                        state = shown,
+                        saveableStateHolder = saveableStateHolder,
+                        paddingValues = paddingValues,
+                        fabHeight = fabHeight.intValue,
+                        dispatcher = store::dispatch,
+                    )
                 }
             }
-            emptyListState != null -> {
-                EmptyList(
-                    state = emptyListState,
-                    dispatcher = store::dispatch,
-                )
-            }
-            state.isSearching -> {
-                BookmarksSearchListContent(
-                    bookmarkItems = state.bookmarkItems.bookmarks(),
-                    paddingValues = paddingValues,
-                    onBookmarkClicked = { item -> store.dispatch(BookmarkClicked(item)) },
-                )
-            }
-            else -> {
-                BookmarksListContent(
-                    state = store.state,
-                    saveableStateHolder = saveableStateHolder,
-                    paddingValues = paddingValues,
-                    fabHeight = fabHeight.intValue,
-                    dispatcher = store::dispatch,
-                )
-            }
         }
+    }
+}
+
+/** Dejavu: the folders shown on the way to the one shown now, which tells going back up from going into a folder. */
+internal class FolderTrail {
+    private val shown = mutableListOf<String>()
+
+    /** Shows the folder [guid], and gives whether that goes back up to a folder shown before it. */
+    fun show(guid: String): Boolean {
+        val at = shown.indexOf(guid)
+        if (at >= 0) {
+            while (shown.size > at + 1) shown.removeAt(shown.lastIndex)
+        } else {
+            shown.add(guid)
+        }
+        return at >= 0
     }
 }
 
@@ -571,58 +600,24 @@ private fun LazyListScope.fabOffsetSpace(fabHeight: Int) {
     }
 }
 
+/** Dejavu: the search bar of the pages, as History, the downloads and the settings search in. */
 @Composable
 private fun BookmarksSearchTopBar(
     searchQuery: String,
-    searchBarExpanded: Boolean,
     dispatcher: (BookmarksAction) -> Unit,
-    onExpandedChange: (Boolean) -> Unit,
-    focusRequester: FocusRequester,
     focusManager: FocusManager,
     keyboardController: SoftwareKeyboardController?,
 ) {
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
-
-    TopSearchBar(
-        state = rememberSearchBarState(),
-        modifier = Modifier.focusRequester(focusRequester).testTag(ADDRESSBAR_SEARCH_BOX),
-        query = searchQuery,
+    PageSearchBar(
+        initialQuery = searchQuery,
+        hint = stringResource(R.string.bookmark_search_hint),
         onQueryChange = { dispatcher.invoke(SearchAction.SearchQueryChanged(it)) },
-        onSearch = {
-            focusManager.clearFocus()
+        onBack = {
+            focusManager.clearFocus(true)
             keyboardController?.hide()
+            dispatcher.invoke(SearchAction.SearchDismissed)
         },
-        expanded = searchBarExpanded,
-        onExpandedChange = onExpandedChange,
-        placeholder = {
-            Text(
-                text = stringResource(R.string.bookmark_search_hint),
-                modifier = Modifier.testTag(BOOKMARK_PLACEHOLDER),
-            )
-        },
-        leadingIcon = {
-            IconButton(
-                onClick = {
-                    onExpandedChange(false)
-                    focusManager.clearFocus(true)
-                    keyboardController?.hide()
-                    dispatcher.invoke(SearchAction.SearchDismissed)
-                },
-                contentDescription = stringResource(R.string.bookmark_close_search_description),
-            ) {
-                Icon(
-                    painter = painterResource(id = iconsR.drawable.mozac_ic_back_24),
-                    contentDescription = null,
-                )
-            }
-        },
-        windowInsets =
-            WindowInsets(
-                top = 0.dp,
-                bottom = 0.dp,
-            ),
+        modifier = Modifier.testTag(ADDRESSBAR_SEARCH_BOX),
     )
 }
 
@@ -868,6 +863,22 @@ private fun BookmarksListTopBarActionsNoSelection(
     isCurrentFolderDesktopRoot: Boolean,
     isCurrentFolderMobileRoot: Boolean,
 ) {
+    // Dejavu: the search opens from here, as in History and the other pages, instead of from a floating button.
+    val canEnterSearch by remember { store.stateFlow.map { it.canEnterSearch } }
+        .collectAsState(store.state.canEnterSearch)
+    if (canEnterSearch) {
+        IconButton(
+            onClick = { store.dispatch(SearchAction.SearchClicked) },
+            contentDescription = stringResource(R.string.bookmark_search_button_content_description),
+        ) {
+            Icon(
+                painter = painterResource(iconsR.drawable.mozac_ic_search_24),
+                contentDescription = null,
+                tint = iconColor,
+            )
+        }
+    }
+
     Box {
         IconButton(
             onClick = {

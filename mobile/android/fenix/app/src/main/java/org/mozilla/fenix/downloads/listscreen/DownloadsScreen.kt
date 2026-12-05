@@ -70,6 +70,7 @@ import mozilla.components.compose.base.theme.ThemedValueProvider
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.ExpandableListHeader
+import org.mozilla.fenix.dejavu.ui.PageSearchBar
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.downloads.DownloadsScreenTestTag
 import org.mozilla.fenix.downloads.listscreen.store.DownloadListItem
@@ -156,30 +157,26 @@ fun DownloadsScreen(
 
     Scaffold(
         topBar = {
-            DownloadsTopAppBar(
-                modifier = Modifier.fillMaxWidth(),
-                backgroundColor = toolbarConfig.backgroundColor,
-                title = {
-                    if (uiState.isSearchFieldVisible) {
-                        DownloadSearchField(
-                            initialText = uiState.searchQuery,
-                            onValueChange = {
-                                downloadsStore.dispatch(DownloadUIAction.SearchQueryEntered(it))
-                            },
-                            onSearchDismissRequest = {
-                                downloadsStore.dispatch(DownloadUIAction.SearchBarDismissRequest)
-                            },
-                        )
-                    } else {
+            // Dejavu: while searching, the search bar of the pages takes the place of the whole top bar.
+            if (uiState.isSearchFieldVisible) {
+                PageSearchBar(
+                    initialQuery = uiState.searchQuery,
+                    hint = stringResource(R.string.download_search_placeholder),
+                    onQueryChange = { downloadsStore.dispatch(DownloadUIAction.SearchQueryEntered(it)) },
+                    onBack = { downloadsStore.dispatch(DownloadUIAction.SearchBarDismissRequest) },
+                )
+            } else {
+                DownloadsTopAppBar(
+                    modifier = Modifier.fillMaxWidth(),
+                    backgroundColor = toolbarConfig.backgroundColor,
+                    title = {
                         Text(
                             text = toolbarConfig.title,
                             color = toolbarConfig.textColor,
                             style = FirefoxTheme.typography.headline5,
                         )
-                    }
-                },
-                navigationIcon = {
-                    if (!uiState.isSearchFieldVisible) {
+                    },
+                    navigationIcon = {
                         IconButton(
                             onClick = {
                                 downloadsStore.dispatch(DownloadUIAction.NavigationIconClicked)
@@ -192,43 +189,47 @@ fun DownloadsScreen(
                                 tint = toolbarConfig.iconColor,
                             )
                         }
-                    }
-                },
-                actions = {
-                    if (uiState.isSettingsIconVisible) {
-                        IconButton(
-                            onClick = {
-                                downloadsStore.dispatch(DownloadUIAction.SettingsIconClicked)
-                            },
-                            contentDescription = stringResource(R.string.download_navigate_settings_description),
-                        ) {
-                            Icon(
-                                painter = painterResource(iconsR.drawable.mozac_ic_settings_24),
-                                contentDescription = null,
-                                tint = toolbarConfig.iconColor,
+                    },
+                    actions = {
+                        // Dejavu: the search opens from here, as in History and the other pages.
+                        if (uiState.isSearchIconVisible) {
+                            IconButton(
+                                onClick = { downloadsStore.dispatch(DownloadUIAction.SearchBarVisibilityRequest) },
+                                contentDescription = stringResource(R.string.download_search_placeholder),
+                            ) {
+                                Icon(
+                                    painter = painterResource(iconsR.drawable.mozac_ic_search_24),
+                                    contentDescription = null,
+                                    tint = toolbarConfig.iconColor,
+                                )
+                            }
+                        }
+                        if (uiState.isSettingsIconVisible) {
+                            IconButton(
+                                onClick = {
+                                    downloadsStore.dispatch(DownloadUIAction.SettingsIconClicked)
+                                },
+                                contentDescription = stringResource(R.string.download_navigate_settings_description),
+                            ) {
+                                Icon(
+                                    painter = painterResource(iconsR.drawable.mozac_ic_settings_24),
+                                    contentDescription = null,
+                                    tint = toolbarConfig.iconColor,
+                                )
+                            }
+                        }
+                        if (uiState.mode is Mode.Editing) {
+                            ToolbarEditActions(
+                                downloadsStore = downloadsStore,
+                                toolbarConfig = toolbarConfig,
+                                onItemDeleteClick = {
+                                    downloadsStore.dispatch(
+                                        DownloadUIAction.RequestDeleteMultiple(uiState.mode.selectedItems)
+                                    )
+                                },
                             )
                         }
-                    }
-                    if (uiState.mode is Mode.Editing) {
-                        ToolbarEditActions(
-                            downloadsStore = downloadsStore,
-                            toolbarConfig = toolbarConfig,
-                            onItemDeleteClick = {
-                                downloadsStore.dispatch(
-                                    DownloadUIAction.RequestDeleteMultiple(uiState.mode.selectedItems)
-                                )
-                            },
-                        )
-                    }
-                },
-            )
-        },
-        floatingActionButton = {
-            if (uiState.isSearchIconVisible) {
-                FloatingActionButton(
-                    icon = painterResource(iconsR.drawable.mozac_ic_search_24),
-                    contentDescription = stringResource(R.string.download_search_placeholder),
-                    onClick = { downloadsStore.dispatch(DownloadUIAction.SearchBarVisibilityRequest) },
+                    },
                 )
             }
         },

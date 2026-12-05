@@ -4,14 +4,17 @@
 
 package org.mozilla.fenix.library
 
+import android.content.Context
 import androidx.appcompat.widget.Toolbar
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.R as materialR
 import mozilla.components.support.ktx.android.content.getColorFromAttr
 import org.mozilla.fenix.HomeActivity
 import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.browsingmode.BrowsingMode
+import org.mozilla.fenix.dejavu.settings.PageBackdrop
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.setToolbarColors
 
@@ -35,8 +38,21 @@ abstract class LibraryPageFragment<T> : Fragment() {
         (activity as HomeActivity).browsingModeManager.mode = BrowsingMode.fromBoolean(private)
     }
 
+    // Dejavu: the screens this page is shown among, see onDetach.
+    private var screens: FragmentManager? = null
+
+    override fun onAttach(context: Context) {
+        super.onAttach(context)
+        screens = parentFragmentManager
+    }
+
     override fun onDetach() {
         super.onDetach()
+        // Dejavu: a page that slid away to another page goes once that page set up the toolbar for itself, so it leaves
+        // the toolbar as that page has it.
+        val shown = screens?.primaryNavigationFragment
+        screens = null
+        if (shown != null && shown !== this && shown.isResumed && PageBackdrop.isPage(shown)) return
         context?.let {
             activity?.title = getString(R.string.app_name)
             activity

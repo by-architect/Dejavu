@@ -34,9 +34,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import mozilla.components.compose.base.button.TextButton
 import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.ui.PageSearchBar
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.settings.settingssearch.ui.SettingsSearchSectionHeader
 import org.mozilla.fenix.theme.FirefoxTheme
@@ -61,15 +64,20 @@ fun SettingsSearchScreen(
     val state by store.observeAsComposableState { it }
     Scaffold(
         topBar = {
-            Column {
-                SettingsSearchBar(
-                    store = store,
-                    onBackClick = onBackClick,
-                    isSearchFocused = isSearchFocused,
-                    onSearchFocusChange = onSearchFocusChange,
-                )
-                HorizontalDivider()
-            }
+            // Dejavu: the search bar of the pages, as History, the bookmarks and the downloads search in.
+            val lifecycleOwner = LocalLifecycleOwner.current
+            PageSearchBar(
+                initialQuery = state.searchQuery,
+                hint = stringResource(R.string.settings_search_title),
+                onQueryChange = { store.dispatch(SettingsSearchAction.SearchQueryUpdated(it)) },
+                onBack = onBackClick,
+                focusOnShow = isSearchFocused,
+                onFocusChange = { focused ->
+                    if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                        onSearchFocusChange(focused)
+                    }
+                },
+            )
         }
     ) { paddingValues ->
         val topPadding =

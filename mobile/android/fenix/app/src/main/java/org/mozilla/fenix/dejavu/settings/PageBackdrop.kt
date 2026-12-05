@@ -174,6 +174,13 @@ internal object PageBackdrop {
         fragment.parentFragment is NavHostFragment && fragment !is DialogFragment &&
             notPages.none { it.isInstance(fragment) }
 
+    /** Whether the screens of the class named [className], found with [loader], are full-screen pages. */
+    fun isPageClass(className: String, loader: ClassLoader): Boolean {
+        val type = runCatching { Class.forName(className, false, loader) }.getOrNull() ?: return false
+        return Fragment::class.java.isAssignableFrom(type) && !DialogFragment::class.java.isAssignableFrom(type) &&
+            notPages.none { it.isAssignableFrom(type) }
+    }
+
     /**
      * Whether the Compose screen in [view] is part of a full-screen page, so its background lets the backdrop show
      * through.
