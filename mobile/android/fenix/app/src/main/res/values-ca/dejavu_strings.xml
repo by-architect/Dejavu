@@ -417,9 +417,9 @@
     <string name="dejavu_protection_data_collection">Desactivada. El Dejavu no recull dades d\'ús ni envia informes d\'error.</string>
     <string name="dejavu_protection_tracking_content_off">Activeu-ho perquè no es carreguin els anuncis, els vídeos i altres continguts que us fan el seguiment.</string>
     <string name="dejavu_protection_direct_calls_off">Activeu-ho perquè ni els llocs ni les persones a qui truqueu puguin veure la vostra adreça IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Activeu-ho perquè el Dejavu us avisi abans de recórrer al DNS de la vostra xarxa, que pot veure els llocs que visiteu.</string>
+    <string name="dejavu_protection_doh_strict_off">Activeu-ho perquè el Dejavu provi altres proveïdors de DNS segur abans de recórrer al DNS de la vostra xarxa, que pot veure els llocs que visiteu.</string>
     <string name="dejavu_protection_suspected">Bloca els generadors d\'empremtes digitals sospitosos</string>
-    <string name="dejavu_protection_doh_strict_on">Si no es pot accedir a %1$s, el Dejavu us avisa abans d\'utilitzar el DNS de la vostra xarxa, que pot veure els llocs que visiteu.</string>
+    <string name="dejavu_protection_doh_strict_on">Si no es pot accedir a %1$s, el Dejavu canvia a un altre proveïdor de DNS segur i us ho fa saber. Només quan no es pot accedir a cap desactiva el DNS segur i utilitza el DNS de la vostra xarxa, que pot veure els llocs que visiteu.</string>
     <string name="dejavu_protection_section_security">Seguretat</string>
     <string name="dejavu_protection_links">Elimina el seguiment dels enllaços</string>
     <string name="dejavu_protection_hint">Una protecció activada augmenta la vostra seguretat. Cadascuna explica de què us protegeix i què pot deixar de funcionar per culpa seva.</string>
@@ -695,4 +695,6 @@
     <string name="dejavu_feature_floating_search">La cerca sura damunt de la pàgina a les tauletes</string>
     <string name="dejavu_feature_settings_panes">Vegeu els paràmetres en dues columnes a les tauletes</string>
     <string name="dejavu_feature_search_keywords">Cerqueu en qualsevol motor amb @ o una paraula clau</string>
+    <string name="dejavu_secure_dns_switched">No s’ha pogut accedir a %1$s, així que el DNS segur ara utilitza %2$s</string>
+    <string name="dejavu_secure_dns_off">No s’ha pogut accedir a cap proveïdor de DNS segur, així que el DNS segur ara està desactivat</string>
 </resources>

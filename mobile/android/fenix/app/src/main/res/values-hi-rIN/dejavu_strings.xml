@@ -443,9 +443,9 @@
     <string name="dejavu_protection_data_collection">बंद। Dejavu इस्तेमाल का कोई डेटा इकट्ठा नहीं करता और कोई क्रैश रिपोर्ट नहीं भेजता।</string>
     <string name="dejavu_protection_tracking_content_off">चालू करें ताकि आपको ट्रैक करने वाले विज्ञापन, वीडियो और दूसरा कंटेंट लोड न हो।</string>
     <string name="dejavu_protection_direct_calls_off">चालू करें ताकि साइटें और जिन लोगों को आप कॉल करते हैं, वे आपका IP पता न देख सकें।</string>
-    <string name="dejavu_protection_doh_strict_off">चालू करें ताकि Dejavu आपके नेटवर्क के DNS पर लौटने से पहले आपको चेतावनी दे, जो देख सकता है कि आप किन साइटों पर जाते हैं।</string>
+    <string name="dejavu_protection_doh_strict_off">चालू करें ताकि Dejavu आपके नेटवर्क के DNS पर लौटने से पहले दूसरे सुरक्षित DNS प्रदाता आज़माए, जो आपकी देखी गई साइटें देख सकता है।</string>
     <string name="dejavu_protection_suspected">संदिग्ध फ़िंगरप्रिंटर ब्लॉक करें</string>
-    <string name="dejavu_protection_doh_strict_on">अगर %1$s तक नहीं पहुँचा जा सकता, तो Dejavu आपके नेटवर्क का DNS इस्तेमाल करने से पहले आपको चेतावनी देता है, जो देख सकता है कि आप किन साइटों पर जाते हैं।</string>
+    <string name="dejavu_protection_doh_strict_on">अगर %1$s तक नहीं पहुँचा जा सकता, तो Dejavu किसी दूसरे सुरक्षित DNS प्रदाता पर चला जाता है और आपको बताता है। जब किसी तक भी नहीं पहुँचा जा सकता, तभी वह सुरक्षित DNS बंद करता है और आपके नेटवर्क का DNS इस्तेमाल करता है, जो आपकी देखी गई साइटें देख सकता है।</string>
     <string name="dejavu_protection_section_security">सुरक्षा</string>
     <string name="dejavu_protection_links">लिंक से ट्रैकिंग हटाएँ</string>
     <string name="dejavu_protection_hint">चालू सुरक्षा आपको ज़्यादा सुरक्षित रखती है। हर सुरक्षा बताती है कि वह किससे बचाती है और उसकी वजह से क्या काम करना बंद कर सकता है।</string>
@@ -720,4 +720,6 @@
     <string name="dejavu_feature_floating_search">टैबलेट पर सर्च पेज के ऊपर तैरता है</string>
     <string name="dejavu_feature_settings_panes">टैबलेट पर सेटिंग दो हिस्सों में देखें</string>
     <string name="dejavu_feature_search_keywords">\@ या कीवर्ड से किसी भी सर्च इंजन में सर्च करें</string>
+    <string name="dejavu_secure_dns_switched">%1$s तक नहीं पहुँचा जा सका, इसलिए सुरक्षित DNS अब %2$s इस्तेमाल करता है</string>
+    <string name="dejavu_secure_dns_off">किसी भी सुरक्षित DNS प्रदाता तक नहीं पहुँचा जा सका, इसलिए सुरक्षित DNS अब बंद है</string>
 </resources>

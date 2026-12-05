@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Хомӯш. Dejavu маълумоти истифодаро ҷамъ намекунад ва гузоришҳо дар бораи вайрониро намефиристад.</string>
     <string name="dejavu_protection_tracking_content_off">Фаъол кунед, то рекламаҳо, видеоҳо ва дигар муҳтавое, ки шуморо пайгирӣ мекунанд, бор нашаванд.</string>
     <string name="dejavu_protection_direct_calls_off">Фаъол кунед, то сомонаҳо ва одамоне, ки ба онҳо занг мезанед, суроғаи IP-и шуморо дида натавонанд.</string>
-    <string name="dejavu_protection_doh_strict_off">Фаъол кунед, то Dejavu пеш аз баргаштан ба DNS-и шабакаи шумо шуморо огоҳ кунад. Он DNS метавонад бинад, ки шумо ба кадом сомонаҳо ворид мешавед.</string>
+    <string name="dejavu_protection_doh_strict_off">Фаъол кунед, то Dejavu пеш аз баргаштан ба DNS-и шабакаи шумо, ки сайтҳои дидаатонро дида метавонад, таъминкунандагони дигари DNS-и бехатарро санҷад.</string>
     <string name="dejavu_protection_suspected">Бастани хонандаҳои нақши ангуштони шубҳанок</string>
-    <string name="dejavu_protection_doh_strict_on">Агар %1$s дастрас набошад, Dejavu пеш аз истифодаи DNS-и шабакаи шумо шуморо огоҳ мекунад. Он DNS метавонад бинад, ки шумо ба кадом сомонаҳо ворид мешавед.</string>
+    <string name="dejavu_protection_doh_strict_on">Агар %1$s дастрас набошад, Dejavu ба таъминкунандаи дигари DNS-и бехатар мегузарад ва ба шумо хабар медиҳад. Танҳо вақте ки ягонтааш дастрас нест, он DNS-и бехатарро хомӯш мекунад ва DNS-и шабакаи шуморо истифода мебарад, ки сайтҳои дидаатонро дида метавонад.</string>
     <string name="dejavu_protection_section_security">Амният</string>
     <string name="dejavu_protection_links">Тоза кардани пайгирӣ аз пайвандҳо</string>
     <string name="dejavu_protection_hint">Муҳофизати фаъол шуморо бехатартар нигоҳ медорад. Ҳар кадоме мегӯяд, ки аз чӣ муҳофизат мекунад ва аз сабаби он чӣ метавонад кор накунад.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Дар планшетҳо ҷустуҷӯ болои саҳифа шино мекунад</string>
     <string name="dejavu_feature_settings_panes">Дар планшетҳо танзимотро дар ду сутун бинед</string>
     <string name="dejavu_feature_search_keywords">Бо @ ё калидвожа дар дилхоҳ низоми ҷустуҷӯӣ ҷустуҷӯ кунед</string>
+    <string name="dejavu_secure_dns_switched">%1$s дастрас набуд, бинобар ин DNS-и бехатар акнун %2$s-ро истифода мебарад</string>
+    <string name="dejavu_secure_dns_off">Ягон таъминкунандаи DNS-и бехатар дастрас набуд, бинобар ин DNS-и бехатар акнун хомӯш аст</string>
 </resources>

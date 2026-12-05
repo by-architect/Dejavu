@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Chupül. Ri Dejavu man yerumöl ta taq rutzij rokisaxik chuqa\' man yerutäq ta rutzijol sachoj.</string>
     <string name="dejavu_protection_tracking_content_off">Titzij richin chi man ye\'ok ta ri taq eltzijol, taq silowäch chuqa\' ch\'aqa\' chik taq rupam ri yatkojqaj.</string>
     <string name="dejavu_protection_direct_calls_off">Titzij richin chi ri taq ruxaq chuqa\' ri winaqi\' ye\'ayoj man yetikïr ta nikitz\'ët ri awochochib\'al IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Titzij richin chi ri Dejavu nuya\' rutzijol chawe chuwäch nrokisaj ri DNS richin ak\'amab\'ey, ri nitikïr nutz\'ët ri taq ruxaq ye\'atz\'ët.</string>
+    <string name="dejavu_protection_doh_strict_off">Actívalo para que Dejavu pruebe otros proveedores de DNS seguro antes de recurrir al DNS de tu red, que puede ver los sitios que visitas.</string>
     <string name="dejavu_protection_suspected">Keq\'at tz\'etöy taq fingerprinters</string>
-    <string name="dejavu_protection_doh_strict_on">We man nitikïr ta niok pa %1$s, ri Dejavu nuya\' rutzijol chawe chuwäch nrokisaj ri DNS richin ak\'amab\'ey, ri nitikïr nutz\'ët ri taq ruxaq ye\'atz\'ët.</string>
+    <string name="dejavu_protection_doh_strict_on">Si no se puede acceder a %1$s, Dejavu cambia a otro proveedor de DNS seguro y te avisa. Solo cuando no se puede acceder a ninguno desactiva el DNS seguro y usa el DNS de tu red, que puede ver los sitios que visitas.</string>
     <string name="dejavu_protection_section_security">Jikomal</string>
     <string name="dejavu_protection_links">Tiyuj ri ojqanem pa taq ximonel</string>
     <string name="dejavu_protection_hint">Jun chajinïk tzijon yatruchajij. Chikijujunal nub\'ij chuwäch achike yatruchajij chuqa\' achike rik\'in jub\'a\' man xtisamäj ta ruma rija\'.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Ri kanoxïk k\'o chi ruwi\' ri ruxaq pa taq tableta</string>
     <string name="dejavu_feature_settings_panes">Tatz\'eta\' ri Nuk\'ulem pa ka\'i\' panel pa taq tableta</string>
     <string name="dejavu_feature_search_keywords">Tikanöx pa xab\'achike kanob\'al rik\'in @ o jun etal b\'i\'aj</string>
+    <string name="dejavu_secure_dns_switched">No se pudo acceder a %1$s, así que el DNS seguro ahora usa %2$s</string>
+    <string name="dejavu_secure_dns_off">No se pudo acceder a ningún proveedor de DNS seguro, así que el DNS seguro está desactivado</string>
 </resources>

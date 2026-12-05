@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">ഓഫ്. Dejavu ഉപയോഗ ഡാറ്റ ശേഖരിക്കുന്നില്ല, ക്രാഷ് റിപ്പോർട്ടുകൾ അയയ്ക്കുന്നുമില്ല.</string>
     <string name="dejavu_protection_tracking_content_off">നിങ്ങളെ ട്രാക്ക് ചെയ്യുന്ന പരസ്യങ്ങളും വീഡിയോകളും മറ്റ് ഉള്ളടക്കവും ലോഡ് ആകാതിരിക്കാൻ ഓണാക്കുക.</string>
     <string name="dejavu_protection_direct_calls_off">സൈറ്റുകൾക്കും നിങ്ങൾ വിളിക്കുന്ന ആളുകൾക്കും നിങ്ങളുടെ IP വിലാസം കാണാനാകാതിരിക്കാൻ ഓണാക്കുക.</string>
-    <string name="dejavu_protection_doh_strict_off">നിങ്ങളുടെ നെറ്റ്‌വർക്കിന്റെ DNS-ലേക്ക് മാറുന്നതിന് മുമ്പ് Dejavu നിങ്ങൾക്ക് മുന്നറിയിപ്പ് നൽകാൻ ഓണാക്കുക. ആ DNS-ന് നിങ്ങൾ സന്ദർശിക്കുന്ന സൈറ്റുകൾ കാണാനാകും.</string>
+    <string name="dejavu_protection_doh_strict_off">ഓണാക്കിയാൽ, നിങ്ങൾ സന്ദർശിക്കുന്ന സൈറ്റുകൾ കാണാൻ കഴിയുന്ന നിങ്ങളുടെ നെറ്റ്‌വർക്കിന്റെ DNS-ലേക്ക് മടങ്ങുന്നതിന് മുമ്പ് Dejavu മറ്റ് സുരക്ഷിത DNS ദാതാക്കളെ ശ്രമിക്കും.</string>
     <string name="dejavu_protection_suspected">സംശയിക്കപ്പെടുന്ന വിരലടയാള ട്രാക്കറുകൾ തടയുക</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s ലഭ്യമല്ലെങ്കിൽ, നിങ്ങളുടെ നെറ്റ്‌വർക്കിന്റെ DNS ഉപയോഗിക്കുന്നതിന് മുമ്പ് Dejavu നിങ്ങൾക്ക് മുന്നറിയിപ്പ് നൽകും. ആ DNS-ന് നിങ്ങൾ സന്ദർശിക്കുന്ന സൈറ്റുകൾ കാണാനാകും.</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s ലഭ്യമല്ലെങ്കിൽ, Dejavu മറ്റൊരു സുരക്ഷിത DNS ദാതാവിലേക്ക് മാറുകയും നിങ്ങളെ അറിയിക്കുകയും ചെയ്യും. ഒന്നും ലഭ്യമല്ലാത്തപ്പോൾ മാത്രമേ സുരക്ഷിത DNS ഓഫാക്കി, നിങ്ങൾ സന്ദർശിക്കുന്ന സൈറ്റുകൾ കാണാൻ കഴിയുന്ന നിങ്ങളുടെ നെറ്റ്‌വർക്കിന്റെ DNS ഉപയോഗിക്കൂ.</string>
     <string name="dejavu_protection_section_security">സുരക്ഷ</string>
     <string name="dejavu_protection_links">ലിങ്കുകളിൽ നിന്ന് ട്രാക്കിങ് നീക്കുക</string>
     <string name="dejavu_protection_hint">ഓണാക്കിയ ഒരു സംരക്ഷണം നിങ്ങളെ കൂടുതൽ സുരക്ഷിതരാക്കുന്നു. ഓരോന്നും എന്തിൽ നിന്നാണ് സംരക്ഷിക്കുന്നതെന്നും അതുകാരണം എന്ത് പ്രവർത്തിക്കാതായേക്കാമെന്നും പറയുന്നു.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">ടാബ്‌ലെറ്റുകളിൽ തിരയൽ താളിനു മുകളിൽ പൊങ്ങിക്കിടക്കുന്നു</string>
     <string name="dejavu_feature_settings_panes">ടാബ്‌ലെറ്റുകളിൽ ക്രമീകരണങ്ങള്‍ രണ്ട് പാളികളിൽ കാണുക</string>
     <string name="dejavu_feature_search_keywords">ഏത് തിരയൽ യന്ത്രത്തിലും @ അല്ലെങ്കിൽ കീവേഡ് വഴി തിരയുക</string>
+    <string name="dejavu_secure_dns_switched">%1$s ലഭ്യമായില്ല, അതിനാൽ സുരക്ഷിത DNS ഇപ്പോൾ %2$s ഉപയോഗിക്കുന്നു</string>
+    <string name="dejavu_secure_dns_off">ഒരു സുരക്ഷിത DNS ദാതാവും ലഭ്യമായില്ല, അതിനാൽ സുരക്ഷിത DNS ഇപ്പോൾ ഓഫാണ്</string>
 </resources>

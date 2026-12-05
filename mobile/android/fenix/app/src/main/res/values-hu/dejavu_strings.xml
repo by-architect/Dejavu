@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Ki. A Dejavu nem gyűjt használati adatokat, és nem küld összeomlás-jelentéseket.</string>
     <string name="dejavu_protection_tracking_content_off">Kapcsolja be, hogy az Önt követő hirdetések, videók és egyéb tartalmak ne töltődjenek be.</string>
     <string name="dejavu_protection_direct_calls_off">Kapcsolja be, hogy az oldalak és a hívott személyek ne láthassák az IP-címét.</string>
-    <string name="dejavu_protection_doh_strict_off">Kapcsolja be, hogy a Dejavu figyelmeztesse, mielőtt visszatér a hálózata DNS-ére, amely láthatja a meglátogatott oldalakat.</string>
+    <string name="dejavu_protection_doh_strict_off">Kapcsolja be, hogy a Dejavu más biztonságos DNS-szolgáltatókat is kipróbáljon, mielőtt a hálózata DNS-ére váltana, amely láthatja a felkeresett oldalakat.</string>
     <string name="dejavu_protection_suspected">Feltételezett ujjlenyomat-készítők blokkolása</string>
-    <string name="dejavu_protection_doh_strict_on">Ha a(z) %1$s nem érhető el, a Dejavu figyelmezteti, mielőtt a hálózata DNS-ét használná, amely láthatja a meglátogatott oldalakat.</string>
+    <string name="dejavu_protection_doh_strict_on">Ha a(z) %1$s nem érhető el, a Dejavu átvált egy másik biztonságos DNS-szolgáltatóra, és szól erről. Csak akkor kapcsolja ki a biztonságos DNS-t és használja a hálózata DNS-ét, amely láthatja a felkeresett oldalakat, ha egyik sem érhető el.</string>
     <string name="dejavu_protection_section_security">Biztonság</string>
     <string name="dejavu_protection_links">Nyomkövetés eltávolítása a hivatkozásokból</string>
     <string name="dejavu_protection_hint">A bekapcsolt védelem nagyobb biztonságot ad. Mindegyik megmondja, mi ellen véd, és mi állhat le miatta.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">A keresés az oldal fölött lebeg táblagépen</string>
     <string name="dejavu_feature_settings_panes">Tekintse meg a beállításokat két panelen táblagépen</string>
     <string name="dejavu_feature_search_keywords">Keressen bármelyik keresővel @ vagy kulcsszó segítségével</string>
+    <string name="dejavu_secure_dns_switched">A(z) %1$s nem érhető el, a biztonságos DNS mostantól a(z) %2$s szolgáltatót használja</string>
+    <string name="dejavu_secure_dns_off">Egyik biztonságos DNS-szolgáltató sem érhető el, ezért a biztonságos DNS ki van kapcsolva</string>
 </resources>

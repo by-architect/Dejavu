@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Изключено. Dejavu не събира данни за използването и не изпраща доклади за сривове.</string>
     <string name="dejavu_protection_tracking_content_off">Включете, за да не се зареждат реклами, видеоклипове и друго съдържание, което ви следи.</string>
     <string name="dejavu_protection_direct_calls_off">Включете, за да не могат сайтовете и хората, на които се обаждате, да виждат вашия IP адрес.</string>
-    <string name="dejavu_protection_doh_strict_off">Включете, за да ви предупреждава Dejavu, преди да премине към DNS на вашата мрежа, който може да вижда кои сайтове посещавате.</string>
+    <string name="dejavu_protection_doh_strict_off">Включете, за да опитва Dejavu други доставчици на защитен DNS, преди да премине към DNS на мрежата ви, който може да вижда посещаваните от вас сайтове.</string>
     <string name="dejavu_protection_suspected">Блокиране на предполагаеми снемащи цифрови отпечатъци</string>
-    <string name="dejavu_protection_doh_strict_on">Ако няма връзка с %1$s, Dejavu ви предупреждава, преди да използва DNS на вашата мрежа, който може да вижда кои сайтове посещавате.</string>
+    <string name="dejavu_protection_doh_strict_on">Ако %1$s е недостъпен, Dejavu преминава към друг доставчик на защитен DNS и ви уведомява. Само когато никой не е достъпен, изключва защитения DNS и използва DNS на мрежата ви, който може да вижда посещаваните от вас сайтове.</string>
     <string name="dejavu_protection_section_security">Сигурност</string>
     <string name="dejavu_protection_links">Премахване на проследяването от връзките</string>
     <string name="dejavu_protection_hint">Включената защита повишава вашата безопасност. Всяка казва от какво ви пази и какво може да спре да работи заради нея.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Търсенето се носи над страницата на таблети</string>
     <string name="dejavu_feature_settings_panes">Вижте настройките в два панела на таблети</string>
     <string name="dejavu_feature_search_keywords">Търсете с всяка търсеща машина чрез @ или ключова дума</string>
+    <string name="dejavu_secure_dns_switched">%1$s е недостъпен, затова защитеният DNS вече използва %2$s</string>
+    <string name="dejavu_secure_dns_off">Нито един доставчик на защитен DNS не е достъпен, затова защитеният DNS е изключен</string>
 </resources>

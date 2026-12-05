@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">已关闭。Dejavu 不收集使用数据，也不发送崩溃报告。</string>
     <string name="dejavu_protection_tracking_content_off">开启后，跟踪您的广告、视频和其他内容将不会加载。</string>
     <string name="dejavu_protection_direct_calls_off">开启后，网站和通话对象将看不到您的 IP 地址。</string>
-    <string name="dejavu_protection_doh_strict_off">开启后，Dejavu 在改用您网络的 DNS 之前会警告您，网络的 DNS 能看到您访问的网站。</string>
+    <string name="dejavu_protection_doh_strict_off">开启后，Dejavu 会先尝试其他安全 DNS 提供商，然后才改用您所在网络的 DNS，而它能看到您访问的网站。</string>
     <string name="dejavu_protection_suspected">拦截存疑的数字指纹跟踪程序</string>
-    <string name="dejavu_protection_doh_strict_on">如果无法连接到 %1$s，Dejavu 会在使用您网络的 DNS 之前警告您，网络的 DNS 能看到您访问的网站。</string>
+    <string name="dejavu_protection_doh_strict_on">如果无法连接 %1$s，Dejavu 会切换到另一个安全 DNS 提供商并通知您。只有在都无法连接时，才会关闭安全 DNS，改用您所在网络的 DNS，而它能看到您访问的网站。</string>
     <string name="dejavu_protection_section_security">安全</string>
     <string name="dejavu_protection_links">移除链接中的跟踪信息</string>
     <string name="dejavu_protection_hint">开启的保护功能能让您更安全。每项都会说明它防范什么，以及可能因此无法正常使用的功能。</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">在平板电脑上，搜索栏悬浮在页面上方</string>
     <string name="dejavu_feature_settings_panes">在平板电脑上以双栏查看设置</string>
     <string name="dejavu_feature_search_keywords">使用 @ 或关键词在任意引擎中搜索</string>
+    <string name="dejavu_secure_dns_switched">无法连接 %1$s，安全 DNS 现在改用 %2$s</string>
+    <string name="dejavu_secure_dns_off">无法连接任何安全 DNS 提供商，安全 DNS 现已关闭</string>
 </resources>

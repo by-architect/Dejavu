@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Deactivà. Dejavu na rimna naginas datas d\'utilisaziun e na trametta nagins rapports da collaps.</string>
     <string name="dejavu_protection_tracking_content_off">Activescha per che reclamas, videos ed auter cuntegn che ta fastizescha na vegnian betg chargiads.</string>
     <string name="dejavu_protection_direct_calls_off">Activescha per che las websites e las persunas che ti clomas na possian betg vesair tia adressa IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Activescha per che Dejavu t\'avertescha avant che turnar al DNS da tia rait, il qual po vesair las websites che ti visitas.</string>
+    <string name="dejavu_protection_doh_strict_off">Activescha per che Dejavu emprovia auters purschiders da DNS segirà avant ch’el returna al DNS da tia rait, che po vesair las websites che ti visitas.</string>
     <string name="dejavu_protection_suspected">Bloccar potenzials improntaders</string>
-    <string name="dejavu_protection_doh_strict_on">Sch\'i n\'è betg pussaivel da cuntanscher %1$s, t\'avertescha Dejavu avant ch\'utilisar il DNS da tia rait, il qual po vesair las websites che ti visitas.</string>
+    <string name="dejavu_protection_doh_strict_on">Sche %1$s n’è betg cuntanschibel, mida Dejavu tar in auter purschider da DNS segirà e t’infurmescha. Pir sche nagin n’è cuntanschibel, deactivescha el il DNS segirà ed utilisescha il DNS da tia rait, che po vesair las websites che ti visitas.</string>
     <string name="dejavu_protection_section_security">Segirezza</string>
     <string name="dejavu_protection_links">Allontanar il fastizar da colliaziuns</string>
     <string name="dejavu_protection_hint">Ina protecziun activada ta tegna pli segir. Mintgina di cunter tge ch\'ella protegia e tge che po chalar da funcziunar pervia dad ella.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Sin tablets cumpara la tschertga sur la pagina</string>
     <string name="dejavu_feature_settings_panes">Vesair ils parameters en dus panels sin tablets</string>
     <string name="dejavu_feature_search_keywords">Tschertgar cun mintga maschina via @ u in pled-clav</string>
+    <string name="dejavu_secure_dns_switched">%1$s n’era betg cuntanschibel, perquai utilisescha il DNS segirà ussa %2$s</string>
+    <string name="dejavu_secure_dns_off">Nagin purschider da DNS segirà n’era cuntanschibel, perquai è il DNS segirà ussa deactivà</string>
 </resources>

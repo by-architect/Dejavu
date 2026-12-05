@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Söndürülüb. Dejavu heç bir istifadə məlumatı toplamır və çökmə hesabatı göndərmir.</string>
     <string name="dejavu_protection_tracking_content_off">Aktivləşdirin ki, sizi izləyən reklamlar, videolar və digər məzmun yüklənməsin.</string>
     <string name="dejavu_protection_direct_calls_off">Aktivləşdirin ki, saytlar və zəng etdiyiniz insanlar IP ünvanınızı görə bilməsin.</string>
-    <string name="dejavu_protection_doh_strict_off">Aktivləşdirin ki, Dejavu daxil olduğunuz saytları görə bilən şəbəkənizin DNS-inə qayıtmazdan əvvəl sizi xəbərdar etsin.</string>
+    <string name="dejavu_protection_doh_strict_off">Dejavu-nun ziyarət etdiyiniz saytları görə bilən şəbəkənizin DNS-inə qayıtmazdan əvvəl digər təhlükəsiz DNS provayderlərini sınaması üçün aktiv edin.</string>
     <string name="dejavu_protection_suspected">Şübhəli barmaq izi toplayanları əngəllə</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s əlçatan olmasa, Dejavu daxil olduğunuz saytları görə bilən şəbəkənizin DNS-indən istifadə etməzdən əvvəl sizi xəbərdar edir.</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s əlçatan olmasa, Dejavu başqa təhlükəsiz DNS provayderinə keçir və sizə bildirir. Yalnız heç biri əlçatan olmadıqda təhlükəsiz DNS-i söndürür və ziyarət etdiyiniz saytları görə bilən şəbəkənizin DNS-indən istifadə edir.</string>
     <string name="dejavu_protection_section_security">Təhlükəsizlik</string>
     <string name="dejavu_protection_links">Keçidlərdən izləməni sil</string>
     <string name="dejavu_protection_hint">Açıq olan qoruma sizi daha təhlükəsiz saxlayır. Hər biri nədən qoruduğunu və onun ucbatından nəyin işləməyi dayandıra biləcəyini göstərir.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Planşetlərdə axtarış səhifənin üzərində üzür</string>
     <string name="dejavu_feature_settings_panes">Planşetlərdə tənzimləmələri iki paneldə görün</string>
     <string name="dejavu_feature_search_keywords">\@ və ya açar sözlə istənilən mühərrikdə axtarın</string>
+    <string name="dejavu_secure_dns_switched">%1$s əlçatan olmadı, ona görə təhlükəsiz DNS indi %2$s istifadə edir</string>
+    <string name="dejavu_secure_dns_off">Heç bir təhlükəsiz DNS provayderi əlçatan olmadı, ona görə təhlükəsiz DNS indi söndürülüb</string>
 </resources>

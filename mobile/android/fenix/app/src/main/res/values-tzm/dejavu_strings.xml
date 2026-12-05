@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Yensa. Dejavu ur yettlaqqaḍ ara isefka n useqdec, ur yettazen ara ineqqisen n uɣelluy.</string>
     <string name="dejavu_protection_tracking_content_off">Rmed-it akken adellel, tividyutin d ugbur nniḍen i k-iḍeffren ur d-ttalin ara.</string>
     <string name="dejavu_protection_direct_calls_off">Rmed-it akken ismal d yimdanen ttɣuṛeḍ ur zmiren ara ad ẓren tansa-nnek IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Rmed-it akken Dejavu ad k-id-yelɣu send ad yuɣal ɣer DNS n uẓeṭṭa-nnek, i izemren ad iẓer ismal ɣer tettedduḍ.</string>
+    <string name="dejavu_protection_doh_strict_off">Ssrɣ bac ad yarm Dejavu imsaggawn nniḍn n DNS aɣelsan dat ad yaɣul s DNS n uẓeṭṭa nnk, lli izmmern ad iẓṛ ismal lli tẓuṛd.</string>
     <string name="dejavu_protection_suspected">Sewḥel idsilen umḍinen yella ccek deg-sen</string>
-    <string name="dejavu_protection_doh_strict_on">Ma ur yezmir ara Dejavu ad yawweḍ ɣer %1$s, ad k-id-yelɣu send ad isxdem DNS n uẓeṭṭa-nnek, i izemren ad iẓer ismal ɣer tettedduḍ.</string>
+    <string name="dejavu_protection_doh_strict_on">Mak ur ittwaweḍ %1$s, Dejavu ad izri s umsaggaw nniḍn n DNS aɣelsan ad ak d-yini. Ghas mllig ur ittwaweḍ yan, ad isxsi DNS aɣelsan ad isxdem DNS n uẓeṭṭa nnk, lli izmmern ad iẓṛ ismal lli tẓuṛd.</string>
     <string name="dejavu_protection_section_security">Taɣellist</string>
     <string name="dejavu_protection_links">Kkes aḍfar seg yiseɣwan</string>
     <string name="dejavu_protection_hint">Ammesten yermden ad k-yeǧǧ deg laman ugar. Yal yiwen yeqqar-d ayen mgal i k-yettmesten d wayen izemren ad yeḥbes ssebba-s.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Anadi yettɛum nnig usebter ɣef tfelwiyin</string>
     <string name="dejavu_feature_settings_panes">Wali tisɣal deg sin yigalisen ɣef tfelwiyin</string>
     <string name="dejavu_feature_search_keywords">Rzu deg yal amsedday s @ neɣ s wawal unekcum</string>
+    <string name="dejavu_secure_dns_switched">Ur ittwaweḍ %1$s, ihi DNS aɣelsan isxdam ɣila %2$s</string>
+    <string name="dejavu_secure_dns_off">Ur ittwaweḍ yan umsaggaw n DNS aɣelsan, ihi DNS aɣelsan ixsa ɣila</string>
 </resources>

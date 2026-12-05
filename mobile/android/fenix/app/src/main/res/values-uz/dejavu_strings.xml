@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Oʻchiq. Dejavu foydalanish maʼlumotlarini toʻplamaydi va nosozlik hisobotlarini yubormaydi.</string>
     <string name="dejavu_protection_tracking_content_off">Sizni kuzatadigan reklama, videolar va boshqa kontent yuklanmasligi uchun yoqing.</string>
     <string name="dejavu_protection_direct_calls_off">Saytlar va siz qoʻngʻiroq qilgan odamlar IP manzilingizni koʻra olmasligi uchun yoqing.</string>
-    <string name="dejavu_protection_doh_strict_off">Dejavu siz kirgan saytlarni koʻra oladigan tarmogʻingiz DNS xizmatiga qaytishdan oldin sizni ogohlantirishi uchun yoqing.</string>
+    <string name="dejavu_protection_doh_strict_off">Dejavu siz kirgan saytlarni ko\'ra oladigan tarmog\'ingiz DNSiga qaytishdan oldin boshqa xavfsiz DNS provayderlarini sinab ko\'rishi uchun yoqing.</string>
     <string name="dejavu_protection_suspected">Shubhali barmoq izi yigʻuvchilarni bloklash</string>
-    <string name="dejavu_protection_doh_strict_on">Agar %1$s bilan bogʻlanib boʻlmasa, Dejavu siz kirgan saytlarni koʻra oladigan tarmogʻingiz DNS xizmatini ishlatishdan oldin sizni ogohlantiradi.</string>
+    <string name="dejavu_protection_doh_strict_on">Agar %1$s mavjud bo\'lmasa, Dejavu boshqa xavfsiz DNS provayderiga o\'tadi va sizga xabar beradi. Faqat hech biri mavjud bo\'lmaganda u xavfsiz DNSni o\'chiradi va siz kirgan saytlarni ko\'ra oladigan tarmog\'ingiz DNSidan foydalanadi.</string>
     <string name="dejavu_protection_section_security">Xavfsizlik</string>
     <string name="dejavu_protection_links">Havolalardan kuzatuvni olib tashlash</string>
     <string name="dejavu_protection_hint">Yoqilgan himoya sizni xavfsizroq saqlaydi. Har biri nimadan himoya qilishini va shu sababli nima ishlamay qolishi mumkinligini aytadi.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Planshetlarda qidiruv sahifa ustida suzib turadi</string>
     <string name="dejavu_feature_settings_panes">Planshetlarda sozlamalarni ikki ustunda ko\'ring</string>
     <string name="dejavu_feature_search_keywords">\@ yoki kalit so\'z bilan istalgan qidiruv tizimida izlang</string>
+    <string name="dejavu_secure_dns_switched">%1$s mavjud emas edi, shuning uchun xavfsiz DNS endi %2$s ishlatadi</string>
+    <string name="dejavu_secure_dns_off">Hech qaysi xavfsiz DNS provayderi mavjud emas edi, shuning uchun xavfsiz DNS endi o\'chirilgan</string>
 </resources>

@@ -438,9 +438,9 @@
     <string name="dejavu_protection_data_collection">معطّل. لا يجمع Dejavu أي بيانات استخدام ولا يرسل أي تقارير أعطال.</string>
     <string name="dejavu_protection_tracking_content_off">فعّلها كي لا تُحمَّل الإعلانات والفيديوهات وغيرها من المحتوى الذي يتعقّبك.</string>
     <string name="dejavu_protection_direct_calls_off">فعّلها كي لا تستطيع المواقع ولا الأشخاص الذين تتصل بهم رؤية عنوان IP الخاص بك.</string>
-    <string name="dejavu_protection_doh_strict_off">فعّلها كي يحذّرك Dejavu قبل أن يعود إلى DNS شبكتك، الذي يمكنه رؤية المواقع التي تزورها.</string>
+    <string name="dejavu_protection_doh_strict_off">فعّله ليجرّب Dejavu مزوّدي DNS آمن آخرين قبل أن يعود إلى DNS شبكتك، الذي يمكنه رؤية المواقع التي تزورها.</string>
     <string name="dejavu_protection_suspected">احجب مسجّلات البصمة المشبوهة</string>
-    <string name="dejavu_protection_doh_strict_on">إذا تعذّر الوصول إلى %1$s، يحذّرك Dejavu قبل أن يستخدم DNS شبكتك، الذي يمكنه رؤية المواقع التي تزورها.</string>
+    <string name="dejavu_protection_doh_strict_on">إذا تعذّر الوصول إلى %1$s، ينتقل Dejavu إلى مزوّد DNS آمن آخر ويُعلمك بذلك. ولا يوقف DNS الآمن ويستخدم DNS شبكتك، الذي يمكنه رؤية المواقع التي تزورها، إلا عندما يتعذّر الوصول إلى أيّ مزوّد.</string>
     <string name="dejavu_protection_section_security">الأمان</string>
     <string name="dejavu_protection_links">أزِل التعقّب من الروابط</string>
     <string name="dejavu_protection_hint">الحماية المفعّلة تُبقيك أكثر أمانًا. كل حماية تقول ممّ تحميك وما الذي قد يتوقف عن العمل بسببها.</string>
@@ -719,4 +719,6 @@
     <string name="dejavu_feature_floating_search">يطفو البحث فوق الصفحة على الأجهزة اللوحية</string>
     <string name="dejavu_feature_settings_panes">اعرض الإعدادات في جزأين على الأجهزة اللوحية</string>
     <string name="dejavu_feature_search_keywords">ابحث في أي محرك باستخدام @ أو كلمة مفتاحية</string>
+    <string name="dejavu_secure_dns_switched">تعذّر الوصول إلى %1$s، لذا يستخدم DNS الآمن الآن %2$s</string>
+    <string name="dejavu_secure_dns_off">تعذّر الوصول إلى أيّ مزوّد DNS آمن، لذا أُوقف DNS الآمن</string>
 </resources>

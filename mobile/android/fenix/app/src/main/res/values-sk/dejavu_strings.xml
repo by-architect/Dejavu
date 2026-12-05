@@ -424,9 +424,9 @@
     <string name="dejavu_protection_data_collection">Vypnutý. Dejavu nezbiera údaje o používaní a neodosiela správy o zlyhaní.</string>
     <string name="dejavu_protection_tracking_content_off">Zapnite, aby sa reklamy, videá a iný obsah, ktorý vás sleduje, nenačítavali.</string>
     <string name="dejavu_protection_direct_calls_off">Zapnite, aby stránky ani ľudia, ktorým voláte, nevideli vašu IP adresu.</string>
-    <string name="dejavu_protection_doh_strict_off">Zapnite, aby vás Dejavu upozornil skôr, než prejde na DNS vašej siete, ktoré vidí, aké stránky navštevujete.</string>
+    <string name="dejavu_protection_doh_strict_off">Zapnite, aby Dejavu skúsil iných poskytovateľov zabezpečeného DNS predtým, než sa vráti k DNS vašej siete, ktoré môže vidieť stránky, ktoré navštevujete.</string>
     <string name="dejavu_protection_suspected">Blokovať podozrivé čítačky digitálnych odtlačkov</string>
-    <string name="dejavu_protection_doh_strict_on">Ak %1$s nie je k dispozícii, Dejavu vás upozorní skôr, než použije DNS vašej siete, ktoré vidí, aké stránky navštevujete.</string>
+    <string name="dejavu_protection_doh_strict_on">Ak %1$s nie je dostupný, Dejavu prepne na iného poskytovateľa zabezpečeného DNS a dá vám vedieť. Až keď nie je dostupný žiadny, vypne zabezpečené DNS a použije DNS vašej siete, ktoré môže vidieť stránky, ktoré navštevujete.</string>
     <string name="dejavu_protection_section_security">Bezpečnosť</string>
     <string name="dejavu_protection_links">Odstraňovať sledovanie z odkazov</string>
     <string name="dejavu_protection_hint">Zapnutá ochrana zvyšuje vašu bezpečnosť. Pri každej je uvedené, pred čím chráni a čo môže kvôli nej prestať fungovať.</string>
@@ -703,4 +703,6 @@
     <string name="dejavu_feature_floating_search">Vyhľadávanie sa na tabletoch vznáša nad stránkou</string>
     <string name="dejavu_feature_settings_panes">Prezerajte si nastavenia v dvoch stĺpcoch na tabletoch</string>
     <string name="dejavu_feature_search_keywords">Hľadajte v ľubovoľnom vyhľadávači cez @ alebo kľúčové slovo</string>
+    <string name="dejavu_secure_dns_switched">%1$s nie je dostupný, zabezpečené DNS teraz používa %2$s</string>
+    <string name="dejavu_secure_dns_off">Žiadny poskytovateľ zabezpečeného DNS nie je dostupný, zabezpečené DNS je teraz vypnuté</string>
 </resources>

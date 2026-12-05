@@ -417,9 +417,9 @@
     <string name="dejavu_protection_data_collection">Искључено. Dejavu не прикупља податке о коришћењу и не шаље извештаје о рушењу.</string>
     <string name="dejavu_protection_tracking_content_off">Укључите да се огласи, видео записи и други садржај који вас прати не учитавају.</string>
     <string name="dejavu_protection_direct_calls_off">Укључите да сајтови и људи које зовете не би могли да виде вашу IP адресу.</string>
-    <string name="dejavu_protection_doh_strict_off">Укључите да вас Dejavu упозори пре него што пређе на DNS ваше мреже, који може да види сајтове које посећујете.</string>
+    <string name="dejavu_protection_doh_strict_off">Укључите да би Dejavu пробао друге добављаче безбедног DNS-а пре него што пређе на DNS ваше мреже, који може да види сајтове које посећујете.</string>
     <string name="dejavu_protection_suspected">Блокирај наводне сакупљаче дигиталних отисака</string>
-    <string name="dejavu_protection_doh_strict_on">Ако %1$s није доступан, Dejavu вас упозорава пре него што употреби DNS ваше мреже, који може да види сајтове које посећујете.</string>
+    <string name="dejavu_protection_doh_strict_on">Ако %1$s није доступан, Dejavu прелази на другог добављача безбедног DNS-а и обавештава вас. Тек када ниједан није доступан, искључује безбедни DNS и користи DNS ваше мреже, који може да види сајтове које посећујете.</string>
     <string name="dejavu_protection_section_security">Безбедност</string>
     <string name="dejavu_protection_links">Уклони праћење из веза</string>
     <string name="dejavu_protection_hint">Укључена заштита вас чини безбеднијим. Свака каже од чега штити и шта због ње може престати да ради.</string>
@@ -695,4 +695,6 @@
     <string name="dejavu_feature_floating_search">Претрага лебди изнад странице на таблетима</string>
     <string name="dejavu_feature_settings_panes">Погледајте подешавања у две колоне на таблетима</string>
     <string name="dejavu_feature_search_keywords">Претражујте било којим претраживачем уз @ или кључну реч</string>
+    <string name="dejavu_secure_dns_switched">%1$s није доступан, па безбедни DNS сада користи %2$s</string>
+    <string name="dejavu_secure_dns_off">Ниједан добављач безбедног DNS-а није доступан, па је безбедни DNS искључен</string>
 </resources>

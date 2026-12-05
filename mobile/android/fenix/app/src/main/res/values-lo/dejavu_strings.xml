@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">ປິດ. Dejavu ບໍ່ເກັບກຳຂໍ້ມູນການນຳໃຊ້ ແລະ ບໍ່ສົ່ງລາຍງານຂໍ້ຂັດຂ້ອງ.</string>
     <string name="dejavu_protection_tracking_content_off">ເປີດເພື່ອບໍ່ໃຫ້ໂຄສະນາ, ວິດີໂອ ແລະ ເນື້ອຫາອື່ນທີ່ຕິດຕາມທ່ານໂຫຼດ.</string>
     <string name="dejavu_protection_direct_calls_off">ເປີດເພື່ອບໍ່ໃຫ້ເວັບໄຊ ແລະ ຄົນທີ່ທ່ານໂທຫາເຫັນທີ່ຢູ່ IP ຂອງທ່ານ.</string>
-    <string name="dejavu_protection_doh_strict_off">ເປີດເພື່ອໃຫ້ Dejavu ເຕືອນທ່ານກ່ອນກັບໄປໃຊ້ DNS ຂອງເຄືອຂ່າຍທ່ານ ເຊິ່ງສາມາດເຫັນເວັບໄຊທີ່ທ່ານເຂົ້າ.</string>
+    <string name="dejavu_protection_doh_strict_off">ເປີດເພື່ອໃຫ້ Dejavu ລອງຜູ້ໃຫ້ບໍລິການ DNS ທີ່ປອດໄພອື່ນກ່ອນຈະກັບໄປໃຊ້ DNS ຂອງເຄືອຂ່າຍ ເຊິ່ງເຫັນເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງໄດ້.</string>
     <string name="dejavu_protection_suspected">ບລັອກຕົວເກັບລາຍນິ້ວມືດິຈິຕອນທີ່ສົງໃສ</string>
-    <string name="dejavu_protection_doh_strict_on">ຖ້າບໍ່ສາມາດເຊື່ອມຕໍ່ຫາ %1$s ໄດ້, Dejavu ຈະເຕືອນທ່ານກ່ອນໃຊ້ DNS ຂອງເຄືອຂ່າຍທ່ານ ເຊິ່ງສາມາດເຫັນເວັບໄຊທີ່ທ່ານເຂົ້າ.</string>
+    <string name="dejavu_protection_doh_strict_on">ຖ້າເຂົ້າເຖິງ %1$s ບໍ່ໄດ້, Dejavu ຈະປ່ຽນໄປໃຊ້ຜູ້ໃຫ້ບໍລິການ DNS ທີ່ປອດໄພອື່ນ ແລະ ແຈ້ງໃຫ້ທ່ານຮູ້. ມັນຈະປິດ DNS ທີ່ປອດໄພ ແລະ ໃຊ້ DNS ຂອງເຄືອຂ່າຍ ເຊິ່ງເຫັນເວັບໄຊທີ່ທ່ານເຂົ້າເບິ່ງໄດ້ ກໍຕໍ່ເມື່ອເຂົ້າເຖິງບໍ່ໄດ້ຈັກອັນເທົ່ານັ້ນ.</string>
     <string name="dejavu_protection_section_security">ຄວາມປອດໄພ</string>
     <string name="dejavu_protection_links">ລຶບການຕິດຕາມອອກຈາກລິ້ງ</string>
     <string name="dejavu_protection_hint">ການປ້ອງກັນທີ່ເປີດຢູ່ຊ່ວຍໃຫ້ທ່ານປອດໄພຂຶ້ນ. ແຕ່ລະອັນບອກວ່າມັນປ້ອງກັນຫຍັງ ແລະ ອາດມີຫຍັງທີ່ຢຸດເຮັດວຽກຍ້ອນມັນ.</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">ການຄົ້ນຫາລອຍຢູ່ເທິງໜ້າໃນແທັບເລັດ</string>
     <string name="dejavu_feature_settings_panes">ເບິ່ງການຕັ້ງຄ່າໃນສອງແຜງເທິງແທັບເລັດ</string>
     <string name="dejavu_feature_search_keywords">ຄົ້ນຫາໃນເຄື່ອງມືໃດກໍໄດ້ດ້ວຍ @ ຫຼື ຄຳຫຼັກ</string>
+    <string name="dejavu_secure_dns_switched">ເຂົ້າເຖິງ %1$s ບໍ່ໄດ້, ສະນັ້ນ DNS ທີ່ປອດໄພຈຶ່ງໃຊ້ %2$s ແທນແລ້ວ</string>
+    <string name="dejavu_secure_dns_off">ເຂົ້າເຖິງຜູ້ໃຫ້ບໍລິການ DNS ທີ່ປອດໄພບໍ່ໄດ້ຈັກອັນ, ສະນັ້ນຈຶ່ງປິດ DNS ທີ່ປອດໄພແລ້ວ</string>
 </resources>

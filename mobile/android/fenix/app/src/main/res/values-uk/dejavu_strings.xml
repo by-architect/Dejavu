@@ -424,9 +424,9 @@
     <string name="dejavu_protection_data_collection">Вимкнено. Dejavu не збирає дані про використання і не надсилає звіти про збої.</string>
     <string name="dejavu_protection_tracking_content_off">Увімкніть, щоб реклама, відео та інший вміст, що стежить за вами, не завантажувалися.</string>
     <string name="dejavu_protection_direct_calls_off">Увімкніть, щоб сайти й люди, яким ви телефонуєте, не бачили вашу IP-адресу.</string>
-    <string name="dejavu_protection_doh_strict_off">Увімкніть, щоб Dejavu попереджав вас, перш ніж повернутися до DNS вашої мережі, який може бачити сайти, що ви відвідуєте.</string>
+    <string name="dejavu_protection_doh_strict_off">Увімкніть, щоб Dejavu пробував інших постачальників захищеного DNS, перш ніж перейти на DNS вашої мережі, який може бачити сайти, які ви відвідуєте.</string>
     <string name="dejavu_protection_suspected">Блокувати підозрювані засоби зчитування цифрового відбитка</string>
-    <string name="dejavu_protection_doh_strict_on">Якщо не вдається з\'єднатися з %1$s, Dejavu попереджає вас, перш ніж використати DNS вашої мережі, який може бачити сайти, що ви відвідуєте.</string>
+    <string name="dejavu_protection_doh_strict_on">Якщо %1$s недоступний, Dejavu перемикається на іншого постачальника захищеного DNS і повідомляє вас. Лише коли недоступні всі, він вимикає захищений DNS і використовує DNS вашої мережі, який може бачити сайти, які ви відвідуєте.</string>
     <string name="dejavu_protection_section_security">Безпека</string>
     <string name="dejavu_protection_links">Вилучати стеження з посилань</string>
     <string name="dejavu_protection_hint">Увімкнений захист тримає вас у більшій безпеці. Кожен пояснює, від чого він захищає і що через нього може перестати працювати.</string>
@@ -703,4 +703,6 @@
     <string name="dejavu_feature_floating_search">Пошук плаває над сторінкою на планшетах</string>
     <string name="dejavu_feature_settings_panes">Переглядайте налаштування у дві колонки на планшетах</string>
     <string name="dejavu_feature_search_keywords">Шукайте будь-якою пошуковою системою з @ або ключовим словом</string>
+    <string name="dejavu_secure_dns_switched">%1$s недоступний, тому захищений DNS тепер використовує %2$s</string>
+    <string name="dejavu_secure_dns_off">Жоден постачальник захищеного DNS недоступний, тому захищений DNS вимкнено</string>
 </resources>

@@ -424,9 +424,9 @@
     <string name="dejavu_protection_data_collection">Dheth. Cha chruinnich Dejavu dàta cleachdaidh agus cha chuir e aithisgean tuislidh.</string>
     <string name="dejavu_protection_tracking_content_off">Cuir air e gus nach tèid sanasachd, videothan is susbaint eile a tha gad thracadh a luchdadh.</string>
     <string name="dejavu_protection_direct_calls_off">Cuir air e gus nach fhaic làraichean no na daoine ris an cuir thu fòn an seòladh IP agad.</string>
-    <string name="dejavu_protection_doh_strict_off">Cuir air e gus an toir Dejavu rabhadh dhut mus till e gu DNS an lìonraidh agad, a chì na làraichean air an tadhail thu.</string>
+    <string name="dejavu_protection_doh_strict_off">Cuir air e ach am feuch Dejavu solaraichean DNS tèarainte eile mus till e gu DNS an lìonraidh agad, a chì na làraichean air an tadhail thu.</string>
     <string name="dejavu_protection_suspected">Bac lorgairean-meòir fo amharas</string>
-    <string name="dejavu_protection_doh_strict_on">Mur gabh %1$s ruigsinn, bheir Dejavu rabhadh dhut mus cleachd e DNS an lìonraidh agad, a chì na làraichean air an tadhail thu.</string>
+    <string name="dejavu_protection_doh_strict_on">Mur eil e comasach %1$s a ruigsinn, cleachdaidh Dejavu solaraiche DNS tèarainte eile agus innsidh e dhut. Cha chuir e DNS tèarainte dheth is cha chleachd e DNS an lìonraidh agad, a chì na làraichean air an tadhail thu, ach mur eil e comasach gin a ruigsinn.</string>
     <string name="dejavu_protection_section_security">Tèarainteachd</string>
     <string name="dejavu_protection_links">Thoir an tracadh air falbh o cheanglaichean</string>
     <string name="dejavu_protection_hint">Cumaidh dìon a tha air nas sàbhailte thu. Innsidh gach fear dè on dìon e thu agus dè dh\'fhaodadh stad ag obair air a sgàth.</string>
@@ -703,4 +703,6 @@
     <string name="dejavu_feature_floating_search">Bidh an lorg a’ fleòdradh os cionn na duilleige air tablaidean</string>
     <string name="dejavu_feature_settings_panes">Faic na roghainnean ann an dà leòsan air tablaidean</string>
     <string name="dejavu_feature_search_keywords">Cleachd einnsean-luirg sam bith le @ no prìomh-fhacal</string>
+    <string name="dejavu_secure_dns_switched">Cha b’ urrainn dhuinn %1$s a ruigsinn, mar sin tha DNS tèarainte a’ cleachdadh %2$s a-nis</string>
+    <string name="dejavu_secure_dns_off">Cha b’ urrainn dhuinn solaraiche DNS tèarainte sam bith a ruigsinn, mar sin tha DNS tèarainte dheth a-nis</string>
 </resources>

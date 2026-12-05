@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Desactivada. Dejavu nun recueye datos d\'usu nin unvia informes de casques.</string>
     <string name="dejavu_protection_tracking_content_off">Actívala pa que nun se carguen los anuncios, los vídeos y l\'otru conteníu que te rastrexa.</string>
     <string name="dejavu_protection_direct_calls_off">Actívala pa que los sitios y la xente a la que llames nun puedan ver la to direición IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Actívala pa que Dejavu t\'avise enantes de volver al DNS de la to rede, que pue ver los sitios que visites.</string>
+    <string name="dejavu_protection_doh_strict_off">Activalo pa que Dejavu pruebe otros fornidores de DNS seguru enantes de recurrir al DNS de la to rede, que pue ver los sitios que visites.</string>
     <string name="dejavu_protection_suspected">Bloquiar los detectores de buelgues dixitales sospechosos</string>
-    <string name="dejavu_protection_doh_strict_on">Si nun se pue aportar a %1$s, Dejavu avísate enantes d\'usar el DNS de la to rede, que pue ver los sitios que visites.</string>
+    <string name="dejavu_protection_doh_strict_on">Si nun se pue aportar a %1$s, Dejavu camuda a otru fornidor de DNS seguru y avísate. Namás cuando nun se pue aportar a nengún desactiva\'l DNS seguru y usa\'l DNS de la to rede, que pue ver los sitios que visites.</string>
     <string name="dejavu_protection_section_security">Seguranza</string>
     <string name="dejavu_protection_links">Quitar el rastrexu de los enllaces</string>
     <string name="dejavu_protection_hint">Una proteición activada caltiénte más seguru. Cada una diz de qué te protexe y qué pue dexar de funcionar por ella.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">La busca flota sobre la páxina nes tabletes</string>
     <string name="dejavu_feature_settings_panes">Mira la configuración en dos paneles nes tabletes</string>
     <string name="dejavu_feature_search_keywords">Gueta en cualquier motor con @ o una pallabra clave</string>
+    <string name="dejavu_secure_dns_switched">Nun se pudo aportar a %1$s, asina que\'l DNS seguru agora usa %2$s</string>
+    <string name="dejavu_secure_dns_off">Nun se pudo aportar a nengún fornidor de DNS seguru, asina que\'l DNS seguru ta desactiváu</string>
 </resources>

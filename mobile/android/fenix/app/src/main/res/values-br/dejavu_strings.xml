@@ -431,9 +431,9 @@
     <string name="dejavu_protection_data_collection">Diweredekaet. Dejavu ne zastum roadenn implij ebet ha ne gas danevell sac’hañ ebet.</string>
     <string name="dejavu_protection_tracking_content_off">Gweredekait evit ma ne vefe ket karget ar bruderezh, ar videoioù hag an endalc’had all a heuli ac’hanoc’h.</string>
     <string name="dejavu_protection_direct_calls_off">Gweredekait evit ma ne c’hallfe ket al lec’hiennoù hag an dud a c’halvit gwelet ho chomlec’h IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Gweredekait evit ma roio Dejavu ur c’hemenn deoc’h a-raok distreiñ da DNS ho rouedad, a c’hall gwelet al lec’hiennoù a weladennit.</string>
+    <string name="dejavu_protection_doh_strict_off">Gweredekait evit ma klaskfe Dejavu pourchaserien DNS sur all a-raok distreiñ da DNS ho rouedad, a c’hall gwelet al lec’hiennoù a weladennit.</string>
     <string name="dejavu_protection_suspected">Stankañ dastumerien roudoù suspedet</string>
-    <string name="dejavu_protection_doh_strict_on">Ma n’haller ket tizhout %1$s, Dejavu a ro ur c’hemenn deoc’h a-raok implijout DNS ho rouedad, a c’hall gwelet al lec’hiennoù a weladennit.</string>
+    <string name="dejavu_protection_doh_strict_on">Ma n’haller ket tizhout %1$s e tremen Dejavu d’ur pourchaser DNS sur all hag e kemenn deoc’h. Pa ne c’haller tizhout hini ebet hepken e lazh an DNS sur hag e implij DNS ho rouedad, a c’hall gwelet al lec’hiennoù a weladennit.</string>
     <string name="dejavu_protection_section_security">Surentez</string>
     <string name="dejavu_protection_links">Lemel an heuliañ diwar al liammoù</string>
     <string name="dejavu_protection_hint">Ur gwarez gweredekaet a ro muioc’h a surentez deoc’h. Pep hini a lavar diouzh petra e tiwall ac’hanoc’h ha petra a c’hallfe chom hep mont en-dro en abeg dezhañ.</string>
@@ -711,4 +711,6 @@
     <string name="dejavu_feature_floating_search">Neuñviñ a ra an enklask a-us d\'ar bajenn war dabletennoù</string>
     <string name="dejavu_feature_settings_panes">Gwelet an arventennoù e div lodenn war dabletennoù</string>
     <string name="dejavu_feature_search_keywords">Klask e forzh peseurt lusker gant @ pe ur ger-stur</string>
+    <string name="dejavu_secure_dns_switched">N’haller ket tizhout %1$s, implijout a ra an DNS sur %2$s bremañ</string>
+    <string name="dejavu_secure_dns_off">N’haller tizhout pourchaser DNS sur ebet, lazhet eo an DNS sur bremañ</string>
 </resources>

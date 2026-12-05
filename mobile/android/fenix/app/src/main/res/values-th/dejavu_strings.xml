@@ -403,9 +403,9 @@
     <string name="dejavu_protection_data_collection">ปิดอยู่ Dejavu ไม่เก็บข้อมูลการใช้งานและไม่ส่งรายงานข้อขัดข้อง</string>
     <string name="dejavu_protection_tracking_content_off">เปิดเพื่อไม่ให้โหลดโฆษณา วิดีโอ และเนื้อหาอื่น ๆ ที่ติดตามคุณ</string>
     <string name="dejavu_protection_direct_calls_off">เปิดเพื่อไม่ให้ไซต์และคนที่คุณโทรหาเห็นที่อยู่ IP ของคุณ</string>
-    <string name="dejavu_protection_doh_strict_off">เปิดเพื่อให้ Dejavu เตือนคุณก่อนกลับไปใช้ DNS ของเครือข่าย ซึ่งเห็นไซต์ที่คุณเข้าได้</string>
+    <string name="dejavu_protection_doh_strict_off">เปิดเพื่อให้ Dejavu ลองผู้ให้บริการ DNS ที่ปลอดภัยรายอื่นก่อนจะกลับไปใช้ DNS ของเครือข่าย ซึ่งเห็นเว็บไซต์ที่คุณเข้าชมได้</string>
     <string name="dejavu_protection_suspected">ปิดกั้นลายนิ้วมือดิจิทัลที่ต้องสงสัย</string>
-    <string name="dejavu_protection_doh_strict_on">หากเชื่อมต่อ %1$s ไม่ได้ Dejavu จะเตือนคุณก่อนใช้ DNS ของเครือข่าย ซึ่งเห็นไซต์ที่คุณเข้าได้</string>
+    <string name="dejavu_protection_doh_strict_on">หากเข้าถึง %1$s ไม่ได้ Dejavu จะเปลี่ยนไปใช้ผู้ให้บริการ DNS ที่ปลอดภัยรายอื่นและแจ้งให้คุณทราบ จะปิด DNS ที่ปลอดภัยและใช้ DNS ของเครือข่าย ซึ่งเห็นเว็บไซต์ที่คุณเข้าชมได้ ก็ต่อเมื่อเข้าถึงรายใดไม่ได้เลยเท่านั้น</string>
     <string name="dejavu_protection_section_security">ความปลอดภัย</string>
     <string name="dejavu_protection_links">ลบการติดตามออกจากลิงก์</string>
     <string name="dejavu_protection_hint">การป้องกันที่เปิดอยู่ช่วยให้คุณปลอดภัยยิ่งขึ้น แต่ละรายการจะบอกว่าป้องกันอะไร และอะไรที่อาจใช้งานไม่ได้เพราะการป้องกันนั้น</string>
@@ -679,4 +679,6 @@
     <string name="dejavu_feature_floating_search">การค้นหาลอยอยู่เหนือหน้าเว็บบนแท็บเล็ต</string>
     <string name="dejavu_feature_settings_panes">ดูการตั้งค่าแบบสองคอลัมน์บนแท็บเล็ต</string>
     <string name="dejavu_feature_search_keywords">ค้นหาด้วยเครื่องมือค้นหาใดก็ได้ผ่าน @ หรือคำหลัก</string>
+    <string name="dejavu_secure_dns_switched">เข้าถึง %1$s ไม่ได้ DNS ที่ปลอดภัยจึงใช้ %2$s แทนแล้ว</string>
+    <string name="dejavu_secure_dns_off">เข้าถึงผู้ให้บริการ DNS ที่ปลอดภัยรายใดไม่ได้เลย จึงปิด DNS ที่ปลอดภัยแล้ว</string>
 </resources>

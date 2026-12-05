@@ -427,9 +427,9 @@
     <string name="dejavu_protection_data_collection">Kapalı. Dejavu kullanım verisi toplamaz ve çökme raporu göndermez.</string>
     <string name="dejavu_protection_tracking_content_off">Sizi izleyen reklamların, videoların ve diğer içeriklerin yüklenmemesi için açın.</string>
     <string name="dejavu_protection_direct_calls_off">Sitelerin ve aradığınız kişilerin IP adresinizi görememesi için açın.</string>
-    <string name="dejavu_protection_doh_strict_off">Dejavu\'nun, ziyaret ettiğiniz siteleri görebilen ağınızın DNS\'ine geri dönmeden önce sizi uyarması için açın.</string>
+    <string name="dejavu_protection_doh_strict_off">Dejavu\'nun, ziyaret ettiğiniz siteleri görebilen ağınızın DNS\'ine geçmeden önce diğer güvenli DNS sağlayıcılarını denemesi için açın.</string>
     <string name="dejavu_protection_suspected">Şüpheli parmak izi toplayıcıları engelle</string>
-    <string name="dejavu_protection_doh_strict_on">%1$s sunucusuna ulaşılamazsa Dejavu, ziyaret ettiğiniz siteleri görebilen ağınızın DNS\'ini kullanmadan önce sizi uyarır.</string>
+    <string name="dejavu_protection_doh_strict_on">%1$s erişilemezse Dejavu başka bir güvenli DNS sağlayıcısına geçer ve size bildirir. Güvenli DNS\'i ancak hiçbirine erişilemediğinde kapatır ve ziyaret ettiğiniz siteleri görebilen ağınızın DNS\'ini kullanır.</string>
     <string name="dejavu_protection_section_security">Güvenlik</string>
     <string name="dejavu_protection_links">Bağlantılardaki takip kısımlarını kaldır</string>
     <string name="dejavu_protection_hint">Açık olan her koruma sizi daha güvende tutar. Her biri neye karşı koruduğunu ve bu yüzden nelerin çalışmayabileceğini söyler.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Tabletlerde arama sayfanın üzerinde süzülür</string>
     <string name="dejavu_feature_settings_panes">Tabletlerde ayarları iki bölmede görüntüleyin</string>
     <string name="dejavu_feature_search_keywords">\@ veya anahtar kelimeyle istediğiniz motorda arayın</string>
+    <string name="dejavu_secure_dns_switched">%1$s erişilemedi, güvenli DNS artık %2$s kullanıyor</string>
+    <string name="dejavu_secure_dns_off">Hiçbir güvenli DNS sağlayıcısına erişilemedi, güvenli DNS artık kapalı</string>
 </resources>

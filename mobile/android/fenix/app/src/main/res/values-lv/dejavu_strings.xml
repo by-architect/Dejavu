@@ -417,9 +417,9 @@
     <string name="dejavu_protection_data_collection">Izslēgta. Dejavu nevāc lietošanas datus un nesūta avāriju ziņojumus.</string>
     <string name="dejavu_protection_tracking_content_off">Ieslēdziet, lai netiktu ielādētas reklāmas, video un cits saturs, kas jūs izseko.</string>
     <string name="dejavu_protection_direct_calls_off">Ieslēdziet, lai vietnes un cilvēki, kuriem zvanāt, nevarētu redzēt jūsu IP adresi.</string>
-    <string name="dejavu_protection_doh_strict_off">Ieslēdziet, lai Dejavu jūs brīdinātu, pirms tā pāriet uz jūsu tīkla DNS, kas var redzēt jūsu apmeklētās vietnes.</string>
+    <string name="dejavu_protection_doh_strict_off">Ieslēdziet, lai Dejavu izmēģinātu citus drošā DNS nodrošinātājus, pirms tas pāriet uz jūsu tīkla DNS, kas var redzēt apmeklētās vietnes.</string>
     <string name="dejavu_protection_suspected">Bloķēt aizdomīgos pirkstu nospiedumu vācējus</string>
-    <string name="dejavu_protection_doh_strict_on">Ja ar %1$s nevar savienoties, Dejavu jūs brīdina, pirms izmanto jūsu tīkla DNS, kas var redzēt jūsu apmeklētās vietnes.</string>
+    <string name="dejavu_protection_doh_strict_on">Ja %1$s nav sasniedzams, Dejavu pārslēdzas uz citu drošā DNS nodrošinātāju un jums par to paziņo. Tikai tad, ja neviens nav sasniedzams, tas izslēdz drošo DNS un izmanto jūsu tīkla DNS, kas var redzēt apmeklētās vietnes.</string>
     <string name="dejavu_protection_section_security">Drošība</string>
     <string name="dejavu_protection_links">Noņemt izsekošanu no saitēm</string>
     <string name="dejavu_protection_hint">Ieslēgta aizsardzība jūs labāk pasargā. Katra pasaka, no kā tā sargā un kas tās dēļ var pārstāt darboties.</string>
@@ -695,4 +695,6 @@
     <string name="dejavu_feature_floating_search">Planšetdatoros meklēšana peld virs lapas</string>
     <string name="dejavu_feature_settings_panes">Skatiet iestatījumus divos paneļos planšetdatoros</string>
     <string name="dejavu_feature_search_keywords">Meklējiet jebkurā meklētājā ar @ vai atslēgvārdu</string>
+    <string name="dejavu_secure_dns_switched">%1$s nebija sasniedzams, tāpēc drošais DNS tagad izmanto %2$s</string>
+    <string name="dejavu_secure_dns_off">Neviens drošā DNS nodrošinātājs nebija sasniedzams, tāpēc drošais DNS tagad ir izslēgts</string>
 </resources>

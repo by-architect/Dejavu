@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Ut. Dejavu sammelet gjin gebrûksgegevens en stjoert gjin crashrapporten.</string>
     <string name="dejavu_protection_tracking_content_off">Skeakelje dit yn, sadat advertinsjes, fideo\'s en oare ynhâld dy\'t jo folget net laden wurde.</string>
     <string name="dejavu_protection_direct_calls_off">Skeakelje dit yn, sadat websites en de minsken dy\'t jo skilje jo IP-adres net sjen kinne.</string>
-    <string name="dejavu_protection_doh_strict_off">Skeakelje dit yn, sadat Dejavu jo warskôget foardat it weromfalt op de DNS fan jo netwurk, dy\'t de websites dy\'t jo besykje sjen kin.</string>
+    <string name="dejavu_protection_doh_strict_off">Skeakelje yn sadat Dejavu oare oanbieders fan befeilige DNS besiket foardat it weromfalt op de DNS fan jo netwurk, dy’t de websites sjen kin dy’t jo besykje.</string>
     <string name="dejavu_protection_suspected">Fertochte fingerprinters blokkearje</string>
-    <string name="dejavu_protection_doh_strict_on">As %1$s net berikt wurde kin, warskôget Dejavu jo foardat it de DNS fan jo netwurk brûkt, dy\'t de websites dy\'t jo besykje sjen kin.</string>
+    <string name="dejavu_protection_doh_strict_on">As %1$s net berikber is, skeakelet Dejavu oer nei in oare oanbieder fan befeilige DNS en lit it jo witte. Pas as gjin inkele berikber is, set it befeilige DNS út en brûkt it de DNS fan jo netwurk, dy’t de websites sjen kin dy’t jo besykje.</string>
     <string name="dejavu_protection_section_security">Befeiliging</string>
     <string name="dejavu_protection_links">Folgjen út keppelingen fuortsmite</string>
     <string name="dejavu_protection_hint">In beskerming dy\'t ynskeakele is, hâldt jo feiliger. Elk fertelt wêr\'t it jo tsjin beskermet en wat dêrtroch miskien net mear wurket.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Sykjen sweeft boppe de side op tablets</string>
     <string name="dejavu_feature_settings_panes">Besjoch ynstellingen yn twa panielen op tablets</string>
     <string name="dejavu_feature_search_keywords">Sykje mei elke sykmasine fia @ of in kaaiwurd</string>
+    <string name="dejavu_secure_dns_switched">%1$s wie net berikber, dus befeilige DNS brûkt no %2$s</string>
+    <string name="dejavu_secure_dns_off">Gjin inkele oanbieder fan befeilige DNS wie berikber, dus befeilige DNS stiet no út</string>
 </resources>

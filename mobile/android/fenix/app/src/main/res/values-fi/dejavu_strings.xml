@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Pois päältä. Dejavu ei kerää käyttötietoja eikä lähetä kaatumisraportteja.</string>
     <string name="dejavu_protection_tracking_content_off">Ota käyttöön, jotta sinua seuraavat mainokset, videot ja muu sisältö eivät lataudu.</string>
     <string name="dejavu_protection_direct_calls_off">Ota käyttöön, jotta sivustot ja ihmiset, joille soitat, eivät näe IP-osoitettasi.</string>
-    <string name="dejavu_protection_doh_strict_off">Ota käyttöön, jotta Dejavu varoittaa sinua ennen kuin se palaa käyttämään verkkosi DNS:ää, joka näkee sivustot, joilla käyt.</string>
+    <string name="dejavu_protection_doh_strict_off">Ota käyttöön, jotta Dejavu kokeilee muita suojatun DNS:n tarjoajia ennen kuin palaa verkkosi DNS:ään, joka voi nähdä vierailemasi sivustot.</string>
     <string name="dejavu_protection_suspected">Estä epäillyt yksilöijät</string>
-    <string name="dejavu_protection_doh_strict_on">Jos palveluun %1$s ei saada yhteyttä, Dejavu varoittaa sinua ennen kuin se käyttää verkkosi DNS:ää, joka näkee sivustot, joilla käyt.</string>
+    <string name="dejavu_protection_doh_strict_on">Jos %1$s ei ole tavoitettavissa, Dejavu vaihtaa toiseen suojatun DNS:n tarjoajaan ja kertoo siitä. Vasta kun mitään ei tavoiteta, se poistaa suojatun DNS:n käytöstä ja käyttää verkkosi DNS:ää, joka voi nähdä vierailemasi sivustot.</string>
     <string name="dejavu_protection_section_security">Turvallisuus</string>
     <string name="dejavu_protection_links">Poista seuranta linkeistä</string>
     <string name="dejavu_protection_hint">Käytössä oleva suojaus pitää sinut turvallisempana. Jokainen kertoo, miltä se suojaa ja mikä voi lakata toimimasta sen takia.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Haku kelluu sivun päällä tabletilla</string>
     <string name="dejavu_feature_settings_panes">Katso asetuksia kahdessa ruudussa tabletilla</string>
     <string name="dejavu_feature_search_keywords">Hae millä tahansa hakukoneella @-merkillä tai avainsanalla</string>
+    <string name="dejavu_secure_dns_switched">%1$s ei ollut tavoitettavissa, joten suojattu DNS käyttää nyt palvelua %2$s</string>
+    <string name="dejavu_secure_dns_off">Yhtäkään suojatun DNS:n tarjoajaa ei tavoitettu, joten suojattu DNS on nyt pois käytöstä</string>
 </resources>

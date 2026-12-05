@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">بند۔ Dejavu استعمال نا ہچو ڈیٹا مُچ کپک او ہچو کریش رپورٹ راہی کپک۔</string>
     <string name="dejavu_protection_tracking_content_off">آن کبو تاکہ Dejavu اشتہاراک، ویڈیوک او پین مواد ءِ لوڈ کپک ہرا کہ نُمے ٹریک کیک۔</string>
     <string name="dejavu_protection_direct_calls_off">آن کبو تاکہ سائٹاک او ہُرا کہ نُم اوفتے کال کیرے، نُما IP پتہ ءِ خننگ کپرہ۔</string>
-    <string name="dejavu_protection_doh_strict_off">آن کبو تاکہ Dejavu نُما نیٹ ورک نا DNS ءِ استعمال کننگ آن پہلے نُمے خبردار کیک، ہرا کہ نُما وزٹ کروکا سائٹاتے خنیک۔</string>
+    <string name="dejavu_protection_doh_strict_off">آن کریں تاکہ Dejavu آپ کے نیٹ ورک کے DNS پر واپس جانے سے پہلے دوسرے محفوظ DNS فراہم کنندگان آزمائے، جو آپ کی دیکھی گئی سائٹیں دیکھ سکتا ہے۔</string>
     <string name="dejavu_protection_suspected">مشکوک فنگرپرنٹراک بلاک کبو</string>
-    <string name="dejavu_protection_doh_strict_on">اگہ %1$s تک رسائی اف، تو Dejavu نُما نیٹ ورک نا DNS استعمال کننگ آن پہلے نُمے خبردار کیک، ہرا کہ نُما وزٹ کروکا سائٹاتے خنیک۔</string>
+    <string name="dejavu_protection_doh_strict_on">اگر %1$s تک رسائی نہ ہو سکے تو Dejavu کسی دوسرے محفوظ DNS فراہم کنندہ پر چلا جاتا ہے اور آپ کو بتاتا ہے۔ جب کسی تک بھی رسائی نہ ہو تب ہی یہ محفوظ DNS بند کرتا ہے اور آپ کے نیٹ ورک کا DNS استعمال کرتا ہے، جو آپ کی دیکھی گئی سائٹیں دیکھ سکتا ہے۔</string>
     <string name="dejavu_protection_section_security">حفاظت</string>
     <string name="dejavu_protection_links">لنکاک آن ٹریکنگ ہٹاؤ</string>
     <string name="dejavu_protection_hint">آن حفاظت نُمے زیات محفوظ تخک۔ ہر حفاظت پاریک کہ او انت آن حفاظت کیک، او ممکن اے کہ ایہنا وجہ آن انت کاریم کپک۔</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">ٹیبلٹاک پار پٹ و پول صفحہ نا بُرز آ فلوٹ مریک</string>
     <string name="dejavu_feature_settings_panes">ٹیبلٹاک پار سیٹنگاتے ایرا پینل اٹی خنبو</string>
     <string name="dejavu_feature_search_keywords">\@ یا کلیدی لپز تو ہر اینجن اٹ پٹبو</string>
+    <string name="dejavu_secure_dns_switched">%1$s تک رسائی نہیں ہو سکی، اس لیے محفوظ DNS اب %2$s استعمال کرتا ہے</string>
+    <string name="dejavu_secure_dns_off">کسی بھی محفوظ DNS فراہم کنندہ تک رسائی نہیں ہو سکی، اس لیے محفوظ DNS اب بند ہے</string>
 </resources>

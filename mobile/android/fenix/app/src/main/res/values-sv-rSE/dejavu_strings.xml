@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Av. Dejavu samlar inte in någon användningsdata och skickar inga kraschrapporter.</string>
     <string name="dejavu_protection_tracking_content_off">Slå på så att annonser, videor och annat innehåll som spårar dig inte laddas.</string>
     <string name="dejavu_protection_direct_calls_off">Slå på så att webbplatser och de personer du ringer inte kan se din IP-adress.</string>
-    <string name="dejavu_protection_doh_strict_off">Slå på så att Dejavu varnar dig innan den går över till ditt nätverks DNS, som kan se vilka webbplatser du besöker.</string>
+    <string name="dejavu_protection_doh_strict_off">Slå på så att Dejavu provar andra leverantörer av säker DNS innan den faller tillbaka på nätverkets DNS, som kan se vilka webbplatser du besöker.</string>
     <string name="dejavu_protection_suspected">Blockera misstänkta fingeravtrycksspårare</string>
-    <string name="dejavu_protection_doh_strict_on">Om %1$s inte går att nå varnar Dejavu dig innan den använder ditt nätverks DNS, som kan se vilka webbplatser du besöker.</string>
+    <string name="dejavu_protection_doh_strict_on">Om %1$s inte kan nås byter Dejavu till en annan leverantör av säker DNS och berättar det för dig. Först när ingen kan nås stänger den av säker DNS och använder nätverkets DNS, som kan se vilka webbplatser du besöker.</string>
     <string name="dejavu_protection_section_security">Säkerhet</string>
     <string name="dejavu_protection_links">Ta bort spårning från länkar</string>
     <string name="dejavu_protection_hint">Ett skydd som är på gör dig säkrare. Vid varje skydd står vad det skyddar mot och vad som kan sluta fungera på grund av det.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Sökningen svävar över sidan på surfplattor</string>
     <string name="dejavu_feature_settings_panes">Se inställningarna i två kolumner på surfplattor</string>
     <string name="dejavu_feature_search_keywords">Sök i valfri sökmotor med @ eller ett nyckelord</string>
+    <string name="dejavu_secure_dns_switched">%1$s kunde inte nås, så säker DNS använder nu %2$s</string>
+    <string name="dejavu_secure_dns_off">Ingen leverantör av säker DNS kunde nås, så säker DNS är nu avstängd</string>
 </resources>

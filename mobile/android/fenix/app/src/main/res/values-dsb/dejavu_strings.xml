@@ -424,9 +424,9 @@
     <string name="dejavu_protection_data_collection">Wótšaltowane. Dejavu žedne daty wužywanja njezběra a žedne rozpšawy wowalenjow njesćelo.</string>
     <string name="dejavu_protection_tracking_content_off">Zašaltujśo, aby se wabjenje, wideo a druge wopśimjeśe, kótarež was slědujo, njezacytali.</string>
     <string name="dejavu_protection_direct_calls_off">Zašaltujśo, aby sedła a luźe, kótarymž zawołujośo, njamógli wašu IP-adresu wiźeś.</string>
-    <string name="dejavu_protection_doh_strict_off">Zašaltujśo, aby Dejavu was warnował, nježli až se k DNS wašeje seśi wróśi, kótaryž móžo wiźeś, kótarym sedłam se woglědujośo.</string>
+    <string name="dejavu_protection_doh_strict_off">Zašaltujśo, aby Dejavu drugich póbitowarjow wěstego DNS wopytał, nježli až na DNS wašeje seśi slědk źo, kótaryž móžo sedła wiźeś, kótarež woglědujośo.</string>
     <string name="dejavu_protection_suspected">Suspektne zběrarje palcowych wótśišćow blokěrowaś</string>
-    <string name="dejavu_protection_doh_strict_on">Jolic %1$s njejo k dośěgnjenju, Dejavu was warnujo, nježli až DNS wašeje seśi wužywa, kótaryž móžo wiźeś, kótarym sedłam se woglědujośo.</string>
+    <string name="dejavu_protection_doh_strict_on">Jolic %1$s njejo k dostśěłu, Dejavu na drugego póbitowarja wěstego DNS pśejźo a wam to dajo wěźeś. Akle gaž žeden njejo k dostśěłu, wěsty DNS wótšaltujo a DNS wašeje seśi wužywa, kótaryž móžo sedła wiźeś, kótarež woglědujośo.</string>
     <string name="dejavu_protection_section_security">Wěstota</string>
     <string name="dejavu_protection_links">Slědowanje z wótkazow wótwónoźeś</string>
     <string name="dejavu_protection_hint">Zašaltowany šćit wam wěcej wěstoty dawa. Kuždy groni, pśed cym šćita a co snaź dla njogo wěcej njefunkcioněrujo.</string>
@@ -703,4 +703,6 @@
     <string name="dejavu_feature_floating_search">Pytanje pława na tabletach nad bokom</string>
     <string name="dejavu_feature_settings_panes">Nastajenja na tabletach we dwěma słupoma wiźeś</string>
     <string name="dejavu_feature_search_keywords">Z @ abo klucowym słowom w kuždej pytnicy pytaś</string>
+    <string name="dejavu_secure_dns_switched">%1$s njejo k dostśěłu, wěsty DNS něnto %2$s wužywa</string>
+    <string name="dejavu_secure_dns_off">Žeden póbitowaŕ wěstego DNS njejo k dostśěłu, wěsty DNS jo něnto wótšaltowany</string>
 </resources>

@@ -424,9 +424,9 @@
     <string name="dejavu_protection_data_collection">Wyłączone. Dejavu nie zbiera danych o używaniu i nie wysyła zgłoszeń awarii.</string>
     <string name="dejavu_protection_tracking_content_off">Włącz, aby reklamy, filmy i inne treści, które Cię śledzą, się nie wczytywały.</string>
     <string name="dejavu_protection_direct_calls_off">Włącz, aby strony i osoby, do których dzwonisz, nie widziały Twojego adresu IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Włącz, aby Dejavu ostrzegał Cię, zanim wróci do DNS Twojej sieci, który może widzieć odwiedzane przez Ciebie strony.</string>
+    <string name="dejavu_protection_doh_strict_off">Włącz, aby Dejavu próbował innych dostawców bezpiecznego DNS, zanim przejdzie na DNS Twojej sieci, który może widzieć odwiedzane przez Ciebie strony.</string>
     <string name="dejavu_protection_suspected">Blokowanie podejrzewanych elementów rozpoznających urządzenie</string>
-    <string name="dejavu_protection_doh_strict_on">Jeśli nie można połączyć się z %1$s, Dejavu ostrzega Cię, zanim użyje DNS Twojej sieci, który może widzieć odwiedzane przez Ciebie strony.</string>
+    <string name="dejavu_protection_doh_strict_on">Jeśli %1$s jest nieosiągalny, Dejavu przełącza się na innego dostawcę bezpiecznego DNS i informuje o tym. Dopiero gdy żaden nie jest osiągalny, wyłącza bezpieczny DNS i używa DNS Twojej sieci, który może widzieć odwiedzane przez Ciebie strony.</string>
     <string name="dejavu_protection_section_security">Bezpieczeństwo</string>
     <string name="dejavu_protection_links">Usuwanie śledzenia z odnośników</string>
     <string name="dejavu_protection_hint">Włączona ochrona zwiększa Twoje bezpieczeństwo. Przy każdej jest napisane, przed czym chroni i co może przez nią przestać działać.</string>
@@ -703,4 +703,6 @@
     <string name="dejavu_feature_floating_search">Wyszukiwanie unosi się nad stroną na tabletach</string>
     <string name="dejavu_feature_settings_panes">Przeglądaj ustawienia w dwóch panelach na tabletach</string>
     <string name="dejavu_feature_search_keywords">Szukaj w dowolnej wyszukiwarce z @ lub słowem kluczowym</string>
+    <string name="dejavu_secure_dns_switched">%1$s jest nieosiągalny, więc bezpieczny DNS używa teraz %2$s</string>
+    <string name="dejavu_secure_dns_off">Żaden dostawca bezpiecznego DNS nie jest osiągalny, więc bezpieczny DNS jest teraz wyłączony</string>
 </resources>

@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Desactivado. Dejavu ma\' tu much\'ik datos ti\' u meyajta\'al yéetel ma\' tu túuxtik reportes de errores.</string>
     <string name="dejavu_protection_tracking_content_off">Activarte\' utia\'al ma\' u cargarta\'al anuncios, videos yéetel u láak\' contenido ku rastreartikech.</string>
     <string name="dejavu_protection_direct_calls_off">Activarte\' utia\'al ma\' u páajtal u yilko\'ob le sitio\'obo\' yéetel le máaxo\'ob ka t\'aanik a dirección IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Activarte\' utia\'al ka u ya\'al teech Dejavu táanil u suut ti\' u DNS a red. Le DNS-o\' ku páajtal u yilik le sitio\'ob ka xíimbaltiko\'.</string>
+    <string name="dejavu_protection_doh_strict_off">Actívalo para que Dejavu pruebe otros proveedores de DNS seguro antes de recurrir al DNS de tu red, que puede ver los sitios que visitas.</string>
     <string name="dejavu_protection_suspected">Bloquear presuntos detectores de huellas digitales</string>
-    <string name="dejavu_protection_doh_strict_on">Wa ma\' tu páajtal u k\'uchul ti\' %1$s, Dejavu ku ya\'alik teech táanil u meyajtik u DNS a red. Le DNS-o\' ku páajtal u yilik le sitio\'ob ka xíimbaltiko\'.</string>
+    <string name="dejavu_protection_doh_strict_on">Si no se puede acceder a %1$s, Dejavu cambia a otro proveedor de DNS seguro y te avisa. Solo cuando no se puede acceder a ninguno desactiva el DNS seguro y usa el DNS de tu red, que puede ver los sitios que visitas.</string>
     <string name="dejavu_protection_section_security">Seguridad</string>
     <string name="dejavu_protection_links">Quitar el rastreo de los enlaces</string>
     <string name="dejavu_protection_hint">Jump\'éel kanáantaj activado ku kanáantikech maas ma\'alob. Cada jump\'éel ku ya\'alik ba\'ax ku bloqueartik yéetel ba\'ax je\'el u xu\'ulul u meyaj tu yo\'olal.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">La búsqueda flota sobre la página en tabletas</string>
     <string name="dejavu_feature_settings_panes">Ve la configuración en dos paneles en tabletas</string>
     <string name="dejavu_feature_search_keywords">Kaxant ich cualquier buscador yéetel @ wa ts\'íibil tuukul</string>
+    <string name="dejavu_secure_dns_switched">No se pudo acceder a %1$s, así que el DNS seguro ahora usa %2$s</string>
+    <string name="dejavu_secure_dns_off">No se pudo acceder a ningún proveedor de DNS seguro, así que el DNS seguro está desactivado</string>
 </resources>

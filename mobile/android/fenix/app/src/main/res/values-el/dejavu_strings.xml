@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Ανενεργή. Το Dejavu δεν συλλέγει δεδομένα χρήσης και δεν στέλνει αναφορές κατάρρευσης.</string>
     <string name="dejavu_protection_tracking_content_off">Ενεργοποιήστε το ώστε να μη φορτώνονται διαφημίσεις, βίντεο και άλλο περιεχόμενο που σας παρακολουθεί.</string>
     <string name="dejavu_protection_direct_calls_off">Ενεργοποιήστε το ώστε οι ιστότοποι και τα άτομα που καλείτε να μην μπορούν να δουν τη διεύθυνση IP σας.</string>
-    <string name="dejavu_protection_doh_strict_off">Ενεργοποιήστε το ώστε το Dejavu να σας προειδοποιεί πριν επιστρέψει στο DNS του δικτύου σας, που μπορεί να βλέπει τους ιστοτόπους που επισκέπτεστε.</string>
+    <string name="dejavu_protection_doh_strict_off">Ενεργοποιήστε για να δοκιμάζει το Dejavu άλλους παρόχους ασφαλούς DNS πριν επιστρέψει στο DNS του δικτύου σας, που μπορεί να βλέπει τους ιστότοπους που επισκέπτεστε.</string>
     <string name="dejavu_protection_suspected">Αποκλεισμός πιθανών fingerprinter</string>
-    <string name="dejavu_protection_doh_strict_on">Αν δεν είναι δυνατή η σύνδεση με %1$s, το Dejavu σας προειδοποιεί πριν χρησιμοποιήσει το DNS του δικτύου σας, που μπορεί να βλέπει τους ιστοτόπους που επισκέπτεστε.</string>
+    <string name="dejavu_protection_doh_strict_on">Αν το %1$s δεν είναι προσβάσιμο, το Dejavu μεταβαίνει σε άλλον πάροχο ασφαλούς DNS και σας ενημερώνει. Μόνο όταν κανένας δεν είναι προσβάσιμος απενεργοποιεί το ασφαλές DNS και χρησιμοποιεί το DNS του δικτύου σας, που μπορεί να βλέπει τους ιστότοπους που επισκέπτεστε.</string>
     <string name="dejavu_protection_section_security">Ασφάλεια</string>
     <string name="dejavu_protection_links">Αφαίρεση καταγραφής από συνδέσμους</string>
     <string name="dejavu_protection_hint">Μια προστασία που είναι ενεργή σάς κρατά πιο ασφαλείς. Η καθεμία λέει από τι σας προστατεύει και τι μπορεί να σταματήσει να λειτουργεί εξαιτίας της.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Η αναζήτηση αιωρείται πάνω από τη σελίδα στα tablet</string>
     <string name="dejavu_feature_settings_panes">Δείτε τις ρυθμίσεις σε δύο πλαίσια στα tablet</string>
     <string name="dejavu_feature_search_keywords">Αναζητήστε σε κάθε μηχανή με @ ή λέξη-κλειδί</string>
+    <string name="dejavu_secure_dns_switched">Το %1$s δεν ήταν προσβάσιμο, οπότε το ασφαλές DNS χρησιμοποιεί τώρα το %2$s</string>
+    <string name="dejavu_secure_dns_off">Κανένας πάροχος ασφαλούς DNS δεν ήταν προσβάσιμος, οπότε το ασφαλές DNS είναι πλέον ανενεργό</string>
 </resources>

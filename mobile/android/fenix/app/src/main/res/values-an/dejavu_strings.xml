@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Desactivada. Dejavu no replega datos d\'uso ni ninvia informes de fallos.</string>
     <string name="dejavu_protection_tracking_content_off">Activa ta que no se carguen os anuncios, vídeos y atro conteniu que te siguen.</string>
     <string name="dejavu_protection_direct_calls_off">Activa ta que os puestos y la chent a la quala clamas no puedan veyer la tuya adreza IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Activa ta que Dejavu te avise antes de tornar a o DNS d\'a tuya ret, que puede veyer os puestos que visitas.</string>
+    <string name="dejavu_protection_doh_strict_off">Activa-lo pa que Dejavu prebe atros proveyedors de DNS seguro antes de tornar a lo DNS d’o tuyo ret, que puede veyer los puestos que visitas.</string>
     <string name="dejavu_protection_suspected">Blocar replegadors de güellas dichitals sospechosos</string>
-    <string name="dejavu_protection_doh_strict_on">Si no se puede connectar con %1$s, Dejavu te avisa antes d\'usar o DNS d\'a tuya ret, que puede veyer os puestos que visitas.</string>
+    <string name="dejavu_protection_doh_strict_on">Si no se puede plegar a %1$s, Dejavu cambia a unatro proveyedor de DNS seguro y te l’aviesa. Nomás quan no se puede plegar a garra desactiva lo DNS seguro y usa lo DNS d’o tuyo ret, que puede veyer los puestos que visitas.</string>
     <string name="dejavu_protection_section_security">Seguranza</string>
     <string name="dejavu_protection_links">Quitar o seguimiento d\'os vinclos</string>
     <string name="dejavu_protection_hint">Una protección activada te mantién mas seguro. Cada una diz de qué te protiche y qué puede deixar de funcionar por ella.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">A busqueda flota sobre a pachina en tabletas</string>
     <string name="dejavu_feature_settings_panes">Veye os achustes en dos panels en tabletas</string>
     <string name="dejavu_feature_search_keywords">Mira en qualsiquier buscador con @ u una palabra clau</string>
+    <string name="dejavu_secure_dns_switched">No s’ha puesto plegar a %1$s, asinas que lo DNS seguro agora usa %2$s</string>
+    <string name="dejavu_secure_dns_off">No s’ha puesto plegar a garra proveyedor de DNS seguro, asinas que lo DNS seguro ye desactivau</string>
 </resources>

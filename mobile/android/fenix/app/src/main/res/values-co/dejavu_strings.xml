@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Disattivata. Dejavu ùn racoglie micca dati d\'usu è ùn manda micca raporti d\'accidente.</string>
     <string name="dejavu_protection_tracking_content_off">Attivate per ùn caricà micca e publicità, i video è l\'altri cuntenuti chì vi spianu.</string>
     <string name="dejavu_protection_direct_calls_off">Attivate per impedisce à i siti è à e persone chì vo chjamate di vede u vostru indirizzu IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Attivate per chì Dejavu v\'avvisi prima di ricorre à u DNS di a vostra reta, chì pò vede i siti chì vo visitate.</string>
+    <string name="dejavu_protection_doh_strict_off">Attivate perchè Dejavu provi altri furnidori di DNS sicuru nanzu di ricorre à u DNS di a vostra reta, chì pò vede i siti chì vo visitate.</string>
     <string name="dejavu_protection_suspected">Bluccà i detettori d\'impronta numerica suspettati</string>
-    <string name="dejavu_protection_doh_strict_on">S\'è %1$s ùn pò micca esse ghjuntu, Dejavu v\'avvisa prima d\'impiegà u DNS di a vostra reta, chì pò vede i siti chì vo visitate.</string>
+    <string name="dejavu_protection_doh_strict_on">S’ellu ùn si pò ghjunghje à %1$s, Dejavu passa à un altru furnidore di DNS sicuru è vi u dice. Solu quandu ùn si pò ghjunghje à nisunu, disattiveghja u DNS sicuru è impiega u DNS di a vostra reta, chì pò vede i siti chì vo visitate.</string>
     <string name="dejavu_protection_section_security">Sicurità</string>
     <string name="dejavu_protection_links">Caccià u spiunagiu da i liami</string>
     <string name="dejavu_protection_hint">Una prutezzione attivata cresce a vostra sicurità. Ognuna dice da chì vi prutege è ciò chì pò cessà di funziunà per via d\'ella.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">A ricerca galleghja sopra à a pagina nant\'à e tavulette</string>
     <string name="dejavu_feature_settings_panes">Vidite i parametri in dui pannelli nant\'à e tavulette</string>
     <string name="dejavu_feature_search_keywords">Circate in qualunque mutore cù @ o una parolla chjave</string>
+    <string name="dejavu_secure_dns_switched">Ùn s’hè pussutu ghjunghje à %1$s, allora u DNS sicuru impiega avà %2$s</string>
+    <string name="dejavu_secure_dns_off">Ùn s’hè pussutu ghjunghje à nisun furnidore di DNS sicuru, allora u DNS sicuru hè disattivatu</string>
 </resources>

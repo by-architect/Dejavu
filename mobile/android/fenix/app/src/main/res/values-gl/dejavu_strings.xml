@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Desactivada. Dejavu non recolle datos de uso nin envía informes de quebra.</string>
     <string name="dejavu_protection_tracking_content_off">Actívao para que non se carguen os anuncios, vídeos e outros contidos que te rastrexan.</string>
     <string name="dejavu_protection_direct_calls_off">Actívao para que nin os sitios nin as persoas ás que chamas poidan ver o teu enderezo IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Actívao para que Dejavu te avise antes de volver ao DNS da túa rede, que pode ver os sitios que visitas.</string>
+    <string name="dejavu_protection_doh_strict_off">Actívao para que Dejavu probe outros provedores de DNS seguro antes de recorrer ao DNS da túa rede, que pode ver os sitios que visitas.</string>
     <string name="dejavu_protection_suspected">Bloquear presuntos identificadores de pegada dixital</string>
-    <string name="dejavu_protection_doh_strict_on">Se non se pode conectar con %1$s, Dejavu avísate antes de usar o DNS da túa rede, que pode ver os sitios que visitas.</string>
+    <string name="dejavu_protection_doh_strict_on">Se non se pode acceder a %1$s, Dejavu cambia a outro provedor de DNS seguro e avísate. Só cando non se pode acceder a ningún desactiva o DNS seguro e usa o DNS da túa rede, que pode ver os sitios que visitas.</string>
     <string name="dejavu_protection_section_security">Seguranza</string>
     <string name="dejavu_protection_links">Quitar o rastrexo das ligazóns</string>
     <string name="dejavu_protection_hint">Unha protección activada dáche máis seguranza. Cada unha di de que te protexe e que pode deixar de funcionar por culpa dela.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">A busca flota sobre a páxina nas tabletas</string>
     <string name="dejavu_feature_settings_panes">Mira a configuración en dous paneis nas tabletas</string>
     <string name="dejavu_feature_search_keywords">Busca en calquera motor con @ ou unha palabra chave</string>
+    <string name="dejavu_secure_dns_switched">Non se puido acceder a %1$s, así que o DNS seguro agora usa %2$s</string>
+    <string name="dejavu_secure_dns_off">Non se puido acceder a ningún provedor de DNS seguro, así que o DNS seguro está desactivado</string>
 </resources>

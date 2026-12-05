@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Անջատված է։ Dejavu-ն չի հավաքում օգտագործման տվյալներ և չի ուղարկում վթարի զեկույցներ։</string>
     <string name="dejavu_protection_tracking_content_off">Միացրեք, որպեսզի ձեզ հետագծող գովազդները, տեսանյութերը և այլ բովանդակություն չբեռնվեն։</string>
     <string name="dejavu_protection_direct_calls_off">Միացրեք, որպեսզի կայքերը և այն մարդիկ, ում զանգում եք, չկարողանան տեսնել ձեր IP հասցեն։</string>
-    <string name="dejavu_protection_doh_strict_off">Միացրեք, որպեսզի Dejavu-ն զգուշացնի ձեզ՝ նախքան ձեր ցանցի DNS-ին վերադառնալը, որը կարող է տեսնել ձեր այցելած կայքերը։</string>
+    <string name="dejavu_protection_doh_strict_off">Միացրեք, որպեսզի Dejavu-ն փորձի անվտանգ DNS-ի այլ մատակարարներ՝ նախքան ձեր ցանցի DNS-ին վերադառնալը, որը կարող է տեսնել ձեր այցելած կայքերը։</string>
     <string name="dejavu_protection_suspected">Արգելափակել կասկածելի մատնահետք հավաքողներին</string>
-    <string name="dejavu_protection_doh_strict_on">Եթե %1$s-ը հասանելի չէ, Dejavu-ն զգուշացնում է ձեզ՝ նախքան ձեր ցանցի DNS-ն օգտագործելը, որը կարող է տեսնել ձեր այցելած կայքերը։</string>
+    <string name="dejavu_protection_doh_strict_on">Եթե %1$s-ը հասանելի չէ, Dejavu-ն անցնում է անվտանգ DNS-ի մեկ այլ մատակարարի և տեղեկացնում ձեզ։ Միայն երբ ոչ մեկը հասանելի չէ, այն անջատում է անվտանգ DNS-ը և օգտագործում ձեր ցանցի DNS-ը, որը կարող է տեսնել ձեր այցելած կայքերը։</string>
     <string name="dejavu_protection_section_security">Անվտանգություն</string>
     <string name="dejavu_protection_links">Հեռացնել հետագծումը հղումներից</string>
     <string name="dejavu_protection_hint">Միացված պաշտպանությունը ձեզ ավելի ապահով է պահում։ Յուրաքանչյուրը նշում է, թե ինչից է պաշտպանում և ինչը կարող է դրա պատճառով դադարել աշխատել։</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Պլանշետներում որոնումը լողում է էջի վրա</string>
     <string name="dejavu_feature_settings_panes">Պլանշետներում տեսեք կարգավորումները երկու վահանակում</string>
     <string name="dejavu_feature_search_keywords">Որոնեք ցանկացած որոնիչով՝ @ կամ բանալի բառով</string>
+    <string name="dejavu_secure_dns_switched">%1$s-ը հասանելի չէր, ուստի անվտանգ DNS-ն այժմ օգտագործում է %2$s</string>
+    <string name="dejavu_secure_dns_off">Անվտանգ DNS-ի ոչ մի մատակարար հասանելի չէր, ուստի անվտանգ DNS-ն այժմ անջատված է</string>
 </resources>

@@ -410,9 +410,9 @@
     <string name="dejavu_protection_data_collection">Naka-off. Wala nagatipon ang Dejavu sang datos sang paggamit kag wala nagapadala sang crash report.</string>
     <string name="dejavu_protection_tracking_content_off">I-on agod indi mag-load ang mga ad, video kag iban pa nga sulod nga nagasunod sa imo.</string>
     <string name="dejavu_protection_direct_calls_off">I-on agod indi makita sang mga site kag sang mga tawo nga imo ginatawgan ang imo IP address.</string>
-    <string name="dejavu_protection_doh_strict_off">I-on agod paandaman ka sang Dejavu antes ini magbalik sa DNS sang imo network, nga makakita sang mga site nga imo ginabisitahan.</string>
+    <string name="dejavu_protection_doh_strict_off">I-on agod tilawan sang Dejavu ang iban nga provider sang luwas nga DNS antes magbalik sa DNS sang imo network, nga makakita sang mga site nga ginabisitahan mo.</string>
     <string name="dejavu_protection_suspected">Pugngi ang ginaduda nga mga fingerprinter</string>
-    <string name="dejavu_protection_doh_strict_on">Kon indi maabot ang %1$s, ginapaandaman ka sang Dejavu antes niya gamiton ang DNS sang imo network, nga makakita sang mga site nga imo ginabisitahan.</string>
+    <string name="dejavu_protection_doh_strict_on">Kon indi maabot ang %1$s, magbalhin ang Dejavu sa iban nga provider sang luwas nga DNS kag pahibaluon ka. Kon wala gid sing maabot, amo lang nga palungon niya ang luwas nga DNS kag gamiton ang DNS sang imo network, nga makakita sang mga site nga ginabisitahan mo.</string>
     <string name="dejavu_protection_section_security">Seguridad</string>
     <string name="dejavu_protection_links">Kuhaa ang pagsunod sa mga link</string>
     <string name="dejavu_protection_hint">Ang proteksyon nga naka-on nagahimo sa imo nga mas luwas. Ginasiling sang kada isa kon ano ang ginapugngan sini kag kon ano ang mahimo indi na mag-obra tungod sini.</string>
@@ -687,4 +687,6 @@
     <string name="dejavu_feature_floating_search">Ang pagpangita nagalutaw sa ibabaw sang pahina sa mga tablet</string>
     <string name="dejavu_feature_settings_panes">Tan-awa ang mga setting sa duha ka panel sa mga tablet</string>
     <string name="dejavu_feature_search_keywords">Pangita sa bisan ano nga engine gamit ang @ ukon keyword</string>
+    <string name="dejavu_secure_dns_switched">Indi maabot ang %1$s, gani ang luwas nga DNS nagagamit na subong sang %2$s</string>
+    <string name="dejavu_secure_dns_off">Wala sing provider sang luwas nga DNS nga maabot, gani ginpalong na ang luwas nga DNS</string>
 </resources>

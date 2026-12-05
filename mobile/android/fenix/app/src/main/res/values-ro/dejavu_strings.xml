@@ -417,9 +417,9 @@
     <string name="dejavu_protection_data_collection">Dezactivată. Dejavu nu colectează date de utilizare și nu trimite rapoarte de eroare.</string>
     <string name="dejavu_protection_tracking_content_off">Activează pentru ca reclamele, videoclipurile și alt conținut care te urmăresc să nu se încarce.</string>
     <string name="dejavu_protection_direct_calls_off">Activează pentru ca site-urile și persoanele pe care le apelezi să nu îți poată vedea adresa IP.</string>
-    <string name="dejavu_protection_doh_strict_off">Activează pentru ca Dejavu să te avertizeze înainte să revină la DNS-ul rețelei tale, care poate vedea site-urile pe care le vizitezi.</string>
+    <string name="dejavu_protection_doh_strict_off">Activează pentru ca Dejavu să încerce alți furnizori de DNS securizat înainte de a reveni la DNS-ul rețelei tale, care poate vedea site-urile pe care le vizitezi.</string>
     <string name="dejavu_protection_suspected">Blochează detectoarele suspecte de amprente digitale</string>
-    <string name="dejavu_protection_doh_strict_on">Dacă %1$s nu poate fi contactat, Dejavu te avertizează înainte să folosească DNS-ul rețelei tale, care poate vedea site-urile pe care le vizitezi.</string>
+    <string name="dejavu_protection_doh_strict_on">Dacă %1$s nu poate fi accesat, Dejavu trece la alt furnizor de DNS securizat și te anunță. Doar când niciunul nu poate fi accesat dezactivează DNS-ul securizat și folosește DNS-ul rețelei tale, care poate vedea site-urile pe care le vizitezi.</string>
     <string name="dejavu_protection_section_security">Securitate</string>
     <string name="dejavu_protection_links">Elimină urmărirea din linkuri</string>
     <string name="dejavu_protection_hint">O protecție activată te ține mai în siguranță. Fiecare spune de ce te apără și ce poate să nu mai funcționeze din cauza ei.</string>
@@ -695,4 +695,6 @@
     <string name="dejavu_feature_floating_search">Căutarea plutește deasupra paginii pe tablete</string>
     <string name="dejavu_feature_settings_panes">Vezi setările în două panouri pe tablete</string>
     <string name="dejavu_feature_search_keywords">Caută cu orice motor folosind @ sau un cuvânt-cheie</string>
+    <string name="dejavu_secure_dns_switched">%1$s nu a putut fi accesat, așa că DNS-ul securizat folosește acum %2$s</string>
+    <string name="dejavu_secure_dns_off">Niciun furnizor de DNS securizat nu a putut fi accesat, așa că DNS-ul securizat este acum dezactivat</string>
 </resources>

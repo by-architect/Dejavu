@@ -199,8 +199,9 @@ internal object DejavuDefaults {
 
     /**
      * Secure DNS is at Max Protection, so it never falls back to the network's DNS on its own: when the provider cannot
-     * be reached, a warning comes first. Increased Protection, Dejavu's default before, fell back without a word, which
-     * also lost Encrypted Client Hello. Off stays off.
+     * be reached, [org.mozilla.fenix.dejavu.browser.SecureDnsFallback] moves on to another provider, and turns secure
+     * DNS off only when none answers, saying so. Increased Protection, Dejavu's default before, fell back without a
+     * word, which also lost Encrypted Client Hello. Off stays off.
      */
     private fun Settings.useMaxSecureDns() {
         if (getDohSettingsMode() == Engine.DohSettingsMode.INCREASED) {

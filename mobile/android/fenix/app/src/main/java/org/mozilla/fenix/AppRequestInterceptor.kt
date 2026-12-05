@@ -21,6 +21,7 @@ import mozilla.components.feature.search.ext.buildSearchUrl
 import mozilla.components.support.ktx.kotlin.isContentUrl
 import org.mozilla.fenix.AppRequestInterceptor.Companion.ERROR_PAGE_ACTION_SCHEME
 import org.mozilla.fenix.GleanMetrics.ErrorPage
+import org.mozilla.fenix.dejavu.browser.SecureDnsFallback
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isOnline
 
@@ -84,6 +85,8 @@ class AppRequestInterceptor(
     ): RequestInterceptor.ErrorResponse {
         val improvedErrorType = improveErrorType(errorType)
         val riskLevel = getRiskLevel(improvedErrorType)
+        // Dejavu: an address not found while secure DNS is on may be its provider failing, see SecureDnsFallback.
+        SecureDnsFallback.onPageError(context, session, improvedErrorType)
 
         ErrorPage.visitedError.record(ErrorPage.VisitedErrorExtra(improvedErrorType.name))
 
