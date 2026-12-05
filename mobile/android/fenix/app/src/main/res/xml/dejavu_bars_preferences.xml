@@ -15,6 +15,20 @@
         <org.mozilla.fenix.settings.RadioButtonPreference
             android:key="@string/pref_key_toolbar_top"
             android:title="@string/preference_top_toolbar" />
+        <androidx.preference.Preference
+            android:key="@string/pref_key_homepage_search_location_header"
+            android:layout="@layout/preference_cat_style"
+            android:title="@string/preferences_homepage_search_location"
+            android:selectable="false"
+            app:isPreferenceVisible="false" />
+        <org.mozilla.fenix.settings.RadioButtonPreference
+            android:key="@string/pref_key_homepage_search_location_top"
+            android:title="@string/preference_homepage_search_location_top"
+            app:radioMarginStart="@dimen/top_bar_alignment_margin_start" />
+        <org.mozilla.fenix.settings.RadioButtonPreference
+            android:key="@string/pref_key_enable_homepage_searchbar2"
+            android:title="@string/preference_homepage_search_location_middle"
+            app:radioMarginStart="@dimen/top_bar_alignment_margin_start" />
         <org.mozilla.fenix.settings.RadioButtonPreference
             android:key="@string/pref_key_toolbar_bottom"
             android:title="@string/preference_bottom_toolbar" />
@@ -75,6 +89,21 @@
         <androidx.preference.SwitchPreferenceCompat
             android:key="@string/pref_key_tab_strip_show"
             android:title="@string/preference_tab_strip_show" />
+        <!-- Dejavu: the tab sidebar and its settings, see setupTabSidebarCategory. -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="@string/pref_key_dejavu_sidebar"
+            android:title="@string/dejavu_settings_sidebar" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="@string/pref_key_dejavu_sidebar_auto_hide"
+            android:title="@string/dejavu_settings_sidebar_auto_hide" />
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/pref_key_dejavu_sidebar_handle"
+            android:title="@string/dejavu_settings_sidebar_handle" />
+        <androidx.preference.Preference
+            android:key="@string/pref_key_dejavu_sidebar_look"
+            android:title="@string/dejavu_settings_sidebar_look"
+            android:summary="@string/dejavu_settings_sidebar_look_entry_summary" />
     </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
@@ -110,6 +139,18 @@
         android:title="@string/preferences_toolbar_shortcut"
         app:iconSpaceReserved="false"
         app:isPreferenceVisible="false" />
+
+    <!-- Dejavu: Firefox's menu editor stays hidden; Customize's "More" menu entry edits Dejavu's menu. -->
+    <androidx.preference.PreferenceCategory
+        android:key="@string/pref_key_customization_category_menu"
+        android:layout="@layout/preference_cat_style"
+        android:title="@string/preferences_menu"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false">
+        <androidx.preference.Preference
+            android:key="@string/pref_key_customize_menu"
+            android:title="@string/customize_menu" />
+    </androidx.preference.PreferenceCategory>
 
     <androidx.preference.PreferenceCategory
         android:layout="@layout/preference_cat_style"

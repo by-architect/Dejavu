@@ -74,6 +74,7 @@ data class BrowserToolbarCFR(
  *   (outside the URL bounding box), leaving page actions unchanged.
  * @param seeThroughWhileEditing Dejavu: whether the edit toolbar lets what lies behind it show around its field, for
  *   search screens that show what lies behind them blurred.
+ * @param showDivider Whether to show the divider on the edge of the toolbar facing the webpage.
  */
 @Composable
 fun BrowserToolbar(
@@ -82,6 +83,7 @@ fun BrowserToolbar(
     useMinimalBottomToolbarWhenEnteringText: Boolean = false,
     browserActionsColor: Color? = null,
     seeThroughWhileEditing: Boolean = false,
+    showDivider: Boolean = true,
 ) {
     val uiState by store.observeAsComposableState { it }
     val cfrProperties = browserToolbarCFRProperties(uiState.gravity)
@@ -102,6 +104,7 @@ fun BrowserToolbar(
                     else -> MaterialTheme.colorScheme.surface
                 },
             outlineColor = if (seeThroughWhileEditing) Color.Transparent else outlineColor,
+            showDivider = showDivider,
             suggestion = uiState.editState.suggestion,
             editActionsStart = uiState.editState.editActionsStart,
             editActionsEnd = uiState.editState.editActionsEnd,
@@ -125,6 +128,7 @@ fun BrowserToolbar(
                     browserActionsColor = browserActionsColor,
                     onInteraction = { store.dispatch(it) },
                     useMinimalBottomToolbarWhenEnteringText = useMinimalBottomToolbarWhenEnteringText,
+                    showDivider = showDivider,
                 )
             }
 

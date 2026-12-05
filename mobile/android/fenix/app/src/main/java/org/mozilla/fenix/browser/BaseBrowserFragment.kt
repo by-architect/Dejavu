@@ -28,16 +28,21 @@ import androidx.biometric.BiometricManager
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.getSystemService
 import androidx.core.text.HtmlCompat
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -69,6 +74,7 @@ import mozilla.components.browser.state.state.CustomTabSessionState
 import mozilla.components.browser.state.state.SessionState
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.content.DownloadState
+import mozilla.components.browser.state.state.selectedOrDefaultSearchEngine
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.browser.thumbnails.BrowserThumbnails
 import mozilla.components.browser.thumbnails.facts.BrowserThumbnailsFacts
@@ -86,6 +92,7 @@ import mozilla.components.feature.app.links.AppLinksFeature
 import mozilla.components.feature.app.links.RedirectDialogData
 import mozilla.components.feature.contextmenu.ContextMenuCandidate
 import mozilla.components.feature.contextmenu.ContextMenuFeature
+import mozilla.components.feature.contextmenu.ContextMenuFragment
 import mozilla.components.feature.downloads.CurrentDownloadState
 import mozilla.components.feature.downloads.DownloadsFeature
 import mozilla.components.feature.downloads.NegativeActionCallback
@@ -153,6 +160,7 @@ import mozilla.components.support.ktx.android.view.hideKeyboard
 import mozilla.components.support.ktx.kotlinx.coroutines.flow.ifAnyChanged
 import mozilla.components.support.locale.ActivityContextWrapper
 import mozilla.components.support.utils.DefaultDownloadFileUtils
+import mozilla.components.support.utils.ext.isLandscape
 import mozilla.components.support.utils.ext.pixelSizeFor
 import mozilla.components.ui.widgets.R as widgetsR
 import mozilla.components.ui.widgets.behavior.EngineViewClippingBehavior
@@ -177,6 +185,7 @@ import org.mozilla.fenix.biometricauthentication.AuthenticationStatus
 import org.mozilla.fenix.biometricauthentication.BiometricAuthenticationManager
 import org.mozilla.fenix.browser.applinks.AppLinksPromptFragment
 import org.mozilla.fenix.browser.browsingmode.BrowsingMode
+import org.mozilla.fenix.browser.browsingmode.BrowsingModeObserver
 import org.mozilla.fenix.browser.permissions.FenixSitePermissionLearnMoreUrlProvider
 import org.mozilla.fenix.browser.readermode.DefaultReaderModeController
 import org.mozilla.fenix.browser.readermode.ReaderModeController
@@ -185,7 +194,9 @@ import org.mozilla.fenix.browser.reloadcover.TabReloadCoverGating
 import org.mozilla.fenix.browser.store.BrowserScreenMiddleware
 import org.mozilla.fenix.browser.store.BrowserScreenState
 import org.mozilla.fenix.browser.store.BrowserScreenStore
+import org.mozilla.fenix.browser.tabstrip.TabSidebar
 import org.mozilla.fenix.browser.tabstrip.TabStrip
+import org.mozilla.fenix.browser.tabstrip.ext.handleTabStripLastTabClosed
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.FenixAutocompletePrompt
 import org.mozilla.fenix.components.FenixEmailMaskPrompt
@@ -194,12 +205,15 @@ import org.mozilla.fenix.components.FindInPageIntegration
 import org.mozilla.fenix.components.accounts.FxaWebChannelIntegration
 import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.components.appstate.AppAction.MessagingAction.MicrosurveyAction
+import org.mozilla.fenix.components.metrics.MetricsUtils
+import org.mozilla.fenix.components.metrics.toSearchAccessPoint
 import org.mozilla.fenix.components.share.ShareSource
 import org.mozilla.fenix.components.toolbar.BottomToolbarContainerIntegration
 import org.mozilla.fenix.components.toolbar.BottomToolbarContainerView
 import org.mozilla.fenix.components.toolbar.BrowserNavigationBar
 import org.mozilla.fenix.components.toolbar.BrowserTabStrip
 import org.mozilla.fenix.components.toolbar.BrowserToolbarComposable
+import org.mozilla.fenix.components.toolbar.PageOriginInteractions
 import org.mozilla.fenix.components.toolbar.ToolbarContainerView
 import org.mozilla.fenix.components.toolbar.ToolbarPosition
 import org.mozilla.fenix.components.toolbar.ToolbarsIntegration
@@ -211,6 +225,7 @@ import org.mozilla.fenix.databinding.FragmentBrowserBinding
 import org.mozilla.fenix.dejavu.browser.DejavuMouse
 import org.mozilla.fenix.dejavu.browser.DejavuToolbar
 import org.mozilla.fenix.dejavu.browser.FullscreenOrientationFeature
+import org.mozilla.fenix.dejavu.browser.PageCorners
 import org.mozilla.fenix.dejavu.browser.SplitPanes
 import org.mozilla.fenix.dejavu.browser.barsLayout
 import org.mozilla.fenix.dejavu.browser.exitFullScreenKeepingBarsHidden
@@ -219,12 +234,17 @@ import org.mozilla.fenix.dejavu.browser.installAboutConfigWarning
 import org.mozilla.fenix.dejavu.browser.installDejavuSplitView
 import org.mozilla.fenix.dejavu.browser.installLockedTabCover
 import org.mozilla.fenix.dejavu.browser.installPasskeyWarning
+import org.mozilla.fenix.dejavu.browser.isFullScreenView
 import org.mozilla.fenix.dejavu.browser.leaveHiddenPrivateTab
+import org.mozilla.fenix.dejavu.browser.onStatusBarChange
 import org.mozilla.fenix.dejavu.browser.padForNavigationBar
 import org.mozilla.fenix.dejavu.browser.restoreDejavuRotationAfterFullscreen
 import org.mozilla.fenix.dejavu.browser.showsLockedTab
 import org.mozilla.fenix.dejavu.browser.shownNavigationBarHeight
+import org.mozilla.fenix.dejavu.browser.shownStatusBarHeight
 import org.mozilla.fenix.dejavu.browser.statusBarHeight
+import org.mozilla.fenix.dejavu.shortcuts.KeyboardShortcuts
+import org.mozilla.fenix.dejavu.ui.DejavuViewPopups
 import org.mozilla.fenix.downloads.DownloadService
 import org.mozilla.fenix.downloads.RenameAndChangeLocationDialogFragment
 import org.mozilla.fenix.downloads.dialog.createDownloadAppDialog
@@ -235,15 +255,17 @@ import org.mozilla.fenix.ext.getBottomToolbarHeight
 import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.ext.getTopToolbarHeight
 import org.mozilla.fenix.ext.hideToolbar
+import org.mozilla.fenix.ext.isLargeWindow
+import org.mozilla.fenix.ext.isMicrosurveyPromptVisible
 import org.mozilla.fenix.ext.isOnline
 import org.mozilla.fenix.ext.isToolbarAtBottom
 import org.mozilla.fenix.ext.nav
+import org.mozilla.fenix.ext.navigateSafe
 import org.mozilla.fenix.ext.registerForActivityResult
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.ext.runIfFragmentIsAttached
 import org.mozilla.fenix.ext.secure
 import org.mozilla.fenix.ext.tabClosedUndoMessage
-import org.mozilla.fenix.ext.updateMicrosurveyPromptForConfigurationChange
 import org.mozilla.fenix.messaging.FenixMessageSurfaceId
 import org.mozilla.fenix.messaging.MessagingFeature
 import org.mozilla.fenix.microsurvey.ui.MicrosurveyRequestPrompt
@@ -251,6 +273,7 @@ import org.mozilla.fenix.nimbus.FxNimbus
 import org.mozilla.fenix.pbmlock.BlackScreenOverlay
 import org.mozilla.fenix.pbmlock.NavigationOrigin
 import org.mozilla.fenix.pbmlock.observePrivateModeLock
+import org.mozilla.fenix.pdf.PdfToolsIntegration
 import org.mozilla.fenix.perf.MarkersFragmentLifecycleCallbacks
 import org.mozilla.fenix.search.awesomebar.AwesomeBarComposable
 import org.mozilla.fenix.settings.biometric.BiometricPromptFeature
@@ -258,6 +281,9 @@ import org.mozilla.fenix.settings.downloads.DownloadLocationManager
 import org.mozilla.fenix.snackbar.FenixSnackbarDelegate
 import org.mozilla.fenix.snackbar.SnackbarBinding
 import org.mozilla.fenix.tabgroups.TabGroupsStrip
+import org.mozilla.fenix.tabgroups.strip.redux.TabGroupsStripAction
+import org.mozilla.fenix.tabgroups.strip.redux.TabGroupsStripMiddleware
+import org.mozilla.fenix.tabgroups.strip.redux.TabGroupsStripStore
 import org.mozilla.fenix.tabstray.ext.toDisplayTitle
 import org.mozilla.fenix.tabstray.redux.state.Page
 import org.mozilla.fenix.theme.FirefoxTheme
@@ -280,6 +306,9 @@ abstract class BaseBrowserFragment :
     private var _binding: FragmentBrowserBinding? = null
     internal val binding
         get() = _binding!!
+
+    /** Dejavu: this fragment's Ctrl+L hook, released in onDestroyView so the shortcut does not keep the fragment. */
+    private var focusAddressBarHook: (() -> Unit)? = null
 
     private var loginSelectBar: AutocompletePrompt<Login>? = null
     private var addressSelectBar: AutocompletePrompt<Address>? = null
@@ -333,6 +362,7 @@ abstract class BaseBrowserFragment :
 
     @VisibleForTesting internal val findInPageIntegration = ViewBoundFeatureWrapper<FindInPageIntegration>()
     private val toolbarsIntegration = ViewBoundFeatureWrapper<ToolbarsIntegration>()
+    private val pdfToolsIntegration = ViewBoundFeatureWrapper<PdfToolsIntegration>()
     private val bottomToolbarContainerIntegration = ViewBoundFeatureWrapper<BottomToolbarContainerIntegration>()
     private val sitePermissionsFeature = ViewBoundFeatureWrapper<SitePermissionsFeature>()
     private val fullScreenFeature = ViewBoundFeatureWrapper<FullScreenFeature>()
@@ -354,6 +384,7 @@ abstract class BaseBrowserFragment :
     private val snackbarBinding = ViewBoundFeatureWrapper<SnackbarBinding>()
     private val standardSnackbarErrorBinding = ViewBoundFeatureWrapper<StandardSnackbarErrorBinding>()
     private val ipProtectionWarningBinding = ViewBoundFeatureWrapper<IPProtectionWarningBinding>()
+    private val browsingModeObserver = ViewBoundFeatureWrapper<BrowsingModeObserver>()
 
     protected val summarizeToolbarCfrBinding = ViewBoundFeatureWrapper<SummarizeToolbarCFRBinding>()
 
@@ -460,9 +491,9 @@ abstract class BaseBrowserFragment :
                     fragmentManager = parentFragmentManager,
                     sessionId = customTabSessionId,
                     dialog = appLinksPromptDialog(),
-                    launchInApp = { requireComponents.settings.shouldOpenLinksInApp(customTabSessionId != null) },
+                    launchInApp = { _ -> requireComponents.settings.shouldOpenLinksInApp(customTabSessionId != null) },
                     loadUrlUseCase = requireComponents.useCases.sessionUseCases.loadUrl,
-                    shouldPrompt = { requireComponents.settings.shouldPromptOpenLinksInApp() },
+                    shouldPrompt = { _ -> requireComponents.settings.shouldPromptOpenLinksInApp() },
                     alwaysOpenCheckboxAction = {
                         requireComponents.settings.openLinksInExternalApp =
                             requireContext().getString(R.string.pref_key_open_links_in_apps_always)
@@ -487,10 +518,24 @@ abstract class BaseBrowserFragment :
             observeRestoreComplete(requireComponents.core.store, findNavController())
         }
 
-        observeTabSelection(
-            requireComponents.core.store,
-            isCustomTabSession = customTabSessionId != null,
+        browsingModeObserver.set(
+            feature =
+                BrowsingModeObserver(
+                    store = requireComponents.core.store,
+                    customTabSessionId = customTabSessionId,
+                    onSelectedTabChanged = { tab ->
+                        activity?.runOnUiThread { updateThemeForSession(tab) }
+                    },
+                ),
+            owner = viewLifecycleOwner,
+            view = view,
         )
+
+        observeTabSelection(requireComponents.core.store)
+
+        if (customTabSessionId == null) {
+            tabGroupsStripStore.dispatch(TabGroupsStripAction.InitializeDataObservation)
+        }
 
         observePrivateModeLock {
             // Dejavu: other tabs go home, where the private tabs show blurred, see leaveHiddenPrivateTab.
@@ -560,6 +605,11 @@ abstract class BaseBrowserFragment :
 
         _browserToolbar = initializeBrowserToolbar(activity, store, readerMenuController)
         browserTabStrip = initializeBrowserTabStripView(activity, appStore, settings)
+        // Dejavu: the tab sidebar, and the docked sidebar standing in for the bars.
+        initializeTabSidebar(settings)
+        initializeSidebarChrome(view)
+        // Dejavu: pages keep below the tab strip, which keeps below the status bar only while it shows.
+        onStatusBarChange(binding.engineView) { if (isAdded) reinitializeEngineView() }
 
         if (settings.microsurveyFeatureEnabled) {
             listenForMicrosurveyMessage(context)
@@ -632,6 +682,8 @@ abstract class BaseBrowserFragment :
             owner = this,
             view = view,
         )
+        // Dejavu: the page context menu, a dialog of views, takes on the colors of the workspace like the menus do.
+        DejavuViewPopups.themeDialogs(parentFragmentManager, viewLifecycleOwner) { it is ContextMenuFragment }
 
         snackbarBinding.set(
             feature =
@@ -760,12 +812,12 @@ abstract class BaseBrowserFragment :
                         shouldWidthMatchParent = true,
                         positiveButtonBackgroundColor =
                             ThemeManager.resolveAttribute(
-                                R.attr.accent,
+                                materialR.attr.colorTertiary,
                                 context,
                             ),
                         positiveButtonTextColor =
                             ThemeManager.resolveAttribute(
-                                R.attr.textOnColorPrimary,
+                                materialR.attr.colorOnTertiary,
                                 context,
                             ),
                         positiveButtonRadius = pixelSizeFor(R.dimen.tab_corner_radius).toFloat(),
@@ -1346,11 +1398,32 @@ abstract class BaseBrowserFragment :
                             requireComponents.useCases.searchUseCases.newTabSearch
                         }
 
+                    store.state.search.selectedOrDefaultSearchEngine(request.isPrivate)?.let { searchEngine ->
+                        MetricsUtils.recordSearchMetrics(
+                            engine = searchEngine,
+                            // The context menu offers no engine to choose, so this is always the default for the
+                            // current browsing mode.
+                            isDefault = true,
+                            searchAccessPoint = MetricsUtils.Source.CONTEXT,
+                            nimbusEventStore = requireComponents.nimbus.events,
+                        )
+                    }
+
+                    val accessPoint = MetricsUtils.Source.CONTEXT.toSearchAccessPoint()
                     if (parentSession is CustomTabSessionState) {
-                        useCase.invoke(request.query)
+                        useCase.invoke(
+                            searchTerms = request.query,
+                            source = SessionState.Source.Internal.None,
+                            accessPoint = accessPoint,
+                        )
                         requireActivity().startActivity(openInFenixIntent)
                     } else {
-                        useCase.invoke(request.query, parentSessionId = parentSession?.id)
+                        useCase.invoke(
+                            searchTerms = request.query,
+                            source = SessionState.Source.Internal.None,
+                            parentSessionId = parentSession?.id,
+                            accessPoint = accessPoint,
+                        )
                     }
                 },
             owner = this,
@@ -1387,6 +1460,7 @@ abstract class BaseBrowserFragment :
                     },
                     shouldShowDoNotAskAgainCheckBox = context.components.appStore.state.mode != BrowsingMode.Private,
                     store = store,
+                    coroutineScope = requireComponents.applicationScope,
                     shouldHide = {
                         // if the fragment is detached,
                         // returning true will hide the site permission prompt rather than crash
@@ -1470,7 +1544,7 @@ abstract class BaseBrowserFragment :
                 .collect { tab -> pipModeChanged(tab) }
         }
 
-        binding.swipeRefresh.isEnabled = shouldPullToRefreshBeEnabled(false)
+        binding.swipeRefresh.isEnabled = shouldPullToRefreshBeEnabled()
 
         if (binding.swipeRefresh.isEnabled) {
             val primaryTextColor = ThemeManager.resolveAttribute(materialR.attr.colorOnSurface, context)
@@ -1502,6 +1576,7 @@ abstract class BaseBrowserFragment :
                     store = requireComponents.core.store,
                     accountManager = requireComponents.backgroundServices.accountManager,
                     serverConfig = requireComponents.backgroundServices.serverConfig,
+                    fxaCapabilities = requireComponents.backgroundServices.fxaCapabilities,
                     activityRef = WeakReference(getActivity()),
                 ),
             owner = this,
@@ -1513,7 +1588,27 @@ abstract class BaseBrowserFragment :
             bottomToolbarHeight = bottomToolbarHeight,
         )
 
+        initPdfTools(context = context, rootView = view)
         initializeMicrosurveyFeature(context)
+    }
+
+    private fun initPdfTools(context: Context, rootView: View) {
+        val settings = context.components.settings
+        if (!settings.enablePdfTools) {
+            return
+        }
+
+        pdfToolsIntegration.set(
+            feature =
+                PdfToolsIntegration(
+                    container = binding.browserLayout,
+                    browserStore = context.components.core.store,
+                    isAddressBarAtBottom = settings.toolbarPosition == ToolbarPosition.BOTTOM,
+                    customTabSessionId = customTabSessionId,
+                ),
+            owner = this,
+            view = rootView,
+        )
     }
 
     private fun initializeBrowserToolbar(
@@ -1522,6 +1617,11 @@ abstract class BaseBrowserFragment :
         readerModeController: DefaultReaderModeController,
     ): BrowserToolbarComposable {
         val toolbarStore by buildToolbarStore(activity, readerModeController)
+        // A custom tab's toolbar must not take the shortcut from the main browser's.
+        if (customTabSessionId == null) {
+            focusAddressBarHook = { toolbarStore.dispatch(PageOriginInteractions.OriginClicked) }
+            KeyboardShortcuts.focusAddressBar = focusAddressBarHook
+        }
         val components = requireComponents
         val settings = components.settings
         val appStore = components.appStore
@@ -1616,6 +1716,17 @@ abstract class BaseBrowserFragment :
         appStore: AppStore,
         settings: org.mozilla.fenix.utils.Settings,
     ): @Composable () -> Unit = {
+        val isSearchActive = appStore.observeAsComposableState { it.searchState.isSearchActive }.value
+        if (!isSearchActive) {
+            BrowserTabStripContent(appStore, settings)
+        }
+    }
+
+    @Composable
+    private fun BrowserTabStripContent(
+        appStore: AppStore,
+        settings: org.mozilla.fenix.utils.Settings,
+    ) {
         FirefoxTheme {
             TabStrip(
                 showTabCounterButton = false,
@@ -1635,8 +1746,17 @@ abstract class BaseBrowserFragment :
                     }
                 },
                 onLastTabClose = { isPrivate ->
-                    requireComponents.appStore.dispatch(AppAction.TabStripAction.UpdateLastTabClosed(isPrivate))
-                    findNavController().navigate(BrowserFragmentDirections.actionGlobalHome())
+                    handleTabStripLastTabClosed(
+                        isHomepageAsNewTabEnabled = settings.enableHomepageAsNewTab,
+                        isLastTabClosedPrivate = isPrivate,
+                        navigateFromId = R.id.browserFragment,
+                        appStore = requireComponents.appStore,
+                        browsingMode = requireComponents.appStore.state.mode,
+                        navController = findNavController(),
+                    ) {
+                        requireComponents.appStore.dispatch(AppAction.TabStripAction.UpdateLastTabClosed(isPrivate))
+                        findNavController().navigate(BrowserFragmentDirections.actionGlobalHome())
+                    }
                 },
                 onSelectedTabClick = {},
                 onCloseTabClick = { isPrivate ->
@@ -1647,7 +1767,19 @@ abstract class BaseBrowserFragment :
         }
     }
 
-    private fun buildTabGroupsStrip(): @Composable () -> Unit = { TabGroupsStrip() }
+    private val tabGroupsStripStore by lazy {
+        TabGroupsStripStore(
+            middleware =
+                listOf(
+                    TabGroupsStripMiddleware(
+                        tabDataCoordinator = requireComponents.tabDataCoordinator,
+                        scope = lifecycleScope,
+                    )
+                )
+        )
+    }
+
+    private fun buildTabGroupsStrip(): @Composable () -> Unit = { TabGroupsStrip(store = tabGroupsStripStore) }
 
     private fun buildAwesomeBar(
         activity: HomeActivity,
@@ -1819,10 +1951,8 @@ abstract class BaseBrowserFragment :
     }
 
     @VisibleForTesting
-    internal fun shouldPullToRefreshBeEnabled(inFullScreen: Boolean): Boolean {
-        return FeatureFlags.PULL_TO_REFRESH_ENABLED &&
-            requireComponents.settings.isPullToRefreshEnabledInBrowser &&
-            !inFullScreen
+    internal fun shouldPullToRefreshBeEnabled(): Boolean {
+        return FeatureFlags.PULL_TO_REFRESH_ENABLED && requireComponents.settings.isPullToRefreshEnabledInBrowser
     }
 
     /**
@@ -1898,7 +2028,7 @@ abstract class BaseBrowserFragment :
             val messagingFeature =
                 MessagingFeature(
                     appStore = requireComponents.appStore,
-                    surface = FenixMessageSurfaceId.MICROSURVEY,
+                    surfaces = listOf(FenixMessageSurfaceId.MICROSURVEY),
                 )
             messagingFeatureMicrosurvey.set(
                 feature = messagingFeature,
@@ -1978,7 +2108,8 @@ abstract class BaseBrowserFragment :
                     // in the
                     // fullscreen mode. It still has to be initialized to be shown after the user exits the fullscreen.
                     val isFullscreen = fullScreenFeature.get()?.isFullScreen == true
-                    toolbarContainerView.isVisible = !isFullscreen
+                    // Dejavu: the docked sidebar stands in for the bars, see initializeSidebarChrome.
+                    toolbarContainerView.isVisible = !isFullscreen && !isSidebarChrome
                 }
 
         bottomToolbarContainerIntegration.set(
@@ -1999,20 +2130,22 @@ abstract class BaseBrowserFragment :
         browserToolbar.layout.elevation = 0.0f
     }
 
-    /** Listens for the microsurvey message and initializes the microsurvey prompt if one is available. */
+    /**
+     * Listens for the microsurvey message, initializes the microsurvey prompt if one is available, and updates the
+     * engine view insets when the prompt is shown or hidden.
+     */
     private fun listenForMicrosurveyMessage(context: Context) {
+        var wasMicrosurveyVisible = isMicrosurveyPromptVisible()
         binding.root.consumeFrom(context.components.appStore, viewLifecycleOwner) { state ->
             val isMicrosurveyVisible = state.microsurvey.current != null
-            if (isMicrosurveyVisible != context.components.settings.shouldShowMicrosurveyPrompt) {
-                context.components.settings.shouldShowMicrosurveyPrompt = isMicrosurveyVisible
-            }
             if (isMicrosurveyVisible && _bottomToolbarContainerView == null) {
                 initializeMicrosurveyPrompt()
+            } else if (isMicrosurveyVisible != wasMicrosurveyVisible) {
+                reinitializeEngineView()
             }
+            wasMicrosurveyVisible = isMicrosurveyVisible
         }
     }
-
-    private fun shouldShowMicrosurveyPrompt(context: Context) = context.components.settings.shouldShowMicrosurveyPrompt
 
     private fun isToolbarDynamic(context: Context) =
         !context.components.settings.shouldUseFixedTopToolbar && context.components.settings.isDynamicToolbarEnabled
@@ -2053,7 +2186,6 @@ abstract class BaseBrowserFragment :
     @VisibleForTesting
     internal fun observeTabSelection(
         store: BrowserStore,
-        isCustomTabSession: Boolean,
         mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
     ) {
         consumeFlow(store, mainDispatcher = mainDispatcher) { flow ->
@@ -2067,7 +2199,7 @@ abstract class BaseBrowserFragment :
                 .collect {
                     dismissDownloadDialogs()
                     dismissRenameDialog()
-                    handleTabSelected(it, isCustomTabSession)
+                    handleTabSelected(it)
                 }
         }
     }
@@ -2084,11 +2216,7 @@ abstract class BaseBrowserFragment :
         downloadDialog?.dismiss()
     }
 
-    private fun handleTabSelected(selectedTab: TabSessionState, isCustomTabSession: Boolean) {
-        if (!this.isRemoving && !isCustomTabSession) {
-            updateThemeForSession(selectedTab)
-        }
-
+    private fun handleTabSelected(selectedTab: TabSessionState) {
         if (browserInitialized) {
             view?.let {
                 fullScreenChanged(false)
@@ -2293,7 +2421,9 @@ abstract class BaseBrowserFragment :
         val toolbarHeight = getTopToolbarHeight(includeTabStripIfAvailable = customTabSessionId == null)
         val isDejavuBar = DejavuToolbar.enabled && customTabSessionId == null && toolbarHeight > 0
         if (!isDejavuBar) return toolbarHeight
-        val statusBar = view?.statusBarHeight ?: 0
+        // Dejavu: the tab strip above the address bar keeps below the status bar only while it shows.
+        val stripAtTop = customTabSessionId == null && requireComponents.settings.shouldShowTabStripAtTop
+        val statusBar = view?.let { if (stripAtTop) it.shownStatusBarHeight else it.statusBarHeight } ?: 0
         return if (requireContext().barsLayout.addressBarAtBottom) statusBar else toolbarHeight + statusBar
     }
 
@@ -2319,7 +2449,7 @@ abstract class BaseBrowserFragment :
     @VisibleForTesting
     internal fun updateThemeForSession(session: SessionState) {
         val sessionMode = BrowsingMode.fromBoolean(session.content.private)
-        (activity as HomeActivity).browsingModeManager.mode = sessionMode
+        (activity as HomeActivity?)?.browsingModeManager?.mode = sessionMode
     }
 
     /** A safe version of [getCurrentTab] that safely checks for context nullability. */
@@ -2378,6 +2508,10 @@ abstract class BaseBrowserFragment :
                 }
             )
             (view as? SwipeGestureLayout)?.isSwipeEnabled = false
+            // Dejavu: a video full screen covers the sidebar too.
+            binding.tabSidebar.isVisible = false
+            binding.pageCorners.isVisible = false
+            tabSidebarOverlay?.value = false
             expandBrowserView()
 
             MediaState.fullscreen.record(NoExtras())
@@ -2389,6 +2523,11 @@ abstract class BaseBrowserFragment :
                 )
             }
 
+            // Dejavu: the sidebar comes back, docked or not as the window now has it.
+            binding.tabSidebar.isVisible = true
+            updateSidebarChrome()
+            binding.pageCorners.isVisible =
+                isSidebarChrome && !requireContext().components.settings.isVerticalTabsAutoHide
             // Dejavu: not while full screen view hides the bars the swipes start on, see BrowserFragment.
             (view as? SwipeGestureLayout)?.isSwipeEnabled = webAppToolbarShouldBeVisible
             (activity as? HomeActivity)?.let { homeActivity ->
@@ -2397,11 +2536,101 @@ abstract class BaseBrowserFragment :
                     homeActivity.themeManager.applyStatusBarTheme(homeActivity)
                 }
             }
-            collapseBrowserView()
+            if (!isSidebarChrome) collapseBrowserView()
             restoreDejavuRotationAfterFullscreen()
         }
+    }
 
-        binding.swipeRefresh.isEnabled = shouldPullToRefreshBeEnabled(inFullScreen)
+    /** Dejavu: whether the hidden tab sidebar is shown over the page, or null when it is docked or off. */
+    private var tabSidebarOverlay: MutableState<Boolean>? = null
+
+    /** Dejavu: shows the home screen in a sidebar next to the page on large windows, when the setting is on. */
+    private fun initializeTabSidebar(settings: org.mozilla.fenix.utils.Settings) {
+        if (customTabSessionId != null || !settings.isVerticalTabsEnabled) return
+        val overlayShown = mutableStateOf(false).takeIf { settings.isVerticalTabsAutoHide }
+        tabSidebarOverlay = overlayShown
+        if (overlayShown != null) {
+            // The page keeps the full width and the sidebar slides over it from the edge.
+            binding.tabSidebar.translationZ = resources.getDimension(R.dimen.browser_fragment_toolbar_elevation)
+            binding.browserLayout.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                startToEnd = ConstraintLayout.LayoutParams.UNSET
+                startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+            }
+        }
+        binding.tabSidebar.setContent {
+            FirefoxTheme {
+                TabSidebar(
+                    activity = requireActivity() as HomeActivity,
+                    navController = findNavController(),
+                    // Dejavu: only from the browser, as closing the last tab also sends this fragment home.
+                    onNoTabs = {
+                        findNavController()
+                            .navigateSafe(R.id.browserFragment, BrowserFragmentDirections.actionGlobalHome())
+                    },
+                    overlayShown = overlayShown,
+                    showHandle = settings.isSidebarHandleShown,
+                    pageControls = isSidebarChrome,
+                )
+            }
+        }
+    }
+
+    /**
+     * Dejavu: whether the docked sidebar stands in for the address bar and the actions bar, so the page has no bars.
+     * The sidebar then carries the address field, back, forward, reload and the menu, see TabSidebar.
+     */
+    private var isSidebarChrome by mutableStateOf(false)
+
+    private fun initializeSidebarChrome(view: View) {
+        updateSidebarChrome()
+        // The bottom bars are made later, so they are hidden again once they are.
+        view.post { if (_binding != null && isSidebarChrome) expandBrowserView() }
+        // A search started elsewhere, like from a link's menu, still edits in the address bar, shown while it lasts.
+        requireComponents.appStore.flowScoped(viewLifecycleOwner, Dispatchers.Main) { flow ->
+            flow
+                .map { it.searchState.isSearchActive }
+                .distinctUntilChanged()
+                .collect { searching ->
+                    if (!isSidebarChrome || _browserToolbar == null) return@collect
+                    if (searching) {
+                        browserToolbar.visible()
+                        browserToolbar.expand()
+                    } else {
+                        browserToolbar.collapse()
+                        browserToolbar.gone()
+                    }
+                }
+        }
+    }
+
+    /**
+     * Dejavu: hides or shows the bars when whether the sidebar is docked changes, like when the window is resized. A
+     * sidebar hidden until a swipe from the edge counts as docked, so the page keeps the full height.
+     */
+    private fun updateSidebarChrome() {
+        val context = context ?: return
+        val settings = context.components.settings
+        val docked = customTabSessionId == null &&
+            settings.isTabSidebarShown(context.isLargeWindow())
+        if (docked == isSidebarChrome) return
+        isSidebarChrome = docked
+        // Composed only once docked, so custom tabs and phones do not pay for it.
+        if (docked) binding.pageCorners.setContent { FirefoxTheme { PageCorners() } }
+        // An auto-hidden sidebar still stands in for the bars, but it floats over the page, so no corners.
+        binding.pageCorners.isVisible = docked && !settings.isVerticalTabsAutoHide && binding.tabSidebar.isVisible
+        updateBarsShown(context.isFullScreenView)
+    }
+
+    /**
+     * Dejavu: shows the bars only while neither the docked sidebar nor full screen view stands in for them, see
+     * BrowserFragment.
+     */
+    protected fun updateBarsShown(fullScreenView: Boolean) {
+        val shown = !isSidebarChrome && !fullScreenView
+        if (webAppToolbarShouldBeVisible == shown) return
+        webAppToolbarShouldBeVisible = shown
+        (view as? SwipeGestureLayout)?.isSwipeEnabled = shown
+        if (shown) collapseBrowserView() else expandBrowserView()
     }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
@@ -2454,12 +2683,16 @@ abstract class BaseBrowserFragment :
         reinitializeEngineView()
 
         // If the microsurvey feature is visible, we should update it's state.
-        if (shouldShowMicrosurveyPrompt(requireContext())) {
-            updateMicrosurveyPromptForConfigurationChange(
-                parent = binding.browserLayout,
-                bottomToolbarContainerView = _bottomToolbarContainerView?.toolbarContainerView,
-                reinitializeMicrosurveyPrompt = ::initializeMicrosurveyPrompt,
-            )
+        if (isMicrosurveyPromptVisible() && !requireContext().isLandscape()) {
+            // Already having a bottomContainer after switching back to portrait mode will happen when address bar
+            // is positioned at bottom and also as an edge case if configurationChange is called after onCreateView
+            // with the same orientation. Observed on a foldable emulator while going from single screen portrait
+            // mode to landscape tablet, back and forth.
+            _bottomToolbarContainerView?.toolbarContainerView?.let {
+                binding.browserLayout.removeView(it)
+            }
+
+            initializeMicrosurveyPrompt()
         }
 
         view?.let { setupIMEInsetsHandling(it) }
@@ -2488,6 +2721,10 @@ abstract class BaseBrowserFragment :
      */
     override fun onDestroyView() {
         super.onDestroyView()
+
+        // Dejavu: the shortcut hook holds this fragment's toolbar store. A newer fragment may already own the shortcut.
+        if (KeyboardShortcuts.focusAddressBar === focusAddressBarHook) KeyboardShortcuts.focusAddressBar = null
+        focusAddressBarHook = null
 
         // Diagnostic breadcrumb for "Display already aquired" crash:
         // https://github.com/mozilla-mobile/android-components/issues/7960
@@ -2546,6 +2783,10 @@ abstract class BaseBrowserFragment :
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // Dejavu: a resized or rotated window can dock or undock the sidebar.
+        if (_binding != null && _browserToolbar != null && fullScreenFeature.get()?.isFullScreen != true) {
+            updateSidebarChrome()
+        }
 
         if (findInPageIntegration.get()?.isFeatureActive != true && fullScreenFeature.get()?.isFullScreen != true) {
             _browserToolbar?.let {

@@ -25,6 +25,9 @@ import org.json.JSONObject
  * @property seen Tabs that are not pinned, by sync id, as they were here at the end of the last sync. A tab that
  *   changed since then is uploaded, and one that is gone was closed here, so it is deleted on the server.
  * @property opened Tabs the current sync opened, which may not show in the browser before it ends.
+ * @property closedElsewhere Tabs, by sync id, that another device deleted, newest last. Tabs closed by sync cannot be
+ *   reopened here, so one of them open here again is one the browser brought back, like from before the sync closed
+ *   it, and it closes again rather than going back to the other devices.
  * @property essentialsChecked Whether synced essentials already showed if Zen keeps them per container, see
  *   [separatesEssentials]. They are only looked at until they do, once per account.
  */
@@ -38,6 +41,7 @@ internal class SpacesSyncData(
     val failed: MutableMap<String, SpacesRecord> = LinkedHashMap(),
     val seen: MutableMap<String, String> = LinkedHashMap(),
     val opened: MutableSet<String> = LinkedHashSet(),
+    val closedElsewhere: MutableSet<String> = LinkedHashSet(),
     var essentialsChecked: Boolean = false,
 ) {
     /** Forgets the collection, so the next sync downloads everything and uploads whatever differs locally. */
@@ -47,6 +51,18 @@ internal class SpacesSyncData(
         failed.clear()
         seen.clear()
         opened.clear()
+        closedElsewhere.clear()
+    }
+
+    /** Remembers that another device deleted tab [syncId], see [closedElsewhere], keeping the newest ones only. */
+    fun rememberClosedElsewhere(syncId: String) {
+        closedElsewhere.remove(syncId)
+        closedElsewhere.add(syncId)
+        while (closedElsewhere.size > CLOSED_ELSEWHERE_LIMIT) closedElsewhere.remove(closedElsewhere.first())
+    }
+
+    private companion object {
+        const val CLOSED_ELSEWHERE_LIMIT = 500
     }
 
     /** Forgets everything about the server, like after signing out. */
@@ -79,6 +95,7 @@ internal class SpacesSyncStore(file: File) {
             .put("server", JSONArray().apply { data.server.values.forEach { put(it.toCleartext()) } })
             .put("failed", JSONArray().apply { data.failed.values.forEach { put(it.toCleartext()) } })
             .put("seen", JSONObject(data.seen.toMap()))
+            .put("closedElsewhere", JSONArray(data.closedElsewhere.toList()))
             .put("essentialsChecked", data.essentialsChecked)
         val stream = file.startWrite()
         try {
@@ -116,6 +133,7 @@ internal class SpacesSyncStore(file: File) {
                 val seen = json.optJSONObject("seen") ?: return@apply
                 seen.keys().forEach { key -> seen.string(key)?.let { put(key, it) } }
             },
+            closedElsewhere = json.strings("closedElsewhere").orEmpty().toCollection(LinkedHashSet()),
             essentialsChecked = json.optBoolean("essentialsChecked"),
         )
     }

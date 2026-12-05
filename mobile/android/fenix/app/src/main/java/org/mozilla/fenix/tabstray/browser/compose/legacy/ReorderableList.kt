@@ -216,6 +216,8 @@ internal constructor(
  * @param state List reordering state.
  * @param key Key of the item to be displayed.
  * @param position Position in the list of the item to be displayed.
+ * @param fadesOutWhenRemoved Dejavu: whether a removed item fades out where it was. The list draws a fading item
+ *   under the others until the fade ends, so without the fade a removed item is gone at once.
  * @param content Content of the item to be displayed.
  */
 @Composable
@@ -223,6 +225,7 @@ fun LazyItemScope.ReorderableDragItemContainer(
     state: ListReorderState,
     key: Any,
     position: Int,
+    fadesOutWhenRemoved: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val modifier =
@@ -246,7 +249,11 @@ fun LazyItemScope.ReorderableDragItemContainer(
             }
 
             else -> {
-                Modifier.zIndex(0f).animateItem(tween())
+                if (fadesOutWhenRemoved) {
+                    Modifier.zIndex(0f).animateItem(tween())
+                } else {
+                    Modifier.zIndex(0f).animateItem(fadeInSpec = tween(), fadeOutSpec = null)
+                }
             }
         }
     Box(modifier = modifier, propagateMinConstraints = true) {

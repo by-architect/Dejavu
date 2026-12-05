@@ -52,6 +52,7 @@ import org.mozilla.fenix.browser.browsingmode.BrowsingMode.Normal
 import org.mozilla.fenix.browser.browsingmode.BrowsingMode.Private
 import org.mozilla.fenix.components.toolbar.ToolbarPosition
 import org.mozilla.fenix.databinding.TabPreviewBinding
+import org.mozilla.fenix.dejavu.browser.DejavuToolbar
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isTallWindow
 import org.mozilla.fenix.ext.isWideWindow
@@ -164,7 +165,7 @@ constructor(
 
             ToolbarAction.Menu ->
                 ActionButtonRes(
-                    drawableResId = iconsR.drawable.mozac_ic_ellipsis_vertical_24,
+                    drawableResId = iconsR.drawable.mozac_ic_more_vertical_round_24,
                     contentDescription = R.string.content_description_menu,
                     highlighted = context.components.appStore.state.supportedMenuNotifications.isNotEmpty(),
                     onClick = object : BrowserToolbarEvent {},
@@ -392,6 +393,12 @@ constructor(
         }
 
     private fun bindToolbar() {
+        // Dejavu: its own bars stay where they are while the page beside slides in, so the preview shows the page
+        // alone, without Firefox's toolbar and navigation bar.
+        if (DejavuToolbar.enabled) {
+            mockToolbarView = binding.composableTopToolbar
+            return
+        }
         buildBottomComposableToolbar()
         mockToolbarView = buildTopComposableToolbar()
     }
@@ -436,13 +443,15 @@ constructor(
                         }
 
                         if (browserToolbarStore.state.displayState.navigationActions.isNotEmpty()) {
+                            val toolbarGravity =
+                                when (context.components.settings.shouldUseBottomToolbar) {
+                                    true -> ToolbarGravity.Bottom
+                                    false -> ToolbarGravity.Top
+                                }
                             NavigationBar(
                                 actions = browserToolbarStore.state.displayState.navigationActions,
-                                toolbarGravity =
-                                    when (context.components.settings.shouldUseBottomToolbar) {
-                                        true -> ToolbarGravity.Bottom
-                                        false -> ToolbarGravity.Top
-                                    },
+                                toolbarGravity = toolbarGravity,
+                                showDivider = toolbarGravity == ToolbarGravity.Top,
                                 onInteraction = {},
                             )
                         }

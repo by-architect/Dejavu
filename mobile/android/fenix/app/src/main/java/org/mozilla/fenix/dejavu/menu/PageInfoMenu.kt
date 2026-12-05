@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -417,7 +418,7 @@ private fun TrackersRow(blocked: Int?, showsMore: Boolean) {
     if (blocked != null) {
         InfoRow(
             icon = iconsR.drawable.mozac_ic_shield_checkmark_24,
-            text = stringResource(R.string.protection_panel_num_trackers_blocked, blocked),
+            text = pluralStringResource(R.plurals.trackers_blocked_count_2, blocked, blocked),
             showsMore = showsMore,
         )
     } else {

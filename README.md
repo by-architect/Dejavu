@@ -171,6 +171,10 @@ last, or a private tab. Back takes you straight back to the app you came from.
 - **Sync with Zen and Firefox:** Your workspaces, with their colors and icons, containers, pinned tabs, essentials and
   folders stay the same in Zen on your computer and in Dejavu on your other devices. Unpinned tabs can sync too. Or
   follow Firefox: each of your computers and phones gets its own workspace, with its pinned tabs and tab groups.
+- **Tablets and keyboards:** On large screens, tabs, workspaces and the page controls can sit in a sidebar, search
+  floats in the middle of the page and Settings opens in two panes. Keyboard shortcuts can be changed in Customize.
+- **Search keywords:** Type @ to pick a search engine, or give engines and bookmarks a keyword to reach them by typing
+  it.
 - **Private by default:** Telemetry, studies, search suggestions and sponsored content are off until you turn them
   on, and there are no ads.
 - **Gecko engine:** Add-ons like uBlock Origin and Dark Reader, Enhanced Tracking Protection, and sync for bookmarks,
@@ -255,11 +259,10 @@ No members yet. Be the first: [join the crew](https://buymeacoffee.com/ByArchite
 
 ## Build from source
 
-This repository is a fork of Mozilla's Firefox repository, and Dejavu is developed separately from Mozilla. Its engine
-does not follow Firefox's releases yet: it is a Firefox 159 Nightly build from September 25, 2026, so fixes Mozilla
-makes in Firefox after that do not reach Dejavu until it moves to a newer Firefox. Moving to Firefox's releases, and
-then following each one, is planned. The Android app is in `mobile/android/fenix`, and Dejavu's
-own code is in the `org.mozilla.fenix.dejavu` package. The steps to build it and run it on a phone are in
+This repository is a fork of Mozilla's Firefox repository, and Dejavu is developed separately from Mozilla. Since
+4.1, Dejavu is built on Firefox's releases instead of a Nightly build: Dejavu 4.1.0 runs Firefox 161.0, and Dejavu
+moves to each newer Firefox release so that Mozilla's fixes reach it. The Android app is in `mobile/android/fenix`,
+and Dejavu's own code is in the `org.mozilla.fenix.dejavu` package. The steps to build it and run it on a phone are in
 [CONTRIBUTING.md](CONTRIBUTING.md#build-dejavu).
 
 ## Privacy

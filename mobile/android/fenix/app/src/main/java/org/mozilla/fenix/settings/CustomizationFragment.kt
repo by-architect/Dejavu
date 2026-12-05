@@ -39,11 +39,13 @@ import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.NewThings
 import org.mozilla.fenix.dejavu.settings.dejavuSettings
 import org.mozilla.fenix.dejavu.settings.setupLoadingColorsCategory
+import org.mozilla.fenix.dejavu.settings.setupTabSidebarCategory
 import org.mozilla.fenix.dejavu.settings.slideTo
 import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isTallWindow
 import org.mozilla.fenix.ext.isWideWindow
+import org.mozilla.fenix.ext.nav
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.ext.showToolbar
 import org.mozilla.fenix.settings.settingssearch.PreferenceFileInformation.DejavuBarsPreferences
@@ -61,6 +63,8 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     private lateinit var radioDarkestTheme: RadioButtonPreference
     private lateinit var radioAutoBatteryTheme: RadioButtonPreference
     private lateinit var radioFollowDeviceTheme: RadioButtonPreference
+    private lateinit var radioHomepageSearchMiddle: RadioButtonPreference
+    private lateinit var radioHomepageSearchTop: RadioButtonPreference
     private val args by navArgs<CustomizationFragmentArgs>()
 
     /**
@@ -92,10 +96,20 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Dejavu: orange dots on what is new here, until the user leaves, and on the menu's settings, which hold the
-        // new Full screen and Screenshot buttons.
+        // Dejavu: orange dots on what is new here, until the user leaves, and on the screens that hold new things: the
+        // menu's settings with the new Full screen and Screenshot buttons, the keyboard shortcuts, and the bars with
+        // the tab sidebar.
         findPreference<Preference>(getString(R.string.pref_key_dejavu_more_menu))?.let {
             NewThings.follow(it, NewThing.MENU_BUTTONS, viewLifecycleOwner)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_shortcuts))?.let {
+            NewThings.follow(it, setOf(NewThing.KEYBOARD_SHORTCUTS), viewLifecycleOwner)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_bars))?.let {
+            NewThings.follow(it, setOf(NewThing.TAB_SIDEBAR), viewLifecycleOwner)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_sidebar))?.let {
+            NewThings.mark(it, NewThing.TAB_SIDEBAR)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_animations))?.parent?.let {
             NewThings.mark(it, NewThing.ANIMATIONS)
@@ -148,6 +162,8 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             listOf(NewThing.APP_ICON, NewThing.ACCENT_COLOR, NewThing.ICON_STYLE, NewThing.ANIMATIONS).forEach {
                 NewThings.seen(requireContext(), it)
             }
+        } else if (NewThings.isNew(requireContext(), NewThing.TAB_SIDEBAR)) {
+            NewThings.seen(requireContext(), NewThing.TAB_SIDEBAR)
         }
     }
 
@@ -167,10 +183,15 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             setupMoreMenuEditButton()
             return
         }
+        bindHomepageSearchPosition()
         setupToolbarCategory()
+        updateHomepageSearchPositionVisibility()
         setupTabStripDisplayCategory()
         setupTabStripLocationCategory()
+        // Dejavu: the tab sidebar replaces the tab bar, so the toolbar and its shortcut follow it.
+        setupTabSidebarCategory(onSidebarChanged = ::onTabSidebarChanged)
         setupToolbarLayout()
+        setupMenuCategory()
         updateToolbarShortcut()
         setupBarsCategory()
         setupMatchPageColorSwitch()
@@ -185,6 +206,11 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             isSummarizationEnabled = status.isSummarizationFeatureEnabled,
             isSummarizationGestureEnabled = status.isSummarizationGestureEnabled,
         )
+    }
+
+    private fun onTabSidebarChanged() {
+        setupToolbarLayout()
+        updateToolbarShortcut()
     }
 
     private fun updateToolbarShortcut() {
@@ -431,6 +457,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             ToolbarSettings.changedPosition.record(ToolbarSettings.ChangedPositionExtra(Position.TOP.name))
 
             updateToolbarLayoutIcons()
+            updateHomepageSearchPositionVisibility()
         }
 
         val bottomPreference = requirePreference<RadioButtonPreference>(R.string.pref_key_toolbar_bottom)
@@ -438,6 +465,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             ToolbarSettings.changedPosition.record(ToolbarSettings.ChangedPositionExtra(Position.BOTTOM.name))
 
             updateToolbarLayoutIcons()
+            updateHomepageSearchPositionVisibility()
         }
 
         val toolbarPosition = requireComponents.settings.toolbarPosition
@@ -445,6 +473,26 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         bottomPreference.setCheckedWithoutClickListener(toolbarPosition == ToolbarPosition.BOTTOM)
 
         addToRadioGroup(topPreference, bottomPreference)
+    }
+
+    private fun bindHomepageSearchPosition() {
+        radioHomepageSearchMiddle = requirePreference(R.string.pref_key_enable_homepage_searchbar2)
+        radioHomepageSearchTop = requirePreference(R.string.pref_key_homepage_search_location_top)
+
+        val middleSearchEnabled = requireComponents.settings.enableHomepageSearchBar
+        radioHomepageSearchMiddle.setCheckedWithoutClickListener(middleSearchEnabled)
+        radioHomepageSearchTop.setCheckedWithoutClickListener(!middleSearchEnabled)
+
+        addToRadioGroup(radioHomepageSearchMiddle, radioHomepageSearchTop)
+    }
+
+    private fun updateHomepageSearchPositionVisibility() {
+        val settings = requireComponents.settings
+        val isVisible = settings.enableHomepageCustomization && settings.toolbarPosition == ToolbarPosition.TOP
+
+        requirePreference<Preference>(R.string.pref_key_homepage_search_location_header).isVisible = isVisible
+        radioHomepageSearchMiddle.isVisible = isVisible
+        radioHomepageSearchTop.isVisible = isVisible
     }
 
     private fun setupTabStripDisplayCategory() {
@@ -557,6 +605,11 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         }
     }
 
+    private fun setupMenuCategory() {
+        // Dejavu: Customize's "More" menu entry edits Dejavu's own menu, so Firefox's menu editor stays hidden.
+        requirePreference<PreferenceCategory>(R.string.pref_key_customization_category_menu).isVisible = false
+    }
+
     override fun onPreferenceTreeClick(preference: Preference): Boolean {
         when (preference.key) {
             resources.getString(R.string.pref_key_dejavu_tab_actions) ->
@@ -564,11 +617,21 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             resources.getString(R.string.pref_key_dejavu_more_menu) ->
                 return openDejavuScreen(R.id.dejavu_more_menu_graph)
             resources.getString(R.string.pref_key_dejavu_bars) -> return openDejavuScreen(R.id.dejavu_bars_graph)
+            resources.getString(R.string.pref_key_dejavu_sidebar_look) ->
+                return openDejavuScreen(R.id.dejavu_sidebar_look_graph)
+            resources.getString(R.string.pref_key_dejavu_shortcuts) ->
+                return openDejavuScreen(R.id.dejavu_shortcuts_graph)
             resources.getString(R.string.pref_key_website_pull_to_refresh) -> {
                 PullToRefreshInBrowser.enabled.set(requireComponents.settings.isPullToRefreshEnabledInBrowser)
             }
             resources.getString(R.string.pref_key_dynamic_toolbar) -> {
                 CustomizationSettings.dynamicToolbar.set(requireComponents.settings.isDynamicToolbarEnabled)
+            }
+            resources.getString(R.string.pref_key_customize_menu) -> {
+                nav(
+                    id = R.id.customizationFragment,
+                    directions = CustomizationFragmentDirections.actionCustomizationFragmentToCustomizeMenuFragment(),
+                )
             }
         }
         return super.onPreferenceTreeClick(preference)
@@ -577,7 +640,11 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     /** Dejavu: opens one of the screens Customize leads to, only once when its entry is tapped twice. */
     private fun openDejavuScreen(@IdRes graph: Int): Boolean {
         val navController = findNavController()
-        if (navController.currentDestination?.id == R.id.customizationFragment) navController.slideTo(graph)
+        // Dejavu: the bars screen leads to the sidebar look screen.
+        val from = navController.currentDestination?.id
+        if (from == R.id.customizationFragment || (showsBars && from == R.id.dejavuBarsFragment)) {
+            navController.slideTo(graph)
+        }
         return true
     }
 

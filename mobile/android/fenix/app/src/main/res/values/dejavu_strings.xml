@@ -6,6 +6,31 @@
     <string name="pref_key_dejavu_tab_actions" translatable="false">pref_key_dejavu_tab_actions</string>
     <string name="pref_key_dejavu_containers" translatable="false">pref_key_dejavu_containers</string>
     <string name="pref_key_dejavu_external_links" translatable="false">pref_key_dejavu_external_links</string>
+    <string name="pref_key_dejavu_engine_keywords" translatable="false">pref_key_dejavu_engine_keywords</string>
+    <string name="pref_key_dejavu_bookmark_keywords" translatable="false">pref_key_dejavu_bookmark_keywords</string>
+    <string name="pref_key_dejavu_bookmark_keyword_urls" translatable="false">pref_key_dejavu_bookmark_keyword_urls</string>
+    <string name="pref_key_dejavu_shortcuts" translatable="false">pref_key_dejavu_shortcuts</string>
+    <string name="dejavu_settings_shortcuts">Keyboard shortcuts</string>
+    <string name="dejavu_settings_shortcuts_summary">Change the keys of the shortcuts for a hardware keyboard</string>
+    <string name="dejavu_shortcuts_hint">Tap a shortcut to give it another key. Shortcuts need Ctrl or Alt.</string>
+    <string name="dejavu_shortcuts_press">Press the new key combination.</string>
+    <string name="dejavu_shortcuts_taken">%1$s is already used by \"%2$s\". Swap gives \"%2$s\" this shortcut\'s current key, or cancel to change nothing.</string>
+    <string name="dejavu_shortcuts_current">Current: %1$s</string>
+    <string name="dejavu_shortcuts_text_keys">Text fields and web pages keep %1$s while they have focus.</string>
+    <string name="dejavu_shortcuts_none">None</string>
+    <string name="dejavu_shortcuts_save">Save</string>
+    <string name="dejavu_shortcuts_swap">Swap</string>
+    <string name="dejavu_shortcuts_clear">Clear</string>
+    <string name="dejavu_shortcuts_reset">Reset to default</string>
+    <string name="dejavu_shortcut_next_tab">Next tab</string>
+    <string name="dejavu_shortcut_previous_tab">Previous tab</string>
+    <string name="dejavu_shortcut_new_tab">New tab</string>
+    <string name="dejavu_shortcut_close_tab">Close tab</string>
+    <string name="dejavu_shortcut_restore_tab">Restore closed tab</string>
+    <string name="dejavu_shortcut_address_bar">Edit address</string>
+    <string name="dejavu_shortcut_reload">Reload page</string>
+    <string name="dejavu_shortcut_tab_n">Go to tab %1$d</string>
+    <string name="dejavu_shortcut_last_tab">Go to last tab</string>
     <string name="pref_key_dejavu_tab_sleep" translatable="false">pref_key_dejavu_tab_sleep</string>
     <string name="pref_key_dejavu_safe_browsing" translatable="false">pref_key_dejavu_safe_browsing</string>
     <string name="pref_key_dejavu_jit" translatable="false">pref_key_dejavu_jit</string>
@@ -724,6 +749,20 @@
     <string name="dejavu_feature_wallpaper">Give a workspace a wallpaper</string>
     <!-- Feature tour title, in the chapter of Dejavu 3.0: Save page in the More menu saves the page as one file that opens without internet. -->
     <string name="dejavu_feature_save_page">Save pages to read without internet</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.0: the number at the right end of the address bar counts the pages of the tab; tapping it lists them, and picking one goes back to it. -->
+    <string name="dejavu_feature_page_history">Tap the page count to go back to any page</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.0: the More menu and the actions bar can get a button that reopens the tab closed last. -->
+    <string name="dejavu_feature_restore_tab">Reopen closed tabs from the menu</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.0: workspaces, folders and tabs can be exported to and imported from Sidebery, a tab manager extension for Firefox on computers. "Sidebery" is a name and stays as it is. -->
+    <string name="dejavu_feature_sidebery">Import and export tabs with Sidebery</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.1: on tablets, the tabs and workspaces stay in a sidebar beside the page. -->
+    <string name="dejavu_feature_tab_sidebar">Keep your tabs in a sidebar on tablets</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.1: on tablets, searching shows the address bar floating in the middle of the page, with the suggestions below it. -->
+    <string name="dejavu_feature_floating_search">Search floats over the page on tablets</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.1: on tablets, the settings show the list of their categories beside the settings of the chosen one. -->
+    <string name="dejavu_feature_settings_panes">See settings in two panes on tablets</string>
+    <!-- Feature tour title, in the chapter of Dejavu 4.1: typing "@" and a few letters of a search engine's name, or the engine's keyword, before the search searches with that engine. "@" stays as it is. -->
+    <string name="dejavu_feature_search_keywords">Search any engine with @ or a keyword</string>
 
     <!-- Welcome pages: shown once when a fresh install of Dejavu starts, and again from About. Each page makes one choice, kept at once. Their Back, Next and Skip buttons use dejavu_back, dejavu_features_next and dejavu_features_skip. -->
     <!-- About entry that opens the welcome pages again. -->
@@ -1092,4 +1131,63 @@
     <string name="dejavu_settings_swipe_left">Swipe left</string>
     <!-- The choice of no action for a way of swiping: swiping a tab that way then turns to the next workspace. -->
     <string name="dejavu_settings_swipe_switch_workspaces">Switch workspaces</string>
+    <string name="pref_key_dejavu_sidebar" translatable="false">pref_key_vertical_tabs</string>
+    <string name="pref_key_dejavu_sidebar_auto_hide" translatable="false">pref_key_vertical_tabs_auto_hide</string>
+    <string name="pref_key_dejavu_sidebar_handle" translatable="false">pref_key_dejavu_sidebar_handle</string>
+    <string name="pref_key_dejavu_sidebar_width" translatable="false">pref_key_dejavu_sidebar_width</string>
+    <string name="pref_key_dejavu_sidebar_look" translatable="false">pref_key_dejavu_sidebar_look</string>
+    <!-- Switch in Customize, Bars: shows the home screen as a sidebar of tabs next to pages on large screens. -->
+    <string name="dejavu_settings_sidebar">Tab sidebar on large screens</string>
+    <!-- Switch in Customize, Bars: the sidebar stays hidden until the user swipes from the left edge of the screen. -->
+    <string name="dejavu_settings_sidebar_auto_hide">Hide the sidebar until you swipe from the left edge</string>
+    <!-- Switch in Customize, Bars: draws a small handle at the edge that pulls the hidden sidebar out. -->
+    <string name="dejavu_settings_sidebar_handle">Show sidebar handle</string>
+    <!-- Title of the settings screen and of the entry that opens it: how the tab sidebar looks. -->
+    <string name="dejavu_settings_sidebar_look">Sidebar look</string>
+    <!-- Text under the "Sidebar look" entry. -->
+    <string name="dejavu_settings_sidebar_look_entry_summary">Row height, icon sizes and which parts show</string>
+    <!-- Heading of the sliders for sizes on the "Sidebar look" screen. -->
+    <string name="dejavu_sidebar_look_sizes">Sizes</string>
+    <!-- Slider: how tall a tab row of the sidebar is. -->
+    <string name="dejavu_sidebar_look_row_height">Tab row height</string>
+    <!-- Slider: how big the website icon on a tab row is. -->
+    <string name="dejavu_sidebar_look_site_icon_size">Site icon size</string>
+    <!-- Slider: how big the icons of the bar at the bottom of the sidebar are. -->
+    <string name="dejavu_sidebar_look_bar_icon_size">Bottom bar icon size</string>
+    <!-- A size in density independent pixels. %1$d is the number. -->
+    <string name="dejavu_sidebar_look_dp">%1$d dp</string>
+    <!-- Heading of the switches that show or hide parts of the sidebar. -->
+    <string name="dejavu_sidebar_look_parts">What shows in the sidebar</string>
+    <!-- Switch: shows the website icon on tab rows. -->
+    <string name="dejavu_sidebar_look_site_icons">Site icons on tabs</string>
+    <!-- Switch: shows the row with the name of the workspace, with the new folder button. -->
+    <string name="dejavu_sidebar_look_workspace_header">Workspace name row</string>
+    <!-- Switch: shows the page buttons above the address field of the sidebar. -->
+    <string name="dejavu_sidebar_look_page_controls">Page buttons</string>
+    <!-- Text under the "Page buttons" switch. -->
+    <string name="dejavu_sidebar_look_page_controls_summary">Back, forward and reload above the field. When hidden, the menu button sits next to the field.</string>
+    <!-- Switch: shows the bar at the bottom of the sidebar, with the workspace dots. -->
+    <string name="dejavu_sidebar_look_bottom_bar">Bottom bar</string>
+    <string name="dejavu_sidebar_look_pin_buttons">Pin buttons on tabs</string>
+    <string name="dejavu_sidebar_look_pin_buttons_summary">Tabs can still be pinned by dragging them into the pinned tabs</string>
+    <!-- Heading of the switches that show or hide the buttons of the bottom bar. -->
+    <string name="dejavu_sidebar_look_bar_buttons">Bottom bar buttons</string>
+    <!-- Button: puts every setting of the sidebar look back to its default. -->
+    <string name="dejavu_sidebar_look_reset">Reset to default</string>
+    <!-- Hint of the search field at the top of the sidebar. The user can search tabs or type an address. -->
+    <string name="dejavu_sidebar_search_hint">Search tabs or enter address</string>
+    <!-- Hint of the sidebar search field when the sidebar is too narrow for the whole hint. -->
+    <string name="dejavu_search_tabs_short">Search tabs</string>
+    <!-- Heading of the list of open tabs that match what is typed in the sidebar search field. -->
+    <string name="dejavu_sidebar_open_tabs">Open tabs</string>
+    <!-- Content description of the button that clears the sidebar search field. -->
+    <string name="dejavu_sidebar_clear">Clear search</string>
+    <!-- Content description of the edge of the sidebar that can be dragged to resize it. -->
+    <string name="dejavu_sidebar_resize">Resize sidebar. Double tap to reset its width</string>
+    <!-- Content description of the x on the engine picked with @name in a search field. %1$s is the engine name. -->
+    <string name="dejavu_engine_chip_remove">Stop searching with %1$s</string>
+    <!-- Label of the field and menu item where a short word is set that searches a search engine or opens a bookmark when typed before a search. -->
+    <string name="dejavu_search_keyword">Keyword</string>
+    <!-- Shown when a keyword is already used. %1$s is the keyword. -->
+    <string name="dejavu_search_keyword_taken">\"%1$s\" is already used by another keyword.</string>
 </resources>

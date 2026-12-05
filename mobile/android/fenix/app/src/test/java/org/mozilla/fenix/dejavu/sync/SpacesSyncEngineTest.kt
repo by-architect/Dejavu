@@ -9,6 +9,7 @@ import kotlinx.coroutines.test.runTest
 import mozilla.components.browser.state.state.ContainerState
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -22,6 +23,7 @@ import org.mozilla.fenix.dejavu.sync.ZenRecords.SPACE_PERSONAL
 import org.mozilla.fenix.dejavu.sync.ZenRecords.SPACE_WORK
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_ESSENTIAL
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_ESSENTIAL_CONTAINER
+import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_NORMAL
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_PINNED
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_RENAMED
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceState
@@ -295,6 +297,86 @@ class SpacesSyncEngineTest {
         engine.sync(auth)
         assertEquals(listOf(true, true), local.essentialsPerContainer)
     }
+
+    /** Syncs unpinned tabs with Zen's spaces, its unpinned tab [TAB_NORMAL] open here. */
+    private suspend fun syncWithUnpinnedTabs() {
+        local.normalTabs = true
+        local.tabs = emptyList()
+        server.upload(ZenRecords.desktop())
+        engine.sync(auth)
+        assertTrue(local.isOpen(TAB_NORMAL))
+    }
+
+    @Test
+    fun `a tab Zen closed while the browser was restoring its tabs closes once they are back`() = runTest {
+        syncWithUnpinnedTabs()
+        server.upload(listOf(SpacesRecord.tombstone(TAB_NORMAL)))
+        val restored = local.tabs
+        local.tabs = null
+        engine.sync(auth)
+        local.tabs = restored
+        server.uploads.clear()
+
+        engine.sync(auth)
+
+        assertFalse(local.isOpen(TAB_NORMAL))
+        assertTrue(server.uploads.flatten().none { it == TAB_NORMAL })
+        assertTrue(server.record(TAB_NORMAL)!!.deleted)
+    }
+
+    @Test
+    fun `a tab Zen closed that the browser brings back closes again, rather than going back to Zen`() = runTest {
+        syncWithUnpinnedTabs()
+        server.upload(listOf(SpacesRecord.tombstone(TAB_NORMAL)))
+        engine.sync(auth)
+        assertFalse(local.isOpen(TAB_NORMAL))
+        // Dejavu starts again, and the browser restores its tabs from before the sync closed it, while the tab lost its
+        // workspace.
+        engine = newEngine()
+        local.tabs = local.tabs.orEmpty() + LocalTab(TAB_NORMAL, NEWS, "News", contextId = null, awake = false)
+        local.state = local.state.copy(assignments = local.state.assignments - TAB_NORMAL)
+        server.uploads.clear()
+
+        engine.sync(auth)
+
+        assertFalse(local.isOpen(TAB_NORMAL))
+        assertTrue(server.uploads.flatten().none { it == TAB_NORMAL })
+        assertTrue(server.record(TAB_NORMAL)!!.deleted)
+    }
+
+    @Test
+    fun `a tab closed here and reopened here goes back to the server`() = runTest {
+        syncWithUnpinnedTabs()
+        val tab = local.tabs!!.single { it.id == TAB_NORMAL }
+        local.tabs = local.tabs!! - tab
+        engine.sync(auth)
+        assertTrue(server.record(TAB_NORMAL)!!.deleted)
+
+        local.tabs = local.tabs!! + tab
+        local.state = local.state.copy(assignments = local.state.assignments + (TAB_NORMAL to SPACE_PERSONAL))
+        engine.sync(auth)
+
+        assertTrue(local.isOpen(TAB_NORMAL))
+        assertEquals(SPACE_PERSONAL, server.record(TAB_NORMAL)!!.data!!.string("workspaceUuid"))
+    }
+
+    @Test
+    fun `a tab Zen closes and then opens again stays open here`() = runTest {
+        syncWithUnpinnedTabs()
+        server.upload(listOf(SpacesRecord.tombstone(TAB_NORMAL)))
+        engine.sync(auth)
+
+        server.upload(listOf(ZenRecords.tab(TAB_NORMAL, NEWS, SPACE_PERSONAL, pinned = false)))
+        engine.sync(auth)
+        engine.sync(auth)
+
+        assertTrue(local.isOpen(TAB_NORMAL))
+        assertFalse(server.record(TAB_NORMAL)!!.deleted)
+    }
+
+    private companion object {
+        const val NEWS = "https://news.example/"
+    }
 }
 
 /** Dejavu's data in memory. */
@@ -307,7 +389,26 @@ internal class FakeLocalSpaces(
     /** What syncs found of essentials per container, in order. */
     val essentialsPerContainer = mutableListOf<Boolean>()
 
-    override suspend fun read() = LocalSpaces(state, containers)
+    /** Whether tabs that are not pinned sync too. */
+    var normalTabs: Boolean = false
+
+    /** The open tabs that are not private, or `null` while the browser restores them. */
+    var tabs: List<LocalTab>? = null
+
+    fun isOpen(tabId: String) = tabs.orEmpty().any { it.id == tabId }
+
+    override suspend fun read() = LocalSpaces(state, containers, normalTabs = normalTabs, tabs = tabs)
+
+    override suspend fun runTabOps(ops: List<TabOp>) {
+        for (op in ops) {
+            tabs = when (op) {
+                is TabOp.Open -> tabs.orEmpty().filterNot { it.id == op.id } +
+                    LocalTab(op.id, op.url, op.title, op.contextId, awake = false)
+                is TabOp.Retarget -> tabs.orEmpty().map { if (it.id == op.id) it.copy(url = op.url, title = op.title) else it }
+                is TabOp.Close -> tabs.orEmpty().filterNot { it.id == op.id }
+            }
+        }
+    }
 
     override fun useEssentialsPerContainer(enabled: Boolean) {
         essentialsPerContainer += enabled

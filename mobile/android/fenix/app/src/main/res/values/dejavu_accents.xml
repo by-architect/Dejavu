@@ -75,7 +75,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_system</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_system</item>
-        <item name="accent">@color/dejavu_accent_system</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_system</item>
     </style>
     <style name="DejavuAccent.Yellow">
@@ -85,7 +84,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_yellow</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_yellow</item>
-        <item name="accent">@color/dejavu_accent_yellow</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_yellow</item>
     </style>
     <style name="DejavuAccent.Orange">
@@ -95,7 +93,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_orange</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_orange</item>
-        <item name="accent">@color/dejavu_accent_orange</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_orange</item>
     </style>
     <style name="DejavuAccent.Red">
@@ -105,7 +102,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_red</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_red</item>
-        <item name="accent">@color/dejavu_accent_red</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_red</item>
     </style>
     <style name="DejavuAccent.Pink">
@@ -115,7 +111,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_pink</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_pink</item>
-        <item name="accent">@color/dejavu_accent_pink</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_pink</item>
     </style>
     <style name="DejavuAccent.Purple">
@@ -125,7 +120,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_purple</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_purple</item>
-        <item name="accent">@color/dejavu_accent_purple</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_purple</item>
     </style>
     <style name="DejavuAccent.Blue">
@@ -135,7 +129,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_blue</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_blue</item>
-        <item name="accent">@color/dejavu_accent_blue</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_blue</item>
     </style>
     <style name="DejavuAccent.Cyan">
@@ -145,7 +138,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_cyan</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_cyan</item>
-        <item name="accent">@color/dejavu_accent_cyan</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_cyan</item>
     </style>
     <style name="DejavuAccent.Green">
@@ -155,7 +147,6 @@
         <item name="colorOnTertiary">@color/fx_mobile_on_primary</item>
         <item name="colorControlActivated">@color/dejavu_accent_green</item>
         <item name="android:colorControlActivated">@color/dejavu_accent_green</item>
-        <item name="accent">@color/dejavu_accent_green</item>
         <item name="android:colorEdgeEffect">@color/dejavu_accent_green</item>
     </style>
 </resources>

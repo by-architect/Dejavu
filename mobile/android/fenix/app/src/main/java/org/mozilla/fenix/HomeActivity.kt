@@ -20,7 +20,10 @@ import android.text.format.DateUtils
 import android.util.AttributeSet
 import android.view.ActionMode
 import android.view.KeyEvent
+import android.view.KeyboardShortcutGroup
+import android.view.KeyboardShortcutInfo
 import android.view.LayoutInflater
+import android.view.Menu
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -38,6 +41,7 @@ import androidx.core.os.BundleCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.text.layoutDirection
 import androidx.core.view.doOnLayout
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -57,11 +61,13 @@ import mozilla.appservices.places.BookmarkRoot
 import mozilla.components.browser.state.action.MediaSessionAction
 import mozilla.components.browser.state.action.SearchAction
 import mozilla.components.browser.state.action.WebExtensionAction
+import mozilla.components.browser.state.search.SearchAccessPoint
 import mozilla.components.browser.state.search.SearchEngine
 import mozilla.components.browser.state.selector.getNormalOrPrivateTabs
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.ActiveOptionsPage
 import mozilla.components.browser.state.state.WebExtensionState
+import mozilla.components.compose.base.theme.layout.AcornWindowSize
 import mozilla.components.concept.engine.EngineSession
 import mozilla.components.concept.engine.EngineView
 import mozilla.components.concept.storage.HistoryMetadataKey
@@ -73,6 +79,7 @@ import mozilla.components.feature.customtabs.isCustomTabIntent
 import mozilla.components.feature.media.ext.findActiveMediaTab
 import mozilla.components.feature.privatemode.notification.PrivateNotificationFeature
 import mozilla.components.feature.search.BrowserStoreSearchAdapter
+import mozilla.components.lib.crash.Crash
 import mozilla.components.lib.crash.store.CrashAction
 import mozilla.components.service.fxa.sync.SyncReason
 import mozilla.components.support.base.feature.ActivityResultHandler
@@ -105,6 +112,7 @@ import org.mozilla.fenix.addons.ExtensionsProcessDisabledForegroundController
 import org.mozilla.fenix.automation.AutomatedLaunch
 import org.mozilla.fenix.bindings.ExternalAppLinkStatusBinding
 import org.mozilla.fenix.bindings.HomepageTabBinding
+import org.mozilla.fenix.bindings.PendingExtensionUpdateBinding
 import org.mozilla.fenix.bindings.SummarizeToolbarHighlightBinding
 import org.mozilla.fenix.bookmarks.DesktopFolders
 import org.mozilla.fenix.browser.BrowserFragment
@@ -118,8 +126,6 @@ import org.mozilla.fenix.components.accounts.FenixFxAEntryPoint
 import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.components.appstate.AppAction.ShareAction
 import org.mozilla.fenix.components.appstate.OrientationMode
-import org.mozilla.fenix.components.ipprotection.ErrorMessages
-import org.mozilla.fenix.components.ipprotection.IPProtectionInfoPrompter
 import org.mozilla.fenix.components.menu.MenuAccessPoint
 import org.mozilla.fenix.components.menu.share.QRCodeDialogFragment
 import org.mozilla.fenix.components.metrics.BreadcrumbsRecorder
@@ -140,6 +146,9 @@ import org.mozilla.fenix.debugsettings.ui.FenixOverlay
 import org.mozilla.fenix.dejavu.browser.TabSleepMiddleware
 import org.mozilla.fenix.dejavu.settings.DejavuPreferenceCards
 import org.mozilla.fenix.dejavu.settings.PageBackdropCallbacks
+import org.mozilla.fenix.dejavu.settings.SettingsPane
+import org.mozilla.fenix.dejavu.shortcuts.KeyboardShortcuts
+import org.mozilla.fenix.dejavu.shortcuts.ShortcutAction
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceLock
 import org.mozilla.fenix.downloads.DownloadSnackbar
 import org.mozilla.fenix.e2e.EdgeToEdgeFragmentLifecycleCallbacks
@@ -174,6 +183,8 @@ import org.mozilla.fenix.home.intent.OpenSpecificTabIntentProcessor
 import org.mozilla.fenix.home.intent.SpeechProcessingIntentProcessor
 import org.mozilla.fenix.home.intent.StartSearchIntentProcessor
 import org.mozilla.fenix.home.topsites.DefaultPinnedSitesBinding
+import org.mozilla.fenix.ipprotection.store.ErrorMessages
+import org.mozilla.fenix.ipprotection.store.IPProtectionInfoPrompter
 import org.mozilla.fenix.messaging.FenixMessageSurfaceId
 import org.mozilla.fenix.messaging.MessageNotificationWorker
 import org.mozilla.fenix.nimbus.FxNimbus
@@ -202,7 +213,6 @@ import org.mozilla.fenix.splashscreen.SplashScreenOperation
 import org.mozilla.fenix.tabhistory.TabHistoryDialogFragment
 import org.mozilla.fenix.theme.DefaultThemeManager
 import org.mozilla.fenix.theme.StatusBarColorManager
-import org.mozilla.fenix.theme.TabStripStatusBarView
 import org.mozilla.fenix.theme.ThemeManager
 import org.mozilla.fenix.translations.TranslationsAIControllableFeatureRegistrar
 import org.mozilla.fenix.translations.TranslationsEnabledSettings
@@ -223,6 +233,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
     lateinit var browsingModeManager: BrowsingModeManager
 
     private var isVisuallyComplete = false
+
+    @VisibleForTesting internal var isDeferringIntentsUntilOnboardingCompletes = false
 
     private var privateNotificationObserver: PrivateNotificationFeature<PrivateNotificationService>? = null
 
@@ -274,6 +286,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
                             FxNimbus.features.ipProtection.value().dataLimitGigabyte,
                         )
                 ),
+            repository = components.ipProtection.ipProtectionRepository,
         )
     }
 
@@ -292,6 +305,9 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         DefaultPinnedSitesBinding(
             browserStore = components.core.store,
             topSitesStorage = components.core.topSitesStorage,
+            pinnedSitesStorage = components.core.pinnedSiteStorage,
+            defaultTopSitesProvider = components.core.defaultTopSitesProvider,
+            blocklistHandler = components.blocklistHandler,
             settings = components.settings,
             resources = resources,
             crashReporter = components.analytics.crashReporter,
@@ -335,6 +351,13 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             appLinksUseCases = components.useCases.appLinksUseCases,
             browserStore = components.core.store,
             appStore = components.appStore,
+        )
+    }
+
+    private val pendingExtensionUpdateBinding by lazy {
+        PendingExtensionUpdateBinding(
+            appStore = components.appStore,
+            browserStore = components.core.store,
         )
     }
 
@@ -391,7 +414,6 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             StartSearchIntentProcessor(
                 fenixBrowserUseCases = components.useCases.fenixBrowserUseCases,
                 browsingModeManager = browsingModeManager,
-                userHasBeenOnboarded = { components.fenixOnboarding.userHasBeenOnboarded() },
             ),
             LensResultIntentProcessor(this),
             OpenHomeIntentProcessor(
@@ -479,6 +501,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             // Browsing mode & theme setup should always be called before super.onCreate.
             browsingModeManager = createBrowsingModeManager(intent)
             setupTheme()
+            // Dejavu: the tab strip and the sidebar follow the size of this window, see Settings.isInLargeWindow.
+            components.settings.isInLargeWindow = AcornWindowSize.isLargeWindow(this)
 
             super.onCreate(savedInstanceState)
         }
@@ -565,6 +589,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
                                 loginsStorage = components.core.passwordsStorage,
                                 tabGroupRepository = components.core.tabGroupRepository,
                                 listenStore = components.listenToPage.store,
+                                listenDebugController = components.listenToPage.debugController,
                             )
                         }
                     } else {
@@ -610,6 +635,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             } else {
                 StartOnHome.enterHomeScreen.record(NoExtras())
             }
+        } else {
+            registerDeferredIntentProcessing()
         }
 
         // This will record an event in Nimbus' internal event store. Used for behavioral targeting
@@ -651,6 +678,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             downloadSnackbar,
             privateBrowsingLockFeature,
             externalAppLinkStatusBinding,
+            pendingExtensionUpdateBinding,
             summarizeToolbarHighlightBinding,
             components.core.summarizationSettingsBinding,
             translationsAIControllableFeatureRegistrar,
@@ -690,13 +718,6 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             StatusBarColorManager(
                 themeManager = themeManager,
                 activity = this,
-                appStore = components.appStore,
-                settings = components.settings,
-                tabStripStatusBarView =
-                    TabStripStatusBarView(
-                        rootView = window.decorView as ViewGroup,
-                        lifecycle = lifecycle,
-                    ),
             ),
             true,
         )
@@ -704,6 +725,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         supportFragmentManager.registerFragmentLifecycleCallbacks(PageBackdropCallbacks(), true)
         // Dejavu: unlocked workspaces lock again as the privacy settings say, and stay out of the recent apps view.
         WorkspaceLock.watch(this)
+        // Dejavu: on wide windows Settings lists its categories beside the settings.
+        SettingsPane(this, navHost.navController, binding.root, components.settingsIndexer).install()
 
         if (components.settings.showContileFeature) {
             components.core.macTopSitesUpdater.startPeriodicWork()
@@ -1035,6 +1058,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
 
     final override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        // Dejavu: the tab strip and the sidebar follow the size of this window, see Settings.isInLargeWindow.
+        components.settings.isInLargeWindow = AcornWindowSize.isLargeWindow(this)
 
         // Diagnostic breadcrumb for "Display already aquired" crash:
         // https://github.com/mozilla-mobile/android-components/issues/7960
@@ -1088,6 +1113,11 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
                     )
             }
         } else {
+            if (shouldDeferIntentUntilOnboardingCompletes(intent)) {
+                setIntent(intent)
+                return
+            }
+
             // Diagnostic breadcrumb for "Display already aquired" crash:
             // https://github.com/mozilla-mobile/android-components/issues/7960
             breadcrumb(
@@ -1346,30 +1376,35 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         if (event.action == KeyEvent.ACTION_DOWN && event.keyCode == KeyEvent.KEYCODE_MENU) {
             val navHostFragment = supportFragmentManager.findFragmentById(R.id.container) as? NavHostFragment
             val currentFragment = navHostFragment?.childFragmentManager?.primaryNavigationFragment
-            when (currentFragment) {
-                is HomeFragment -> {
-                    val action =
-                        when (getSettings().isMenuCustomizationEnabled) {
-                            true -> HomeFragmentDirections.actionHomeFragmentToMenuFragment(MenuAccessPoint.Home)
-                            else -> NavGraphDirections.actionGlobalMenuDialogFragment(MenuAccessPoint.Home)
-                        }
-                    navHost.navController.navigate(action)
-                    return true
-                }
-
-                is BrowserFragment -> {
-                    val action =
-                        when (getSettings().isMenuCustomizationEnabled) {
-                            true ->
-                                BrowserFragmentDirections.actionBrowserFragmentToMenuFragment(MenuAccessPoint.Browser)
-                            else -> NavGraphDirections.actionGlobalMenuDialogFragment(MenuAccessPoint.Browser)
-                        }
-                    navHost.navController.navigate(action)
-                    return true
-                }
+            if (
+                handleMenuKeyPress(
+                    event = event,
+                    currentFragment = currentFragment,
+                    navController = navHost.navController,
+                    isMenuCustomizationEnabled = getSettings().isMenuCustomizationEnabled,
+                )
+            ) {
+                return true
             }
         }
+        if (KeyboardShortcuts.dispatch(this, event)) return true
         return super.dispatchKeyEvent(event)
+    }
+
+    override fun onProvideKeyboardShortcuts(
+        data: MutableList<KeyboardShortcutGroup>,
+        menu: Menu?,
+        deviceId: Int,
+    ) {
+        if (this is ExternalAppBrowserActivity) return super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        val saved = KeyboardShortcuts.saved(this)
+        val infos = ShortcutAction.entries.mapNotNull { action ->
+            KeyboardShortcuts.comboOf(action, saved)?.let {
+                KeyboardShortcutInfo(getString(action.label, action.labelArg), it.keyCode, it.meta)
+            }
+        }
+        data.add(KeyboardShortcutGroup(getString(R.string.dejavu_settings_shortcuts), infos))
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
     }
 
     final override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
@@ -1557,6 +1592,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
      * @param flags Flags that will be used when loading the URL (not applied to searches).
      * @param historyMetadata The [HistoryMetadataKey] of the new tab in case this tab was opened from history.
      * @param additionalHeaders The extra headers to use when loading the URL.
+     * @param accessPoint The search access point the search is performed from. Only applies when a search is performed.
      */
     @Deprecated(
         message =
@@ -1574,6 +1610,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         flags: EngineSession.LoadUrlFlags = EngineSession.LoadUrlFlags.none(),
         historyMetadata: HistoryMetadataKey? = null,
         additionalHeaders: Map<String, String>? = null,
+        accessPoint: String = SearchAccessPoint.DEFAULT,
     ) {
         openToBrowser(from, customTabSessionId)
 
@@ -1584,6 +1621,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             private = browsingModeManager.mode.isPrivate,
             searchEngine = engine,
             flags = flags,
+            accessPoint = accessPoint,
             historyMetadata = historyMetadata,
             additionalHeaders = additionalHeaders,
         )
@@ -1595,6 +1633,32 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         val directions = getNavDirections(from, customTabSessionId)
         if (directions != null) {
             navHost.navController.nav(fragmentId, directions)
+        }
+    }
+
+    /**
+     * Whether [intent] should be stored as the activity intent for [registerDeferredIntentProcessing] to be processed
+     * once onboarding completes.
+     *
+     * Crash intents are never deferred because they only record crash state and are not handled by the post-onboarding
+     * intent processors. Crash intents that reach the HomeActivity are non-fatal.
+     */
+    private fun shouldDeferIntentUntilOnboardingCompletes(intent: Intent): Boolean =
+        isDeferringIntentsUntilOnboardingCompletes && !Crash.isCrashIntent(intent)
+
+    /**
+     * Registers a listener to process the activity's current intent when onboarding completes, and defers new intents
+     * until then. Only registered when the onboarding flow should be shown.
+     */
+    @VisibleForTesting
+    internal fun registerDeferredIntentProcessing() {
+        isDeferringIntentsUntilOnboardingCompletes = true
+
+        components.fenixOnboarding.registerOnboardingCompletedListener(this) {
+            isDeferringIntentsUntilOnboardingCompletes = false
+
+            browsingModeManager.updateMode(intent)
+            processIntent(intent)
         }
     }
 
@@ -1874,5 +1938,48 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
                 R.id.turnOnSyncFragment,
                 R.id.pairFragment,
             )
+
+        /**
+         * Opens the menu for a menu key [event] when [currentFragment] is home or the browser.
+         *
+         * @return true if the event was consumed, false if it should be handled elsewhere.
+         */
+        @VisibleForTesting
+        internal fun handleMenuKeyPress(
+            event: KeyEvent,
+            currentFragment: Fragment?,
+            navController: NavController,
+            isMenuCustomizationEnabled: Boolean,
+        ): Boolean {
+            val (expectedDestinationId, directions) =
+                when (currentFragment) {
+                    is HomeFragment ->
+                        R.id.homeFragment to
+                            when (isMenuCustomizationEnabled) {
+                                true -> HomeFragmentDirections.actionHomeFragmentToMenuFragment(MenuAccessPoint.Home)
+                                else -> NavGraphDirections.actionGlobalMenuDialogFragment(MenuAccessPoint.Home)
+                            }
+
+                    is BrowserFragment ->
+                        R.id.browserFragment to
+                            when (isMenuCustomizationEnabled) {
+                                true ->
+                                    BrowserFragmentDirections.actionBrowserFragmentToMenuFragment(
+                                        MenuAccessPoint.Browser
+                                    )
+                                else -> NavGraphDirections.actionGlobalMenuDialogFragment(MenuAccessPoint.Browser)
+                            }
+
+                    else -> return false
+                }
+
+            // Hardware keyboards auto repeat ACTION_DOWN while the key is held down, so only
+            // the initial press may open the menu. Navigating is also skipped when the menu is
+            // already open.
+            if (event.repeatCount == 0) {
+                navController.nav(expectedDestinationId, directions)
+            }
+            return true
+        }
     }
 }

@@ -1,0 +1,1 @@
+On tablets and large screens, tabs, workspaces and page controls can sit in a sidebar, search floats mid-page and Settings opens in two panes. Type @ to pick a search engine, or give engines and bookmarks a keyword. Change keyboard shortcuts in Customize. Plus Firefox 161 with Mozilla's latest security fixes, and fixes for the tab bar and Zen sync.

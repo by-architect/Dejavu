@@ -12,7 +12,8 @@ ChromeUtils.defineESModuleGetters(lazy, {
   DoHController: "moz-src:///toolkit/components/doh/DoHController.sys.mjs",
   EventDispatcher: "resource://gre/modules/Messaging.sys.mjs",
   PdfJs: "resource://pdf.js/PdfJs.sys.mjs",
-  GeckoViewPreferences: "resource://gre/modules/GeckoViewPreferences.sys.mjs",
+  GeckoViewPreferences:
+    "moz-src:///mobile/shared/components/geckoview/GeckoViewPreferences.sys.mjs",
   RemoteSecuritySettings:
     "resource://gre/modules/psm/RemoteSecuritySettings.sys.mjs",
   RemoteSettings: "resource://services-settings/remote-settings.sys.mjs",

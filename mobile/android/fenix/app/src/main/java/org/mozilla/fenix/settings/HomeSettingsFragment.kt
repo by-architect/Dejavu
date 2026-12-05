@@ -92,13 +92,11 @@ class HomeSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
         }
 
         requirePreference<SwitchPreferenceCompat>(R.string.pref_key_recent_tabs).apply {
-            isVisible = fenixSettings.showHomepageRecentTabsSectionToggle
             isChecked = fenixSettings.showRecentTabsFeature
             onPreferenceChangeListener = createMetricPreferenceChangeListener("jump_back_in")
         }
 
         requirePreference<SwitchPreferenceCompat>(R.string.pref_key_customization_bookmarks).apply {
-            isVisible = fenixSettings.showHomepageBookmarksSectionToggle
             isChecked = fenixSettings.showBookmarksHomeFeature
             onPreferenceChangeListener = createMetricPreferenceChangeListener("bookmarks")
         }
@@ -136,7 +134,6 @@ class HomeSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
         }
 
         requirePreference<SwitchPreferenceCompat>(R.string.pref_key_history_metadata_feature).apply {
-            isVisible = fenixSettings.showHomepageRecentlyVisitedSectionToggle
             isChecked = fenixSettings.historyMetadataUIFeature
             onPreferenceChangeListener = createMetricPreferenceChangeListener("recently_visited")
         }
@@ -158,6 +155,7 @@ class HomeSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
 
         setupOpeningScreenPreferences()
         setupWeatherPreference()
+        setupWrexhamWidgetPreference()
 
         // Dejavu's home screen replaces Firefox's homepage, whose sections and wallpapers no longer show anywhere.
         if (isDejavuHomeEnabled(isPrivate = false)) {
@@ -222,6 +220,14 @@ class HomeSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
             onPreferenceChangeListener = createMetricPreferenceChangeListener("weather")
         }
     }
+
+    private fun setupWrexhamWidgetPreference() {
+        requirePreference<SwitchPreferenceCompat>(R.string.pref_key_show_homepage_wrexham_widget).apply {
+            isVisible = fenixSettings.enableHomepageWrexhamWidget
+            isChecked = fenixSettings.showHomepageWrexhamWidget
+            onPreferenceChangeListener = createMetricPreferenceChangeListener("wrexham_widget")
+        }
+    }
 }
 
 private val FIREFOX_HOMEPAGE_PREFERENCES = listOf(
@@ -229,6 +235,7 @@ private val FIREFOX_HOMEPAGE_PREFERENCES = listOf(
     R.string.pref_key_show_top_sites,
     R.string.pref_key_enable_contile,
     R.string.pref_key_show_homepage_weather_widget,
+    R.string.pref_key_show_homepage_wrexham_widget,
     R.string.pref_key_privacy_report,
     R.string.pref_key_recent_tabs,
     R.string.pref_key_customization_bookmarks,

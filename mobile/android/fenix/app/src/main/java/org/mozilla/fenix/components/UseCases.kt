@@ -8,6 +8,10 @@ import android.content.Context
 import android.os.StrictMode
 import android.util.Size
 import androidx.annotation.VisibleForTesting
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import mozilla.components.browser.state.search.SearchEngine
+import mozilla.components.browser.state.state.searchEngines
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.Engine
 import mozilla.components.concept.fetch.Client
@@ -42,11 +46,12 @@ import org.mozilla.fenix.components.share.DefaultShareSheetLauncher
 import org.mozilla.fenix.components.share.ShareSheetLauncher
 import org.mozilla.fenix.components.usecases.FenixBrowserUseCases
 import org.mozilla.fenix.components.usecases.ShareUseCases
+import org.mozilla.fenix.dejavu.resolveSearchKeyword
+import org.mozilla.fenix.dejavu.withDefaultEngineKeywords
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.home.mars.MARSUseCases
 import org.mozilla.fenix.pbmlock.PrivateBrowsingLockUseCases
 import org.mozilla.fenix.perf.StrictModeManager
-import org.mozilla.fenix.perf.lazyMonitored
 import org.mozilla.fenix.settings.downloads.DownloadLocationManager
 import org.mozilla.fenix.wallpapers.WallpapersUseCases
 
@@ -71,18 +76,18 @@ class UseCases(
     strictMode: Lazy<StrictModeManager>,
 ) {
     /** Use cases that provide engine interactions for a given browser session. */
-    val sessionUseCases by lazyMonitored { SessionUseCases(store.value) }
+    val sessionUseCases by lazy { SessionUseCases(store.value) }
 
     /** Use cases that provide tab management. */
-    val tabsUseCases: TabsUseCases by lazyMonitored { TabsUseCases(store.value) }
+    val tabsUseCases: TabsUseCases by lazy { TabsUseCases(store.value) }
 
     /** Use cases for managing custom tabs. */
-    val customTabsUseCases: CustomTabsUseCases by lazyMonitored {
+    val customTabsUseCases: CustomTabsUseCases by lazy {
         CustomTabsUseCases(store.value, sessionUseCases.loadUrl)
     }
 
     /** Use cases that provide search engine integration. */
-    val searchUseCases by lazyMonitored {
+    val searchUseCases by lazy {
         SearchUseCases(
             store.value,
             tabsUseCases,
@@ -91,15 +96,15 @@ class UseCases(
     }
 
     /** Use cases that provide settings management. */
-    val settingsUseCases by lazyMonitored { SettingsUseCases(engine.value, store.value) }
+    val settingsUseCases by lazy { SettingsUseCases(engine.value, store.value) }
 
-    val appLinksUseCases by lazyMonitored { AppLinksUseCases(context.applicationContext) }
+    val appLinksUseCases by lazy { AppLinksUseCases(context.applicationContext) }
 
-    val webAppUseCases by lazyMonitored {
+    val webAppUseCases by lazy {
         WebAppUseCases(context, store.value, shortcutManager.value)
     }
 
-    val downloadUseCases by lazyMonitored {
+    val downloadUseCases by lazy {
         DownloadsUseCases(
             store = store.value,
             downloadFileUtils =
@@ -112,22 +117,22 @@ class UseCases(
         )
     }
 
-    val contextMenuUseCases by lazyMonitored { ContextMenuUseCases(store.value) }
+    val contextMenuUseCases by lazy { ContextMenuUseCases(store.value) }
 
-    val trackingProtectionUseCases by lazyMonitored { TrackingProtectionUseCases(store.value, engine.value) }
+    val trackingProtectionUseCases by lazy { TrackingProtectionUseCases(store.value, engine.value) }
 
     /** Use cases that provide top sites management. */
-    val topSitesUseCase by lazyMonitored { TopSitesUseCases(topSitesStorage.value) }
+    val topSitesUseCase by lazy { TopSitesUseCases(topSitesStorage.value) }
 
     /** Use cases that handle locale management. */
-    val localeUseCases by lazyMonitored { LocaleUseCases(store.value) }
+    val localeUseCases by lazy { LocaleUseCases(store.value) }
 
     /** Use cases that provide bookmark management. */
-    val bookmarksUseCases by lazyMonitored {
+    val bookmarksUseCases by lazy {
         BookmarksUseCase(bookmarksStorage.value, historyStorage.value, lastSavedFolderCache.value)
     }
 
-    val wallpaperUseCases by lazyMonitored {
+    val wallpaperUseCases by lazy {
         // Required to even access context.filesDir property and to retrieve current locale
         val (rootStorageDirectory, currentLocale) =
             strictMode.value.allowViolation(StrictMode::allowThreadDiskReads) {
@@ -148,18 +153,19 @@ class UseCases(
         )
     }
 
-    val closeSyncedTabsUseCases by lazyMonitored { CloseTabsUseCases(syncedTabsCommands.value) }
+    val closeSyncedTabsUseCases by lazy { CloseTabsUseCases(syncedTabsCommands.value) }
 
-    val marsUseCases by lazyMonitored { MARSUseCases(client.value) }
+    val marsUseCases by lazy { MARSUseCases(client.value) }
 
-    val mozAdsUseCases by lazyMonitored {
+    val mozAdsUseCases by lazy {
         MozAdsUseCases(
             adsClientProvider = adsClientProvider,
             crashReporter = crashReporter.value,
         )
     }
 
-    val fenixBrowserUseCases by lazyMonitored {
+    val fenixBrowserUseCases by lazy {
+        refreshBookmarkKeywords()
         FenixBrowserUseCases(
             appStore = appStore.value,
             tabsUseCases = tabsUseCases,
@@ -167,10 +173,58 @@ class UseCases(
             searchUseCases = searchUseCases,
             homepageTitle = context.getString(R.string.tab_tray_homepage_tab),
             profiler = engine.value.profiler,
+            keywordResolver = { input -> resolveKeyword(input) },
         )
     }
 
-    val shareSheetLauncher: ShareSheetLauncher by lazyMonitored {
+    /** Dejavu: the engine (null to open a URL) and the text for typed "keyword text", or null without a keyword. */
+    private fun resolveKeyword(input: String): Pair<SearchEngine?, String>? {
+        val settings = context.components.settings
+        val search = store.value.state.search
+        val engines = search.searchEngines
+        val engineKeywords = settings.engineKeywords.withDefaultEngineKeywords(engines.map { it.id })
+        val bookmarkUrls = settings.bookmarkKeywordUrls
+        // "@name": installed engines in the user's order, without app engines and disabled shortcuts.
+        val atEngines = engines
+            .filter { it.type != SearchEngine.Type.APPLICATION && it.id !in search.disabledSearchEngineIds }
+            .map { it.id to it.name }
+        val match = resolveSearchKeyword(
+            input,
+            engineKeywords,
+            settings.bookmarkKeywords,
+            bookmarkUrls::get,
+            atEngines,
+        ) ?: return null
+        if (match.engineId == null) {
+            // The URL comes from the cache, check in the background that the bookmark still exists.
+            refreshBookmarkKeywords()
+            return null to match.text
+        }
+        val engine = engines.find { it.id == match.engineId }
+        if (engine == null && search.complete) {
+            // The engine was deleted somewhere that left its keyword behind.
+            settings.engineKeywords = settings.engineKeywords.filterValues { it != match.engineId }
+        }
+        return engine?.let { it to match.text }
+    }
+
+    /**
+     * Dejavu: reads the URLs of the bookmarks that have a keyword into `Settings.bookmarkKeywordUrls` and drops the
+     * keywords of deleted bookmarks. A failed read keeps the keyword.
+     */
+    fun refreshBookmarkKeywords() {
+        context.components.applicationScope.launch(Dispatchers.IO) {
+            val settings = context.components.settings
+            val guids = settings.bookmarkKeywords.values.filterNot { it.contains(':') }.toSet()
+            val nodes = guids.associateWith { bookmarksStorage.value.getBookmark(it) }
+            val gone = nodes.filterValues { it.isSuccess && it.getOrNull() == null }.keys
+            val urls = nodes.mapNotNull { (guid, node) -> node.getOrNull()?.url?.let { guid to it } }.toMap()
+            if (gone.isNotEmpty()) settings.bookmarkKeywords = settings.bookmarkKeywords.filterValues { it !in gone }
+            settings.bookmarkKeywordUrls = settings.bookmarkKeywordUrls - gone + urls
+        }
+    }
+
+    val shareSheetLauncher: ShareSheetLauncher by lazy {
         DefaultShareSheetLauncher(
             applicationContext = context.applicationContext,
             homeActivityClass = HomeActivity::class.java,
@@ -179,7 +233,7 @@ class UseCases(
     }
 
     /** Use cases for sharing content via the system share sheet or the in-app share fragment. */
-    val shareUseCases by lazyMonitored {
+    val shareUseCases by lazy {
         ShareUseCases(
             browserStore = store.value,
             shareSheetLauncher = shareSheetLauncher,
@@ -187,7 +241,7 @@ class UseCases(
         )
     }
 
-    val privateBrowsingLockUseCases by lazyMonitored {
+    val privateBrowsingLockUseCases by lazy {
         PrivateBrowsingLockUseCases(appStore.value)
     }
 

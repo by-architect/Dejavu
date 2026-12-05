@@ -169,7 +169,7 @@ internal class SpacesSyncEngine(
         data.lastModified = collectionModified
         store.save(data)
 
-        val current = local.read()
+        val current = closeTabsClosedElsewhere(local.read(), data)
         val changes = SpacesProjector(current, data.server, data.seen).project().changesAgainst(data.server)
         if (allowWipeCheck && looksWiped(current, changes, data)) {
             // Data that looks freshly reset must not delete everything other devices have; take it back instead.
@@ -222,6 +222,25 @@ internal class SpacesSyncEngine(
         val tabs = current.tabs?.takeIf { current.normalTabs } ?: return emptyList()
         val here = tabs.map { current.state.syncIdOf(it.id) }.toSet() + current.state.pins.map { it.id }
         return data.server.values.filter { it.isNormalTab && it.id !in here && it.id !in data.seen }
+    }
+
+    /**
+     * Closes the open tabs another device deleted that the browser brought back, see [SpacesSyncData.closedElsewhere],
+     * and returns Dejavu's data without them: they were deleted before the browser restored its tabs, or the browser
+     * restored them from before this sync closed them. Sending them would bring them back on the other devices, in the
+     * workspace shown here, as such a tab lost its own.
+     */
+    private suspend fun closeTabsClosedElsewhere(current: LocalSpaces, data: SpacesSyncData): LocalSpaces {
+        val tabs = current.tabs?.takeIf { current.normalTabs } ?: return current
+        val pinned = current.state.pins.mapNotNull { it.tabId }.toSet()
+        val back = tabs.filter { tab ->
+            val syncId = current.state.syncIdOf(tab.id)
+            tab.id !in pinned && syncId in data.closedElsewhere && data.server[syncId]?.deleted == true
+        }
+        if (back.isEmpty()) return current
+        log("Closing ${back.size} tabs deleted elsewhere that came back here")
+        local.runTabOps(back.map { TabOp.Close(it.id) })
+        return local.read()
     }
 
     /** Remembers the tabs that are not pinned as they are now, to find later which of them changed or closed here. */
@@ -429,6 +448,15 @@ internal class SpacesSyncEngine(
             applied += record
         }
 
+        // The tabs other devices deleted, and the ones they have again.
+        applied.forEach { record ->
+            val from = received[record.id] ?: return@forEach
+            if (!from.deleted) {
+                data.closedElsewhere.remove(record.id)
+            } else if (data.server[record.id]?.kind.let { it == null || it == RecordKind.TAB }) {
+                data.rememberClosedElsewhere(record.id)
+            }
+        }
         applied.forEach {
             data.server[it.id] = received[it.id] ?: it
             data.failed.remove(it.id)
