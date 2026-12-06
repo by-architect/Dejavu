@@ -307,7 +307,7 @@ private fun PageHeader(info: PageInfo) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
-        SiteIcon(url = info.url, size = SITE_ICON_SIZE)
+        SiteIcon(url = info.url, size = SITE_ICON_SIZE, isPrivate = info.isPrivate)
         Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(

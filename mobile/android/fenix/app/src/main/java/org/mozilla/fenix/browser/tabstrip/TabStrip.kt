@@ -100,6 +100,7 @@ import org.mozilla.fenix.compose.ext.isItemPartiallyVisible
 import org.mozilla.fenix.dejavu.browser.DejavuTabStrip
 import org.mozilla.fenix.dejavu.browser.SLEEPING_TAB_ALPHA
 import org.mozilla.fenix.dejavu.browser.closeOnMiddleClick
+import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.tabstray.browser.compose.ReorderableDragItemContainer
 import org.mozilla.fenix.tabstray.browser.compose.createListReorderState
 import org.mozilla.fenix.tabstray.browser.compose.detectListPressAndDrag
@@ -488,6 +489,7 @@ private fun TabItem(
                 TabStripIcon(
                     url = state.url,
                     icon = state.icon,
+                    isPrivate = state.isPrivate,
                 )
 
                 Spacer(modifier = Modifier.size(8.dp))
@@ -560,13 +562,15 @@ private fun Modifier.fadeOutEdge(fadeWidth: Dp, atRight: Boolean): Modifier =
 /**
  * Displays the icon for a tab in the tab strip.
  *
- * @param url The URL of the tab, used to generate a favicon if no icon is provided.
+ * @param url The URL of the tab, used to load its site's icon if no icon is provided.
  * @param icon The tab's favicon bitmap, if available.
+ * @param isPrivate Dejavu: whether the tab is private, whose icon is never fetched by itself.
  */
 @Composable
 private fun TabStripIcon(
     url: String,
     icon: Bitmap?,
+    isPrivate: Boolean,
 ) {
     Box(
         modifier = Modifier.size(tabStripIconSize).clip(CircleShape),
@@ -584,9 +588,11 @@ private fun TabStripIcon(
                 size = tabStripIconSize,
             )
         } else {
-            Favicon(
+            // Dejavu: the site's icon as on the home screen, fetched from the site for a tab that never loaded here.
+            SiteIcon(
                 url = url,
                 size = tabStripIconSize,
+                isPrivate = isPrivate,
             )
         }
     }
