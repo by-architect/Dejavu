@@ -19,8 +19,10 @@ import org.junit.runner.RunWith
 import org.mozilla.fenix.dejavu.containers.ContainerColor
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
 import org.mozilla.fenix.dejavu.sync.ZenRecords.CONTAINER
+import org.mozilla.fenix.dejavu.sync.ZenRecords.FOLDER
 import org.mozilla.fenix.dejavu.sync.ZenRecords.SPACE_PERSONAL
 import org.mozilla.fenix.dejavu.sync.ZenRecords.SPACE_WORK
+import org.mozilla.fenix.dejavu.sync.ZenRecords.SPLIT
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_ESSENTIAL
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_ESSENTIAL_CONTAINER
 import org.mozilla.fenix.dejavu.sync.ZenRecords.TAB_NORMAL
@@ -360,6 +362,62 @@ class SpacesSyncEngineTest {
         assertEquals(SPACE_PERSONAL, server.record(TAB_NORMAL)!!.data!!.string("workspaceUuid"))
     }
 
+    /** Zen's personal space with its unpinned tabs [normal] in this order, after its pinned items. */
+    private fun personal(vararg normal: String) = ZenRecords.space(
+        SPACE_PERSONAL,
+        "Personal",
+        children = listOf(TAB_PINNED, FOLDER, SPLIT) + normal,
+        icon = ZenRecords.STAR_ICON,
+        theme = ZenRecords.theme,
+    )
+
+    private fun unpinnedTab(id: String) = ZenRecords.tab(id, "https://$id.example/", SPACE_PERSONAL, pinned = false)
+
+    /** Syncs unpinned tabs with Zen's spaces, its unpinned tabs [TAB_NORMAL] and "b" open here in that order. */
+    private suspend fun syncTwoUnpinnedTabs() {
+        local.normalTabs = true
+        local.tabs = emptyList()
+        val records = ZenRecords.desktop().map { if (it.id == SPACE_PERSONAL) personal(TAB_NORMAL, "b") else it }
+        server.upload(records + unpinnedTab("b"))
+        engine.sync(auth)
+        assertEquals(listOf(TAB_NORMAL, "b"), local.tabs!!.map { it.id })
+        server.uploads.clear()
+    }
+
+    @Test
+    fun `a tab Zen opens between unpinned tabs stays there, here and in Zen`() = runTest {
+        syncTwoUnpinnedTabs()
+        server.upload(listOf(unpinnedTab("x"), personal(TAB_NORMAL, "x", "b")))
+
+        engine.sync(auth)
+
+        assertEquals(listOf(TAB_NORMAL, "x", "b"), local.tabs!!.map { it.id })
+        assertTrue(server.uploads.flatten().none { it == SPACE_PERSONAL })
+        val children = server.record(SPACE_PERSONAL)!!.data!!.strings("children")!!
+        assertEquals(listOf(TAB_NORMAL, "x", "b"), children.takeLast(3))
+    }
+
+    @Test
+    fun `unpinned tabs Zen moved keep Zen's order instead of being moved back`() = runTest {
+        syncTwoUnpinnedTabs()
+        server.upload(listOf(personal("b", TAB_NORMAL)))
+
+        engine.sync(auth)
+
+        assertEquals(listOf("b", TAB_NORMAL), local.tabs!!.map { it.id })
+        assertEquals(emptyList<List<String>>(), server.uploads)
+    }
+
+    @Test
+    fun `unpinned tabs moved here go to Zen in their new order`() = runTest {
+        syncTwoUnpinnedTabs()
+        local.tabs = local.tabs!!.reversed()
+
+        engine.sync(auth)
+
+        assertEquals(listOf("b", TAB_NORMAL), server.record(SPACE_PERSONAL)!!.data!!.strings("children")!!.takeLast(2))
+    }
+
     @Test
     fun `a tab Zen closes and then opens again stays open here`() = runTest {
         syncWithUnpinnedTabs()
@@ -406,8 +464,22 @@ internal class FakeLocalSpaces(
                     LocalTab(op.id, op.url, op.title, op.contextId, awake = false)
                 is TabOp.Retarget -> tabs.orEmpty().map { if (it.id == op.id) it.copy(url = op.url, title = op.title) else it }
                 is TabOp.Close -> tabs.orEmpty().filterNot { it.id == op.id }
+                is TabOp.Arrange -> arranged(tabs.orEmpty(), op.ids)
             }
         }
+    }
+
+    /** [tabs] with each of [ids] that is before the one listed before it moved right after it, like the browser. */
+    private fun arranged(tabs: List<LocalTab>, ids: List<String>): List<LocalTab> {
+        val result = tabs.toMutableList()
+        ids.filter { id -> result.any { it.id == id } }.zipWithNext().forEach { (before, id) ->
+            val tab = result.single { it.id == id }
+            if (result.indexOf(tab) < result.indexOfFirst { it.id == before }) {
+                result.remove(tab)
+                result.add(result.indexOfFirst { it.id == before } + 1, tab)
+            }
+        }
+        return result
     }
 
     override fun useEssentialsPerContainer(enabled: Boolean) {
