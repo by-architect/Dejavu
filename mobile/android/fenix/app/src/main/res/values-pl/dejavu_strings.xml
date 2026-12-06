@@ -518,7 +518,7 @@
     <string name="dejavu_welcome_wallpaper_number">Tapeta %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Twoje zdjęcia</string>
     <string name="dejavu_welcome_bars_title">Gdzie mają być paski?</string>
-    <string name="dejavu_welcome_bars_text">Wybierz jeden dla stron internetowych i jeden dla strony startowej.</string>
+    <string name="dejavu_welcome_bars_text">Wybierz jeden dla stron internetowych i jeden dla strony startowej, a jeśli chcesz, także pasek kart.</string>
     <string name="dejavu_welcome_bars_pages">Na stronach internetowych</string>
     <string name="dejavu_welcome_bars_home">Na stronie startowej</string>
     <string name="dejavu_welcome_theme_title">Jasny czy ciemny?</string>
@@ -705,4 +705,9 @@
     <string name="dejavu_feature_search_keywords">Szukaj w dowolnej wyszukiwarce z @ lub słowem kluczowym</string>
     <string name="dejavu_secure_dns_switched">%1$s jest nieosiągalny, więc bezpieczny DNS używa teraz %2$s</string>
     <string name="dejavu_secure_dns_off">Żaden dostawca bezpiecznego DNS nie jest osiągalny, więc bezpieczny DNS jest teraz wyłączony</string>
+    <string name="dejavu_welcome_bars_tab_bar">Pasek kart</string>
+    <string name="dejavu_tab_bar_none">Bez paska kart</string>
+    <string name="dejavu_tab_bar_none_summary">Przesuń pasek adresu w bok, aby przełączyć kartę.</string>
+    <string name="dejavu_tab_bar_top">Pasek kart na górze</string>
+    <string name="dejavu_tab_bar_bottom">Pasek kart na dole</string>
 </resources>

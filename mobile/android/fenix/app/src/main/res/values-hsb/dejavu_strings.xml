@@ -518,7 +518,7 @@
     <string name="dejavu_welcome_wallpaper_number">Pozadkowy wobraz %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Twoje fota</string>
     <string name="dejavu_welcome_bars_title">Hdźe maja lajsty być?</string>
-    <string name="dejavu_welcome_bars_text">Wubjer jednu za webstrony a jednu za startowu stronu.</string>
+    <string name="dejavu_welcome_bars_text">Wubjer jednu za webstrony a jednu za startowu stronu, a jeli chceš, lajstu rajtarkow.</string>
     <string name="dejavu_welcome_bars_pages">Na webstronach</string>
     <string name="dejavu_welcome_bars_home">Na startowej stronje</string>
     <string name="dejavu_welcome_theme_title">Swětły abo ćmowy?</string>
@@ -705,4 +705,9 @@
     <string name="dejavu_feature_search_keywords">Z kóždej pytawu přez @ abo klučowe słowo pytać</string>
     <string name="dejavu_secure_dns_switched">%1$s njeje k docpěću, wěsty DNS nětko %2$s wužiwa</string>
     <string name="dejavu_secure_dns_off">Žadyn poskićowar wěsteho DNS njeje k docpěću, wěsty DNS je nětko wupinjeny</string>
+    <string name="dejavu_welcome_bars_tab_bar">Lajsta rajtarkow</string>
+    <string name="dejavu_tab_bar_none">Žana lajsta rajtarkow</string>
+    <string name="dejavu_tab_bar_none_summary">Trějće adresowe polo na bok, zo byšće rajtark změnili.</string>
+    <string name="dejavu_tab_bar_top">Lajsta rajtarkow horjeka</string>
+    <string name="dejavu_tab_bar_bottom">Lajsta rajtarkow deleka</string>
 </resources>

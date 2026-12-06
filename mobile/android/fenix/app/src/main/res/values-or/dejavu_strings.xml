@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">ୱାଲପେପର %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">ଆପଣଙ୍କ ଫଟୋ</string>
     <string name="dejavu_welcome_bars_title">ବାର୍‌ଗୁଡ଼ିକ କେଉଁଠି ରହିବ?</string>
-    <string name="dejavu_welcome_bars_text">ୱେବ ପୃଷ୍ଠା ପାଇଁ ଗୋଟିଏ ଏବଂ ହୋମ୍ ପୃଷ୍ଠା ପାଇଁ ଗୋଟିଏ ବାଛନ୍ତୁ।</string>
+    <string name="dejavu_welcome_bars_text">ୱେବ ପୃଷ୍ଠା ପାଇଁ ଗୋଟିଏ ଏବଂ ହୋମ୍ ପୃଷ୍ଠା ପାଇଁ ଗୋଟିଏ ବାଛନ୍ତୁ, ଏବଂ ଚାହିଁଲେ ଟାବ୍ ବାର୍ ମଧ୍ୟ।</string>
     <string name="dejavu_welcome_bars_pages">ୱେବ ପୃଷ୍ଠାରେ</string>
     <string name="dejavu_welcome_bars_home">ହୋମ୍ ପୃଷ୍ଠାରେ</string>
     <string name="dejavu_welcome_theme_title">ହାଲୁକା ନା ଗାଢ଼?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ କିମ୍ବା କୀୱାର୍ଡ ସହ ଯେକୌଣସି ଇଞ୍ଜିନ୍‌ରେ ଖୋଜନ୍ତୁ</string>
     <string name="dejavu_secure_dns_switched">%1$s ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଲା ନାହିଁ, ତେଣୁ ସୁରକ୍ଷିତ DNS ଏବେ %2$s ବ୍ୟବହାର କରେ</string>
     <string name="dejavu_secure_dns_off">କୌଣସି ସୁରକ୍ଷିତ DNS ପ୍ରଦାତା ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଲା ନାହିଁ, ତେଣୁ ସୁରକ୍ଷିତ DNS ଏବେ ବନ୍ଦ ଅଛି</string>
+    <string name="dejavu_welcome_bars_tab_bar">ଟାବ୍ ବାର୍</string>
+    <string name="dejavu_tab_bar_none">କୌଣସି ଟାବ୍ ବାର୍ ନାହିଁ</string>
+    <string name="dejavu_tab_bar_none_summary">ଟାବ୍ ବଦଳାଇବାକୁ ଠିକଣା ବାର୍‌କୁ ବାମ କିମ୍ବା ଡାହାଣକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ।</string>
+    <string name="dejavu_tab_bar_top">ଉପରେ ଟାବ୍ ବାର୍</string>
+    <string name="dejavu_tab_bar_bottom">ତଳେ ଟାବ୍ ବାର୍</string>
 </resources>

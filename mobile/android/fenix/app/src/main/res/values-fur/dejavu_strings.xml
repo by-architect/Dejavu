@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fonts %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Lis tôs fotos</string>
     <string name="dejavu_welcome_bars_title">Dulà van lis sbaris?</string>
-    <string name="dejavu_welcome_bars_text">Sielç une pes pagjinis web e une pe videade iniziâl.</string>
+    <string name="dejavu_welcome_bars_text">Sielç une pes pagjinis web e une pe videade iniziâl, e une sbare des schedis se tu vûs.</string>
     <string name="dejavu_welcome_bars_pages">Tes pagjinis web</string>
     <string name="dejavu_welcome_bars_home">Te videade iniziâl</string>
     <string name="dejavu_welcome_theme_title">Clâr o scûr?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Cîr in cualsisei motôr cun @ o une peraule clâf</string>
     <string name="dejavu_secure_dns_switched">No si è rivâts a contatâ %1$s, duncje il DNS sigûr cumò al dopre %2$s</string>
     <string name="dejavu_secure_dns_off">No si è rivâts a contatâ nissun furnidôr di DNS sigûr, duncje il DNS sigûr cumò al è distudât</string>
+    <string name="dejavu_welcome_bars_tab_bar">Sbare des schedis</string>
+    <string name="dejavu_tab_bar_none">Nissune sbare des schedis</string>
+    <string name="dejavu_tab_bar_none_summary">Scor di bande la sbare de direzion par cambiâ schede.</string>
+    <string name="dejavu_tab_bar_top">Sbare des schedis in alt</string>
+    <string name="dejavu_tab_bar_bottom">Sbare des schedis in bas</string>
 </resources>

@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">वालपेपर %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">तपाईंका तस्वीरहरु</string>
     <string name="dejavu_welcome_bars_title">पट्टीहरु कहाँ राख्ने?</string>
-    <string name="dejavu_welcome_bars_text">वेब पृष्ठहरुका लागि एउटा र गृह स्क्रिनका लागि एउटा छान्नुहोस्।</string>
+    <string name="dejavu_welcome_bars_text">वेब पृष्ठहरुका लागि एउटा र गृह स्क्रिनका लागि एउटा छान्नुहोस्, र चाहनुहुन्छ भने ट्याब पट्टी पनि।</string>
     <string name="dejavu_welcome_bars_pages">वेब पृष्ठहरुमा</string>
     <string name="dejavu_welcome_bars_home">गृह स्क्रिनमा</string>
     <string name="dejavu_welcome_theme_title">उज्यालो कि अँध्यारो?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ वा किवर्डले जुनसुकै खोजी इन्जिनमा खोज्नुहोस्</string>
     <string name="dejavu_secure_dns_switched">%1$s सम्म पुग्न सकिएन, त्यसैले सुरक्षित DNS ले अब %2$s प्रयोग गर्छ</string>
     <string name="dejavu_secure_dns_off">कुनै पनि सुरक्षित DNS प्रदायकसम्म पुग्न सकिएन, त्यसैले सुरक्षित DNS अब बन्द छ</string>
+    <string name="dejavu_welcome_bars_tab_bar">ट्याब पट्टी</string>
+    <string name="dejavu_tab_bar_none">ट्याब पट्टी छैन</string>
+    <string name="dejavu_tab_bar_none_summary">ट्याब बदल्न ठेगाना पट्टीलाई दायाँ वा बायाँ स्वाइप गर्नुहोस्।</string>
+    <string name="dejavu_tab_bar_top">ट्याब पट्टी माथि</string>
+    <string name="dejavu_tab_bar_bottom">ट्याब पट्टी तल</string>
 </resources>

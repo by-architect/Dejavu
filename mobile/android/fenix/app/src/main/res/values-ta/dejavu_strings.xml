@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">சுவர்ப்படம் %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">உங்கள் படங்கள்</string>
     <string name="dejavu_welcome_bars_title">பட்டைகள் எங்கே இருக்க வேண்டும்?</string>
-    <string name="dejavu_welcome_bars_text">வலைப்பக்கங்களுக்கு ஒன்றையும் முகப்புப் பக்கத்திற்கு ஒன்றையும் தேர்வுசெய்யவும்.</string>
+    <string name="dejavu_welcome_bars_text">வலைப்பக்கங்களுக்கு ஒன்றையும் முகப்புப் பக்கத்திற்கு ஒன்றையும் தேர்வுசெய்யவும், விரும்பினால் கீற்றுப் பட்டையையும்.</string>
     <string name="dejavu_welcome_bars_pages">வலைப்பக்கங்களில்</string>
     <string name="dejavu_welcome_bars_home">முகப்புப் பக்கத்தில்</string>
     <string name="dejavu_welcome_theme_title">வெளிர் அல்லது கருமை?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ அல்லது முக்கிய சொல் மூலம் எந்தத் தேடுபொறியிலும் தேடவும்</string>
     <string name="dejavu_secure_dns_switched">%1$s-ஐ அணுக முடியவில்லை, எனவே பாதுகாப்பான DNS இப்போது %2$s-ஐப் பயன்படுத்துகிறது</string>
     <string name="dejavu_secure_dns_off">எந்தப் பாதுகாப்பான DNS வழங்குநரையும் அணுக முடியவில்லை, எனவே பாதுகாப்பான DNS இப்போது அணைக்கப்பட்டுள்ளது</string>
+    <string name="dejavu_welcome_bars_tab_bar">கீற்றுப் பட்டை</string>
+    <string name="dejavu_tab_bar_none">கீற்றுப் பட்டை இல்லை</string>
+    <string name="dejavu_tab_bar_none_summary">கீற்றுகளை மாற்ற முகவரிப் பட்டையைப் பக்கவாட்டில் ஸ்வைப் செய்யவும்.</string>
+    <string name="dejavu_tab_bar_top">கீற்றுப் பட்டை மேலே</string>
+    <string name="dejavu_tab_bar_bottom">கீற்றுப் பட்டை கீழே</string>
 </resources>

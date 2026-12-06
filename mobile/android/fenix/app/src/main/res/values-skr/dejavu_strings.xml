@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">وال پیپر %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">تہاݙیاں تصویراں</string>
     <string name="dejavu_welcome_bars_title">پٹیاں کتھاں ہوون؟</string>
-    <string name="dejavu_welcome_bars_text">ہک ویب ورقیاں کیتے تے ہک ہوم سکرین کیتے چُݨو۔</string>
+    <string name="dejavu_welcome_bars_text">ہک ویب ورقیاں کیتے تے ہک ہوم سکرین کیتے چُݨو، تے جے چاہو تاں ٹیب بار وی۔</string>
     <string name="dejavu_welcome_bars_pages">ویب ورقیاں تے</string>
     <string name="dejavu_welcome_bars_home">ہوم سکرین تے</string>
     <string name="dejavu_welcome_theme_title">ہلکا یا گوڑھا؟</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ یا کی ورڈ نال کہیں وی ڳولݨ انجݨ وچ ڳولو</string>
     <string name="dejavu_secure_dns_switched">%1$s تئیں پڄ نہیں سڳی، ایں سانگے محفوظ DNS ہݨ %2$s ورتیندے</string>
     <string name="dejavu_secure_dns_off">کہیں وی محفوظ DNS ݙیوݨ آلے تئیں پڄ نہیں سڳی، ایں سانگے محفوظ DNS ہݨ بند ہے</string>
+    <string name="dejavu_welcome_bars_tab_bar">ٹیب بار</string>
+    <string name="dejavu_tab_bar_none">کوئی ٹیب بار کائنی</string>
+    <string name="dejavu_tab_bar_none_summary">ٹیب بدلݨ کیتے پتہ پٹی کوں پاسے ول سوائپ کرو۔</string>
+    <string name="dejavu_tab_bar_top">ٹیب بار چوٹی تے</string>
+    <string name="dejavu_tab_bar_bottom">ٹیب بار تل تے</string>
 </resources>

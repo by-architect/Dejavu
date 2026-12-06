@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Rupam ruwäch %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Ri taq awachib\'äl</string>
     <string name="dejavu_welcome_bars_title">¿Akuchi\' yek\'oje\' ri taq kajtz\'ik?</string>
-    <string name="dejavu_welcome_bars_text">Tacha\' jun richin taq ruxaq ajk\'amaya\'l chuqa\' jun richin ri jay ruxaq.</string>
+    <string name="dejavu_welcome_bars_text">Tacha\' jun richin taq ruxaq ajk\'amaya\'l chuqa\' jun richin ri jay ruxaq, chuqa\' rusamajib\'al ruwi\' we nawajo\'.</string>
     <string name="dejavu_welcome_bars_pages">Pa taq ruxaq ajk\'amaya\'l</string>
     <string name="dejavu_welcome_bars_home">Pa ri jay ruxaq</string>
     <string name="dejavu_welcome_theme_title">¿Yuk\'unel o q\'equ\'m?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Tikanöx pa xab\'achike kanob\'al rik\'in @ o jun etal b\'i\'aj</string>
     <string name="dejavu_secure_dns_switched">No se pudo acceder a %1$s, así que el DNS seguro ahora usa %2$s</string>
     <string name="dejavu_secure_dns_off">No se pudo acceder a ningún proveedor de DNS seguro, así que el DNS seguro está desactivado</string>
+    <string name="dejavu_welcome_bars_tab_bar">Rusamajib\'al ruwi\'</string>
+    <string name="dejavu_tab_bar_none">Majun rusamajib\'al ruwi\'</string>
+    <string name="dejavu_tab_bar_none_summary">Tajurula\' ri kikajtz\'ik ochochib\'äl pa ruxkut richin najäl ruwi\'.</string>
+    <string name="dejavu_tab_bar_top">Rusamajib\'al ruwi\' ajsik</string>
+    <string name="dejavu_tab_bar_bottom">Rusamajib\'al ruwi\' ikim</string>
 </resources>

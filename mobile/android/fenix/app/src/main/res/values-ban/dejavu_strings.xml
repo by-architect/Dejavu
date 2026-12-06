@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">Gambar latar %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Foto ragane</string>
     <string name="dejavu_welcome_bars_title">Bar lakar ada dija?</string>
-    <string name="dejavu_welcome_bars_text">Pilih besik anggon kaca web lan besik anggon home page.</string>
+    <string name="dejavu_welcome_bars_text">Pilih besik anggon kaca web lan besik anggon home page, miwah bar tab yening kayun.</string>
     <string name="dejavu_welcome_bars_pages">Di kaca web</string>
     <string name="dejavu_welcome_bars_home">Di home page</string>
     <string name="dejavu_welcome_theme_title">Galang wiadin peteng?</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">Alih ring mesin napi ja nganggen @ utawi kruna kunci</string>
     <string name="dejavu_secure_dns_switched">%1$s nénten prasida kaanggén, nika awinan DNS aman mangkin nganggén %2$s</string>
     <string name="dejavu_secure_dns_off">Nénten wénten panyedia DNS aman sané prasida kaanggén, nika awinan DNS aman mangkin kamademang</string>
+    <string name="dejavu_welcome_bars_tab_bar">Bar tab</string>
+    <string name="dejavu_tab_bar_none">Tusing ada bar tab</string>
+    <string name="dejavu_tab_bar_none_summary">Usap bar alamat ka samping anggon ngentosin tab.</string>
+    <string name="dejavu_tab_bar_top">Bar tab di duur</string>
+    <string name="dejavu_tab_bar_bottom">Bar tab di beten</string>
 </resources>

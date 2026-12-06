@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Mba\'erechaha rugua %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Nde ta\'ãngakuéra</string>
     <string name="dejavu_welcome_bars_title">¿Moõpa oĩta umi barra?</string>
-    <string name="dejavu_welcome_bars_text">Eiporavo peteĩ ñandutirovetãme g̃uarã ha ambue pantalla ñepyrũguápe g̃uarã.</string>
+    <string name="dejavu_welcome_bars_text">Eiporavo peteĩ ñandutirovetãme g̃uarã ha ambue pantalla ñepyrũguápe g̃uarã, ha tendayke rupa reipotárõ.</string>
     <string name="dejavu_welcome_bars_pages">Ñandutirovetãme</string>
     <string name="dejavu_welcome_bars_home">Pantalla ñepyrũguápe</string>
     <string name="dejavu_welcome_theme_title">¿Tesakã térã ypytũ?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Eheka oimeraẽ hekaha ndive @ térã ñe\'ẽ ñemigua rupive</string>
     <string name="dejavu_secure_dns_switched">Ndaikatúi ojehupyty %1$s, upévare DNS hekorosãva oipuru ko’ág̃a %2$s</string>
     <string name="dejavu_secure_dns_off">Ndaikatúi ojehupyty mavave DNS hekorosãva me’ẽhára, upévare DNS hekorosãva oñembogue ko’ág̃a</string>
+    <string name="dejavu_welcome_bars_tab_bar">Tendayke rupa</string>
+    <string name="dejavu_tab_bar_none">Tendayke rupa\'ỹre</string>
+    <string name="dejavu_tab_bar_none_summary">Erova kundaharape barra yke gotyo emoambue hag̃ua tendayke.</string>
+    <string name="dejavu_tab_bar_top">Tendayke rupa yvate</string>
+    <string name="dejavu_tab_bar_bottom">Tendayke rupa yvy gotyo</string>
 </resources>

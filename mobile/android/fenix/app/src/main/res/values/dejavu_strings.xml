@@ -791,14 +791,24 @@
     <string name="dejavu_welcome_wallpaper_number">Wallpaper %1$d</string>
     <!-- Wallpaper page: the choice that picks one of the user's own pictures from the phone. -->
     <string name="dejavu_welcome_wallpaper_photo">Your photos</string>
-    <!-- Title of the welcome page that picks where the address bar goes on web pages and where the search bar goes on the home screen. -->
+    <!-- Title of the welcome page that picks where the address bar goes on web pages, where the search bar goes on the home screen, and where the tab bar goes. -->
     <string name="dejavu_welcome_bars_title">Where do the bars go?</string>
     <!-- Text of the bars page. -->
-    <string name="dejavu_welcome_bars_text">Pick one for web pages and one for the home screen.</string>
+    <string name="dejavu_welcome_bars_text">Pick one for web pages and one for the home screen, and a tab bar if you like.</string>
     <!-- Heading on the bars page over the choices for web pages. -->
     <string name="dejavu_welcome_bars_pages">On web pages</string>
     <!-- Heading on the bars page over the choices for the home screen. -->
     <string name="dejavu_welcome_bars_home">On the home screen</string>
+    <!-- Heading on the bars page over the choices for the tab bar, a row of tabs shown above or below web pages. -->
+    <string name="dejavu_welcome_bars_tab_bar">Tab bar</string>
+    <!-- Bars page choice: no tab bar shows on web pages. -->
+    <string name="dejavu_tab_bar_none">No tab bar</string>
+    <!-- Description of that choice: swiping the address bar to the left or right switches to the next or previous tab. -->
+    <string name="dejavu_tab_bar_none_summary">Swipe the address bar sideways to switch tabs.</string>
+    <!-- Bars page choice: the tab bar shows at the top of the screen, above web pages. -->
+    <string name="dejavu_tab_bar_top">Tab bar at the top</string>
+    <!-- Bars page choice: the tab bar shows at the bottom of the screen, below web pages. -->
+    <string name="dejavu_tab_bar_bottom">Tab bar at the bottom</string>
     <!-- Title of the welcome page that picks the light or dark theme, or following the phone's theme. -->
     <string name="dejavu_welcome_theme_title">Light or dark?</string>
     <!-- Text of the theme page. -->

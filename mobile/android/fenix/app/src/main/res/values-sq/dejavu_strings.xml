@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Sfond %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Fotot tuaja</string>
     <string name="dejavu_welcome_bars_title">Ku të vihen shtyllat?</string>
-    <string name="dejavu_welcome_bars_text">Zgjidhni një për faqe web dhe një për faqen kreu.</string>
+    <string name="dejavu_welcome_bars_text">Zgjidhni një për faqe web dhe një për faqen kreu, dhe, nëse doni, një shtyllë skedash.</string>
     <string name="dejavu_welcome_bars_pages">Në faqe web</string>
     <string name="dejavu_welcome_bars_home">Në faqen kreu</string>
     <string name="dejavu_welcome_theme_title">E çelët apo e errët?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Kërkoni me cilindo motor përmes @ ose një fjalëkyçi</string>
     <string name="dejavu_secure_dns_switched">%1$s s’u arrit dot, ndaj DNS-ja e siguruar tani përdor %2$s</string>
     <string name="dejavu_secure_dns_off">S’u arrit dot asnjë furnizues DNS-je të siguruar, ndaj DNS-ja e siguruar tani është çaktivizuar</string>
+    <string name="dejavu_welcome_bars_tab_bar">Shtyllë skedash</string>
+    <string name="dejavu_tab_bar_none">Pa shtyllë skedash</string>
+    <string name="dejavu_tab_bar_none_summary">Fërkojeni anash shtyllën e adresave, që të ndërroni skedë.</string>
+    <string name="dejavu_tab_bar_top">Shtyllë skedash sipër</string>
+    <string name="dejavu_tab_bar_bottom">Shtyllë skedash poshtë</string>
 </resources>

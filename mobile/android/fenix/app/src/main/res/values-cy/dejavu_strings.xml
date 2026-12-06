@@ -534,7 +534,7 @@
     <string name="dejavu_welcome_wallpaper_number">Papur wal %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Eich lluniau</string>
     <string name="dejavu_welcome_bars_title">Ble mae’r bariau’n mynd?</string>
-    <string name="dejavu_welcome_bars_text">Dewiswch un ar gyfer tudalennau gwe ac un ar gyfer y dudalen gartref.</string>
+    <string name="dejavu_welcome_bars_text">Dewiswch un ar gyfer tudalennau gwe ac un ar gyfer y dudalen gartref, a bar tabiau os hoffech chi.</string>
     <string name="dejavu_welcome_bars_pages">Ar dudalennau gwe</string>
     <string name="dejavu_welcome_bars_home">Ar y dudalen gartref</string>
     <string name="dejavu_welcome_theme_title">Golau neu dywyll?</string>
@@ -721,4 +721,9 @@
     <string name="dejavu_feature_search_keywords">Chwilio unrhyw beiriant gydag @ neu allweddair</string>
     <string name="dejavu_secure_dns_switched">Doedd dim modd cyrraedd %1$s, felly mae DNS diogel nawr yn defnyddio %2$s</string>
     <string name="dejavu_secure_dns_off">Doedd dim modd cyrraedd unrhyw ddarparwr DNS diogel, felly mae DNS diogel wedi’i ddiffodd</string>
+    <string name="dejavu_welcome_bars_tab_bar">Bar tabiau</string>
+    <string name="dejavu_tab_bar_none">Dim bar tabiau</string>
+    <string name="dejavu_tab_bar_none_summary">Llithrwch y bar cyfeiriad i’r ochr i newid tab.</string>
+    <string name="dejavu_tab_bar_top">Bar tabiau ar y brig</string>
+    <string name="dejavu_tab_bar_bottom">Bar tabiau ar y gwaelod</string>
 </resources>

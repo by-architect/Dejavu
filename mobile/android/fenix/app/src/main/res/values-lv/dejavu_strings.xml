@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fona attēls %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Jūsu fotoattēli</string>
     <string name="dejavu_welcome_bars_title">Kur atradīsies joslas?</string>
-    <string name="dejavu_welcome_bars_text">Izvēlieties vienu tīmekļa lapām un vienu sākuma lapai.</string>
+    <string name="dejavu_welcome_bars_text">Izvēlieties vienu tīmekļa lapām un vienu sākuma lapai, un, ja vēlaties, ciļņu joslu.</string>
     <string name="dejavu_welcome_bars_pages">Tīmekļa lapās</string>
     <string name="dejavu_welcome_bars_home">Sākuma lapā</string>
     <string name="dejavu_welcome_theme_title">Gaišs vai tumšs?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Meklējiet jebkurā meklētājā ar @ vai atslēgvārdu</string>
     <string name="dejavu_secure_dns_switched">%1$s nebija sasniedzams, tāpēc drošais DNS tagad izmanto %2$s</string>
     <string name="dejavu_secure_dns_off">Neviens drošā DNS nodrošinātājs nebija sasniedzams, tāpēc drošais DNS tagad ir izslēgts</string>
+    <string name="dejavu_welcome_bars_tab_bar">Ciļņu josla</string>
+    <string name="dejavu_tab_bar_none">Bez ciļņu joslas</string>
+    <string name="dejavu_tab_bar_none_summary">Velciet adreses joslu uz sāniem, lai pārslēgtu cilni.</string>
+    <string name="dejavu_tab_bar_top">Ciļņu josla augšā</string>
+    <string name="dejavu_tab_bar_bottom">Ciļņu josla apakšā</string>
 </resources>

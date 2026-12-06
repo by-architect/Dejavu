@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">ផ្ទាំងរូបភាព %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">រូបថតរបស់អ្នក</string>
     <string name="dejavu_welcome_bars_title">តើរបារនៅកន្លែងណា?</string>
-    <string name="dejavu_welcome_bars_text">ជ្រើសរើសមួយសម្រាប់ទំព័របណ្ដាញ និងមួយសម្រាប់ទំព័រដើម។</string>
+    <string name="dejavu_welcome_bars_text">ជ្រើសរើសមួយសម្រាប់ទំព័របណ្ដាញ និងមួយសម្រាប់ទំព័រដើម ហើយរបារផ្ទាំង បើអ្នកចង់បាន។</string>
     <string name="dejavu_welcome_bars_pages">នៅលើទំព័របណ្ដាញ</string>
     <string name="dejavu_welcome_bars_home">នៅលើទំព័រដើម</string>
     <string name="dejavu_welcome_theme_title">ភ្លឺ ឬងងឹត?</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">ស្វែងរកក្នុងអេនជីនណាមួយដោយប្រើ @ ឬពាក្យគន្លឹះ</string>
     <string name="dejavu_secure_dns_switched">មិនអាចភ្ជាប់ទៅ %1$s បានទេ ដូច្នេះ DNS សុវត្ថិភាពឥឡូវប្រើ %2$s</string>
     <string name="dejavu_secure_dns_off">មិនអាចភ្ជាប់ទៅអ្នកផ្ដល់ DNS សុវត្ថិភាពណាមួយបានទេ ដូច្នេះ DNS សុវត្ថិភាពត្រូវបានបិទ</string>
+    <string name="dejavu_welcome_bars_tab_bar">របារផ្ទាំង</string>
+    <string name="dejavu_tab_bar_none">គ្មានរបារផ្ទាំង</string>
+    <string name="dejavu_tab_bar_none_summary">អូសរបារអាសយដ្ឋានទៅឆ្វេង ឬស្ដាំ ដើម្បីប្ដូរផ្ទាំង។</string>
+    <string name="dejavu_tab_bar_top">របារផ្ទាំងនៅខាងលើ</string>
+    <string name="dejavu_tab_bar_bottom">របារផ្ទាំងនៅខាងក្រោម</string>
 </resources>

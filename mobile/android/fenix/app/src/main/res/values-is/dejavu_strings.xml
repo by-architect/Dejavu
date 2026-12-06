@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Bakgrunnsmynd %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Myndirnar þínar</string>
     <string name="dejavu_welcome_bars_title">Hvar eiga stikurnar að vera?</string>
-    <string name="dejavu_welcome_bars_text">Veldu eina fyrir vefsíður og eina fyrir upphafssíðuna.</string>
+    <string name="dejavu_welcome_bars_text">Veldu eina fyrir vefsíður og eina fyrir upphafssíðuna, og flipastiku ef þú vilt.</string>
     <string name="dejavu_welcome_bars_pages">Á vefsíðum</string>
     <string name="dejavu_welcome_bars_home">Á upphafssíðunni</string>
     <string name="dejavu_welcome_theme_title">Ljóst eða dökkt?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Leitaðu í hvaða leitarvél sem er með @ eða lykilorði</string>
     <string name="dejavu_secure_dns_switched">Ekki náðist í %1$s, svo öruggt DNS notar nú %2$s</string>
     <string name="dejavu_secure_dns_off">Ekki náðist í neina veitu fyrir öruggt DNS, svo slökkt er á öruggu DNS</string>
+    <string name="dejavu_welcome_bars_tab_bar">Flipastika</string>
+    <string name="dejavu_tab_bar_none">Engin flipastika</string>
+    <string name="dejavu_tab_bar_none_summary">Strjúktu veffangastikuna til hliðar til að skipta um flipa.</string>
+    <string name="dejavu_tab_bar_top">Flipastika efst</string>
+    <string name="dejavu_tab_bar_bottom">Flipastika neðst</string>
 </resources>

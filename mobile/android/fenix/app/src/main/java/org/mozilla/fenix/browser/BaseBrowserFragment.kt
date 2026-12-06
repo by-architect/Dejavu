@@ -227,6 +227,7 @@ import org.mozilla.fenix.dejavu.browser.DejavuToolbar
 import org.mozilla.fenix.dejavu.browser.FullscreenOrientationFeature
 import org.mozilla.fenix.dejavu.browser.PageCorners
 import org.mozilla.fenix.dejavu.browser.SplitPanes
+import org.mozilla.fenix.dejavu.browser.TabBarNewTabMenu
 import org.mozilla.fenix.dejavu.browser.barsLayout
 import org.mozilla.fenix.dejavu.browser.exitFullScreenKeepingBarsHidden
 import org.mozilla.fenix.dejavu.browser.handleDejavuBackPressed
@@ -237,8 +238,10 @@ import org.mozilla.fenix.dejavu.browser.installPasskeyWarning
 import org.mozilla.fenix.dejavu.browser.isFullScreenView
 import org.mozilla.fenix.dejavu.browser.leaveHiddenPrivateTab
 import org.mozilla.fenix.dejavu.browser.onStatusBarChange
+import org.mozilla.fenix.dejavu.browser.openTabBarNewTab
 import org.mozilla.fenix.dejavu.browser.padForNavigationBar
 import org.mozilla.fenix.dejavu.browser.restoreDejavuRotationAfterFullscreen
+import org.mozilla.fenix.dejavu.browser.roomAbovePages
 import org.mozilla.fenix.dejavu.browser.showsLockedTab
 import org.mozilla.fenix.dejavu.browser.shownNavigationBarHeight
 import org.mozilla.fenix.dejavu.browser.shownStatusBarHeight
@@ -1731,20 +1734,10 @@ abstract class BaseBrowserFragment :
             TabStrip(
                 showTabCounterButton = false,
                 hideWhenKeyboardShown = settings.shouldUseBottomTabStrip,
-                onAddTabClick = {
-                    if (settings.enableHomepageAsNewTab) {
-                        requireComponents.useCases.fenixBrowserUseCases.addNewHomepageTab(
-                            private = appStore.state.mode.isPrivate
-                        )
-                    } else {
-                        findNavController()
-                            .navigate(
-                                NavGraphDirections.actionGlobalHome(
-                                    focusOnAddressBar = !settings.enableHomepageTrendingRecentSearch
-                                )
-                            )
-                    }
-                },
+                // Dejavu: a new tab opens its search over the page, as the actions bar's new tab button does, and
+                // holding the button offers the containers to open it in, or a private tab.
+                onAddTabClick = { openTabBarNewTab(requireContext(), findNavController()) },
+                addTabMenu = { dismiss -> TabBarNewTabMenu(findNavController(), dismiss) },
                 onLastTabClose = { isPrivate ->
                     handleTabStripLastTabClosed(
                         isHomepageAsNewTabEnabled = settings.enableHomepageAsNewTab,
@@ -2413,9 +2406,9 @@ abstract class BaseBrowserFragment :
     }
 
     /**
-     * The height the top toolbar takes above the page. Dejavu's address bar keeps below the status bar, which pages
-     * run up behind once the address bar scrolls away, so it takes the status bar's height too. Below pages, the
-     * address bar leaves only the status bar's room above them.
+     * The height the top toolbar takes above the page. Dejavu's address bar keeps below the status bar, which pages run
+     * up behind once the address bar scrolls away, so it takes the status bar's height too. Below pages, the address
+     * bar leaves only the room of the status bar and of the tab bar above them, see [roomAbovePages].
      */
     private fun topToolbarHeightAbovePage(): Int {
         val toolbarHeight = getTopToolbarHeight(includeTabStripIfAvailable = customTabSessionId == null)
@@ -2424,7 +2417,9 @@ abstract class BaseBrowserFragment :
         // Dejavu: the tab strip above the address bar keeps below the status bar only while it shows.
         val stripAtTop = customTabSessionId == null && requireComponents.settings.shouldShowTabStripAtTop
         val statusBar = view?.let { if (stripAtTop) it.shownStatusBarHeight else it.statusBarHeight } ?: 0
-        return if (requireContext().barsLayout.addressBarAtBottom) statusBar else toolbarHeight + statusBar
+        val tabBar = toolbarHeight - getTopToolbarHeight(includeTabStripIfAvailable = false)
+        val layout = requireContext().barsLayout
+        return layout.roomAbovePages(statusBar = statusBar, tabBar = tabBar, addressBar = toolbarHeight - tabBar)
     }
 
     /**

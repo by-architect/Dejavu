@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Hintergrundbild %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Deine Fotos</string>
     <string name="dejavu_welcome_bars_title">Wohin kommen die Leisten?</string>
-    <string name="dejavu_welcome_bars_text">Wähle eine für Webseiten und eine für die Startseite.</string>
+    <string name="dejavu_welcome_bars_text">Wähle eine für Webseiten und eine für die Startseite – und eine Tab-Leiste, wenn du möchtest.</string>
     <string name="dejavu_welcome_bars_pages">Auf Webseiten</string>
     <string name="dejavu_welcome_bars_home">Auf der Startseite</string>
     <string name="dejavu_welcome_theme_title">Hell oder dunkel?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Mit @ oder Schlüsselwort in jeder Suchmaschine suchen</string>
     <string name="dejavu_secure_dns_switched">%1$s war nicht erreichbar, sicheres DNS nutzt jetzt %2$s</string>
     <string name="dejavu_secure_dns_off">Kein Anbieter für sicheres DNS war erreichbar, sicheres DNS ist jetzt aus</string>
+    <string name="dejavu_welcome_bars_tab_bar">Tab-Leiste</string>
+    <string name="dejavu_tab_bar_none">Keine Tab-Leiste</string>
+    <string name="dejavu_tab_bar_none_summary">Wische die Adressleiste zur Seite, um den Tab zu wechseln.</string>
+    <string name="dejavu_tab_bar_top">Tab-Leiste oben</string>
+    <string name="dejavu_tab_bar_bottom">Tab-Leiste unten</string>
 </resources>

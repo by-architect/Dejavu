@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">รูปพื้นหลัง %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">รูปภาพของคุณ</string>
     <string name="dejavu_welcome_bars_title">จะวางแถบไว้ที่ไหน?</string>
-    <string name="dejavu_welcome_bars_text">เลือกหนึ่งแบบสำหรับหน้าเว็บ และอีกหนึ่งแบบสำหรับหน้าแรก</string>
+    <string name="dejavu_welcome_bars_text">เลือกหนึ่งแบบสำหรับหน้าเว็บ และอีกหนึ่งแบบสำหรับหน้าแรก รวมถึงแถบแท็บหากต้องการ</string>
     <string name="dejavu_welcome_bars_pages">บนหน้าเว็บ</string>
     <string name="dejavu_welcome_bars_home">บนหน้าแรก</string>
     <string name="dejavu_welcome_theme_title">สว่างหรือมืด?</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">ค้นหาด้วยเครื่องมือค้นหาใดก็ได้ผ่าน @ หรือคำหลัก</string>
     <string name="dejavu_secure_dns_switched">เข้าถึง %1$s ไม่ได้ DNS ที่ปลอดภัยจึงใช้ %2$s แทนแล้ว</string>
     <string name="dejavu_secure_dns_off">เข้าถึงผู้ให้บริการ DNS ที่ปลอดภัยรายใดไม่ได้เลย จึงปิด DNS ที่ปลอดภัยแล้ว</string>
+    <string name="dejavu_welcome_bars_tab_bar">แถบแท็บ</string>
+    <string name="dejavu_tab_bar_none">ไม่มีแถบแท็บ</string>
+    <string name="dejavu_tab_bar_none_summary">ปัดแถบที่อยู่ไปด้านข้างเพื่อสลับแท็บ</string>
+    <string name="dejavu_tab_bar_top">แถบแท็บด้านบน</string>
+    <string name="dejavu_tab_bar_bottom">แถบแท็บด้านล่าง</string>
 </resources>

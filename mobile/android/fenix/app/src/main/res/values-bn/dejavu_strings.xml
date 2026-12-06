@@ -535,7 +535,7 @@
     <string name="dejavu_welcome_wallpaper_number">ওয়ালপেপার %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">আপনার ছবি</string>
     <string name="dejavu_welcome_bars_title">বারগুলো কোথায় থাকবে?</string>
-    <string name="dejavu_welcome_bars_text">ওয়েব পাতার জন্য একটি আর হোম পাতার জন্য একটি বেছে নিন।</string>
+    <string name="dejavu_welcome_bars_text">ওয়েব পাতার জন্য একটি আর হোম পাতার জন্য একটি বেছে নিন, চাইলে একটি ট্যাব বারও।</string>
     <string name="dejavu_welcome_bars_pages">ওয়েব পাতায়</string>
     <string name="dejavu_welcome_bars_home">হোম পাতায়</string>
     <string name="dejavu_welcome_theme_title">উজ্জ্বল নাকি গাঢ়?</string>
@@ -722,4 +722,9 @@
     <string name="dejavu_feature_search_keywords">\@ বা কীওয়ার্ড দিয়ে যেকোনো ইঞ্জিনে খুঁজুন</string>
     <string name="dejavu_secure_dns_switched">%1$s-এ পৌঁছানো যায়নি, তাই নিরাপদ DNS এখন %2$s ব্যবহার করে</string>
     <string name="dejavu_secure_dns_off">কোনো নিরাপদ DNS প্রদানকারীতে পৌঁছানো যায়নি, তাই নিরাপদ DNS এখন বন্ধ</string>
+    <string name="dejavu_welcome_bars_tab_bar">ট্যাব বার</string>
+    <string name="dejavu_tab_bar_none">ট্যাব বার নেই</string>
+    <string name="dejavu_tab_bar_none_summary">ট্যাব বদলাতে ঠিকানা বারটি পাশে সোয়াইপ করুন।</string>
+    <string name="dejavu_tab_bar_top">ট্যাব বার উপরে</string>
+    <string name="dejavu_tab_bar_bottom">ট্যাব বার নিচে</string>
 </resources>

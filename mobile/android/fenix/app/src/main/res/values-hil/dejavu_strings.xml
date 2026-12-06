@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Wallpaper %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Imo mga litrato</string>
     <string name="dejavu_welcome_bars_title">Diin ibutang ang mga bar?</string>
-    <string name="dejavu_welcome_bars_text">Magpili sang isa para sa mga web page kag isa para sa home screen.</string>
+    <string name="dejavu_welcome_bars_text">Magpili sang isa para sa mga web page kag isa para sa home screen, kag bar sang tab kon gusto mo.</string>
     <string name="dejavu_welcome_bars_pages">Sa mga web page</string>
     <string name="dejavu_welcome_bars_home">Sa home screen</string>
     <string name="dejavu_welcome_theme_title">Maayag ukon madulom?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Pangita sa bisan ano nga engine gamit ang @ ukon keyword</string>
     <string name="dejavu_secure_dns_switched">Indi maabot ang %1$s, gani ang luwas nga DNS nagagamit na subong sang %2$s</string>
     <string name="dejavu_secure_dns_off">Wala sing provider sang luwas nga DNS nga maabot, gani ginpalong na ang luwas nga DNS</string>
+    <string name="dejavu_welcome_bars_tab_bar">Bar sang tab</string>
+    <string name="dejavu_tab_bar_none">Wala sing bar sang tab</string>
+    <string name="dejavu_tab_bar_none_summary">I-swipe pakilid ang bar sang address para magbalhin sang tab.</string>
+    <string name="dejavu_tab_bar_top">Bar sang tab sa ibabaw</string>
+    <string name="dejavu_tab_bar_bottom">Bar sang tab sa idalom</string>
 </resources>

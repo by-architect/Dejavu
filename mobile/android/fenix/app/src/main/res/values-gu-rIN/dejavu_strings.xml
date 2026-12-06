@@ -535,7 +535,7 @@
     <string name="dejavu_welcome_wallpaper_number">વૉલપેપર %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">તમારા ફોટા</string>
     <string name="dejavu_welcome_bars_title">બાર્સ ક્યાં રાખવા?</string>
-    <string name="dejavu_welcome_bars_text">વેબ પૃષ્ઠો માટે એક અને મુખ્ય પૃષ્ઠ માટે એક પસંદ કરો.</string>
+    <string name="dejavu_welcome_bars_text">વેબ પૃષ્ઠો માટે એક અને મુખ્ય પૃષ્ઠ માટે એક પસંદ કરો, અને ઇચ્છો તો ટૅબ બાર પણ.</string>
     <string name="dejavu_welcome_bars_pages">વેબ પૃષ્ઠો પર</string>
     <string name="dejavu_welcome_bars_home">મુખ્ય પૃષ્ઠ પર</string>
     <string name="dejavu_welcome_theme_title">લાઇટ કે ડાર્ક?</string>
@@ -722,4 +722,9 @@
     <string name="dejavu_feature_search_keywords">\@ અથવા કીવર્ડ વડે કોઈપણ એન્જિનમાં શોધો</string>
     <string name="dejavu_secure_dns_switched">%1$s સુધી પહોંચી શકાયું નહીં, તેથી સુરક્ષિત DNS હવે %2$s વાપરે છે</string>
     <string name="dejavu_secure_dns_off">કોઈ સુરક્ષિત DNS પ્રદાતા સુધી પહોંચી શકાયું નહીં, તેથી સુરક્ષિત DNS હવે બંધ છે</string>
+    <string name="dejavu_welcome_bars_tab_bar">ટૅબ બાર</string>
+    <string name="dejavu_tab_bar_none">કોઈ ટૅબ બાર નહીં</string>
+    <string name="dejavu_tab_bar_none_summary">ટૅબ બદલવા માટે સરનામાં બારને બાજુમાં સ્વાઇપ કરો.</string>
+    <string name="dejavu_tab_bar_top">ટૅબ બાર ઉપર</string>
+    <string name="dejavu_tab_bar_bottom">ટૅબ બાર નીચે</string>
 </resources>

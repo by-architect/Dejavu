@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import org.mozilla.fenix.dejavu.menu.BORDER_ALPHA
 import org.mozilla.fenix.wallpapers.WallpaperTheme
 
 /**
@@ -20,6 +21,8 @@ import org.mozilla.fenix.wallpapers.WallpaperTheme
  * @property tabItemContentColors The colors of the tab strip item titles.
  * @property closeButtonColors The colors of the tab strip item close buttons.
  * @property addTabButtonColor The color of the add tab button.
+ * @property tabItemBorderColors Dejavu: the colors of the outlines of the tab strip items.
+ * @property addTabButtonBackgroundColor Dejavu: the background color of the add tab button.
  */
 data class TabStripColors(
     val backgroundBrush: Brush,
@@ -27,6 +30,8 @@ data class TabStripColors(
     val tabItemContentColors: TabColors,
     val closeButtonColors: TabColors,
     val addTabButtonColor: Color,
+    val tabItemBorderColors: TabColors,
+    val addTabButtonBackgroundColor: Color,
 ) {
 
     /**
@@ -60,19 +65,28 @@ data class TabStripColors(
         internal fun build(isOverEdgeToEdgeWallpaper: Boolean): TabStripColors =
             if (isOverEdgeToEdgeWallpaper) edgeToEdgeWallpaper() else default()
 
-        /** Returns the default [TabStripColors] instance. */
+        /**
+         * Returns the default [TabStripColors] instance. Dejavu: the tabs float over the page as pills in the colors of
+         * the address bar's field, the shown one outlined in the accent color like the shown essential.
+         */
         @Composable
         fun default() =
             TabStripColors(
-                backgroundBrush = SolidColor(MaterialTheme.colorScheme.surface),
+                backgroundBrush = SolidColor(Color.Transparent),
                 tabItemBackgroundColors =
                     TabColors(
-                        activeColor = MaterialTheme.colorScheme.surface,
-                        inactiveColor = Color.Transparent,
+                        activeColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        inactiveColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     ),
                 tabItemContentColors = defaultTabItemContentColors(),
                 closeButtonColors = defaultCloseButtonColors(),
                 addTabButtonColor = MaterialTheme.colorScheme.onSurface,
+                tabItemBorderColors =
+                    TabColors(
+                        activeColor = MaterialTheme.colorScheme.primary,
+                        inactiveColor = MaterialTheme.colorScheme.onSurface.copy(alpha = BORDER_ALPHA),
+                    ),
+                addTabButtonBackgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             )
 
         /**

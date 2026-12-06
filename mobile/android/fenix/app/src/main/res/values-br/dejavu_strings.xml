@@ -526,7 +526,7 @@
     <string name="dejavu_welcome_wallpaper_number">Drekleur %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Ho luc’hskeudennoù</string>
     <string name="dejavu_welcome_bars_title">Pelec’h lakaat ar barrennoù?</string>
-    <string name="dejavu_welcome_bars_text">Dibabit unan evit ar pajennoù web hag unan evit ar skramm degemer.</string>
+    <string name="dejavu_welcome_bars_text">Dibabit unan evit ar pajennoù web hag unan evit ar skramm degemer, hag ur varrenn ivinelloù mar fell deoc’h.</string>
     <string name="dejavu_welcome_bars_pages">War ar pajennoù web</string>
     <string name="dejavu_welcome_bars_home">War ar skramm degemer</string>
     <string name="dejavu_welcome_theme_title">Sklaer pe teñval?</string>
@@ -713,4 +713,9 @@
     <string name="dejavu_feature_search_keywords">Klask e forzh peseurt lusker gant @ pe ur ger-stur</string>
     <string name="dejavu_secure_dns_switched">N’haller ket tizhout %1$s, implijout a ra an DNS sur %2$s bremañ</string>
     <string name="dejavu_secure_dns_off">N’haller tizhout pourchaser DNS sur ebet, lazhet eo an DNS sur bremañ</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barrenn ivinelloù</string>
+    <string name="dejavu_tab_bar_none">Barrenn ivinelloù ebet</string>
+    <string name="dejavu_tab_bar_none_summary">Riklit ar varrenn chomlec’h a-gostez evit cheñch ivinell.</string>
+    <string name="dejavu_tab_bar_top">Barrenn ivinelloù e krec’h</string>
+    <string name="dejavu_tab_bar_bottom">Barrenn ivinelloù en traoñ</string>
 </resources>

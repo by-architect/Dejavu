@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Ɗeerol ɓalal %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Tes photos</string>
     <string name="dejavu_welcome_bars_title">Où vont les barres ?</string>
-    <string name="dejavu_welcome_bars_text">Choisis-en une pour les pages web et une pour l\'écran d\'accueil.</string>
+    <string name="dejavu_welcome_bars_text">Choisis-en une pour les pages web et une pour l\'écran d\'accueil, et une barre d\'onglets si tu veux.</string>
     <string name="dejavu_welcome_bars_pages">Sur les pages web</string>
     <string name="dejavu_welcome_bars_home">Sur l\'écran d\'accueil</string>
     <string name="dejavu_welcome_theme_title">Leerɗo walla niɓɓo?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Recherche avec n\'importe quel moteur via @ ou un kuutniral</string>
     <string name="dejavu_secure_dns_switched">%1$s heɓotaako, ɗum waɗi DNS kisnaaɗo ina huutoroo %2$s jooni</string>
     <string name="dejavu_secure_dns_off">Alaa jeyaaɗo DNS kisnaaɗo heɓotooɗo, ɗum waɗi DNS kisnaaɗo uddaama jooni</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barre d\'onglets</string>
+    <string name="dejavu_tab_bar_none">Pas de barre d\'onglets</string>
+    <string name="dejavu_tab_bar_none_summary">Fais glisser la barre d\'adresse sur le côté pour changer d\'onglet.</string>
+    <string name="dejavu_tab_bar_top">Barre d\'onglets en haut</string>
+    <string name="dejavu_tab_bar_bottom">Barre d\'onglets en bas</string>
 </resources>

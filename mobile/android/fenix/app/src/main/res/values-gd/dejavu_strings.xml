@@ -518,7 +518,7 @@
     <string name="dejavu_welcome_wallpaper_number">Pàipear-balla %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Na dealbhan agad</string>
     <string name="dejavu_welcome_bars_title">Càite an tèid na bàraichean?</string>
-    <string name="dejavu_welcome_bars_text">Tagh fear airson duilleagan-lìn is fear airson na sgrìn-dachaigh.</string>
+    <string name="dejavu_welcome_bars_text">Tagh fear airson duilleagan-lìn is fear airson na sgrìn-dachaigh, agus bàr nan tabaichean ma thogras tu.</string>
     <string name="dejavu_welcome_bars_pages">Air duilleagan-lìn</string>
     <string name="dejavu_welcome_bars_home">Air an sgrìn-dachaigh</string>
     <string name="dejavu_welcome_theme_title">Soilleir no dorcha?</string>
@@ -705,4 +705,9 @@
     <string name="dejavu_feature_search_keywords">Cleachd einnsean-luirg sam bith le @ no prìomh-fhacal</string>
     <string name="dejavu_secure_dns_switched">Cha b’ urrainn dhuinn %1$s a ruigsinn, mar sin tha DNS tèarainte a’ cleachdadh %2$s a-nis</string>
     <string name="dejavu_secure_dns_off">Cha b’ urrainn dhuinn solaraiche DNS tèarainte sam bith a ruigsinn, mar sin tha DNS tèarainte dheth a-nis</string>
+    <string name="dejavu_welcome_bars_tab_bar">Bàr nan tabaichean</string>
+    <string name="dejavu_tab_bar_none">Gun bhàr nan tabaichean</string>
+    <string name="dejavu_tab_bar_none_summary">Grad-shlaighd bàr an t-seòlaidh gu taobh gus taba eile a thaghadh.</string>
+    <string name="dejavu_tab_bar_top">Bàr nan tabaichean aig a\' bhàrr</string>
+    <string name="dejavu_tab_bar_bottom">Bàr nan tabaichean aig a\' bhonn</string>
 </resources>

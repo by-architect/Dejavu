@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Sfondo %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Łe to foto</string>
     <string name="dejavu_welcome_bars_title">Dove va łe bare?</string>
-    <string name="dejavu_welcome_bars_text">Sielsi una par łe pagine web e una par ła schermada prinsipal.</string>
+    <string name="dejavu_welcome_bars_text">Sielsi una par łe pagine web e una par ła schermada prinsipal, e na bara de łe schede se te vołi.</string>
     <string name="dejavu_welcome_bars_pages">Inte łe pagine web</string>
     <string name="dejavu_welcome_bars_home">Inte ła schermada prinsipal</string>
     <string name="dejavu_welcome_theme_title">Ciaro o scuro?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Serca in calsiasi motore co @ o na parola ciave</string>
     <string name="dejavu_secure_dns_switched">No se ga podesto contatar %1$s, cuindi el DNS seguro deso el dòpara %2$s</string>
     <string name="dejavu_secure_dns_off">No se ga podesto contatar nissun fornidor de DNS seguro, cuindi el DNS seguro deso el xe desativà</string>
+    <string name="dejavu_welcome_bars_tab_bar">Bara de łe schede</string>
+    <string name="dejavu_tab_bar_none">Nisuna bara de łe schede</string>
+    <string name="dejavu_tab_bar_none_summary">Scori de łado ła bara dei indirisi par canbiar scheda.</string>
+    <string name="dejavu_tab_bar_top">Bara de łe schede in alto</string>
+    <string name="dejavu_tab_bar_bottom">Bara de łe schede in baso</string>
 </resources>

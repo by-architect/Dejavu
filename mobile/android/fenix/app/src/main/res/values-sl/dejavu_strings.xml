@@ -518,7 +518,7 @@
     <string name="dejavu_welcome_wallpaper_number">Ozadje %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Vaše fotografije</string>
     <string name="dejavu_welcome_bars_title">Kam gredo vrstice?</string>
-    <string name="dejavu_welcome_bars_text">Izberite eno za spletne strani in eno za domačo stran.</string>
+    <string name="dejavu_welcome_bars_text">Izberite eno za spletne strani in eno za domačo stran, po želji pa še vrstico z zavihki.</string>
     <string name="dejavu_welcome_bars_pages">Na spletnih straneh</string>
     <string name="dejavu_welcome_bars_home">Na domači strani</string>
     <string name="dejavu_welcome_theme_title">Svetla ali temna?</string>
@@ -705,4 +705,9 @@
     <string name="dejavu_feature_search_keywords">Iščite s katerimkoli iskalnikom z @ ali ključno besedo</string>
     <string name="dejavu_secure_dns_switched">%1$s ni dosegljiv, zato zavarovani DNS zdaj uporablja %2$s</string>
     <string name="dejavu_secure_dns_off">Noben ponudnik zavarovanega DNS-ja ni dosegljiv, zato je zavarovani DNS izklopljen</string>
+    <string name="dejavu_welcome_bars_tab_bar">Vrstica z zavihki</string>
+    <string name="dejavu_tab_bar_none">Brez vrstice z zavihki</string>
+    <string name="dejavu_tab_bar_none_summary">Povlecite naslovno vrstico vstran, da preklopite med zavihki.</string>
+    <string name="dejavu_tab_bar_top">Vrstica z zavihki zgoraj</string>
+    <string name="dejavu_tab_bar_bottom">Vrstica z zavihki spodaj</string>
 </resources>

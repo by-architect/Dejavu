@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Sfondo %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">E tò fòto</string>
     <string name="dejavu_welcome_bars_title">Donde van e barre?</string>
-    <string name="dejavu_welcome_bars_text">Sceggine unna pe-e pagine web e unna pe-a pagina prinçipâ.</string>
+    <string name="dejavu_welcome_bars_text">Sceggine unna pe-e pagine web e unna pe-a pagina prinçipâ, e unna barra di feuggi se ti veu.</string>
     <string name="dejavu_welcome_bars_pages">Inte pagine web</string>
     <string name="dejavu_welcome_bars_home">Inte a pagina prinçipâ</string>
     <string name="dejavu_welcome_theme_title">Ciæo ò scuo?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Çerca in qualonque motô con @ ò \'na paròlla ciave</string>
     <string name="dejavu_secure_dns_switched">%1$s o no se peu razonze, coscì o DNS seguo o deuvia oua %2$s</string>
     <string name="dejavu_secure_dns_off">Nisciun fornitô de DNS seguo o se peu razonze, coscì o DNS seguo o l’é dizativou</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra di feuggi</string>
+    <string name="dejavu_tab_bar_none">Sensa barra di feuggi</string>
+    <string name="dejavu_tab_bar_none_summary">Fa scorrî de lato a barra di indirissi pe cangiâ feuggio.</string>
+    <string name="dejavu_tab_bar_top">Barra di feuggi in çimma</string>
+    <string name="dejavu_tab_bar_bottom">Barra di feuggi in fondo</string>
 </resources>

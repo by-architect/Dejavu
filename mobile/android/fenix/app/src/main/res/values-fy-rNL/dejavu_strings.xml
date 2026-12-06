@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Eftergrûn %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Jo foto\'s</string>
     <string name="dejavu_welcome_bars_title">Wêr komme de balken?</string>
-    <string name="dejavu_welcome_bars_text">Kies ien foar websiden en ien foar de thússide.</string>
+    <string name="dejavu_welcome_bars_text">Kies ien foar websiden en ien foar de thússide, en as jo wolle in ljepblêdenbalke.</string>
     <string name="dejavu_welcome_bars_pages">Op websiden</string>
     <string name="dejavu_welcome_bars_home">Op de thússide</string>
     <string name="dejavu_welcome_theme_title">Ljocht of donker?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Sykje mei elke sykmasine fia @ of in kaaiwurd</string>
     <string name="dejavu_secure_dns_switched">%1$s wie net berikber, dus befeilige DNS brûkt no %2$s</string>
     <string name="dejavu_secure_dns_off">Gjin inkele oanbieder fan befeilige DNS wie berikber, dus befeilige DNS stiet no út</string>
+    <string name="dejavu_welcome_bars_tab_bar">Ljepblêdenbalke</string>
+    <string name="dejavu_tab_bar_none">Gjin ljepblêdenbalke</string>
+    <string name="dejavu_tab_bar_none_summary">Fei de adresbalke nei de side om fan ljepblêd te wikseljen.</string>
+    <string name="dejavu_tab_bar_top">Ljepblêdenbalke boppe-oan</string>
+    <string name="dejavu_tab_bar_bottom">Ljepblêdenbalke ûnderoan</string>
 </resources>

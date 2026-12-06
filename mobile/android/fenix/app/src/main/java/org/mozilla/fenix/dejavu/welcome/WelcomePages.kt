@@ -323,12 +323,17 @@ private fun WallpaperChoices(look: WelcomeLook) {
     }
 }
 
-/** Where the bars go around web pages, and where the home screen's search bar goes, each with a drawing of it. */
+/**
+ * Where the bars go around web pages, where the home screen's search bar goes, and whether the tab bar shows above or
+ * below pages, each with a drawing of it.
+ */
 @Composable
 private fun BarsPage() {
     val settings = dejavuSettings()
+    val fenix = components
     val layout by settings.barsLayout.collectAsState()
     val searchAtBottom by settings.homeSearchAtBottom.collectAsState()
+    var tabBar by remember { mutableStateOf(TabBarChoice.of(fenix.settings)) }
     val colors = sketchColors()
     PageHeader(
         icon = iconsR.drawable.mozac_ic_device_mobile_24,
@@ -363,6 +368,50 @@ private fun BarsPage() {
             }
             Spacer(Modifier.width(16.dp))
             ChoiceText(title, summary)
+        }
+    }
+    ChoicesLabel(R.string.dejavu_welcome_bars_tab_bar, modifier = Modifier.padding(top = 12.dp).rise(FIRST_CHOICE + 7))
+    TabBarChoice.entries.forEachIndexed { index, choice ->
+        val selected = tabBar == choice
+        ChoiceCard(
+            selected = selected,
+            onClick = {
+                choice.applyTo(fenix.settings)
+                tabBar = choice
+            },
+            modifier = Modifier.rise(FIRST_CHOICE + 8 + index),
+        ) {
+            PhoneSketch(colors = colors, highlighted = selected, modifier = Modifier.width(SKETCH_WIDTH)) {
+                drawPage(layout, it, tabBar = choice)
+            }
+            Spacer(Modifier.width(16.dp))
+            ChoiceText(choice.title, choice.summary)
+        }
+    }
+}
+
+/**
+ * Whether the tab bar shows, and where: above pages or below them. The tabs it shows are those of the shown tab's
+ * place, and swiping the address bar sideways goes through them only without it.
+ */
+internal enum class TabBarChoice(@param:StringRes val title: Int, @param:StringRes val summary: Int?) {
+    NONE(R.string.dejavu_tab_bar_none, R.string.dejavu_tab_bar_none_summary),
+    TOP(R.string.dejavu_tab_bar_top, null),
+    BOTTOM(R.string.dejavu_tab_bar_bottom, null),
+    ;
+
+    /** Shows the tab bar where this choice has it, or hides it. */
+    fun applyTo(settings: Settings) {
+        settings.isTabStripEnabled = this != NONE
+        if (this != NONE) settings.shouldUseBottomTabStrip = this == BOTTOM
+    }
+
+    companion object {
+        /** The choice [settings] hold now. */
+        fun of(settings: Settings): TabBarChoice = when {
+            !settings.isTabStripEnabled -> NONE
+            settings.shouldUseBottomTabStrip -> BOTTOM
+            else -> TOP
         }
     }
 }

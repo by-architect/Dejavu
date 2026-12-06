@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Horma-papera %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Zure argazkiak</string>
     <string name="dejavu_welcome_bars_title">Non jarri barrak?</string>
-    <string name="dejavu_welcome_bars_text">Aukeratu bat web orrietarako eta beste bat hasierako pantailarako.</string>
+    <string name="dejavu_welcome_bars_text">Aukeratu bat web orrietarako eta beste bat hasierako pantailarako, eta fitxa-barra bat nahi baduzu.</string>
     <string name="dejavu_welcome_bars_pages">Web orrietan</string>
     <string name="dejavu_welcome_bars_home">Hasierako pantailan</string>
     <string name="dejavu_welcome_theme_title">Argia ala iluna?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Bilatu edozein motorrekin @ edo gako-hitz bat erabiliz</string>
     <string name="dejavu_secure_dns_switched">Ezin izan da %1$s eskuratu, beraz DNS seguruak %2$s erabiltzen du orain</string>
     <string name="dejavu_secure_dns_off">Ezin izan da DNS seguruaren hornitzailerik eskuratu, beraz DNS segurua desaktibatuta dago orain</string>
+    <string name="dejavu_welcome_bars_tab_bar">Fitxa-barra</string>
+    <string name="dejavu_tab_bar_none">Fitxa-barrarik gabe</string>
+    <string name="dejavu_tab_bar_none_summary">Pasatu helbide-barra alboetara fitxaz aldatzeko.</string>
+    <string name="dejavu_tab_bar_top">Fitxa-barra goian</string>
+    <string name="dejavu_tab_bar_bottom">Fitxa-barra behean</string>
 </resources>

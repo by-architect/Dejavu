@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fondo de pantalla %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">As tuyas fotos</string>
     <string name="dejavu_welcome_bars_title">An van as barras?</string>
-    <string name="dejavu_welcome_bars_text">Triga una ta las pachinas web y una ta la pachina d\'inicio.</string>
+    <string name="dejavu_welcome_bars_text">Triga una ta las pachinas web y una ta la pachina d\'inicio, y una barra de pestanyas si quiers.</string>
     <string name="dejavu_welcome_bars_pages">En as pachinas web</string>
     <string name="dejavu_welcome_bars_home">En a pachina d\'inicio</string>
     <string name="dejavu_welcome_theme_title">Claro u fosco?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Mira en qualsiquier buscador con @ u una palabra clau</string>
     <string name="dejavu_secure_dns_switched">No s’ha puesto plegar a %1$s, asinas que lo DNS seguro agora usa %2$s</string>
     <string name="dejavu_secure_dns_off">No s’ha puesto plegar a garra proveyedor de DNS seguro, asinas que lo DNS seguro ye desactivau</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de pestanyas</string>
+    <string name="dejavu_tab_bar_none">Sin barra de pestanyas</string>
+    <string name="dejavu_tab_bar_none_summary">Esliza a barra d\'adrezas enta os costaus ta cambiar de pestanya.</string>
+    <string name="dejavu_tab_bar_top">Barra de pestanyas dalto</string>
+    <string name="dejavu_tab_bar_bottom">Barra de pestanyas abaixo</string>
 </resources>

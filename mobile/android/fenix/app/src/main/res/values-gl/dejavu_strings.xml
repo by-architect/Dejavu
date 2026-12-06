@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fondo de pantalla %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">As túas fotos</string>
     <string name="dejavu_welcome_bars_title">Onde van as barras?</string>
-    <string name="dejavu_welcome_bars_text">Escolle unha para as páxinas web e outra para a páxina de inicio.</string>
+    <string name="dejavu_welcome_bars_text">Escolle unha para as páxinas web e outra para a páxina de inicio, e unha barra de lapelas se queres.</string>
     <string name="dejavu_welcome_bars_pages">Nas páxinas web</string>
     <string name="dejavu_welcome_bars_home">Na páxina de inicio</string>
     <string name="dejavu_welcome_theme_title">Claro ou escuro?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Busca en calquera motor con @ ou unha palabra chave</string>
     <string name="dejavu_secure_dns_switched">Non se puido acceder a %1$s, así que o DNS seguro agora usa %2$s</string>
     <string name="dejavu_secure_dns_off">Non se puido acceder a ningún provedor de DNS seguro, así que o DNS seguro está desactivado</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de lapelas</string>
+    <string name="dejavu_tab_bar_none">Sen barra de lapelas</string>
+    <string name="dejavu_tab_bar_none_summary">Despraza a barra de enderezos cara aos lados para cambiar de lapela.</string>
+    <string name="dejavu_tab_bar_top">Barra de lapelas arriba</string>
+    <string name="dejavu_tab_bar_bottom">Barra de lapelas abaixo</string>
 </resources>

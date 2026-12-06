@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Pozadina %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Vaše fotografije</string>
     <string name="dejavu_welcome_bars_title">Gdje će biti trake?</string>
-    <string name="dejavu_welcome_bars_text">Izaberite jednu za web stranice i jednu za početni ekran.</string>
+    <string name="dejavu_welcome_bars_text">Izaberite jednu za web stranice i jednu za početni ekran, a po želji i traku s tabovima.</string>
     <string name="dejavu_welcome_bars_pages">Na web stranicama</string>
     <string name="dejavu_welcome_bars_home">Na početnom ekranu</string>
     <string name="dejavu_welcome_theme_title">Svijetla ili tamna?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Tražite bilo kojim pretraživačem uz @ ili ključnu riječ</string>
     <string name="dejavu_secure_dns_switched">%1$s nije dostupan, pa sigurni DNS sada koristi %2$s</string>
     <string name="dejavu_secure_dns_off">Nijedan pružalac sigurnog DNS-a nije dostupan, pa je sigurni DNS isključen</string>
+    <string name="dejavu_welcome_bars_tab_bar">Traka s tabovima</string>
+    <string name="dejavu_tab_bar_none">Bez trake s tabovima</string>
+    <string name="dejavu_tab_bar_none_summary">Prevucite adresnu traku ustranu da promijenite tab.</string>
+    <string name="dejavu_tab_bar_top">Traka s tabovima na vrhu</string>
+    <string name="dejavu_tab_bar_bottom">Traka s tabovima na dnu</string>
 </resources>

@@ -28,6 +28,7 @@ import org.mozilla.fenix.dejavu.browser.DejavuSearchStart
 import org.mozilla.fenix.dejavu.browser.NewTabSearch
 import org.mozilla.fenix.dejavu.browser.SavePage
 import org.mozilla.fenix.dejavu.browser.SearchBackdrop
+import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
 import org.mozilla.fenix.dejavu.home.ClosedTabReopener
 import org.mozilla.fenix.dejavu.home.folderPathOf
@@ -136,10 +137,20 @@ internal class DejavuTabCommands(
 
 /**
  * Opens the home screen with the address bar ready for a new tab, which is private when [tab], the shown tab, is:
- * what the user enters there opens in the new tab.
+ * what the user enters there opens in the new tab. A [pick] opens it in that container instead, and [private] as a
+ * private tab, as the tab bar's new tab button offers when held.
  */
-internal fun openNewTab(navController: NavController, tab: TabSessionState) {
-    if (tab.content.private) NewTabContainerChoice.setPrivate() else NewTabContainerChoice.clear()
+internal fun openNewTab(
+    navController: NavController,
+    tab: TabSessionState,
+    pick: ContainerPick? = null,
+    private: Boolean = tab.content.private,
+) {
+    when {
+        pick != null -> NewTabContainerChoice.set(pick)
+        private -> NewTabContainerChoice.setPrivate()
+        else -> NewTabContainerChoice.clear()
+    }
     if (navController.currentDestination?.id != R.id.browserFragment) {
         NewTabSearch.clear()
         navController.navigate(NavGraphDirections.actionGlobalHome(focusOnAddressBar = true))

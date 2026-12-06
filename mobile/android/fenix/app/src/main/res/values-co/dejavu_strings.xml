@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Sfondulu di screnu %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">E vostre fotò</string>
     <string name="dejavu_welcome_bars_title">Induve vanu e barre?</string>
-    <string name="dejavu_welcome_bars_text">Sceglite una per e pagine web è una per u screnu d\'accolta.</string>
+    <string name="dejavu_welcome_bars_text">Sceglite una per e pagine web è una per u screnu d\'accolta, è una barra d’unghjette s’è vo vulete.</string>
     <string name="dejavu_welcome_bars_pages">Nant\'à e pagine web</string>
     <string name="dejavu_welcome_bars_home">Nant\'à u screnu d\'accolta</string>
     <string name="dejavu_welcome_theme_title">Chjaru o scuru?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Circate in qualunque mutore cù @ o una parolla chjave</string>
     <string name="dejavu_secure_dns_switched">Ùn s’hè pussutu ghjunghje à %1$s, allora u DNS sicuru impiega avà %2$s</string>
     <string name="dejavu_secure_dns_off">Ùn s’hè pussutu ghjunghje à nisun furnidore di DNS sicuru, allora u DNS sicuru hè disattivatu</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra d’unghjette</string>
+    <string name="dejavu_tab_bar_none">Nisuna barra d’unghjette</string>
+    <string name="dejavu_tab_bar_none_summary">Fate sguillà di latu a barra d\'indirizzu per cambià d’unghjetta.</string>
+    <string name="dejavu_tab_bar_top">Barra d’unghjette insù</string>
+    <string name="dejavu_tab_bar_bottom">Barra d’unghjette inghjò</string>
 </resources>

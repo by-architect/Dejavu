@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Ταπετσαρία %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Οι φωτογραφίες σας</string>
     <string name="dejavu_welcome_bars_title">Πού να μπουν οι γραμμές;</string>
-    <string name="dejavu_welcome_bars_text">Επιλέξτε μία για τις ιστοσελίδες και μία για την αρχική οθόνη.</string>
+    <string name="dejavu_welcome_bars_text">Επιλέξτε μία για τις ιστοσελίδες και μία για την αρχική οθόνη, και μια γραμμή καρτελών αν θέλετε.</string>
     <string name="dejavu_welcome_bars_pages">Στις ιστοσελίδες</string>
     <string name="dejavu_welcome_bars_home">Στην αρχική οθόνη</string>
     <string name="dejavu_welcome_theme_title">Ανοιχτόχρωμο ή σκοτεινό;</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Αναζητήστε σε κάθε μηχανή με @ ή λέξη-κλειδί</string>
     <string name="dejavu_secure_dns_switched">Το %1$s δεν ήταν προσβάσιμο, οπότε το ασφαλές DNS χρησιμοποιεί τώρα το %2$s</string>
     <string name="dejavu_secure_dns_off">Κανένας πάροχος ασφαλούς DNS δεν ήταν προσβάσιμος, οπότε το ασφαλές DNS είναι πλέον ανενεργό</string>
+    <string name="dejavu_welcome_bars_tab_bar">Γραμμή καρτελών</string>
+    <string name="dejavu_tab_bar_none">Χωρίς γραμμή καρτελών</string>
+    <string name="dejavu_tab_bar_none_summary">Σύρετε πλάγια τη γραμμή διευθύνσεων για εναλλαγή καρτέλας.</string>
+    <string name="dejavu_tab_bar_top">Γραμμή καρτελών πάνω</string>
+    <string name="dejavu_tab_bar_bottom">Γραμμή καρτελών κάτω</string>
 </resources>

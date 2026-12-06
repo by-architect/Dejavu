@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Tugna n ugilal %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Tugniwin-ik</string>
     <string name="dejavu_welcome_bars_title">Anda ara ilin ifeggagen?</string>
-    <string name="dejavu_welcome_bars_text">Fren yiwen i tisniwin web, yiwen i ugdil agejdan.</string>
+    <string name="dejavu_welcome_bars_text">Fren yiwen i tisniwin web, yiwen i ugdil agejdan, d ufeggag n iseksal mas tebɣiḍ.</string>
     <string name="dejavu_welcome_bars_pages">Deg tisniwin web</string>
     <string name="dejavu_welcome_bars_home">Deg ugdil agejdan</string>
     <string name="dejavu_welcome_theme_title">Anafaw neɣ adeɣmum?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Rzu deg yal amsedday s @ neɣ s wawal unekcum</string>
     <string name="dejavu_secure_dns_switched">Ur ittwaweḍ %1$s, ihi DNS aɣelsan isxdam ɣila %2$s</string>
     <string name="dejavu_secure_dns_off">Ur ittwaweḍ yan umsaggaw n DNS aɣelsan, ihi DNS aɣelsan ixsa ɣila</string>
+    <string name="dejavu_welcome_bars_tab_bar">Afeggag n iseksal</string>
+    <string name="dejavu_tab_bar_none">War afeggag n iseksal</string>
+    <string name="dejavu_tab_bar_none_summary">Zuɣer afeggag n tansa ɣer tama akken ad tbeddleḍ aseksel.</string>
+    <string name="dejavu_tab_bar_top">Afeggag n iseksal deg ufella</string>
+    <string name="dejavu_tab_bar_bottom">Afeggag n iseksal deg wadda</string>
 </resources>

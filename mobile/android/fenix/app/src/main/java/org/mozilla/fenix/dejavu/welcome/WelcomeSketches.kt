@@ -45,6 +45,10 @@ internal class SketchColors(
     /** These colors with the accent [emphasis] of the way to full, from the ink's gray. */
     fun withEmphasis(emphasis: Float) =
         SketchColors(screen, ink, bar, lerp(ink.copy(alpha = MUTED_ALPHA), accent, emphasis), frame)
+
+    /** These colors with the accent grayed, for the bars a drawing is not about. */
+    val muted: SketchColors
+        get() = withEmphasis(0f)
 }
 
 /** The colors of the phone drawings in [theme]'s colors, or the ones shown; the frame always stands out from these. */
@@ -112,17 +116,29 @@ private fun DrawScope.phone(frame: Color, screen: DrawScope.() -> Unit) {
     drawRoundRect(frame, cornerRadius = corner, style = Stroke(width = 1.dp.toPx()))
 }
 
-/** A web page with the bars of [layout] around it. */
-internal fun DrawScope.drawPage(layout: BarsLayout, colors: SketchColors) {
+/**
+ * A web page with the bars of [layout] around it. A drawing of a [tabBar] choice is about the tab bar instead: it shows
+ * where the choice has it, if anywhere, in the accent color, and the other bars are grayed.
+ */
+internal fun DrawScope.drawPage(layout: BarsLayout, colors: SketchColors, tabBar: TabBarChoice? = null) {
     val u = size.width / UNITS
+    val bars = if (tabBar == null) colors else colors.muted
     statusBar(colors)
-    if (!layout.addressBarAtBottom) addressBar(colors, top = 3.2f * u)
-    val contentTop = if (layout.addressBarAtBottom) 3.4f * u else 6.6f * u
-    val contentBottom = if (layout == BarsLayout.TOP) size.height - u else size.height - 4.8f * u
-    pageLines(colors, contentTop, contentBottom)
+    var top = 3.2f * u
+    if (tabBar == TabBarChoice.TOP) {
+        tabStrip(colors, top = top)
+        top += TAB_BAR_ROOM * u
+    }
+    if (!layout.addressBarAtBottom) addressBar(bars, top = top)
+    val contentTop = top + if (layout.addressBarAtBottom) 0.2f * u else 3.4f * u
+    // The top of the bar below the page, or else of the screen's bottom margin.
+    var bottom = if (layout == BarsLayout.TOP) size.height - 0.2f * u else size.height - 4f * u
+    if (tabBar == TabBarChoice.BOTTOM) bottom -= TAB_BAR_ROOM * u
+    pageLines(colors, contentTop, bottom - 0.8f * u)
+    if (tabBar == TabBarChoice.BOTTOM) tabStrip(colors, top = bottom)
     when (layout) {
-        BarsLayout.ACTIONS_BAR -> actionsBar(colors, top = size.height - 4f * u)
-        BarsLayout.BOTTOM -> addressBar(colors, top = size.height - 4f * u)
+        BarsLayout.ACTIONS_BAR -> actionsBar(bars, top = size.height - 4f * u)
+        BarsLayout.BOTTOM -> addressBar(bars, top = size.height - 4f * u)
         BarsLayout.TOP -> Unit
     }
 }
@@ -167,6 +183,42 @@ private fun DrawScope.addressBar(colors: SketchColors, top: Float) {
         Size(7f * u, 0.7f * u),
         CornerRadius(0.35f * u),
     )
+}
+
+/** The tab bar from [top] down: three tabs, the shown one outlined in the accent color, and the add tab button. */
+private fun DrawScope.tabStrip(colors: SketchColors, top: Float) {
+    val u = size.width / UNITS
+    val height = TAB_HEIGHT * u
+    val corner = CornerRadius(height / 2)
+    val pill = Size(TAB_WIDTH * u, height)
+    repeat(TABS) { index ->
+        val shown = index == 0
+        val origin = Offset((1.5f + index * (TAB_WIDTH + TAB_GAP)) * u, top)
+        drawRoundRect(
+            if (shown) colors.accent.copy(alpha = FILL_ALPHA) else colors.ink.copy(alpha = TAB_ALPHA),
+            origin,
+            pill,
+            corner,
+        )
+        if (shown) drawRoundRect(colors.accent, origin, pill, corner, style = Stroke(width = 0.25f * u))
+        drawCircle(
+            if (shown) colors.accent else colors.ink.copy(alpha = STATUS_ALPHA),
+            radius = 0.4f * u,
+            center = Offset(origin.x + 0.9f * u, top + height / 2),
+        )
+        drawRoundRect(
+            colors.ink.copy(alpha = TEXT_ALPHA),
+            Offset(origin.x + 1.7f * u, top + height / 2 - 0.25f * u),
+            Size((TAB_WIDTH - 2.5f) * u, 0.5f * u),
+            CornerRadius(0.25f * u),
+        )
+    }
+    val center = Offset(18.5f * u - height / 2, top + height / 2)
+    drawCircle(colors.ink.copy(alpha = TAB_ALPHA), radius = height / 2, center = center)
+    val arm = 0.45f * u
+    val plus = colors.ink.copy(alpha = STATUS_ALPHA)
+    drawLine(plus, Offset(center.x - arm, center.y), Offset(center.x + arm, center.y), strokeWidth = 0.2f * u)
+    drawLine(plus, Offset(center.x, center.y - arm), Offset(center.x, center.y + arm), strokeWidth = 0.2f * u)
 }
 
 private fun DrawScope.actionsBar(colors: SketchColors, top: Float) {
@@ -251,6 +303,14 @@ private const val PHONE_RATIO = 0.5f
 private const val CORNER_SHARE = 0.16f
 private const val BAR_HEIGHT = 2.6f
 private const val ACTIONS = 4
+private const val TABS = 3
+private const val TAB_HEIGHT = 1.8f
+private const val TAB_WIDTH = 4.6f
+private const val TAB_GAP = 0.5f
+
+/** The room the tab bar takes on its side of the page, with the space between it and the next bar. */
+private const val TAB_BAR_ROOM = 2.4f
+private const val TAB_ALPHA = 0.12f
 private const val WORKSPACE_BUTTONS = 5
 private const val EMPHASIS_MS = 250
 private const val MUTED_ALPHA = 0.35f

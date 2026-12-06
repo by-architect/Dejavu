@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Maletg dal fund davos %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Tias fotos</string>
     <string name="dejavu_welcome_bars_title">Nua van las travs?</string>
-    <string name="dejavu_welcome_bars_text">Tscherna ina per paginas web ed ina per l’ecran da partenza.</string>
+    <string name="dejavu_welcome_bars_text">Tscherna ina per paginas web ed ina per l’ecran da partenza, ed ina trav da tabs sche ti vuls.</string>
     <string name="dejavu_welcome_bars_pages">Sin paginas web</string>
     <string name="dejavu_welcome_bars_home">Sin l’ecran da partenza</string>
     <string name="dejavu_welcome_theme_title">Cler u stgir?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Tschertgar cun mintga maschina via @ u in pled-clav</string>
     <string name="dejavu_secure_dns_switched">%1$s n’era betg cuntanschibel, perquai utilisescha il DNS segirà ussa %2$s</string>
     <string name="dejavu_secure_dns_off">Nagin purschider da DNS segirà n’era cuntanschibel, perquai è il DNS segirà ussa deactivà</string>
+    <string name="dejavu_welcome_bars_tab_bar">Trav da tabs</string>
+    <string name="dejavu_tab_bar_none">Nagina trav da tabs</string>
+    <string name="dejavu_tab_bar_none_summary">Stritga la trav d’adressas da la vart per midar il tab.</string>
+    <string name="dejavu_tab_bar_top">Trav da tabs survart</string>
+    <string name="dejavu_tab_bar_bottom">Trav da tabs sutvart</string>
 </resources>

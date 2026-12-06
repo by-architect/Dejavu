@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">壁纸 %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">您的照片</string>
     <string name="dejavu_welcome_bars_title">工具栏放在哪里？</string>
-    <string name="dejavu_welcome_bars_text">请为网页和主页各选择一种。</string>
+    <string name="dejavu_welcome_bars_text">请为网页和主页各选择一种，如有需要，再选择标签页栏的位置。</string>
     <string name="dejavu_welcome_bars_pages">在网页上</string>
     <string name="dejavu_welcome_bars_home">在主页上</string>
     <string name="dejavu_welcome_theme_title">明亮还是深邃？</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">使用 @ 或关键词在任意引擎中搜索</string>
     <string name="dejavu_secure_dns_switched">无法连接 %1$s，安全 DNS 现在改用 %2$s</string>
     <string name="dejavu_secure_dns_off">无法连接任何安全 DNS 提供商，安全 DNS 现已关闭</string>
+    <string name="dejavu_welcome_bars_tab_bar">标签页栏</string>
+    <string name="dejavu_tab_bar_none">不显示标签页栏</string>
+    <string name="dejavu_tab_bar_none_summary">左右滑动地址栏即可切换标签页。</string>
+    <string name="dejavu_tab_bar_top">标签页栏在顶部</string>
+    <string name="dejavu_tab_bar_bottom">标签页栏在底部</string>
 </resources>

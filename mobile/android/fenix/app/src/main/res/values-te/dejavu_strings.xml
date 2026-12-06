@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">వాల్‌పేపర్ %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">మీ ఫోటోలు</string>
     <string name="dejavu_welcome_bars_title">పట్టీలు ఎక్కడ ఉండాలి?</string>
-    <string name="dejavu_welcome_bars_text">వెబ్ పేజీలకు ఒకటి, హోమ్ స్క్రీన్‌కు ఒకటి ఎంచుకోండి.</string>
+    <string name="dejavu_welcome_bars_text">వెబ్ పేజీలకు ఒకటి, హోమ్ స్క్రీన్‌కు ఒకటి ఎంచుకోండి, కావాలంటే ట్యాబ్ పట్టీని కూడా.</string>
     <string name="dejavu_welcome_bars_pages">వెబ్ పేజీలలో</string>
     <string name="dejavu_welcome_bars_home">హోమ్ స్క్రీన్‌పై</string>
     <string name="dejavu_welcome_theme_title">లేత లేదా చీకటి?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ లేదా కీవర్డ్‌తో ఏ శోధన యంత్రంలోనైనా వెతకండి</string>
     <string name="dejavu_secure_dns_switched">%1$s చేరుకోలేకపోయింది, కాబట్టి సురక్షిత DNS ఇప్పుడు %2$sను ఉపయోగిస్తుంది</string>
     <string name="dejavu_secure_dns_off">ఏ సురక్షిత DNS ప్రొవైడర్‌నూ చేరుకోలేకపోయింది, కాబట్టి సురక్షిత DNS ఇప్పుడు ఆఫ్‌లో ఉంది</string>
+    <string name="dejavu_welcome_bars_tab_bar">ట్యాబ్ పట్టీ</string>
+    <string name="dejavu_tab_bar_none">ట్యాబ్ పట్టీ లేదు</string>
+    <string name="dejavu_tab_bar_none_summary">ట్యాబ్‌లను మార్చడానికి చిరునామా పట్టీని పక్కకు స్వైప్ చేయండి.</string>
+    <string name="dejavu_tab_bar_top">ట్యాబ్ పట్టీ పైన</string>
+    <string name="dejavu_tab_bar_bottom">ట్యాబ్ పట్టీ దిగువన</string>
 </resources>

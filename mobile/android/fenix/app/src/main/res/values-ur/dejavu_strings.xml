@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">وال پیپر %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">آپ کی تصاویر</string>
     <string name="dejavu_welcome_bars_title">بارز کہاں جائیں؟</string>
-    <string name="dejavu_welcome_bars_text">ایک ویب صفحات کے لیے اور ایک ہوم اسکرین کے لیے منتخب کریں۔</string>
+    <string name="dejavu_welcome_bars_text">ایک ویب صفحات کے لیے اور ایک ہوم اسکرین کے لیے منتخب کریں، اور چاہیں تو ٹیب بار بھی۔</string>
     <string name="dejavu_welcome_bars_pages">ویب صفحات پر</string>
     <string name="dejavu_welcome_bars_home">ہوم اسکرین پر</string>
     <string name="dejavu_welcome_theme_title">ہلکا یا گہرا؟</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ یا کلیدی لفظ سے کسی بھی انجن میں تلاش کریں</string>
     <string name="dejavu_secure_dns_switched">%1$s تک رسائی نہیں ہو سکی، اس لیے محفوظ DNS اب %2$s استعمال کرتا ہے</string>
     <string name="dejavu_secure_dns_off">کسی بھی محفوظ DNS فراہم کنندہ تک رسائی نہیں ہو سکی، اس لیے محفوظ DNS اب بند ہے</string>
+    <string name="dejavu_welcome_bars_tab_bar">ٹیب بار</string>
+    <string name="dejavu_tab_bar_none">کوئی ٹیب بار نہیں</string>
+    <string name="dejavu_tab_bar_none_summary">ٹیب بدلنے کے لیے پتہ بار کو دائیں بائیں سوائپ کریں۔</string>
+    <string name="dejavu_tab_bar_top">ٹیب بار اوپر</string>
+    <string name="dejavu_tab_bar_bottom">ٹیب بار نیچے</string>
 </resources>

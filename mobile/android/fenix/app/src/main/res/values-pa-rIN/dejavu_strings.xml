@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">ਵਾਲਪੇਪਰ %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">ਤੁਹਾਡੀਆਂ ਫ਼ੋਟੋਆਂ</string>
     <string name="dejavu_welcome_bars_title">ਪੱਟੀਆਂ ਕਿੱਥੇ ਹੋਣ?</string>
-    <string name="dejavu_welcome_bars_text">ਵੈੱਬ ਸਫ਼ਿਆਂ ਲਈ ਇੱਕ ਅਤੇ ਹੋਮ ਸਫ਼ੇ ਲਈ ਇੱਕ ਚੁਣੋ।</string>
+    <string name="dejavu_welcome_bars_text">ਵੈੱਬ ਸਫ਼ਿਆਂ ਲਈ ਇੱਕ ਅਤੇ ਹੋਮ ਸਫ਼ੇ ਲਈ ਇੱਕ ਚੁਣੋ, ਅਤੇ ਜੇ ਚਾਹੋ ਤਾਂ ਟੈਬ ਪੱਟੀ ਵੀ।</string>
     <string name="dejavu_welcome_bars_pages">ਵੈੱਬ ਸਫ਼ਿਆਂ ‘ਤੇ</string>
     <string name="dejavu_welcome_bars_home">ਹੋਮ ਸਫ਼ੇ ‘ਤੇ</string>
     <string name="dejavu_welcome_theme_title">ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">\@ ਜਾਂ ਕੀਵਰਡ ਨਾਲ ਕਿਸੇ ਵੀ ਖੋਜ ਇੰਜਣ ਵਿੱਚ ਖੋਜੋ</string>
     <string name="dejavu_secure_dns_switched">%1$s ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ, ਇਸ ਲਈ ਸੁਰੱਖਿਅਤ DNS ਹੁਣ %2$s ਵਰਤਦਾ ਹੈ</string>
     <string name="dejavu_secure_dns_off">ਕਿਸੇ ਵੀ ਸੁਰੱਖਿਅਤ DNS ਪ੍ਰਦਾਤਾ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ, ਇਸ ਲਈ ਸੁਰੱਖਿਅਤ DNS ਹੁਣ ਬੰਦ ਹੈ</string>
+    <string name="dejavu_welcome_bars_tab_bar">ਟੈਬ ਪੱਟੀ</string>
+    <string name="dejavu_tab_bar_none">ਕੋਈ ਟੈਬ ਪੱਟੀ ਨਹੀਂ</string>
+    <string name="dejavu_tab_bar_none_summary">ਟੈਬ ਬਦਲਣ ਲਈ ਪਤਾ ਪੱਟੀ ਨੂੰ ਖੱਬੇ ਜਾਂ ਸੱਜੇ ਸਵਾਈਪ ਕਰੋ।</string>
+    <string name="dejavu_tab_bar_top">ਟੈਬ ਪੱਟੀ ਉੱਪਰ</string>
+    <string name="dejavu_tab_bar_bottom">ਟੈਬ ਪੱਟੀ ਹੇਠਾਂ</string>
 </resources>

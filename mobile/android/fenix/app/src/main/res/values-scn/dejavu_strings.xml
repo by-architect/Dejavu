@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Funnu %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">I tò foto</string>
     <string name="dejavu_welcome_bars_title">Unni vannu i barri?</string>
-    <string name="dejavu_welcome_bars_text">Scegghi una pî pàggini web e una pâ schermata principali.</string>
+    <string name="dejavu_welcome_bars_text">Scegghi una pî pàggini web e una pâ schermata principali, e na barra dî schedi si voi.</string>
     <string name="dejavu_welcome_bars_pages">Nnê pàggini web</string>
     <string name="dejavu_welcome_bars_home">Nnâ schermata principali</string>
     <string name="dejavu_welcome_theme_title">Chiaru o scuru?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Cerca nta qualunqui muturi cu @ o na palora chiavi</string>
     <string name="dejavu_secure_dns_switched">Nun si potti raggiùnciri %1$s, accussì lu DNS sicuru ora usa %2$s</string>
     <string name="dejavu_secure_dns_off">Nun si potti raggiùnciri nuddu furnituri di DNS sicuru, accussì lu DNS sicuru ora è astutatu</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra dî schedi</string>
+    <string name="dejavu_tab_bar_none">Nudda barra dî schedi</string>
+    <string name="dejavu_tab_bar_none_summary">Tira di ciancu a barra di l\'indirizzu pi canciari scheda.</string>
+    <string name="dejavu_tab_bar_top">Barra dî schedi susu</string>
+    <string name="dejavu_tab_bar_bottom">Barra dî schedi jusu</string>
 </resources>

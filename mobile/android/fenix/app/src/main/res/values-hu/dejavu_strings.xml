@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">%1$d. háttérkép</string>
     <string name="dejavu_welcome_wallpaper_photo">Saját fényképek</string>
     <string name="dejavu_welcome_bars_title">Hová kerüljenek a sávok?</string>
-    <string name="dejavu_welcome_bars_text">Válasszon egyet a weboldalakhoz és egyet a kezdőképernyőhöz.</string>
+    <string name="dejavu_welcome_bars_text">Válasszon egyet a weboldalakhoz és egyet a kezdőképernyőhöz, és ha szeretné, egy lapsávot is.</string>
     <string name="dejavu_welcome_bars_pages">Weboldalakon</string>
     <string name="dejavu_welcome_bars_home">A kezdőképernyőn</string>
     <string name="dejavu_welcome_theme_title">Világos vagy sötét?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Keressen bármelyik keresővel @ vagy kulcsszó segítségével</string>
     <string name="dejavu_secure_dns_switched">A(z) %1$s nem érhető el, a biztonságos DNS mostantól a(z) %2$s szolgáltatót használja</string>
     <string name="dejavu_secure_dns_off">Egyik biztonságos DNS-szolgáltató sem érhető el, ezért a biztonságos DNS ki van kapcsolva</string>
+    <string name="dejavu_welcome_bars_tab_bar">Lapsáv</string>
+    <string name="dejavu_tab_bar_none">Nincs lapsáv</string>
+    <string name="dejavu_tab_bar_none_summary">Húzza oldalra a címsávot a lapok közötti váltáshoz.</string>
+    <string name="dejavu_tab_bar_top">Lapsáv felül</string>
+    <string name="dejavu_tab_bar_bottom">Lapsáv alul</string>
 </resources>

@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Sfondo %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Le tue foto</string>
     <string name="dejavu_welcome_bars_title">Dove vanno le barre?</string>
-    <string name="dejavu_welcome_bars_text">Scegline una per le pagine web e una per la schermata iniziale.</string>
+    <string name="dejavu_welcome_bars_text">Scegline una per le pagine web e una per la schermata iniziale, e una barra delle schede se vuoi.</string>
     <string name="dejavu_welcome_bars_pages">Nelle pagine web</string>
     <string name="dejavu_welcome_bars_home">Nella schermata iniziale</string>
     <string name="dejavu_welcome_theme_title">Chiaro o scuro?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Cerca con qualsiasi motore usando @ o una parola chiave</string>
     <string name="dejavu_secure_dns_switched">%1$s non era raggiungibile, quindi il DNS sicuro ora usa %2$s</string>
     <string name="dejavu_secure_dns_off">Nessun fornitore di DNS sicuro era raggiungibile, quindi il DNS sicuro ora è disattivato</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra delle schede</string>
+    <string name="dejavu_tab_bar_none">Nessuna barra delle schede</string>
+    <string name="dejavu_tab_bar_none_summary">Scorri lateralmente la barra degli indirizzi per cambiare scheda.</string>
+    <string name="dejavu_tab_bar_top">Barra delle schede in alto</string>
+    <string name="dejavu_tab_bar_bottom">Barra delle schede in basso</string>
 </resources>

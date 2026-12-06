@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fundo %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Tu photos</string>
     <string name="dejavu_welcome_bars_title">Ubi va le barras?</string>
-    <string name="dejavu_welcome_bars_text">Elige un pro le paginas web e un pro le schermo initial.</string>
+    <string name="dejavu_welcome_bars_text">Elige un pro le paginas web e un pro le schermo initial, e un barra de schedas si tu vole.</string>
     <string name="dejavu_welcome_bars_pages">In le paginas web</string>
     <string name="dejavu_welcome_bars_home">In le schermo initial</string>
     <string name="dejavu_welcome_theme_title">Clar o obscur?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Cerca con qualcunque motor per @ o un parola clave</string>
     <string name="dejavu_secure_dns_switched">%1$s non pote esser attingite, dunque le DNS secur ora usa %2$s</string>
     <string name="dejavu_secure_dns_off">Necun fornitor de DNS secur pote esser attingite, dunque le DNS secur es ora disactivate</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de schedas</string>
+    <string name="dejavu_tab_bar_none">Nulle barra de schedas</string>
+    <string name="dejavu_tab_bar_none_summary">Glissa le barra de adresse lateralmente pro cambiar de scheda.</string>
+    <string name="dejavu_tab_bar_top">Barra de schedas in alto</string>
+    <string name="dejavu_tab_bar_bottom">Barra de schedas in basso</string>
 </resources>

@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">Ìṣẹ̀ṣọ́ ògiri %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Àwọn fọ́tò rẹ</string>
     <string name="dejavu_welcome_bars_title">Ibo ni àwọn ọ̀pá yóò wà?</string>
-    <string name="dejavu_welcome_bars_text">Yan ọ̀kan fún àwọn ojú-ìwé wẹ́ẹ̀bù àti ọ̀kan fún ojú ìwé ìbẹ̀rẹ̀.</string>
+    <string name="dejavu_welcome_bars_text">Yan ọ̀kan fún àwọn ojú-ìwé wẹ́ẹ̀bù àti ọ̀kan fún ojú ìwé ìbẹ̀rẹ̀, àti ọ̀pá táàbù tí o bá fẹ́.</string>
     <string name="dejavu_welcome_bars_pages">Lórí àwọn ojú-ìwé wẹ́ẹ̀bù</string>
     <string name="dejavu_welcome_bars_home">Lórí ojú ìwé ìbẹ̀rẹ̀</string>
     <string name="dejavu_welcome_theme_title">Ìmọ́lẹ̀ tàbí òkùnkùn?</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">Wá pẹ̀lú ẹ̀rọ ìwádìí èyíkéyìí nípasẹ̀ @ tàbí ọ̀rọ̀ kọ́kọ́rọ́</string>
     <string name="dejavu_secure_dns_switched">A kò lè dé %1$s, nítorí náà DNS tó ní ààbò ń lo %2$s báyìí</string>
     <string name="dejavu_secure_dns_off">A kò lè dé olùpèsè DNS tó ní ààbò kankan, nítorí náà DNS tó ní ààbò ti wà ní pípa báyìí</string>
+    <string name="dejavu_welcome_bars_tab_bar">Ọ̀pá táàbù</string>
+    <string name="dejavu_tab_bar_none">Kò sí ọ̀pá táàbù</string>
+    <string name="dejavu_tab_bar_none_summary">Ra Ọ̀pá Àdírẹ́sì sí ẹ̀gbẹ́ láti yí táàbù padà.</string>
+    <string name="dejavu_tab_bar_top">Ọ̀pá táàbù lókè</string>
+    <string name="dejavu_tab_bar_bottom">Ọ̀pá táàbù ní ìsàlẹ̀</string>
 </resources>

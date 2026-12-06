@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fondo de pantalla %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Tus fotos</string>
     <string name="dejavu_welcome_bars_title">¿Dónde van las barras?</string>
-    <string name="dejavu_welcome_bars_text">Elegí una para las páginas web y otra para la página de inicio.</string>
+    <string name="dejavu_welcome_bars_text">Elegí una para las páginas web y otra para la página de inicio, y una barra de pestañas si querés.</string>
     <string name="dejavu_welcome_bars_pages">En las páginas web</string>
     <string name="dejavu_welcome_bars_home">En la página de inicio</string>
     <string name="dejavu_welcome_theme_title">¿Claro u oscuro?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Buscá en cualquier buscador con @ o una palabra clave</string>
     <string name="dejavu_secure_dns_switched">No se pudo acceder a %1$s, así que el DNS seguro ahora usa %2$s</string>
     <string name="dejavu_secure_dns_off">No se pudo acceder a ningún proveedor de DNS seguro, así que el DNS seguro está desactivado</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de pestañas</string>
+    <string name="dejavu_tab_bar_none">Sin barra de pestañas</string>
+    <string name="dejavu_tab_bar_none_summary">Deslizá la barra de direcciones hacia los costados para cambiar de pestaña.</string>
+    <string name="dejavu_tab_bar_top">Barra de pestañas arriba</string>
+    <string name="dejavu_tab_bar_bottom">Barra de pestañas abajo</string>
 </resources>

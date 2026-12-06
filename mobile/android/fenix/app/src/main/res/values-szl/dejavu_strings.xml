@@ -518,7 +518,7 @@
     <string name="dejavu_welcome_wallpaper_number">Tapeta %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Twoje ôbrozki</string>
     <string name="dejavu_welcome_bars_title">Kaj majōm być poski?</string>
-    <string name="dejavu_welcome_bars_text">Ôbier jedyn dlo strōn internetowych i jedyn dlo strōny dōm.</string>
+    <string name="dejavu_welcome_bars_text">Ôbier jedyn dlo strōn internetowych i jedyn dlo strōny dōm, a jak chcesz, to tyż posek kart.</string>
     <string name="dejavu_welcome_bars_pages">Na strōnach internetowych</string>
     <string name="dejavu_welcome_bars_home">Na strōnie dōm</string>
     <string name="dejavu_welcome_theme_title">Jasny abo ćmawy?</string>
@@ -705,4 +705,9 @@
     <string name="dejavu_feature_search_keywords">Szukej w dowolnyj wyszukowarce z @ abo słowym kluczym</string>
     <string name="dejavu_secure_dns_switched">%1$s niy ma dostympny, tōż bezpieczny DNS używo teraz %2$s</string>
     <string name="dejavu_secure_dns_off">Żodyn dostowca bezpiecznego DNS niy ma dostympny, tōż bezpieczny DNS je teraz wyłōnczōny</string>
+    <string name="dejavu_welcome_bars_tab_bar">Posek kart</string>
+    <string name="dejavu_tab_bar_none">Bez poska kart</string>
+    <string name="dejavu_tab_bar_none_summary">Przesuń posek z adresōm na boki, coby zmiynić karta.</string>
+    <string name="dejavu_tab_bar_top">Posek kart na wiyrchu</string>
+    <string name="dejavu_tab_bar_bottom">Posek kart na spodku</string>
 </resources>

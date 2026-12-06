@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">ᱠᱟᱸᱛᱷᱪᱤᱛᱟᱹᱨ %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">ᱟᱢᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱠᱚ</string>
     <string name="dejavu_welcome_bars_title">ᱵᱟᱨ ᱠᱚ ᱚᱠᱟ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ?</string>
-    <string name="dejavu_welcome_bars_text">ᱢᱤᱫ ᱣᱮᱵᱽ ᱥᱟᱦᱴᱟ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱟᱨ ᱢᱤᱫ ᱦᱚᱢ ᱥᱠᱨᱤᱱ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
+    <string name="dejavu_welcome_bars_text">ᱢᱤᱫ ᱣᱮᱵᱽ ᱥᱟᱦᱴᱟ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱟᱨ ᱢᱤᱫ ᱦᱚᱢ ᱥᱠᱨᱤᱱ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱪᱷᱟᱣ ᱢᱮ, ᱟᱨ ᱥᱟᱱᱟᱢ ᱠᱷᱟᱱ ᱴᱮᱵᱽ ᱵᱟᱨ ᱦᱚᱸ ᱾</string>
     <string name="dejavu_welcome_bars_pages">ᱣᱮᱵᱽ ᱥᱟᱦᱴᱟ ᱠᱚ ᱨᱮ</string>
     <string name="dejavu_welcome_bars_home">ᱦᱚᱢ ᱥᱠᱨᱤᱱ ᱨᱮ</string>
     <string name="dejavu_welcome_theme_title">ᱢᱟᱨᱥᱟᱞ ᱥᱮ ᱧᱩᱛ?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">\@ ᱥᱮ ᱠᱤᱣᱟᱨᱰ ᱛᱮ ᱡᱟᱦᱟᱱ ᱤᱧᱡᱤᱱ ᱨᱮ ᱥᱮᱸᱫᱽᱨᱟ ᱢᱮ</string>
     <string name="dejavu_secure_dns_switched">%1$s ᱵᱟᱝ ᱥᱮᱴᱮᱨ ᱫᱟᱲᱮᱭᱟᱫ-ᱟ, ᱚᱱᱟᱛᱮ ᱨᱩᱠᱷᱤᱭᱟᱹ DNS ᱱᱤᱛᱚᱜ %2$s ᱵᱮᱵᱷᱟᱨᱮᱫᱟᱭ</string>
     <string name="dejavu_secure_dns_off">ᱡᱟᱦᱟᱸ ᱨᱩᱠᱷᱤᱭᱟᱹ DNS ᱮᱢᱚᱜᱤᱡ ᱴᱷᱮᱱ ᱦᱚᱸ ᱵᱟᱝ ᱥᱮᱴᱮᱨ ᱫᱟᱲᱮᱭᱟᱫ-ᱟ, ᱚᱱᱟᱛᱮ ᱨᱩᱠᱷᱤᱭᱟᱹ DNS ᱱᱤᱛᱚᱜ ᱵᱚᱱᱫᱚ ᱜᱮᱭᱟ</string>
+    <string name="dejavu_welcome_bars_tab_bar">ᱴᱮᱵᱽ ᱵᱟᱨ</string>
+    <string name="dejavu_tab_bar_none">ᱴᱮᱵᱽ ᱵᱟᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="dejavu_tab_bar_none_summary">ᱴᱮᱵᱽ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱴᱷᱤᱠᱟᱱᱟ ᱵᱟᱨ ᱞᱮᱯᱷᱴ ᱥᱮ ᱨᱟᱭᱤᱴ ᱛᱮ ᱥᱣᱟᱭᱤᱯ ᱢᱮ ᱾</string>
+    <string name="dejavu_tab_bar_top">ᱪᱮᱛᱟᱱ ᱨᱮ ᱴᱮᱵᱽ ᱵᱟᱨ</string>
+    <string name="dejavu_tab_bar_bottom">ᱞᱟᱛᱟᱨ ᱨᱮ ᱴᱮᱵᱽ ᱵᱟᱨ</string>
 </resources>

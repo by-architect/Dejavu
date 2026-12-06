@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">വാൾപേപ്പർ %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">നിങ്ങളുടെ ഫോട്ടോകൾ</string>
     <string name="dejavu_welcome_bars_title">ബാറുകൾ എവിടെ വേണം?</string>
-    <string name="dejavu_welcome_bars_text">വെബ് താളുകൾക്ക് ഒന്നും ഹോം താളിന് ഒന്നും തിരഞ്ഞെടുക്കുക.</string>
+    <string name="dejavu_welcome_bars_text">വെബ് താളുകൾക്ക് ഒന്നും ഹോം താളിന് ഒന്നും തിരഞ്ഞെടുക്കുക, വേണമെങ്കിൽ ഒരു ടാബ് ബാറും.</string>
     <string name="dejavu_welcome_bars_pages">വെബ് താളുകളിൽ</string>
     <string name="dejavu_welcome_bars_home">ഹോം താളിൽ</string>
     <string name="dejavu_welcome_theme_title">തെളിച്ചമോ ഇരുണ്ടതോ?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">ഏത് തിരയൽ യന്ത്രത്തിലും @ അല്ലെങ്കിൽ കീവേഡ് വഴി തിരയുക</string>
     <string name="dejavu_secure_dns_switched">%1$s ലഭ്യമായില്ല, അതിനാൽ സുരക്ഷിത DNS ഇപ്പോൾ %2$s ഉപയോഗിക്കുന്നു</string>
     <string name="dejavu_secure_dns_off">ഒരു സുരക്ഷിത DNS ദാതാവും ലഭ്യമായില്ല, അതിനാൽ സുരക്ഷിത DNS ഇപ്പോൾ ഓഫാണ്</string>
+    <string name="dejavu_welcome_bars_tab_bar">ടാബ് ബാർ</string>
+    <string name="dejavu_tab_bar_none">ടാബ് ബാർ ഇല്ല</string>
+    <string name="dejavu_tab_bar_none_summary">ടാബുകൾ മാറാൻ വിലാസ ബാർ വശങ്ങളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക.</string>
+    <string name="dejavu_tab_bar_top">ടാബ് ബാർ മുകളിൽ</string>
+    <string name="dejavu_tab_bar_bottom">ടാബ് ബാർ താഴെ</string>
 </resources>

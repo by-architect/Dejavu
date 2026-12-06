@@ -6,6 +6,7 @@ package org.mozilla.fenix.dejavu.browser
 
 import android.content.Context
 import androidx.annotation.VisibleForTesting
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import mozilla.components.browser.state.selector.normalTabs
@@ -13,6 +14,10 @@ import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.createTab
+import org.mozilla.fenix.dejavu.containers.ContainerColor
+import org.mozilla.fenix.dejavu.containers.ContainerRecord
+import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
+import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.home.isAwake
 import org.mozilla.fenix.dejavu.home.label
 import org.mozilla.fenix.dejavu.home.pageUrl
@@ -135,13 +140,35 @@ private fun List<SiblingTab>.withSplitPartnersTogether(state: WorkspaceState): L
  * see [siblingTabs], instead of every tab.
  */
 internal object DejavuTabStrip {
-    /** The tabs of the shown tab's place, along with the browser's state, each time either or the workspaces change. */
-    fun siblings(context: Context, browser: Flow<BrowserState>): Flow<Pair<BrowserState, List<SiblingTab>?>> =
+    /**
+     * What the tab bar shows of the browser's [state]: the tabs of the shown tab's place, see [siblingTabs], and the
+     * colors of the containers that mark the tabs in them, by their context id.
+     */
+    data class Shown(
+        val state: BrowserState,
+        val siblings: List<SiblingTab>?,
+        val containerColors: Map<String, Color>,
+    )
+
+    /** What the tab bar shows, each time the browser's state, the workspaces or the containers change. */
+    fun shown(context: Context, browser: Flow<BrowserState>): Flow<Shown> =
         combine(
             browser,
             WorkspaceRepository.get(context).state,
             DejavuSettings.get(context).essentialsPerContainer,
-        ) { state, workspaces, perContainer -> state to siblingTabs(state, workspaces, perContainer) }
+            DejavuContainerStorage.get(context).records,
+        ) { state, workspaces, perContainer, records ->
+            Shown(state, siblingTabs(state, workspaces, perContainer), containerColors(records, state))
+        }
+
+    /**
+     * The colors of the containers by their context id: those Dejavu keeps, or else the closest one to the color the
+     * browser knows, as the container button of the address bar shows them.
+     */
+    @VisibleForTesting
+    internal fun containerColors(records: List<ContainerRecord>?, state: BrowserState): Map<String, Color> =
+        state.containers.mapValues { (_, container) -> ContainerColor.fromAcColor(container.color).color } +
+            records.orEmpty().associate { it.contextId to it.color.color }
 
     /** The tabs of the shown tab's place now. */
     fun siblings(context: Context): List<SiblingTab>? = siblingTabs(

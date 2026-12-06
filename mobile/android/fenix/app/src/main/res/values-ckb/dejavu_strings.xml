@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">وێنەی پاشبنەما %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">وێنەکانت</string>
     <string name="dejavu_welcome_bars_title">شریتەکان لە کوێ بن؟</string>
-    <string name="dejavu_welcome_bars_text">یەکێک بۆ پەڕە وێبەکان و یەکێک بۆ پەڕەی سەرەکی هەڵبژێرە.</string>
+    <string name="dejavu_welcome_bars_text">یەکێک بۆ پەڕە وێبەکان و یەکێک بۆ پەڕەی سەرەکی هەڵبژێرە، و ئەگەر دەتەوێت شریتی تابەکانیش.</string>
     <string name="dejavu_welcome_bars_pages">لە پەڕە وێبەکاندا</string>
     <string name="dejavu_welcome_bars_home">لە پەڕەی سەرەکیدا</string>
     <string name="dejavu_welcome_theme_title">ڕوون یان تاریک؟</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">بە @ یان وشەی کلیل لە هەر بزوێنەرێکدا بگەڕێ</string>
     <string name="dejavu_secure_dns_switched">%1$s بەردەست نەبوو، بۆیە DNSی پارێزراو ئێستا %2$s بەکاردەهێنێت</string>
     <string name="dejavu_secure_dns_off">هیچ دابینکەرێکی DNSی پارێزراو بەردەست نەبوو، بۆیە DNSی پارێزراو ئێستا کوژاوەتەوە</string>
+    <string name="dejavu_welcome_bars_tab_bar">شریتی تابەکان</string>
+    <string name="dejavu_tab_bar_none">بێ شریتی تابەکان</string>
+    <string name="dejavu_tab_bar_none_summary">بۆ گۆڕینی تاب، شریتی ناونیشان بۆ لای تەنیشت ڕابکێشە.</string>
+    <string name="dejavu_tab_bar_top">شریتی تابەکان لە سەرەوە</string>
+    <string name="dejavu_tab_bar_bottom">شریتی تابەکان لە خوارەوە</string>
 </resources>

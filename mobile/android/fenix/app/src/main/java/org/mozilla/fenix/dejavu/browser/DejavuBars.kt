@@ -70,6 +70,13 @@ enum class BarsLayout(val key: String) {
     }
 }
 
+/**
+ * The room the bars above pages take, which pages start below: the [statusBar], the [tabBar] when it shows there, and
+ * the [addressBar] unless it shows below pages. In pixels, as each of them is.
+ */
+internal fun BarsLayout.roomAbovePages(statusBar: Int, tabBar: Int, addressBar: Int): Int =
+    statusBar + tabBar + if (addressBarAtBottom) 0 else addressBar
+
 /** The layout of the bars the user chose. */
 internal val Context.barsLayout: BarsLayout
     get() = contextComponents.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {

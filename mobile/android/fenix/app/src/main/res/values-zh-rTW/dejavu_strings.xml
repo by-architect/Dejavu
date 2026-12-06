@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">背景圖 %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">您的相片</string>
     <string name="dejavu_welcome_bars_title">工具列要放在哪裡？</string>
-    <string name="dejavu_welcome_bars_text">請為網頁與主頁各選擇一種。</string>
+    <string name="dejavu_welcome_bars_text">請為網頁與主頁各選擇一種，也可視需要選擇分頁列的位置。</string>
     <string name="dejavu_welcome_bars_pages">網頁上</string>
     <string name="dejavu_welcome_bars_home">主頁上</string>
     <string name="dejavu_welcome_theme_title">亮色還是暗色？</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">使用 @ 或關鍵字在任何引擎中搜尋</string>
     <string name="dejavu_secure_dns_switched">無法連線至 %1$s，安全 DNS 現在改用 %2$s</string>
     <string name="dejavu_secure_dns_off">無法連線至任何安全 DNS 提供者，安全 DNS 已關閉</string>
+    <string name="dejavu_welcome_bars_tab_bar">分頁列</string>
+    <string name="dejavu_tab_bar_none">不顯示分頁列</string>
+    <string name="dejavu_tab_bar_none_summary">左右滑動網址列即可切換分頁。</string>
+    <string name="dejavu_tab_bar_top">分頁列在頂端</string>
+    <string name="dejavu_tab_bar_bottom">分頁列在底端</string>
 </resources>

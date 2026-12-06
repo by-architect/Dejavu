@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Isfundu de ischermu %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Is fotografias tuas</string>
     <string name="dejavu_welcome_bars_title">In ue andant is barras?</string>
-    <string name="dejavu_welcome_bars_text">Sèbera·nde una pro is pàginas web e una pro sa pàgina printzipale.</string>
+    <string name="dejavu_welcome_bars_text">Sèbera·nde una pro is pàginas web e una pro sa pàgina printzipale, e una barra de ischedas si boles.</string>
     <string name="dejavu_welcome_bars_pages">In is pàginas web</string>
     <string name="dejavu_welcome_bars_home">In sa pàgina printzipale</string>
     <string name="dejavu_welcome_theme_title">Craru o iscuru?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Chirca in cale si siat motore cun @ o unu faeddu crae</string>
     <string name="dejavu_secure_dns_switched">Non s’est pòdidu cuntatare %1$s, duncas su DNS seguru como impreat %2$s</string>
     <string name="dejavu_secure_dns_off">Non s’est pòdidu cuntatare nissunu frunidore de DNS seguru, duncas su DNS seguru como est disativadu</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de ischedas</string>
+    <string name="dejavu_tab_bar_none">Peruna barra de ischedas</string>
+    <string name="dejavu_tab_bar_none_summary">Iscurre sa barra de indiritzos a manca o a dereta pro cambiare ischeda.</string>
+    <string name="dejavu_tab_bar_top">Barra de ischedas in artu</string>
+    <string name="dejavu_tab_bar_bottom">Barra de ischedas in bàsciu</string>
 </resources>

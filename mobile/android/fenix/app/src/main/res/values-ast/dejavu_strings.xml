@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fondu de pantalla %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Les tos semeyes</string>
     <string name="dejavu_welcome_bars_title">¿Ónde van les barres?</string>
-    <string name="dejavu_welcome_bars_text">Escueyi una pa les páxines web y otra pa la pantalla d\'aniciu.</string>
+    <string name="dejavu_welcome_bars_text">Escueyi una pa les páxines web y otra pa la pantalla d\'aniciu, y una barra de llingüetes si quies.</string>
     <string name="dejavu_welcome_bars_pages">Nes páxines web</string>
     <string name="dejavu_welcome_bars_home">Na pantalla d\'aniciu</string>
     <string name="dejavu_welcome_theme_title">¿Claridá o escuridá?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Gueta en cualquier motor con @ o una pallabra clave</string>
     <string name="dejavu_secure_dns_switched">Nun se pudo aportar a %1$s, asina que\'l DNS seguru agora usa %2$s</string>
     <string name="dejavu_secure_dns_off">Nun se pudo aportar a nengún fornidor de DNS seguru, asina que\'l DNS seguru ta desactiváu</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de llingüetes</string>
+    <string name="dejavu_tab_bar_none">Ensin barra de llingüetes</string>
+    <string name="dejavu_tab_bar_none_summary">Esliza de llau la barra de direiciones pa cambiar de llingüeta.</string>
+    <string name="dejavu_tab_bar_top">Barra de llingüetes arriba</string>
+    <string name="dejavu_tab_bar_bottom">Barra de llingüetes abaxo</string>
 </resources>

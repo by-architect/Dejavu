@@ -4,8 +4,10 @@
 
 package org.mozilla.fenix.dejavu.browser
 
+import androidx.compose.ui.graphics.Color
 import io.mockk.mockk
 import mozilla.components.browser.state.state.BrowserState
+import mozilla.components.browser.state.state.ContainerState
 import mozilla.components.browser.state.state.EngineState
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.createTab
@@ -15,6 +17,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mozilla.fenix.browser.tabstrip.toTabStripState
+import org.mozilla.fenix.dejavu.containers.ContainerColor
+import org.mozilla.fenix.dejavu.containers.ContainerRecord
+import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.workspaces.PinKind
 import org.mozilla.fenix.dejavu.workspaces.PinnedItem
 import org.mozilla.fenix.dejavu.workspaces.SplitView
@@ -208,6 +213,71 @@ class SiblingTabsTest {
         )
         assertEquals(listOf("loose"), looseStrip.tabs.map { it.id })
         assertTrue(looseStrip.tabs.single().isCloseButtonVisible)
+    }
+
+    @Test
+    fun `the tab bar marks tabs with their container's color, and closed pinned tabs with the one they open in`() {
+        val work = Color(0xFFF4682C)
+        val bank = Color(0xFF11AE84)
+        val tabs = listOf(tab("mail", awake = true).copy(contextId = "c-work"), tab("plain", awake = true))
+        val state = state(
+            pins = listOf(
+                pin("first", tabId = "mail"),
+                pin("closed", containerId = "c-bank"),
+                pin("second", tabId = "plain", containerId = "c-bank"),
+            ),
+        )
+        val browser = BrowserState(tabs = tabs, selectedTabId = "mail")
+
+        val strip = browser.toTabStripState(
+            isSelectDisabled = false,
+            isPossiblyPrivateMode = false,
+            addTab = {},
+            closeTab = { _, _ -> },
+            siblings = siblingTabs(browser, state, perContainer = false),
+            containerColors = mapOf("c-work" to work, "c-bank" to bank),
+        )
+
+        assertEquals(listOf("mail", "dejavu-pin-closed", "plain"), strip.tabs.map { it.id })
+        // An open tab shows the container it is in, not the one its pin would open it in.
+        assertEquals(listOf(work, bank, null), strip.tabs.map { it.containerColor })
+    }
+
+    @Test
+    fun `the tab bar marks other tabs with their container's color too`() {
+        val work = Color(0xFFF4682C)
+        val tabs = listOf(tab("mail").copy(contextId = "c-work"), tab("plain"))
+
+        val strip = BrowserState(tabs = tabs, selectedTabId = "mail").toTabStripState(
+            isSelectDisabled = false,
+            isPossiblyPrivateMode = false,
+            addTab = {},
+            closeTab = { _, _ -> },
+            containerColors = mapOf("c-work" to work),
+        )
+
+        assertEquals(listOf(work, null), strip.tabs.map { it.containerColor })
+    }
+
+    @Test
+    fun `container colors are Dejavu's own, or else the closest to the color the browser knows`() {
+        val browser = BrowserState(
+            containers = mapOf(
+                "kept" to ContainerState("kept", "Kept", ContainerState.Color.RED, ContainerState.Icon.CIRCLE),
+                "other" to ContainerState("other", "Other", ContainerState.Color.BLUE, ContainerState.Icon.CIRCLE),
+            ),
+        )
+        val records = listOf(
+            ContainerRecord("kept", "Kept", ContainerColor.VIOLET, ContainerState.Icon.CIRCLE, 1L, 1L),
+            ContainerRecord("new", "New", ContainerColor.GREEN, ContainerState.Icon.CIRCLE, 1L, 1L),
+        )
+
+        val colors = DejavuTabStrip.containerColors(records, browser)
+
+        assertEquals(ContainerColor.VIOLET.color, colors["kept"])
+        assertEquals(ContainerColor.BLUE.color, colors["other"])
+        assertEquals(ContainerColor.GREEN.color, colors["new"])
+        assertEquals(ContainerColor.RED.color, DejavuTabStrip.containerColors(null, browser)["kept"])
     }
 
     private companion object {

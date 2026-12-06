@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">Wallpaper %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Foto Anda</string>
     <string name="dejavu_welcome_bars_title">Di mana bilah diletakkan?</string>
-    <string name="dejavu_welcome_bars_text">Pilih satu untuk halaman web dan satu untuk beranda.</string>
+    <string name="dejavu_welcome_bars_text">Pilih satu untuk halaman web dan satu untuk beranda, serta bilah tab jika Anda mau.</string>
     <string name="dejavu_welcome_bars_pages">Di halaman web</string>
     <string name="dejavu_welcome_bars_home">Di beranda</string>
     <string name="dejavu_welcome_theme_title">Terang atau gelap?</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">Cari dengan mesin pencari apa pun lewat @ atau kata kunci</string>
     <string name="dejavu_secure_dns_switched">%1$s tidak dapat dijangkau, jadi DNS aman kini menggunakan %2$s</string>
     <string name="dejavu_secure_dns_off">Tidak ada penyedia DNS aman yang dapat dijangkau, jadi DNS aman kini nonaktif</string>
+    <string name="dejavu_welcome_bars_tab_bar">Bilah tab</string>
+    <string name="dejavu_tab_bar_none">Tanpa bilah tab</string>
+    <string name="dejavu_tab_bar_none_summary">Geser bilah alamat ke samping untuk berpindah tab.</string>
+    <string name="dejavu_tab_bar_top">Bilah tab di atas</string>
+    <string name="dejavu_tab_bar_bottom">Bilah tab di bawah</string>
 </resources>

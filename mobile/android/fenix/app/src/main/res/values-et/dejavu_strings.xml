@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Taustapilt %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Sinu fotod</string>
     <string name="dejavu_welcome_bars_title">Kuhu ribad panna?</string>
-    <string name="dejavu_welcome_bars_text">Vali üks veebilehtede ja üks avalehe jaoks.</string>
+    <string name="dejavu_welcome_bars_text">Vali üks veebilehtede ja üks avalehe jaoks ning soovi korral ka kaardiriba.</string>
     <string name="dejavu_welcome_bars_pages">Veebilehtedel</string>
     <string name="dejavu_welcome_bars_home">Avalehel</string>
     <string name="dejavu_welcome_theme_title">Hele või tume?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Otsi mis tahes otsingumootoriga @ või märksõna abil</string>
     <string name="dejavu_secure_dns_switched">%1$s polnud kättesaadav, seega kasutab turvaline DNS nüüd teenust %2$s</string>
     <string name="dejavu_secure_dns_off">Ükski turvalise DNS-i pakkuja polnud kättesaadav, seega on turvaline DNS nüüd väljas</string>
+    <string name="dejavu_welcome_bars_tab_bar">Kaardiriba</string>
+    <string name="dejavu_tab_bar_none">Kaardiribata</string>
+    <string name="dejavu_tab_bar_none_summary">Kaardi vahetamiseks libista aadressiriba külgsuunas.</string>
+    <string name="dejavu_tab_bar_top">Kaardiriba üleval</string>
+    <string name="dejavu_tab_bar_bottom">Kaardiriba all</string>
 </resources>

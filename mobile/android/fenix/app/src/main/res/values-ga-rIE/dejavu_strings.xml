@@ -526,7 +526,7 @@
     <string name="dejavu_welcome_wallpaper_number">Cúlbhrat %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Do ghrianghraif</string>
     <string name="dejavu_welcome_bars_title">Cá dtéann na barraí?</string>
-    <string name="dejavu_welcome_bars_text">Roghnaigh ceann do leathanaigh Ghréasáin agus ceann don leathanach baile.</string>
+    <string name="dejavu_welcome_bars_text">Roghnaigh ceann do leathanaigh Ghréasáin agus ceann don leathanach baile, agus barra cluaisíní más mian leat.</string>
     <string name="dejavu_welcome_bars_pages">Ar leathanaigh Ghréasáin</string>
     <string name="dejavu_welcome_bars_home">Ar an leathanach baile</string>
     <string name="dejavu_welcome_theme_title">Sorcha nó dorcha?</string>
@@ -713,4 +713,9 @@
     <string name="dejavu_feature_search_keywords">Cuardaigh le hinneall ar bith trí @ nó eochairfhocal</string>
     <string name="dejavu_secure_dns_switched">Níorbh fhéidir teacht ar %1$s, mar sin úsáideann DNS slán %2$s anois</string>
     <string name="dejavu_secure_dns_off">Níorbh fhéidir teacht ar aon soláthraí DNS slán, mar sin tá DNS slán múchta anois</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra cluaisíní</string>
+    <string name="dejavu_tab_bar_none">Gan bharra cluaisíní</string>
+    <string name="dejavu_tab_bar_none_summary">Svaidhpeáil an barra seoltaí ó thaobh go taobh chun cluaisín eile a roghnú.</string>
+    <string name="dejavu_tab_bar_top">Barra cluaisíní ag an mbarr</string>
+    <string name="dejavu_tab_bar_bottom">Barra cluaisíní ag an mbun</string>
 </resources>

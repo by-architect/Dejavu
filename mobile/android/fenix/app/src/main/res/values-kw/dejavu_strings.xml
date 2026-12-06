@@ -534,7 +534,7 @@
     <string name="dejavu_welcome_wallpaper_number">Paper-fos %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Dha skeusennow</string>
     <string name="dejavu_welcome_bars_title">Ple fydh an barrow?</string>
-    <string name="dejavu_welcome_bars_text">Dewis onan rag folennow gwias hag onan rag an skrin tre.</string>
+    <string name="dejavu_welcome_bars_text">Dewis onan rag folennow gwias hag onan rag an skrin tre, ha barr tabs mar mynnydh.</string>
     <string name="dejavu_welcome_bars_pages">War folennow gwias</string>
     <string name="dejavu_welcome_bars_home">War an skrin tre</string>
     <string name="dejavu_welcome_theme_title">Golow po tewl?</string>
@@ -721,4 +721,9 @@
     <string name="dejavu_feature_search_keywords">Whilas yn jynn vyth gans @ po ger alhwedh</string>
     <string name="dejavu_secure_dns_switched">Ny allas %1$s bos drehedhys, ytho DNS diogel a usya %2$s lemmyn</string>
     <string name="dejavu_secure_dns_off">Ny allas proviers DNS diogel vyth bos drehedhys, ytho DNS diogel yw diffeudhys lemmyn</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barr tabs</string>
+    <string name="dejavu_tab_bar_none">Barr tabs vyth</string>
+    <string name="dejavu_tab_bar_none_summary">Skubel an barr trigva a-denewen rag chanjya tab.</string>
+    <string name="dejavu_tab_bar_top">Barr tabs a-wartha</string>
+    <string name="dejavu_tab_bar_bottom">Barr tabs a-woles</string>
 </resources>

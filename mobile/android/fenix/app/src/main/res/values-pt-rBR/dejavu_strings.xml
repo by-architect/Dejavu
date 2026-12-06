@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fundo de tela %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Suas fotos</string>
     <string name="dejavu_welcome_bars_title">Onde ficam as barras?</string>
-    <string name="dejavu_welcome_bars_text">Escolha uma para as páginas web e outra para a tela inicial.</string>
+    <string name="dejavu_welcome_bars_text">Escolha uma para as páginas web e outra para a tela inicial, e uma barra de abas se quiser.</string>
     <string name="dejavu_welcome_bars_pages">Nas páginas web</string>
     <string name="dejavu_welcome_bars_home">Na tela inicial</string>
     <string name="dejavu_welcome_theme_title">Claro ou escuro?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Pesquise em qualquer mecanismo com @ ou uma palavra-chave</string>
     <string name="dejavu_secure_dns_switched">Não foi possível acessar %1$s, então o DNS seguro agora usa %2$s</string>
     <string name="dejavu_secure_dns_off">Nenhum provedor de DNS seguro pôde ser acessado, então o DNS seguro está desativado</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de abas</string>
+    <string name="dejavu_tab_bar_none">Sem barra de abas</string>
+    <string name="dejavu_tab_bar_none_summary">Deslize a barra de endereços para os lados para trocar de aba.</string>
+    <string name="dejavu_tab_bar_top">Barra de abas em cima</string>
+    <string name="dejavu_tab_bar_bottom">Barra de abas embaixo</string>
 </resources>

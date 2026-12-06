@@ -92,10 +92,8 @@ import org.mozilla.fenix.dejavu.browser.tabZoomTarget
 import org.mozilla.fenix.dejavu.containers.ContainerIcon
 import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
-import org.mozilla.fenix.dejavu.containers.NoContainerIcon
-import org.mozilla.fenix.dejavu.containers.TemporaryContainerIcon
+import org.mozilla.fenix.dejavu.containers.NewTabPlaceItems
 import org.mozilla.fenix.dejavu.containers.color
-import org.mozilla.fenix.dejavu.containers.splitTemporary
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
@@ -106,9 +104,7 @@ import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.settings.SidebarLook
 import org.mozilla.fenix.dejavu.sync.workspaceIconText
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
-import org.mozilla.fenix.dejavu.ui.DejavuMenuDivider
 import org.mozilla.fenix.dejavu.ui.DejavuMenuItem
-import org.mozilla.fenix.dejavu.ui.DejavuMenuLabel
 import org.mozilla.fenix.dejavu.ui.TapIcon
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.ui.rememberIconTaps
@@ -1048,71 +1044,22 @@ private fun NewTabRow(
             )
         }
         DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-            fun pick(choice: ContainerPick) {
-                menuOpen = false
-                onNewTabInContainer(choice)
-            }
-            // A device on the account would not keep containers, so its workspace only offers a private tab.
-            val (permanent, temporary) = containers.filter { showContainers }.splitTemporary()
-            if (showContainers) {
-                DejavuMenuLabel(stringResource(R.string.dejavu_new_tab_in_container))
-                DejavuMenuItem(
-                    text = stringResource(R.string.dejavu_new_tab_no_container),
-                    leadingIcon = { NoContainerIcon() },
-                    onClick = { pick(ContainerPick.NoContainer) },
-                )
-            }
-            DejavuMenuItem(
-                text = stringResource(R.string.dejavu_new_private_tab),
-                leadingIcon = {
-                    Icon(
-                        painter = iconPainter(R.drawable.dejavu_ic_private_tab_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
+            NewTabPlaceItems(
+                containers = containers,
+                showContainers = showContainers,
+                onPick = { choice ->
+                    menuOpen = false
+                    onNewTabInContainer(choice)
                 },
-                onClick = {
+                onNewPrivateTab = {
                     menuOpen = false
                     onNewPrivateTab()
                 },
-            )
-            if (!showContainers) return@DejavuDropdownMenu
-            DejavuMenuDivider()
-            permanent.forEach { container ->
-                DejavuMenuItem(
-                    text = container.name,
-                    leadingIcon = { ContainerIcon(container) },
-                    onClick = { pick(ContainerPick.Container(container.contextId)) },
-                )
-            }
-            DejavuMenuItem(
-                text = stringResource(R.string.dejavu_container_add),
-                leadingIcon = {
-                    Icon(
-                        painter = iconPainter(iconsR.drawable.mozac_ic_plus_24),
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                },
-                onClick = {
+                onManageContainers = {
                     menuOpen = false
                     onManageContainers()
                 },
             )
-            DejavuMenuDivider()
-            DejavuMenuItem(
-                text = stringResource(R.string.dejavu_new_tab_temporary_container),
-                leadingIcon = { TemporaryContainerIcon() },
-                onClick = { pick(ContainerPick.Temporary) },
-            )
-            if (temporary.isNotEmpty()) DejavuMenuLabel(stringResource(R.string.dejavu_open_temporary_containers))
-            temporary.forEach { container ->
-                DejavuMenuItem(
-                    text = container.name,
-                    leadingIcon = { ContainerIcon(container) },
-                    onClick = { pick(ContainerPick.Container(container.contextId)) },
-                )
-            }
         }
     }
 }

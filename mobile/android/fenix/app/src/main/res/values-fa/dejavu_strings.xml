@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">تصویر پس‌زمینه %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">عکس‌های شما</string>
     <string name="dejavu_welcome_bars_title">نوارها کجا باشند؟</string>
-    <string name="dejavu_welcome_bars_text">یکی برای صفحه‌های وب و یکی برای صفحهٔ اصلی انتخاب کنید.</string>
+    <string name="dejavu_welcome_bars_text">یکی برای صفحه‌های وب و یکی برای صفحهٔ اصلی انتخاب کنید، و اگر خواستید نوار زبانه‌ها را هم.</string>
     <string name="dejavu_welcome_bars_pages">در صفحه‌های وب</string>
     <string name="dejavu_welcome_bars_home">در صفحهٔ اصلی</string>
     <string name="dejavu_welcome_theme_title">روشن یا تاریک؟</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">با @ یا یک کلیدواژه، از هر موتور جست‌وجویی استفاده کنید</string>
     <string name="dejavu_secure_dns_switched">%1$s در دسترس نبود، پس DNS امن اکنون از %2$s استفاده می‌کند</string>
     <string name="dejavu_secure_dns_off">هیچ ارائه‌دهندهٔ DNS امنی در دسترس نبود، پس DNS امن اکنون خاموش است</string>
+    <string name="dejavu_welcome_bars_tab_bar">نوار زبانه‌ها</string>
+    <string name="dejavu_tab_bar_none">بدون نوار زبانه‌ها</string>
+    <string name="dejavu_tab_bar_none_summary">برای رفتن به زبانهٔ دیگر، نوار نشانی را به چپ یا راست بکشید.</string>
+    <string name="dejavu_tab_bar_top">نوار زبانه‌ها در بالا</string>
+    <string name="dejavu_tab_bar_bottom">نوار زبانه‌ها در پایین</string>
 </resources>

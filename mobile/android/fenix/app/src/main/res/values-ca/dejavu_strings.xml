@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fons de pantalla %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Les vostres fotos</string>
     <string name="dejavu_welcome_bars_title">On van les barres?</string>
-    <string name="dejavu_welcome_bars_text">Trieu-ne una per a les pàgines web i una altra per a la pàgina d\'inici.</string>
+    <string name="dejavu_welcome_bars_text">Trieu-ne una per a les pàgines web i una altra per a la pàgina d\'inici, i una barra de pestanyes si voleu.</string>
     <string name="dejavu_welcome_bars_pages">A les pàgines web</string>
     <string name="dejavu_welcome_bars_home">A la pàgina d\'inici</string>
     <string name="dejavu_welcome_theme_title">Clar o fosc?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Cerqueu en qualsevol motor amb @ o una paraula clau</string>
     <string name="dejavu_secure_dns_switched">No s’ha pogut accedir a %1$s, així que el DNS segur ara utilitza %2$s</string>
     <string name="dejavu_secure_dns_off">No s’ha pogut accedir a cap proveïdor de DNS segur, així que el DNS segur ara està desactivat</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de pestanyes</string>
+    <string name="dejavu_tab_bar_none">Sense barra de pestanyes</string>
+    <string name="dejavu_tab_bar_none_summary">Llisqueu la barra d\'adreces cap als costats per canviar de pestanya.</string>
+    <string name="dejavu_tab_bar_top">Barra de pestanyes a dalt</string>
+    <string name="dejavu_tab_bar_bottom">Barra de pestanyes a baix</string>
 </resources>

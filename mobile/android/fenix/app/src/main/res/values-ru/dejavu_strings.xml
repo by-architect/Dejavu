@@ -518,7 +518,7 @@
     <string name="dejavu_welcome_wallpaper_number">Обои %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Ваши фото</string>
     <string name="dejavu_welcome_bars_title">Где разместить панели?</string>
-    <string name="dejavu_welcome_bars_text">Выберите одну для веб-страниц и одну для главной страницы.</string>
+    <string name="dejavu_welcome_bars_text">Выберите одну для веб-страниц и одну для главной страницы, а если хотите — и панель вкладок.</string>
     <string name="dejavu_welcome_bars_pages">На веб-страницах</string>
     <string name="dejavu_welcome_bars_home">На главной странице</string>
     <string name="dejavu_welcome_theme_title">Светлая или тёмная?</string>
@@ -705,4 +705,9 @@
     <string name="dejavu_feature_search_keywords">Ищите в любой поисковой системе с @ или ключевым словом</string>
     <string name="dejavu_secure_dns_switched">%1$s недоступен, поэтому защищённый DNS теперь использует %2$s</string>
     <string name="dejavu_secure_dns_off">Ни один поставщик защищённого DNS недоступен, поэтому защищённый DNS отключён</string>
+    <string name="dejavu_welcome_bars_tab_bar">Панель вкладок</string>
+    <string name="dejavu_tab_bar_none">Без панели вкладок</string>
+    <string name="dejavu_tab_bar_none_summary">Проведите по адресной строке влево или вправо, чтобы переключить вкладку.</string>
+    <string name="dejavu_tab_bar_top">Панель вкладок сверху</string>
+    <string name="dejavu_tab_bar_bottom">Панель вкладок снизу</string>
 </resources>

@@ -534,7 +534,7 @@
     <string name="dejavu_welcome_wallpaper_number">الخلفية %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">صورك</string>
     <string name="dejavu_welcome_bars_title">أين توضع الأشرطة؟</string>
-    <string name="dejavu_welcome_bars_text">اختر واحدًا لصفحات الوِب وآخر للشاشة الرئيسية.</string>
+    <string name="dejavu_welcome_bars_text">اختر واحدًا لصفحات الوِب وآخر للشاشة الرئيسية، وشريط ألسنة إن أردت.</string>
     <string name="dejavu_welcome_bars_pages">في صفحات الوِب</string>
     <string name="dejavu_welcome_bars_home">في الشاشة الرئيسية</string>
     <string name="dejavu_welcome_theme_title">فاتحة أم داكنة؟</string>
@@ -721,4 +721,9 @@
     <string name="dejavu_feature_search_keywords">ابحث في أي محرك باستخدام @ أو كلمة مفتاحية</string>
     <string name="dejavu_secure_dns_switched">تعذّر الوصول إلى %1$s، لذا يستخدم DNS الآمن الآن %2$s</string>
     <string name="dejavu_secure_dns_off">تعذّر الوصول إلى أيّ مزوّد DNS آمن، لذا أُوقف DNS الآمن</string>
+    <string name="dejavu_welcome_bars_tab_bar">شريط الألسنة</string>
+    <string name="dejavu_tab_bar_none">بلا شريط ألسنة</string>
+    <string name="dejavu_tab_bar_none_summary">اسحب شريط العنوان جانبيًا للتبديل بين الألسنة.</string>
+    <string name="dejavu_tab_bar_top">شريط الألسنة بالأعلى</string>
+    <string name="dejavu_tab_bar_bottom">شريط الألسنة بالأسفل</string>
 </resources>

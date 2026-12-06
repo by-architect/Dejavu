@@ -12,7 +12,9 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,11 +29,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -41,7 +45,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -55,7 +61,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
@@ -63,11 +71,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -80,7 +90,6 @@ import kotlinx.coroutines.flow.map
 import mozilla.components.browser.state.action.TabListAction
 import mozilla.components.browser.state.state.createTab
 import mozilla.components.browser.state.store.BrowserStore
-import mozilla.components.compose.base.button.IconButton
 import mozilla.components.compose.base.modifier.thenConditional
 import mozilla.components.compose.base.theme.PreviewThemeProvider
 import mozilla.components.compose.base.theme.Theme
@@ -100,7 +109,10 @@ import org.mozilla.fenix.compose.ext.isItemPartiallyVisible
 import org.mozilla.fenix.dejavu.browser.DejavuTabStrip
 import org.mozilla.fenix.dejavu.browser.SLEEPING_TAB_ALPHA
 import org.mozilla.fenix.dejavu.browser.closeOnMiddleClick
+import org.mozilla.fenix.dejavu.browser.shownPopupTheme
 import org.mozilla.fenix.dejavu.home.SiteIcon
+import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
+import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.tabstray.browser.compose.ReorderableDragItemContainer
 import org.mozilla.fenix.tabstray.browser.compose.createListReorderState
 import org.mozilla.fenix.tabstray.browser.compose.detectListPressAndDrag
@@ -111,9 +123,18 @@ private const val TAB_STRIP_VISIBILITY_ANIMATION_MS = 150
 private val minTabStripItemWidth = 130.dp
 private val maxTabStripItemWidth = 280.dp
 private val tabItemHeight = 40.dp
-private val spaceBetweenTabs = 4.dp
-private val tabStripListContentStartPadding = 8.dp
+private val spaceBetweenTabs = 6.dp
+
+// Dejavu: the tabs start, and the add tab button ends, as far from the screen's edges as the address bar's field.
+private val tabStripListContentStartPadding = 16.dp
+private val tabStripEndPadding = 16.dp
 private val titleFadeWidth = 16.dp
+private val scrollFadeWidth = 24.dp
+private val selectedTabBorderWidth = 2.dp
+private val containerMarkWidth = 4.dp
+private val containerMarkHeight = 16.dp
+private val closeButtonSize = 36.dp
+private val closeIconSize = 18.dp
 
 private val tabStripIconSize
     @Composable get() = FirefoxTheme.layout.size.static200
@@ -133,6 +154,8 @@ private val tabStripIconSize
  * @param onLastTabClose Invoked when the last remaining open tab is closed.
  * @param onSelectedTabClick Invoked when a tab is selected.
  * @param onTabCounterClick Invoked when tab counter is clicked.
+ * @param addTabMenu Dejavu: the items of the menu that holding the add tab button opens, given what closes the menu;
+ *   holding it does nothing without them.
  */
 @Composable
 fun TabStrip(
@@ -148,6 +171,7 @@ fun TabStrip(
     onLastTabClose: (isPrivate: Boolean) -> Unit,
     onSelectedTabClick: (url: String) -> Unit,
     onTabCounterClick: () -> Unit,
+    addTabMenu: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
 ) {
     val isPossiblyPrivateMode by remember {
         appStore.stateFlow.map { it.mode.isPrivate }
@@ -155,8 +179,8 @@ fun TabStrip(
         .collectAsState(initial = false)
     val context = LocalContext.current
     val state by remember {
-        // Dejavu: the tabs of the place the shown tab is in, see siblingTabs.
-        DejavuTabStrip.siblings(context, browserStore.stateFlow).map { (browser, siblings) ->
+        // Dejavu: the tabs of the place the shown tab is in, see siblingTabs, marked with their containers' colors.
+        DejavuTabStrip.shown(context, browserStore.stateFlow).map { (browser, siblings, containerColors) ->
             browser.toTabStripState(
                 isSelectDisabled = isSelectDisabled,
                 isPossiblyPrivateMode = isPossiblyPrivateMode,
@@ -174,6 +198,7 @@ fun TabStrip(
                     }
                 },
                 siblings = siblings,
+                containerColors = containerColors,
             )
         }
     }
@@ -219,6 +244,7 @@ fun TabStrip(
                 DejavuTabStrip.movePinned(context, tabId, targetId, placeAfter)
             },
             onTabCounterClick = onTabCounterClick,
+            addTabMenu = addTabMenu,
         )
     }
 }
@@ -275,6 +301,7 @@ private fun TabStripContent(
     onSelectedTabClick: (tabId: String, url: String) -> Unit,
     onMove: (tabId: String, targetId: String, placeAfter: Boolean) -> Unit,
     onTabCounterClick: () -> Unit,
+    addTabMenu: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
 ) {
     Row(
         modifier =
@@ -298,13 +325,8 @@ private fun TabStripContent(
                 onMove = onMove,
             )
 
-            IconButton(onClick = onAddTabClick, contentDescription = stringResource(R.string.add_tab)) {
-                Icon(
-                    painter = painterResource(iconsR.drawable.mozac_ic_plus_24),
-                    tint = colors.addTabButtonColor,
-                    contentDescription = null,
-                )
-            }
+            AddTabButton(colors = colors, onClick = onAddTabClick, menu = addTabMenu)
+            Spacer(modifier = Modifier.width(tabStripEndPadding))
         }
 
         if (showTabCounterButton) {
@@ -354,6 +376,7 @@ private fun TabsList(
                         listState = listState,
                         shouldLongPressToDrag = true,
                     )
+                    .scrollFade(listState)
                     .selectableGroup(),
             state = listState,
             contentPadding = PaddingValues(start = tabStripListContentStartPadding),
@@ -440,18 +463,15 @@ private fun TabItem(
     val backgroundColor = colors.tabItemBackgroundColors.get(state.isSelected)
     val closeTabLabel = stringResource(R.string.close_tab)
 
+    // Dejavu: every tab has the outline of the address bar's field, the shown one a bolder one in the accent color.
     TabStripCard(
         modifier = modifier.height(tabItemHeight),
         backgroundColor = backgroundColor,
         border =
-            if (state.isSelected) {
-                BorderStroke(
-                    width = 1.dp,
-                    brush = FirefoxTheme.gradients.tabOutline.brush,
-                )
-            } else {
-                null
-            },
+            BorderStroke(
+                width = if (state.isSelected) selectedTabBorderWidth else 1.dp,
+                color = colors.tabItemBorderColors.get(state.isSelected),
+            ),
     ) {
         Row(
             modifier =
@@ -473,6 +493,20 @@ private fun TabItem(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
+            // Dejavu: a tab in a container is marked with its color at its start, as on the home screen.
+            if (state.containerColor != null) {
+                Spacer(modifier = Modifier.size(10.dp))
+                Box(
+                    modifier =
+                        Modifier.size(width = containerMarkWidth, height = containerMarkHeight)
+                            .clip(RoundedCornerShape(containerMarkWidth / 2))
+                            .background(state.containerColor)
+                )
+                Spacer(modifier = Modifier.size(6.dp))
+            } else {
+                Spacer(modifier = Modifier.size(12.dp))
+            }
+
             Row(
                 // Dejavu: sleeping tabs show faded, as on the home screen.
                 modifier = Modifier.weight(1f).alpha(if (state.isAsleep) SLEEPING_TAB_ALPHA else 1f),
@@ -484,8 +518,6 @@ private fun TabItem(
                         BidiFormatter.getInstance().isRtl(state.title)
                     }
 
-                Spacer(modifier = Modifier.size(8.dp))
-
                 TabStripIcon(
                     url = state.url,
                     icon = state.icon,
@@ -494,8 +526,8 @@ private fun TabItem(
 
                 Spacer(modifier = Modifier.size(8.dp))
 
-                // Dejavu: the title fades out itself. The fade to the tab background that was here shows nothing
-                // on the transparent background of unselected tabs, which cut titles off in the middle of a letter.
+                // Dejavu: the title fades out itself, the same way over every tab's background. The fade to the tab
+                // background that was here cut titles off in the middle of a letter over a see-through one.
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                     Box(
                         modifier =
@@ -510,33 +542,144 @@ private fun TabItem(
                             softWrap = false,
                             maxLines = 1,
                             style = FirefoxTheme.typography.body2,
+                            fontWeight = if (state.isSelected) FontWeight.Medium else FontWeight.Normal,
                         )
                     }
                 }
             }
 
+            // Dejavu: a close button no wider than the pill is tall, which leaves more of the tab to its title.
             if (state.isCloseButtonVisible) {
-                IconButton(
-                    onClick = { onCloseTabClick(state.id, state.isPrivate) },
-                    contentDescription = stringResource(id = R.string.close_tab_title, state.title),
+                val closeLabel = stringResource(id = R.string.close_tab_title, state.title)
+                Box(
+                    contentAlignment = Alignment.Center,
                     modifier =
-                        if (state.isSelected) {
-                            Modifier.semantics {}
-                        } else {
-                            Modifier.clearAndSetSemantics {}
-                        },
+                        Modifier.size(closeButtonSize)
+                            .clip(CircleShape)
+                            .clickable(role = Role.Button) { onCloseTabClick(state.id, state.isPrivate) }
+                            .then(
+                                if (state.isSelected) {
+                                    Modifier.semantics { contentDescription = closeLabel }
+                                } else {
+                                    Modifier.clearAndSetSemantics {}
+                                }
+                            ),
                 ) {
                     Icon(
                         painter = painterResource(iconsR.drawable.mozac_ic_cross_20),
                         tint = colors.closeButtonColors.get(state.isSelected),
                         contentDescription = null,
+                        modifier = Modifier.size(closeIconSize),
                     )
                 }
+                Spacer(modifier = Modifier.size(2.dp))
             } else {
-                Spacer(modifier = Modifier.size(8.dp))
+                Spacer(modifier = Modifier.size(12.dp))
             }
         }
     }
+}
+
+/**
+ * Dejavu: the add tab button, a round pill like the tabs, which opens a new tab with [onClick]. Holding it opens a menu
+ * of [menu]'s items, as Dejavu's other menus look over the shown workspace; holding it does nothing without them.
+ */
+@Composable
+private fun AddTabButton(
+    colors: TabStripColors,
+    onClick: () -> Unit,
+    menu: (@Composable (dismiss: () -> Unit) -> Unit)?,
+) {
+    var menuOpen by remember { mutableStateOf(false) }
+    val haptic = LocalHapticFeedback.current
+    val label = stringResource(R.string.add_tab)
+    Box {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier.size(tabItemHeight)
+                    .clip(CircleShape)
+                    .background(colors.addTabButtonBackgroundColor)
+                    .border(1.dp, colors.tabItemBorderColors.get(false), CircleShape)
+                    .combinedClickable(
+                        role = Role.Button,
+                        onLongClickLabel = menu?.let { stringResource(R.string.dejavu_new_tab_in_container) },
+                        onLongClick =
+                            menu?.let {
+                                {
+                                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    menuOpen = true
+                                }
+                            },
+                        onClick = onClick,
+                    )
+                    .semantics { contentDescription = label },
+        ) {
+            Icon(
+                painter = painterResource(iconsR.drawable.mozac_ic_plus_24),
+                tint = colors.addTabButtonColor,
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+        if (menu != null) {
+            CompositionLocalProvider(LocalPopupTheme provides shownPopupTheme()) {
+                DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                    menu { menuOpen = false }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Dejavu: fades the tabs out at each edge of the list that more tabs are scrolled past, so the list shows that it goes
+ * on instead of cutting a tab off. Each fade grows with how much is hidden past its edge, up to [scrollFadeWidth], so a
+ * list scrolled by a few pixels does not fade its first tab.
+ */
+private fun Modifier.scrollFade(listState: LazyListState): Modifier {
+    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val maxWidth = scrollFadeWidth.toPx().coerceAtMost(size.width / 2)
+            val atStart = listState.hiddenAtStart().coerceAtMost(maxWidth)
+            val atEnd = listState.hiddenAtEnd().coerceAtMost(maxWidth)
+            val isRtl = layoutDirection == LayoutDirection.Rtl
+            val left = if (isRtl) atEnd else atStart
+            val right = if (isRtl) atStart else atEnd
+            if (left > 0f) {
+                drawRect(
+                    brush = Brush.horizontalGradient(listOf(Color.Transparent, Color.Black), startX = 0f, endX = left),
+                    size = Size(left, size.height),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+            if (right > 0f) {
+                drawRect(
+                    brush =
+                        Brush.horizontalGradient(
+                            colors = listOf(Color.Black, Color.Transparent),
+                            startX = size.width - right,
+                            endX = size.width,
+                        ),
+                    topLeft = Offset(size.width - right, 0f),
+                    size = Size(right, size.height),
+                    blendMode = BlendMode.DstIn,
+                )
+            }
+        }
+}
+
+/** Dejavu: the pixels of the list scrolled past its start, or [Float.MAX_VALUE] once a whole tab is. */
+private fun LazyListState.hiddenAtStart(): Float =
+    if (firstVisibleItemIndex > 0) Float.MAX_VALUE else firstVisibleItemScrollOffset.toFloat()
+
+/** Dejavu: the pixels of the list left past its end, or [Float.MAX_VALUE] while a whole tab is. */
+private fun LazyListState.hiddenAtEnd(): Float {
+    val info = layoutInfo
+    val last = info.visibleItemsInfo.lastOrNull() ?: return 0f
+    if (last.index < info.totalItemsCount - 1) return Float.MAX_VALUE
+    return (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).toFloat().coerceAtLeast(0f)
 }
 
 /** Dejavu: fades the content out over [fadeWidth] at one edge, to what is behind it, whatever that is. */

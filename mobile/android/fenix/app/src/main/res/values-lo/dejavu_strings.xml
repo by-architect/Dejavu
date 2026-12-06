@@ -494,7 +494,7 @@
     <string name="dejavu_welcome_wallpaper_number">ພາບພື້ນຫຼັງ %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">ຮູບຂອງທ່ານ</string>
     <string name="dejavu_welcome_bars_title">ແຖບຕ່າງໆຈະຢູ່ໃສ?</string>
-    <string name="dejavu_welcome_bars_text">ເລືອກອັນໜຶ່ງສຳລັບຫນ້າເວັບ ແລະ ອັນໜຶ່ງສຳລັບໜ້າຈໍຫຼັກ.</string>
+    <string name="dejavu_welcome_bars_text">ເລືອກອັນໜຶ່ງສຳລັບຫນ້າເວັບ ແລະ ອັນໜຶ່ງສຳລັບໜ້າຈໍຫຼັກ, ແລະ ແຖບແທັບຖ້າທ່ານຕ້ອງການ.</string>
     <string name="dejavu_welcome_bars_pages">ຢູ່ຫນ້າເວັບ</string>
     <string name="dejavu_welcome_bars_home">ຢູ່ໜ້າຈໍຫຼັກ</string>
     <string name="dejavu_welcome_theme_title">ສີອ່ອນ ຫຼື ສີເຂັ້ມ?</string>
@@ -681,4 +681,9 @@
     <string name="dejavu_feature_search_keywords">ຄົ້ນຫາໃນເຄື່ອງມືໃດກໍໄດ້ດ້ວຍ @ ຫຼື ຄຳຫຼັກ</string>
     <string name="dejavu_secure_dns_switched">ເຂົ້າເຖິງ %1$s ບໍ່ໄດ້, ສະນັ້ນ DNS ທີ່ປອດໄພຈຶ່ງໃຊ້ %2$s ແທນແລ້ວ</string>
     <string name="dejavu_secure_dns_off">ເຂົ້າເຖິງຜູ້ໃຫ້ບໍລິການ DNS ທີ່ປອດໄພບໍ່ໄດ້ຈັກອັນ, ສະນັ້ນຈຶ່ງປິດ DNS ທີ່ປອດໄພແລ້ວ</string>
+    <string name="dejavu_welcome_bars_tab_bar">ແຖບແທັບ</string>
+    <string name="dejavu_tab_bar_none">ບໍ່ມີແຖບແທັບ</string>
+    <string name="dejavu_tab_bar_none_summary">ປັດແຖບທີ່ຢູ່ໄປທາງຂ້າງເພື່ອສະຫຼັບແທັບ.</string>
+    <string name="dejavu_tab_bar_top">ແຖບແທັບຢູ່ທາງເທິງ</string>
+    <string name="dejavu_tab_bar_bottom">ແຖບແທັບຢູ່ທາງລຸ່ມ</string>
 </resources>

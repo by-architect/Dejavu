@@ -17,6 +17,7 @@ import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceTheme
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpaper
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpapers
+import org.mozilla.fenix.utils.Settings
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
@@ -146,6 +147,26 @@ class WelcomeTest {
         assertNull(look.wallpaper)
         assertNull(wallpapers.wallpapers.value[workspace.id])
         assertEquals(WorkspaceTheme.Gold, repository.state.value.workspaces.first { it.id == workspace.id }.theme)
+    }
+
+    @Test
+    fun `the tab bar choice shows the tab bar above or below pages, or hides it and keeps its place`() {
+        val settings = Settings(testContext)
+
+        TabBarChoice.TOP.applyTo(settings)
+        assertTrue(settings.isTabStripEnabled)
+        assertFalse(settings.shouldUseBottomTabStrip)
+        assertEquals(TabBarChoice.TOP, TabBarChoice.of(settings))
+
+        TabBarChoice.BOTTOM.applyTo(settings)
+        assertTrue(settings.isTabStripEnabled)
+        assertTrue(settings.shouldUseBottomTabStrip)
+        assertEquals(TabBarChoice.BOTTOM, TabBarChoice.of(settings))
+
+        TabBarChoice.NONE.applyTo(settings)
+        assertFalse(settings.isTabStripEnabled)
+        assertTrue(settings.shouldUseBottomTabStrip)
+        assertEquals(TabBarChoice.NONE, TabBarChoice.of(settings))
     }
 
     private companion object {

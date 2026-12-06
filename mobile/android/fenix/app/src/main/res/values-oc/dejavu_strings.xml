@@ -502,7 +502,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fons d’ecran %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">Vòstras fòtos</string>
     <string name="dejavu_welcome_bars_title">Ont van las barras ?</string>
-    <string name="dejavu_welcome_bars_text">Causissètz-ne una per las paginas web e una per l’ecran d’acuèlh.</string>
+    <string name="dejavu_welcome_bars_text">Causissètz-ne una per las paginas web e una per l’ecran d’acuèlh, e una barra d’onglets se volètz.</string>
     <string name="dejavu_welcome_bars_pages">Sus las paginas web</string>
     <string name="dejavu_welcome_bars_home">Sus l’ecran d’acuèlh</string>
     <string name="dejavu_welcome_theme_title">Clar o fosc ?</string>
@@ -689,4 +689,9 @@
     <string name="dejavu_feature_search_keywords">Cercatz amb quin motor que siá via @ o un mot clau</string>
     <string name="dejavu_secure_dns_switched">%1$s es pas accessible, doncas lo DNS segur utiliza ara %2$s</string>
     <string name="dejavu_secure_dns_off">Cap de provesidor de DNS segur es pas accessible, doncas lo DNS segur es ara desactivat</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra d’onglets</string>
+    <string name="dejavu_tab_bar_none">Cap de barra d’onglets</string>
+    <string name="dejavu_tab_bar_none_summary">Fasètz lisar la barra d’adreça de costat per cambiar d’onglet.</string>
+    <string name="dejavu_tab_bar_top">Barra d’onglets en naut</string>
+    <string name="dejavu_tab_bar_bottom">Barra d’onglets en bas</string>
 </resources>

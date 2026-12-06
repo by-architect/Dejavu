@@ -510,7 +510,7 @@
     <string name="dejavu_welcome_wallpaper_number">Fundo %1$d</string>
     <string name="dejavu_welcome_wallpaper_photo">As tuas fotos</string>
     <string name="dejavu_welcome_bars_title">Onde ficam as barras?</string>
-    <string name="dejavu_welcome_bars_text">Escolhe uma para as páginas web e outra para a página inicial.</string>
+    <string name="dejavu_welcome_bars_text">Escolhe uma para as páginas web e outra para a página inicial, e uma barra de separadores se quiseres.</string>
     <string name="dejavu_welcome_bars_pages">Nas páginas web</string>
     <string name="dejavu_welcome_bars_home">Na página inicial</string>
     <string name="dejavu_welcome_theme_title">Claro ou escuro?</string>
@@ -697,4 +697,9 @@
     <string name="dejavu_feature_search_keywords">Pesquisa em qualquer motor com @ ou uma palavra-chave</string>
     <string name="dejavu_secure_dns_switched">Não foi possível aceder a %1$s, pelo que o DNS seguro utiliza agora %2$s</string>
     <string name="dejavu_secure_dns_off">Não foi possível aceder a nenhum fornecedor de DNS seguro, pelo que o DNS seguro está desativado</string>
+    <string name="dejavu_welcome_bars_tab_bar">Barra de separadores</string>
+    <string name="dejavu_tab_bar_none">Sem barra de separadores</string>
+    <string name="dejavu_tab_bar_none_summary">Deslize a barra de endereço para o lado para mudar de separador.</string>
+    <string name="dejavu_tab_bar_top">Barra de separadores em cima</string>
+    <string name="dejavu_tab_bar_bottom">Barra de separadores em baixo</string>
 </resources>
