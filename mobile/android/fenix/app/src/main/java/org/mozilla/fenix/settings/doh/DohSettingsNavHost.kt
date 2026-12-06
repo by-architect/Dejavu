@@ -13,6 +13,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.settings.PageSlide
 import org.mozilla.fenix.settings.doh.addexception.AddExceptionScreen
 import org.mozilla.fenix.settings.doh.exceptionslist.ExceptionsListScreen
 import org.mozilla.fenix.settings.doh.info.InfoScreen
@@ -35,6 +36,11 @@ internal fun DohSettingsNavHost(
     NavHost(
         navController = navController,
         startDestination = startDestination,
+        // Dejavu: its screens slide in from the side like the settings screens, instead of fading slowly.
+        enterTransition = PageSlide.enter,
+        exitTransition = PageSlide.exit,
+        popEnterTransition = PageSlide.popEnter,
+        popExitTransition = PageSlide.popExit,
     ) {
         composable(route = DohSettingsDestinations.ROOT) {
             val state by store.stateFlow.collectAsState()

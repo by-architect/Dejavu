@@ -114,6 +114,71 @@ class SpacesNormalTabsTest {
         assertEquals(TAB_NORMAL to "local-1", changes.getValue(SPACE_PERSONAL).data!!.strings("children")!!.takeLast(2).let { it[0] to it[1] })
     }
 
+    /** Zen's personal space with its unpinned tabs [normal] in this order, after its pinned items. */
+    private fun personal(vararg normal: String) = ZenRecords.space(
+        SPACE_PERSONAL,
+        "Personal",
+        children = listOf(TAB_PINNED, FOLDER, SPLIT) + normal,
+        icon = ZenRecords.STAR_ICON,
+        theme = ZenRecords.theme,
+    )
+
+    private fun unpinned(id: String) = ZenRecords.tab(id, "https://$id.example/", SPACE_PERSONAL, pinned = false)
+
+    private fun openTab(id: String) = tab(id, "https://$id.example/", "Title of https://$id.example/")
+
+    /** Dejavu once Zen's unpinned tabs [TAB_NORMAL] and "b" are open here, its open tabs, and the server's records. */
+    private fun twoUnpinnedTabs(): Triple<WorkspaceState, List<LocalTab>, Map<String, SpacesRecord>> {
+        val records = ZenRecords.desktop().map { if (it.id == SPACE_PERSONAL) personal(TAB_NORMAL, "b") else it } +
+            unpinned("b")
+        val result = apply(ZenRecords.freshDejavu(), records, tabs = emptyList())
+        assertTrue(result.tabOps.none { it is TabOp.Arrange })
+        return Triple(result.state, listOf(tab(TAB_NORMAL), openTab("b")), records.associateBy { it.id })
+    }
+
+    @Test
+    fun `a tab Zen opens between unpinned tabs goes there here too, not at the end`() {
+        val (state, tabs, server) = twoUnpinnedTabs()
+
+        val result = apply(state, listOf(unpinned("x"), personal(TAB_NORMAL, "x", "b")), tabs, server = server)
+
+        assertEquals("x", (result.tabOps.first() as TabOp.Open).id)
+        assertEquals(TabOp.Arrange(listOf(TAB_NORMAL, "x", "b")), result.tabOps.last())
+    }
+
+    @Test
+    fun `unpinned tabs Zen moved take Zen's order here`() {
+        val (state, tabs, server) = twoUnpinnedTabs()
+
+        val result = apply(state, listOf(personal("b", TAB_NORMAL)), tabs, server = server)
+
+        assertEquals(listOf(TabOp.Arrange(listOf("b", TAB_NORMAL))), result.tabOps)
+        assertTrue(apply(state, listOf(personal(TAB_NORMAL, "b")), tabs, server = server).tabOps.isEmpty())
+    }
+
+    @Test
+    fun `unpinned tabs moved here keep their order, and a tab Zen opens still goes where Zen put it`() {
+        val (state, tabs, server) = twoUnpinnedTabs()
+
+        val movedHere = tabs.reversed()
+
+        val moved = apply(state, listOf(personal(TAB_NORMAL, "b")), movedHere, server = server)
+        val opened = apply(state, listOf(unpinned("x"), personal("x", TAB_NORMAL, "b")), movedHere, server = server)
+
+        assertTrue(moved.tabOps.isEmpty())
+        assertEquals(TabOp.Arrange(listOf("b", "x", TAB_NORMAL)), opened.tabOps.last())
+    }
+
+    @Test
+    fun `a tab of Zen that opens without its space's record goes where the last order known puts it`() {
+        val (state, tabs, server) = twoUnpinnedTabs()
+        val known = server + ("x" to unpinned("x")) + (SPACE_PERSONAL to personal(TAB_NORMAL, "x", "b"))
+
+        val result = apply(state, listOf(unpinned("x")), tabs, server = known)
+
+        assertEquals(TabOp.Arrange(listOf(TAB_NORMAL, "x", "b")), result.tabOps.last())
+    }
+
     @Test
     fun `a tab in a temporary container goes out without a container, and keeps it when it comes back`() {
         val temporary =

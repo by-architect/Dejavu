@@ -67,6 +67,8 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.compose.list.SelectableFaviconListItem
+import org.mozilla.fenix.dejavu.settings.PageSlide
+import org.mozilla.fenix.dejavu.ui.PageSearchBar
 import org.mozilla.fenix.settings.biometric.ui.SecureScreen
 import org.mozilla.fenix.settings.logins.ui.LoginsSortOrder.Alphabetical.isGuidToDelete
 import org.mozilla.fenix.theme.FirefoxTheme
@@ -95,6 +97,11 @@ internal fun SavedLoginsScreen(
         NavHost(
             navController = navController,
             startDestination = startDestination,
+            // Dejavu: its screens slide in from the side like the settings screens, instead of fading slowly.
+            enterTransition = PageSlide.enter,
+            exitTransition = PageSlide.exit,
+            popEnterTransition = PageSlide.popEnter,
+            popExitTransition = PageSlide.popExit,
         ) {
             composable(route = LoginsDestinations.LIST) {
                 BackHandler { store.dispatch(LoginsListBackClicked) }
@@ -258,6 +265,24 @@ private fun LoginsListTopBar(
     var showMenu by remember { mutableStateOf(false) }
     var searchActive by remember { mutableStateOf(false) }
 
+    // Dejavu: while searching, the search bar of the pages takes the place of the top bar, and Back ends the search
+    // first, as in the other pages.
+    val endSearch = {
+        store.dispatch(SearchLogins(searchText = "", loginItems = store.state.loginItems))
+        searchActive = false
+    }
+    BackHandler(enabled = searchActive, onBack = endSearch)
+    if (searchActive) {
+        PageSearchBar(
+            initialQuery = text,
+            hint = stringResource(R.string.preferences_passwords_saved_logins_search_2),
+            onQueryChange = { store.dispatch(SearchLogins(searchText = it, loginItems = store.state.loginItems)) },
+            onBack = endSearch,
+            modifier = Modifier.semantics { testTag = LoginsTestingTags.SAVED_LOGINS_PASSWORD_SEARCH_FIELD },
+        )
+        return
+    }
+
     TopAppBar(
         windowInsets =
             WindowInsets(
@@ -265,26 +290,16 @@ private fun LoginsListTopBar(
                 bottom = 0.dp,
             ),
         title = {
-            if (!searchActive) {
-                Text(
-                    text = stringResource(R.string.preferences_passwords_saved_logins_2),
-                    style = FirefoxTheme.typography.headline5,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            } else {
-                SearchBar(text, store)
-            }
+            Text(
+                text = stringResource(R.string.preferences_passwords_saved_logins_2),
+                style = FirefoxTheme.typography.headline5,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         },
         navigationIcon = {
             IconButton(
-                onClick = {
-                    if (!searchActive) {
-                        store.dispatch(LoginsListBackClicked)
-                    } else {
-                        searchActive = false
-                    }
-                },
+                onClick = { store.dispatch(LoginsListBackClicked) },
                 contentDescription = stringResource(R.string.logins_navigate_back_button_content_description),
             ) {
                 Icon(
@@ -294,8 +309,6 @@ private fun LoginsListTopBar(
             }
         },
         actions = {
-            if (searchActive) return@TopAppBar
-
             IconButton(
                 onClick = { searchActive = true },
                 contentDescription = stringResource(R.string.preferences_passwords_saved_logins_search_2),
@@ -346,57 +359,6 @@ private fun LoginsListTopBar(
                 }
             }
         },
-    )
-}
-
-@Composable
-private fun SearchBar(
-    text: String,
-    store: LoginsStore,
-    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
-    keyboardActions: KeyboardActions = KeyboardActions.Default,
-) {
-    val focusRequester = remember { FocusRequester() }
-    SideEffect {
-        focusRequester.requestFocus()
-    }
-
-    TextField(
-        value = text,
-        placeholder = stringResource(R.string.preferences_passwords_saved_logins_search_2),
-        onValueChange = {
-            store.dispatch(SearchLogins(searchText = it, loginItems = store.state.loginItems))
-        },
-        errorText = "",
-        modifier =
-            Modifier.semantics {
-                    testTag = LoginsTestingTags.SAVED_LOGINS_PASSWORD_SEARCH_FIELD
-                }
-                .fillMaxWidth()
-                .focusRequester(focusRequester),
-        trailingIcon = {
-            if (text.isNotBlank()) {
-                IconButton(
-                    onClick = {
-                        store.dispatch(
-                            SearchLogins(
-                                searchText = "",
-                                loginItems = store.state.loginItems,
-                            )
-                        )
-                    },
-                    contentDescription =
-                        stringResource(R.string.saved_logins_clear_search_text_button_content_description),
-                ) {
-                    Icon(
-                        painter = painterResource(iconsR.drawable.mozac_ic_cross_24),
-                        contentDescription = null,
-                    )
-                }
-            }
-        },
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
     )
 }
 

@@ -856,6 +856,17 @@ private class DejavuSpacesData(private val context: Context) : SpacesLocalData, 
                     SilentlyClosedTabs.add(op.id)
                     store.dispatch(TabListAction.RemoveTabAction(op.id, selectParentIfExists = false))
                 }
+                is TabOp.Arrange -> arrange(store, op.ids)
+            }
+        }
+    }
+
+    /** Moves each open tab of [ids] that is before the one listed before it to right after that one. */
+    private fun arrange(store: BrowserStore, ids: List<String>) {
+        ids.filter { store.state.findTab(it) != null }.zipWithNext().forEach { (before, id) ->
+            val tabs = store.state.tabs
+            if (tabs.indexOfFirst { it.id == id } < tabs.indexOfFirst { it.id == before }) {
+                store.dispatch(TabListAction.MoveTabsAction(listOf(id), before, placeAfter = true))
             }
         }
     }

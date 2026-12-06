@@ -48,6 +48,9 @@ internal sealed interface TabOp {
 
     /** Closes tab [id]. */
     data class Close(val id: String) : TabOp
+
+    /** Puts the open tabs [ids] of one workspace in this order, moving only the ones out of it. */
+    data class Arrange(val ids: List<String>) : TabOp
 }
 
 /**
@@ -144,6 +147,7 @@ internal class SpacesApplier(
             applied += removals
             applyOrder(spaces, folders, layout)
             omitted.filterKeys { id -> applied.any { it.id == id } }.values.flatten().forEach { unpinKeepingTab(it.id) }
+            arrangeNormalTabs(spaces)
 
             val state = original.copy(
                 workspaces = workspaces,
@@ -527,6 +531,39 @@ internal class SpacesApplier(
             }
         }
 
+        /**
+         * Puts the open tabs that are not pinned of each workspace in the order Zen shows them, like [applyOrder] does
+         * for pinned items: the order of the space record applied, unless they were moved here since the last sync,
+         * which then goes to Zen instead. Tabs this batch opens go where that order, or the last one known, puts them,
+         * instead of at the end. Tabs it does not list, like ones Zen does not know, stay right after the tab they
+         * followed.
+         */
+        private fun arrangeNormalTabs(spaces: List<SpacesRecord>) {
+            if (!normalTabs || tabs == null) return
+            val pinnedTabs = pins.mapNotNull { it.tabId }.toSet()
+            val opened = tabOps.filterIsInstance<TabOp.Open>().map { it.id }.toSet()
+            val closing = tabOps.filterIsInstance<TabOp.Close>().map { it.id }.toSet()
+            val open = (openTabs.keys + opened).filter { it !in pinnedTabs && it !in closing }
+            val incoming = spaces.filter { it in applied }.associate { it.id to it.data?.strings("children") }
+            for (workspace in workspaces) {
+                val current = open.filter { (assignments[it] ?: activeId) == workspace.id }
+                val arrivals = current.filter { it in opened }.toSet()
+                if (workspace.id !in incoming && arrivals.isEmpty()) continue
+                val bySyncId = current.associateBy { tabSyncIds[it] ?: it }
+                fun localOrder(children: List<String>?) =
+                    children?.flatMap { splitMembers[it] ?: listOf(it) }?.mapNotNull(bySyncId::get)
+                val knownSpace = server[workspace.id]?.takeIf { it.kind == RecordKind.SPACE }
+                val known = localOrder(knownSpace?.data?.strings("children"))
+                val theirs = localOrder(incoming[workspace.id])
+                val movedHere = known != null && !sameOrder(current - arrivals, known)
+                val arranged = when {
+                    theirs != null && !movedHere -> reorder(current, theirs)
+                    else -> (theirs ?: known)?.let { placeArrivals(current, it, arrivals) } ?: current
+                }
+                if (arranged != current) tabOps += TabOp.Arrange(arranged)
+            }
+        }
+
         private fun reorderChildren(workspaceId: String, parentId: String?, children: List<String>?) {
             if (children.isNullOrEmpty()) return
             val desired = children.flatMap { splitMembers[it] ?: listOf(it) }
@@ -624,4 +661,10 @@ internal class SpacesApplier(
             return folders.sortedBy { depth(it.id) }
         }
     }
+}
+
+/** Whether the ids both [first] and [second] have are in the same order in each. */
+private fun sameOrder(first: List<String>, second: List<String>): Boolean {
+    val common = first.toSet() intersect second.toSet()
+    return first.filter { it in common }.distinct() == second.filter { it in common }.distinct()
 }

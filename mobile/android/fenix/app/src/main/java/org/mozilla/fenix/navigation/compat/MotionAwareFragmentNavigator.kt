@@ -11,6 +11,8 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavOptions
 import androidx.navigation.Navigator
 import androidx.navigation.fragment.FragmentNavigator
+import org.mozilla.fenix.dejavu.settings.PageBackdrop
+import org.mozilla.fenix.dejavu.settings.SETTINGS_SLIDE
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
 
 /**
@@ -28,7 +30,7 @@ import org.mozilla.fenix.dejavu.ui.DejavuMotion
 @Navigator.Name("fragment")
 class MotionAwareFragmentNavigator(
     private val context: Context,
-    fragmentManager: FragmentManager,
+    private val fragmentManager: FragmentManager,
     containerId: Int,
 ) : FragmentNavigator(context, fragmentManager, containerId) {
 
@@ -47,12 +49,42 @@ class MotionAwareFragmentNavigator(
                         .setPopUpTo(it.popUpToId, it.isPopUpToInclusive(), it.shouldPopUpToSaveState())
                         .build()
                 }
+            } else if (!navOptions.hasAnimations && opensPageFromPage(entries)) {
+                // Dejavu: a page that opens another one without a way of its own slides it in from the side, as
+                // Firefox's settings screens do, like Downloads opening its settings.
+                navOptions.withAnimationsOf(SETTINGS_SLIDE)
             } else {
                 navOptions
             }
 
         super.navigate(entries, finalNavOptions, navigatorExtras)
     }
+
+    /** Whether [entries] open a full-screen page over the page shown now, see [PageBackdrop.isPage]. */
+    private fun opensPageFromPage(entries: List<NavBackStackEntry>): Boolean {
+        val shown = fragmentManager.primaryNavigationFragment ?: return false
+        val target = (entries.lastOrNull()?.destination as? FragmentNavigator.Destination)?.className ?: return false
+        val className = if (target.startsWith(".")) context.packageName + target else target
+        return PageBackdrop.isPage(shown) && PageBackdrop.isPageClass(className, context.classLoader)
+    }
+
+    private val NavOptions?.hasAnimations: Boolean
+        get() = this != null && listOf(enterAnim, exitAnim, popEnterAnim, popExitAnim).any { it != -1 }
+
+    private fun NavOptions?.withAnimationsOf(motion: NavOptions): NavOptions =
+        NavOptions.Builder()
+            .apply {
+                this@withAnimationsOf?.let {
+                    setLaunchSingleTop(it.shouldLaunchSingleTop())
+                    setRestoreState(it.shouldRestoreState())
+                    setPopUpTo(it.popUpToId, it.isPopUpToInclusive(), it.shouldPopUpToSaveState())
+                }
+            }
+            .setEnterAnim(motion.enterAnim)
+            .setExitAnim(motion.exitAnim)
+            .setPopEnterAnim(motion.popEnterAnim)
+            .setPopExitAnim(motion.popExitAnim)
+            .build()
 
     /**
      * Whether the user has disabled animations via system accessibility settings. Returns `true` when either the
