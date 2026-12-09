@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Begrepen</string>
     <string name="dejavu_tip_hide">Tips ferstopje</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Tips oer ferstoppe bewegingen toane, lykas ‘Nij ljepblêd’ yndrukt hâlde</string>
     <string name="dejavu_new">Nij</string>
     <string name="dejavu_menu_screenshot">Skermôfbylding fan hiele side</string>
     <string name="dejavu_screenshot_saving">Skermôfbylding wurdt bewarre…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Fei de adresbalke nei de side om fan ljepblêd te wikseljen.</string>
     <string name="dejavu_tab_bar_top">Ljepblêdenbalke boppe-oan</string>
     <string name="dejavu_tab_bar_bottom">Ljepblêdenbalke ûnderoan</string>
+    <string name="dejavu_tip_page_count">Tik op it oantal siden om nei elke side werom te gean, of hâld it yndrukt foar de beskerming fan de website.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Hâld + yndrukt foar in priveeljepblêd, of in ljepblêd yn in kontener.</string>
+    <string name="dejavu_tips_all">Alle tips</string>
+    <string name="dejavu_tips_new_features">Allinnich nije funksjes</string>
+    <string name="dejavu_tips_off">Ut</string>
+    <string name="dejavu_tips_all_summary">Tips oer ferstoppe bewegingen, en oranje stippen by wat fernijingen bringe</string>
+    <string name="dejavu_tips_new_features_summary">Tips en oranje stippen allinnich foar wat fernijingen bringe</string>
+    <string name="dejavu_tips_off_summary">Gjin tips en gjin oranje stippen</string>
 </resources>

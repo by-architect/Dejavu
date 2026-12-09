@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">ਸਮਝ ਗਏ</string>
     <string name="dejavu_tip_hide">ਸੁਝਾਅ ਲੁਕਾਓ</string>
     <string name="dejavu_settings_tips">ਸੁਝਾਅ</string>
-    <string name="dejavu_settings_tips_summary">“ਨਵੀਂ ਟੈਬ” ਨੂੰ ਦਬਾ ਕੇ ਰੱਖਣ ਵਰਗੇ ਲੁਕਵੇਂ ਇਸ਼ਾਰਿਆਂ ਬਾਰੇ ਸੁਝਾਅ ਦਿਖਾਓ</string>
     <string name="dejavu_new">ਨਵਾਂ</string>
     <string name="dejavu_menu_screenshot">ਪੂਰੇ ਸਫ਼ੇ ਦਾ ਸਕਰੀਨਸ਼ਾਟ</string>
     <string name="dejavu_screenshot_saving">ਸਕਰੀਨਸ਼ਾਟ ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ਟੈਬ ਬਦਲਣ ਲਈ ਪਤਾ ਪੱਟੀ ਨੂੰ ਖੱਬੇ ਜਾਂ ਸੱਜੇ ਸਵਾਈਪ ਕਰੋ।</string>
     <string name="dejavu_tab_bar_top">ਟੈਬ ਪੱਟੀ ਉੱਪਰ</string>
     <string name="dejavu_tab_bar_bottom">ਟੈਬ ਪੱਟੀ ਹੇਠਾਂ</string>
+    <string name="dejavu_tip_page_count">ਕਿਸੇ ਵੀ ਸਫ਼ੇ ਉੱਤੇ ਵਾਪਸ ਜਾਣ ਲਈ ਸਫ਼ਿਆਂ ਦੀ ਗਿਣਤੀ ‘ਤੇ ਟੈਪ ਕਰੋ, ਜਾਂ ਸਾਈਟ ਦੀਆਂ ਸੁਰੱਖਿਆਵਾਂ ਲਈ ਇਸਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ।</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ਪ੍ਰਾਈਵੇਟ ਟੈਬ ਜਾਂ ਕੰਟੇਨਰ ਵਿੱਚ ਟੈਬ ਲਈ + ਨੂੰ ਦਬਾ ਕੇ ਰੱਖੋ।</string>
+    <string name="dejavu_tips_all">ਸਾਰੇ ਸੁਝਾਅ</string>
+    <string name="dejavu_tips_new_features">ਸਿਰਫ਼ ਨਵੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ</string>
+    <string name="dejavu_tips_off">ਬੰਦ</string>
+    <string name="dejavu_tips_all_summary">ਲੁਕਵੇਂ ਇਸ਼ਾਰਿਆਂ ਬਾਰੇ ਸੁਝਾਅ, ਅਤੇ ਅੱਪਡੇਟ ਜੋ ਲਿਆਉਂਦੇ ਹਨ ਉਸ ‘ਤੇ ਸੰਤਰੀ ਬਿੰਦੀਆਂ</string>
+    <string name="dejavu_tips_new_features_summary">ਸਿਰਫ਼ ਅੱਪਡੇਟ ਜੋ ਲਿਆਉਂਦੇ ਹਨ ਉਸ ਲਈ ਸੁਝਾਅ ਅਤੇ ਸੰਤਰੀ ਬਿੰਦੀਆਂ</string>
+    <string name="dejavu_tips_off_summary">ਨਾ ਸੁਝਾਅ, ਨਾ ਸੰਤਰੀ ਬਿੰਦੀਆਂ</string>
 </resources>

@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">mi sona</string>
     <string name="dejavu_tip_hide">o len e toki sona</string>
     <string name="dejavu_settings_tips">toki sona</string>
-    <string name="dejavu_settings_tips_summary">o pana e toki sona pi pilin nena len, sama luka awen lon nena “poki sin”</string>
     <string name="dejavu_new">sin</string>
     <string name="dejavu_menu_screenshot">sitelen pi lipu ale</string>
     <string name="dejavu_screenshot_saving">mi awen e sitelen lipu…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">o tawa e linja pi nasin lipu tawa poka tawa poki ante.</string>
     <string name="dejavu_tab_bar_top">linja poki lon sewi</string>
     <string name="dejavu_tab_bar_bottom">linja poki lon anpa</string>
+    <string name="dejavu_tip_page_count">o luka e nanpa lipu la sina ken tawa lipu pini ale. o luka awen e ona la sina lukin e awen pi lipu ni.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">o luka awen e nena + tawa poki pi nasin len, anu poki lon leko.</string>
+    <string name="dejavu_tips_all">toki sona ale</string>
+    <string name="dejavu_tips_new_features">ijo sin taso</string>
+    <string name="dejavu_tips_off">ala</string>
+    <string name="dejavu_tips_all_summary">toki sona pi pilin nena len, en sitelen lili pi loje jelo lon ijo sin pi nasin sin</string>
+    <string name="dejavu_tips_new_features_summary">toki sona en sitelen lili pi loje jelo li lon ijo sin pi nasin sin taso</string>
+    <string name="dejavu_tips_off_summary">toki sona ala, sitelen lili pi loje jelo ala</string>
 </resources>

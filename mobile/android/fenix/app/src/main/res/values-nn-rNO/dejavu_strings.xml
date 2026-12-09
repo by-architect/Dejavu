@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Skjønar</string>
     <string name="dejavu_tip_hide">Gøym tips</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Vis tips om skjulte rørsler, som å halde inne knappen Ny fane</string>
     <string name="dejavu_new">Ny</string>
     <string name="dejavu_menu_screenshot">Skjermbilde av heile sida</string>
     <string name="dejavu_screenshot_saving">Lagrar skjermbilde …</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Sveip adresselinja til sida for å byte fane.</string>
     <string name="dejavu_tab_bar_top">Fanelinja øvst</string>
     <string name="dejavu_tab_bar_bottom">Fanelinja nedst</string>
+    <string name="dejavu_tip_page_count">Trykk på sideantalet for å gå tilbake til kva side som helst, eller hald det inne for vern av nettstaden.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Hald inne knappen + for ei privat fane eller ei fane i ein behaldar.</string>
+    <string name="dejavu_tips_all">Alle tips</string>
+    <string name="dejavu_tips_new_features">Berre nye funksjonar</string>
+    <string name="dejavu_tips_off">Av</string>
+    <string name="dejavu_tips_all_summary">Tips om skjulte rørsler, og oransje prikkar på det oppdateringar kjem med</string>
+    <string name="dejavu_tips_new_features_summary">Tips og oransje prikkar berre for det oppdateringar kjem med</string>
+    <string name="dejavu_tips_off_summary">Ingen tips og ingen oransje prikkar</string>
 </resources>

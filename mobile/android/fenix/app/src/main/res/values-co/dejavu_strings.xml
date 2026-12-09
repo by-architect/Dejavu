@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Aghju capitu</string>
     <string name="dejavu_tip_hide">Piattà i cunsiglii</string>
     <string name="dejavu_settings_tips">Cunsiglii</string>
-    <string name="dejavu_settings_tips_summary">Affissà cunsiglii nant\'à e mosse piatte, cum\'è tene appughjatu Nova unghjetta</string>
     <string name="dejavu_new">Novu</string>
     <string name="dejavu_menu_screenshot">Cattura di a pagina sana</string>
     <string name="dejavu_screenshot_saving">Arregistramentu di a cattura di screnu…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Fate sguillà di latu a barra d\'indirizzu per cambià d’unghjetta.</string>
     <string name="dejavu_tab_bar_top">Barra d’unghjette insù</string>
     <string name="dejavu_tab_bar_bottom">Barra d’unghjette inghjò</string>
+    <string name="dejavu_tip_page_count">Picchiate nant\'à u numeru di pagine per vultà à una pagina, o tenitelu appughjatu per e prutezzioni di u situ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tenite appughjatu + per apre un\'unghjetta privata o un\'unghjetta in un cuntenitore.</string>
+    <string name="dejavu_tips_all">Tutti i cunsiglii</string>
+    <string name="dejavu_tips_new_features">Solu e funzioni nove</string>
+    <string name="dejavu_tips_off">Disattivati</string>
+    <string name="dejavu_tips_all_summary">Cunsiglii nant\'à e mosse piatte, è punti aranciu nant\'à ciò chì portanu l\'aghjurnamenti</string>
+    <string name="dejavu_tips_new_features_summary">Cunsiglii è punti aranciu solu per ciò chì portanu l\'aghjurnamenti</string>
+    <string name="dejavu_tips_off_summary">Nisun cunsigliu è nisun puntu aranciu</string>
 </resources>

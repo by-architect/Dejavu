@@ -575,7 +575,6 @@
     <string name="dejavu_tip_got_it">ठीक है</string>
     <string name="dejavu_tip_hide">टिप्स छिपाएं</string>
     <string name="dejavu_settings_tips">टिप्स</string>
-    <string name="dejavu_settings_tips_summary">छिपे हुए जेस्चर के बारे में टिप्स दिखाएं, जैसे “नया टैब” को दबाकर रखना</string>
     <string name="dejavu_new">नया</string>
     <string name="dejavu_menu_screenshot">पूरे पेज का स्क्रीनशॉट</string>
     <string name="dejavu_screenshot_saving">स्क्रीनशॉट सेव किया जा रहा है…</string>
@@ -727,4 +726,12 @@
     <string name="dejavu_tab_bar_none_summary">टैब बदलने के लिए एड्रेस बार को दाएं-बाएं स्वाइप करें।</string>
     <string name="dejavu_tab_bar_top">टैब बार सबसे ऊपर</string>
     <string name="dejavu_tab_bar_bottom">टैब बार सबसे नीचे</string>
+    <string name="dejavu_tip_page_count">किसी भी पेज पर वापस जाने के लिए पेज की गिनती पर टैप करें, या साइट की सुरक्षा के लिए इसे दबाकर रखें।</string>
+    <string name="dejavu_tip_tab_bar_new_tab">प्राइवेट टैब या कंटेनर में टैब के लिए + को दबाकर रखें।</string>
+    <string name="dejavu_tips_all">सभी टिप्स</string>
+    <string name="dejavu_tips_new_features">सिर्फ़ नई सुविधाएं</string>
+    <string name="dejavu_tips_off">बंद</string>
+    <string name="dejavu_tips_all_summary">छिपे हुए जेस्चर के बारे में टिप्स, और अपडेट में आई चीज़ों पर नारंगी बिंदु</string>
+    <string name="dejavu_tips_new_features_summary">सिर्फ़ अपडेट में आई चीज़ों के लिए टिप्स और नारंगी बिंदु</string>
+    <string name="dejavu_tips_off_summary">न टिप्स, न नारंगी बिंदु</string>
 </resources>

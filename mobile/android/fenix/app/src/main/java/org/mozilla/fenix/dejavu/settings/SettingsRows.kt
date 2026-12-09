@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -22,6 +23,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import org.mozilla.fenix.dejavu.discover.newDotAfterText
 import org.mozilla.fenix.theme.FirefoxTheme
 
 // Where the text of a header and of a choice starts, as on Firefox's settings screens made of preferences.
@@ -35,10 +37,10 @@ private val LEADING_GAP = 12.dp
 
 /**
  * The title of a group of settings, placed and colored as the category titles of Firefox's settings screens are:
- * in line with the title of the settings toolbar.
+ * in line with the title of the settings toolbar. [isNew] puts the orange dot of what is new after it.
  */
 @Composable
-internal fun SettingsHeader(text: String, modifier: Modifier = Modifier) {
+internal fun SettingsHeader(text: String, modifier: Modifier = Modifier, isNew: Boolean = false) {
     Text(
         text = text,
         style = FirefoxTheme.typography.headline8,
@@ -48,6 +50,8 @@ internal fun SettingsHeader(text: String, modifier: Modifier = Modifier) {
             .heightIn(min = ROW_HEIGHT)
             .wrapContentHeight(Alignment.CenterVertically)
             .padding(start = HEADER_START, end = ROW_END)
+            .wrapContentWidth(Alignment.Start)
+            .newDotAfterText(isNew)
             .semantics { heading() },
     )
 }

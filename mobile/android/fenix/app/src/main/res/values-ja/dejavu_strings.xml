@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">OK</string>
     <string name="dejavu_tip_hide">ヒントを非表示</string>
     <string name="dejavu_settings_tips">ヒント</string>
-    <string name="dejavu_settings_tips_summary">「新しいタブ」の長押しなど、隠れたジェスチャーのヒントを表示します</string>
     <string name="dejavu_new">新機能</string>
     <string name="dejavu_menu_screenshot">ページ全体のスクリーンショット</string>
     <string name="dejavu_screenshot_saving">スクリーンショットを保存中…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">アドレスバーを横にスワイプするとタブを切り替えられます。</string>
     <string name="dejavu_tab_bar_top">タブバーを画面上部に表示</string>
     <string name="dejavu_tab_bar_bottom">タブバーを画面下部に表示</string>
+    <string name="dejavu_tip_page_count">ページ数をタップすると好きなページに戻れます。長押しするとサイトの保護設定を開けます。</string>
+    <string name="dejavu_tip_tab_bar_new_tab">+ を長押しすると、プライベートタブやコンテナー内のタブを開けます。</string>
+    <string name="dejavu_tips_all">すべてのヒント</string>
+    <string name="dejavu_tips_new_features">新機能のみ</string>
+    <string name="dejavu_tips_off">オフ</string>
+    <string name="dejavu_tips_all_summary">隠れたジェスチャーのヒントと、アップデートで追加されたものに付くオレンジ色の点</string>
+    <string name="dejavu_tips_new_features_summary">アップデートで追加されたものだけにヒントとオレンジ色の点を表示</string>
+    <string name="dejavu_tips_off_summary">ヒントもオレンジ色の点も表示しない</string>
 </resources>

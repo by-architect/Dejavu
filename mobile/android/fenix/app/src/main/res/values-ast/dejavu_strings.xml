@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Entendílo</string>
     <string name="dejavu_tip_hide">Anubrir los conseyos</string>
     <string name="dejavu_settings_tips">Conseyos</string>
-    <string name="dejavu_settings_tips_summary">Amosar conseyos sobre xestos anubríos, como caltener primíu «Llingüeta nueva»</string>
     <string name="dejavu_new">Nuevu</string>
     <string name="dejavu_menu_screenshot">Captura de la páxina completa</string>
     <string name="dejavu_screenshot_saving">Guardando la captura de pantalla…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Esliza de llau la barra de direiciones pa cambiar de llingüeta.</string>
     <string name="dejavu_tab_bar_top">Barra de llingüetes arriba</string>
     <string name="dejavu_tab_bar_bottom">Barra de llingüetes abaxo</string>
+    <string name="dejavu_tip_page_count">Toca\'l contador de páxines pa volver a cualquier páxina, o caltienlu primíu pa les proteiciones del sitiu.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Caltién primíu + p\'abrir una llingüeta privada o una llingüeta nun contenedor.</string>
+    <string name="dejavu_tips_all">Tolos conseyos</string>
+    <string name="dejavu_tips_new_features">Namás les funciones nueves</string>
+    <string name="dejavu_tips_off">Desactivaos</string>
+    <string name="dejavu_tips_all_summary">Conseyos sobre xestos anubríos, y puntos naranxa en lo que traen los anovamientos</string>
+    <string name="dejavu_tips_new_features_summary">Conseyos y puntos naranxa namás pa lo que traen los anovamientos</string>
+    <string name="dejavu_tips_off_summary">Nin conseyos nin puntos naranxa</string>
 </resources>

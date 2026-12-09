@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Waxxa</string>
     <string name="dejavu_tip_hide">Ffer iwellihen</string>
     <string name="dejavu_settings_tips">Iwellihen</string>
-    <string name="dejavu_settings_tips_summary">Sken-d iwellihen ɣef yisillifen yeffren, am tuṭṭfa deg “Aseksel amaynu”</string>
     <string name="dejavu_new">Amaynu</string>
     <string name="dejavu_menu_screenshot">Tugna n ugdil n tsna akk</string>
     <string name="dejavu_screenshot_saving">Asekles n tugna n ugdil…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Zuɣer afeggag n tansa ɣer tama akken ad tbeddleḍ aseksel.</string>
     <string name="dejavu_tab_bar_top">Afeggag n iseksal deg ufella</string>
     <string name="dejavu_tab_bar_bottom">Afeggag n iseksal deg wadda</string>
+    <string name="dejavu_tip_page_count">Sit ɣef umḍan n yisebtar akken ad tuɣaleḍ ɣer yal asebter, neɣ ṭṭef deg-s i ugdal n usmel.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Ṭṭef deg + akken ad terẓmeḍ aseksel uslig, neɣ aseksel g usenduq.</string>
+    <string name="dejavu_tips_all">Akk iwellihen</string>
+    <string name="dejavu_tips_new_features">Tiɣawsiwin timaynutin kan</string>
+    <string name="dejavu_tips_off">Insa</string>
+    <string name="dejavu_tips_all_summary">Iwellihen ɣef yisillifen yeffren, d tinqqaḍ tičinawin ɣef ayen d-ttawin yisnifal</string>
+    <string name="dejavu_tips_new_features_summary">Iwellihen d tinqqaḍ tičinawin i ayen d-ttawin yisnifal kan</string>
+    <string name="dejavu_tips_off_summary">Ulac iwellihen, ulac tinqqaḍ tičinawin</string>
 </resources>

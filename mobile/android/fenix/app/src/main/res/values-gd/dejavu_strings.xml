@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Tha mi agaibh</string>
     <string name="dejavu_tip_hide">Falaich na gliocasan</string>
     <string name="dejavu_settings_tips">Gliocasan</string>
-    <string name="dejavu_settings_tips_summary">Seall gliocasan mu ghluasadan falaichte, mar a bhith a\' cumail “Taba ùr” sìos</string>
     <string name="dejavu_new">Ùr</string>
     <string name="dejavu_menu_screenshot">Glacadh-sgrìn na duilleige gu lèir</string>
     <string name="dejavu_screenshot_saving">A\' sàbhaladh a\' ghlacaidh-sgrìn…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Grad-shlaighd bàr an t-seòlaidh gu taobh gus taba eile a thaghadh.</string>
     <string name="dejavu_tab_bar_top">Bàr nan tabaichean aig a\' bhàrr</string>
     <string name="dejavu_tab_bar_bottom">Bàr nan tabaichean aig a\' bhonn</string>
+    <string name="dejavu_tip_page_count">Brùth air àireamh nan duilleagan gus tilleadh gu tè sam bith, no cùm sìos e airson dìon na làraich.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Cùm + sìos airson taba prìobhaideach no taba ann an soitheach.</string>
+    <string name="dejavu_tips_all">Na h-uile gliocas</string>
+    <string name="dejavu_tips_new_features">Gleusan ùra a-mhàin</string>
+    <string name="dejavu_tips_off">Dheth</string>
+    <string name="dejavu_tips_all_summary">Gliocasan mu ghluasadan falaichte, agus dotagan orains air na bheir ùrachaidhean leotha</string>
+    <string name="dejavu_tips_new_features_summary">Gliocasan is dotagan orains a-mhàin airson na bheir ùrachaidhean leotha</string>
+    <string name="dejavu_tips_off_summary">Gun ghliocasan no dotagan orains</string>
 </resources>

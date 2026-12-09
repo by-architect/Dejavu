@@ -110,6 +110,10 @@ import org.mozilla.fenix.dejavu.browser.DejavuTabStrip
 import org.mozilla.fenix.dejavu.browser.SLEEPING_TAB_ALPHA
 import org.mozilla.fenix.dejavu.browser.closeOnMiddleClick
 import org.mozilla.fenix.dejavu.browser.shownPopupTheme
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.Tips
+import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
@@ -598,6 +602,8 @@ private fun AddTabButton(
             contentAlignment = Alignment.Center,
             modifier =
                 Modifier.size(tabItemHeight)
+                    // Dejavu: a tip shows that holding the button offers a private tab and the containers.
+                    .tipTarget(Tip.TAB_BAR_NEW_TAB, TipGesture.Hold, enabled = menu != null, drawsItself = true)
                     .clip(CircleShape)
                     .background(colors.addTabButtonBackgroundColor)
                     .border(1.dp, colors.tabItemBorderColors.get(false), CircleShape)
@@ -608,6 +614,7 @@ private fun AddTabButton(
                             menu?.let {
                                 {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    Tips.done(Tip.TAB_BAR_NEW_TAB)
                                     menuOpen = true
                                 }
                             },

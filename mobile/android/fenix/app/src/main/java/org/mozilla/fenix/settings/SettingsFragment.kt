@@ -230,8 +230,6 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
-        // Dejavu: the switch of the tips about gestures nothing on the screen shows.
-        findPreference<SwitchPreferenceCompat>(getString(R.string.pref_key_dejavu_tips))?.let(Tips::bindSwitch)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -248,6 +246,10 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
         // Dejavu: orange dots lead to what the new versions brought, see NewThings, and go as soon as it was looked at.
         NewThing.SETTINGS_ENTRIES.forEach { (key, things) ->
             findPreference<Preference>(getString(key))?.let { NewThings.follow(it, things, viewLifecycleOwner) }
+        }
+        // Dejavu: how much the tips and the orange dots point out.
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_tips))?.let {
+            Tips.bindChoice(it, viewLifecycleOwner)
         }
 
         snackbarBinding.set(

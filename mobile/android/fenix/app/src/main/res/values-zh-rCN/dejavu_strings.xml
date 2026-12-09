@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">明白了</string>
     <string name="dejavu_tip_hide">隐藏提示</string>
     <string name="dejavu_settings_tips">提示</string>
-    <string name="dejavu_settings_tips_summary">显示有关隐藏手势的提示，例如长按“新建标签页”</string>
     <string name="dejavu_new">新</string>
     <string name="dejavu_menu_screenshot">整页截屏</string>
     <string name="dejavu_screenshot_saving">正在保存截屏…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">左右滑动地址栏即可切换标签页。</string>
     <string name="dejavu_tab_bar_top">标签页栏在顶部</string>
     <string name="dejavu_tab_bar_bottom">标签页栏在底部</string>
+    <string name="dejavu_tip_page_count">点按页数，即可返回任意页面；长按可查看网站的保护措施。</string>
+    <string name="dejavu_tip_tab_bar_new_tab">长按“+”，可打开隐私标签页或容器中的标签页。</string>
+    <string name="dejavu_tips_all">全部提示</string>
+    <string name="dejavu_tips_new_features">仅限新功能</string>
+    <string name="dejavu_tips_off">关闭</string>
+    <string name="dejavu_tips_all_summary">隐藏手势的提示，以及更新内容上的橙色圆点</string>
+    <string name="dejavu_tips_new_features_summary">仅为更新内容显示提示和橙色圆点</string>
+    <string name="dejavu_tips_off_summary">不显示提示和橙色圆点</string>
 </resources>

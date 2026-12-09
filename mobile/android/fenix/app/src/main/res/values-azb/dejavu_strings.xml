@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">آنلادیم</string>
     <string name="dejavu_tip_hide">مصلحت‌لری گیزلت</string>
     <string name="dejavu_settings_tips">مصلحت‌لر</string>
-    <string name="dejavu_settings_tips_summary">گیزلی ایشاره‌لر حاقیندا مصلحت‌لر گؤستر، مثلاً یئنی تاغ دوگمه‌سینی باسیب ساخلاماق</string>
     <string name="dejavu_new">یئنی</string>
     <string name="dejavu_menu_screenshot">تام صفحه اسکرین شاتی</string>
     <string name="dejavu_screenshot_saving">اسکرین شات ساخلانیر…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">تاغلار آراسیندا کئچمک اوچون آدرس چوبوغونو یانا سوروشدورون.</string>
     <string name="dejavu_tab_bar_top">تاغ چوبوغو یوخاریدا</string>
     <string name="dejavu_tab_bar_bottom">تاغ چوبوغو آشاغیدا</string>
+    <string name="dejavu_tip_page_count">هر صفحه‌یه قاییتماق اوچون صفحه ساییسینا توخونون، یا سایتین قوروماقلاری اوچون باسیب ساخلایین.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">گیزلی تاغ یا کانتینرده تاغ آچماق اوچون + دوگمه‌سینی باسیب ساخلایین.</string>
+    <string name="dejavu_tips_all">بوتون مصلحت‌لر</string>
+    <string name="dejavu_tips_new_features">تکجه یئنی اؤزل‌لیک‌لر</string>
+    <string name="dejavu_tips_off">سؤنولو</string>
+    <string name="dejavu_tips_all_summary">گیزلی ایشاره‌لر حاقیندا مصلحت‌لر، و یئنیلمه‌لرین گتیردیک‌لرینده نارنجی نقطه‌لر</string>
+    <string name="dejavu_tips_new_features_summary">مصلحت‌لر و نارنجی نقطه‌لر تکجه یئنیلمه‌لرین گتیردیک‌لری اوچون</string>
+    <string name="dejavu_tips_off_summary">نه مصلحت، نه نارنجی نقطه</string>
 </resources>

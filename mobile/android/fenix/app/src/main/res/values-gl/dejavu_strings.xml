@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Entendido</string>
     <string name="dejavu_tip_hide">Agochar os consellos</string>
     <string name="dejavu_settings_tips">Consellos</string>
-    <string name="dejavu_settings_tips_summary">Amosar consellos sobre xestos agochados, como manter premido «Nova lapela»</string>
     <string name="dejavu_new">Novo</string>
     <string name="dejavu_menu_screenshot">Captura da páxina completa</string>
     <string name="dejavu_screenshot_saving">Gardando a captura de pantalla…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Despraza a barra de enderezos cara aos lados para cambiar de lapela.</string>
     <string name="dejavu_tab_bar_top">Barra de lapelas arriba</string>
     <string name="dejavu_tab_bar_bottom">Barra de lapelas abaixo</string>
+    <string name="dejavu_tip_page_count">Toca o contador de páxinas para volver a calquera páxina, ou manteno premido para as proteccións do sitio.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Mantén premido + para abrir unha lapela privada ou unha lapela nun contedor.</string>
+    <string name="dejavu_tips_all">Todos os consellos</string>
+    <string name="dejavu_tips_new_features">Só funcións novas</string>
+    <string name="dejavu_tips_off">Desactivados</string>
+    <string name="dejavu_tips_all_summary">Consellos sobre xestos agochados, e puntos laranxa no que traen as actualizacións</string>
+    <string name="dejavu_tips_new_features_summary">Consellos e puntos laranxa só para o que traen as actualizacións</string>
+    <string name="dejavu_tips_off_summary">Nin consellos nin puntos laranxa</string>
 </resources>

@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Rozumiem</string>
     <string name="dejavu_tip_hide">Ukryj wskazówki</string>
     <string name="dejavu_settings_tips">Wskazówki</string>
-    <string name="dejavu_settings_tips_summary">Wyświetlaj wskazówki o ukrytych gestach, takich jak przytrzymanie przycisku „Nowa karta”</string>
     <string name="dejavu_new">Nowe</string>
     <string name="dejavu_menu_screenshot">Zrzut ekranu całej strony</string>
     <string name="dejavu_screenshot_saving">Zapisywanie zrzutu ekranu…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Przesuń pasek adresu w bok, aby przełączyć kartę.</string>
     <string name="dejavu_tab_bar_top">Pasek kart na górze</string>
     <string name="dejavu_tab_bar_bottom">Pasek kart na dole</string>
+    <string name="dejavu_tip_page_count">Dotknij liczby stron, aby wrócić do dowolnej strony, lub przytrzymaj ją, aby zobaczyć ochronę witryny.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Przytrzymaj przycisk +, aby otworzyć kartę prywatną lub kartę w kontenerze.</string>
+    <string name="dejavu_tips_all">Wszystkie wskazówki</string>
+    <string name="dejavu_tips_new_features">Tylko nowe funkcje</string>
+    <string name="dejavu_tips_off">Wyłączone</string>
+    <string name="dejavu_tips_all_summary">Wskazówki o ukrytych gestach i pomarańczowe kropki przy tym, co przynoszą aktualizacje</string>
+    <string name="dejavu_tips_new_features_summary">Wskazówki i pomarańczowe kropki tylko przy tym, co przynoszą aktualizacje</string>
+    <string name="dejavu_tips_off_summary">Bez wskazówek i pomarańczowych kropek</string>
 </resources>

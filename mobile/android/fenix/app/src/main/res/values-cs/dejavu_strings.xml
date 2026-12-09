@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Rozumím</string>
     <string name="dejavu_tip_hide">Skrýt tipy</string>
     <string name="dejavu_settings_tips">Tipy</string>
-    <string name="dejavu_settings_tips_summary">Zobrazovat tipy ke skrytým gestům, například podržení tlačítka „Nový panel“</string>
     <string name="dejavu_new">Novinka</string>
     <string name="dejavu_menu_screenshot">Snímek celé stránky</string>
     <string name="dejavu_screenshot_saving">Ukládání snímku obrazovky…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Přejetím adresního řádku do strany přepnete panel.</string>
     <string name="dejavu_tab_bar_top">Lišta panelů nahoře</string>
     <string name="dejavu_tab_bar_bottom">Lišta panelů dole</string>
+    <string name="dejavu_tip_page_count">Klepnutím na počet stránek se vrátíte na kteroukoli z nich, podržením zobrazíte ochranu stránky.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Podržením tlačítka + otevřete anonymní panel nebo panel v kontejneru.</string>
+    <string name="dejavu_tips_all">Všechny tipy</string>
+    <string name="dejavu_tips_new_features">Jen nové funkce</string>
+    <string name="dejavu_tips_off">Vypnuto</string>
+    <string name="dejavu_tips_all_summary">Tipy ke skrytým gestům a oranžové tečky u toho, co přinášejí aktualizace</string>
+    <string name="dejavu_tips_new_features_summary">Tipy a oranžové tečky jen u toho, co přinášejí aktualizace</string>
+    <string name="dejavu_tips_off_summary">Žádné tipy ani oranžové tečky</string>
 </resources>

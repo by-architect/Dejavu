@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Tushundim</string>
     <string name="dejavu_tip_hide">Maslahatlarni yashirish</string>
     <string name="dejavu_settings_tips">Maslahatlar</string>
-    <string name="dejavu_settings_tips_summary">Yashirin ishoralar haqida maslahatlarni ko\'rsatish, masalan, “Yangi varaq” tugmasini bosib turish</string>
     <string name="dejavu_new">Yangi</string>
     <string name="dejavu_menu_screenshot">Butun sahifa skrinshoti</string>
     <string name="dejavu_screenshot_saving">Skrinshot saqlanmoqda…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Varaqlar orasida o\'tish uchun manzil panelini yon tomonga suring.</string>
     <string name="dejavu_tab_bar_top">Varaqlar paneli yuqorida</string>
     <string name="dejavu_tab_bar_bottom">Varaqlar paneli pastda</string>
+    <string name="dejavu_tip_page_count">Istalgan sahifaga qaytish uchun sahifalar soniga bosing yoki sayt himoyalari uchun uni bosib turing.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Maxfiy varaq yoki konteynerdagi varaq uchun + tugmasini bosib turing.</string>
+    <string name="dejavu_tips_all">Barcha maslahatlar</string>
+    <string name="dejavu_tips_new_features">Faqat yangi funksiyalar</string>
+    <string name="dejavu_tips_off">Oʻchiq</string>
+    <string name="dejavu_tips_all_summary">Yashirin ishoralar haqida maslahatlar va yangilanishlar olib kelganlarda toʻq sariq nuqtalar</string>
+    <string name="dejavu_tips_new_features_summary">Maslahatlar va toʻq sariq nuqtalar faqat yangilanishlar olib kelganlar uchun</string>
+    <string name="dejavu_tips_off_summary">Maslahatlar ham, toʻq sariq nuqtalar ham yoʻq</string>
 </resources>

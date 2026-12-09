@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">ٹھیک ہے</string>
     <string name="dejavu_tip_hide">تجاویز چھپائیں</string>
     <string name="dejavu_settings_tips">تجاویز</string>
-    <string name="dejavu_settings_tips_summary">پوشیدہ اشاروں کے بارے میں تجاویز دکھائیں، جیسے ”نیا ٹیب“ کو دبا کر رکھنا</string>
     <string name="dejavu_new">نیا</string>
     <string name="dejavu_menu_screenshot">پورے صفحے کا اسکرین شاٹ</string>
     <string name="dejavu_screenshot_saving">اسکرین شاٹ محفوظ کیا جا رہا ہے…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ٹیب بدلنے کے لیے پتہ بار کو دائیں بائیں سوائپ کریں۔</string>
     <string name="dejavu_tab_bar_top">ٹیب بار اوپر</string>
     <string name="dejavu_tab_bar_bottom">ٹیب بار نیچے</string>
+    <string name="dejavu_tip_page_count">کسی بھی صفحے پر واپس جانے کے لیے صفحات کی گنتی پر تھپتھپائیں، یا سائٹ کے تحفظات کے لیے اسے دبا کر رکھیں۔</string>
+    <string name="dejavu_tip_tab_bar_new_tab">نجی ٹیب یا کنٹینر میں ٹیب کے لیے + کو دبا کر رکھیں۔</string>
+    <string name="dejavu_tips_all">تمام تجاویز</string>
+    <string name="dejavu_tips_new_features">صرف نئی خصوصیات</string>
+    <string name="dejavu_tips_off">بند</string>
+    <string name="dejavu_tips_all_summary">پوشیدہ اشاروں کے بارے میں تجاویز، اور اپ ڈیٹس جو لاتی ہیں اس پر نارنجی نقطے</string>
+    <string name="dejavu_tips_new_features_summary">صرف اپ ڈیٹس جو لاتی ہیں اس کے لیے تجاویز اور نارنجی نقطے</string>
+    <string name="dejavu_tips_off_summary">نہ تجاویز، نہ نارنجی نقطے</string>
 </resources>

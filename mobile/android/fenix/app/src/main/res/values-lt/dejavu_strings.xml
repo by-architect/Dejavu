@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Supratau</string>
     <string name="dejavu_tip_hide">Slėpti patarimus</string>
     <string name="dejavu_settings_tips">Patarimai</string>
-    <string name="dejavu_settings_tips_summary">Rodyti patarimus apie paslėptus gestus, pavyzdžiui, mygtuko „Nauja kortelė“ palaikymą</string>
     <string name="dejavu_new">Nauja</string>
     <string name="dejavu_menu_screenshot">Viso tinklalapio ekrano nuotrauka</string>
     <string name="dejavu_screenshot_saving">Įrašoma ekrano nuotrauka…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Perbraukite adreso lauką į šoną, kad perjungtumėte kortelę.</string>
     <string name="dejavu_tab_bar_top">Kortelių juosta viršuje</string>
     <string name="dejavu_tab_bar_bottom">Kortelių juosta apačioje</string>
+    <string name="dejavu_tip_page_count">Palieskite puslapių skaičių, kad grįžtumėte į bet kurį puslapį, arba palaikykite jį, kad pamatytumėte svetainės apsaugas.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Palaikykite mygtuką +, kad atvertumėte privačiąją kortelę arba kortelę konteineryje.</string>
+    <string name="dejavu_tips_all">Visi patarimai</string>
+    <string name="dejavu_tips_new_features">Tik naujos funkcijos</string>
+    <string name="dejavu_tips_off">Išjungta</string>
+    <string name="dejavu_tips_all_summary">Patarimai apie paslėptus gestus ir oranžiniai taškai prie to, ką atneša naujinimai</string>
+    <string name="dejavu_tips_new_features_summary">Patarimai ir oranžiniai taškai tik tam, ką atneša naujinimai</string>
+    <string name="dejavu_tips_off_summary">Jokių patarimų ir jokių oranžinių taškų</string>
 </resources>

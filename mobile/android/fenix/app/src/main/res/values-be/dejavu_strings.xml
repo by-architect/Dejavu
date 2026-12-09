@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Зразумела</string>
     <string name="dejavu_tip_hide">Схаваць парады</string>
     <string name="dejavu_settings_tips">Парады</string>
-    <string name="dejavu_settings_tips_summary">Паказваць парады пра схаваныя жэсты, напрыклад утрыманне кнопкі «Новая картка»</string>
     <string name="dejavu_new">Новае</string>
     <string name="dejavu_menu_screenshot">Здымак усёй старонкі</string>
     <string name="dejavu_screenshot_saving">Захаванне здымка экрана…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Правядзіце адрасны радок убок, каб пераключыць картку.</string>
     <string name="dejavu_tab_bar_top">Панэль картак уверсе</string>
     <string name="dejavu_tab_bar_bottom">Панэль картак унізе</string>
+    <string name="dejavu_tip_page_count">Націсніце на лік старонак, каб вярнуцца на любую з іх, або ўтрымлівайце яго, каб убачыць ахову сайта.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Утрымлівайце +, каб адкрыць прыватную картку або картку ў кантэйнеры.</string>
+    <string name="dejavu_tips_all">Усе парады</string>
+    <string name="dejavu_tips_new_features">Толькі новыя функцыі</string>
+    <string name="dejavu_tips_off">Выключана</string>
+    <string name="dejavu_tips_all_summary">Парады пра схаваныя жэсты і аранжавыя кропкі на тым, што прыносяць абнаўленні</string>
+    <string name="dejavu_tips_new_features_summary">Парады і аранжавыя кропкі толькі для таго, што прыносяць абнаўленні</string>
+    <string name="dejavu_tips_off_summary">Ні парад, ні аранжавых кропак</string>
 </resources>

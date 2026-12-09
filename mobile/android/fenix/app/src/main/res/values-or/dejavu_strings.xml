@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">ବୁଝିଗଲି</string>
     <string name="dejavu_tip_hide">ପରାମର୍ଶ ଲୁଚାନ୍ତୁ</string>
     <string name="dejavu_settings_tips">ପରାମର୍ଶ</string>
-    <string name="dejavu_settings_tips_summary">“ନୂଆ ଟ୍ୟାବ୍” ଦବାଇ ଧରିବା ଭଳି ଲୁଚିଥିବା ଜେଶ୍ଚର୍ ବିଷୟରେ ପରାମର୍ଶ ଦେଖାନ୍ତୁ</string>
     <string name="dejavu_new">ନୂଆ</string>
     <string name="dejavu_menu_screenshot">ପୂର୍ଣ୍ଣ ପୃଷ୍ଠାର ସ୍କ୍ରିନସଟ୍</string>
     <string name="dejavu_screenshot_saving">ସ୍କ୍ରିନସଟ୍ ସେଭ୍ ହେଉଛି…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ଟାବ୍ ବଦଳାଇବାକୁ ଠିକଣା ବାର୍‌କୁ ବାମ କିମ୍ବା ଡାହାଣକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ।</string>
     <string name="dejavu_tab_bar_top">ଉପରେ ଟାବ୍ ବାର୍</string>
     <string name="dejavu_tab_bar_bottom">ତଳେ ଟାବ୍ ବାର୍</string>
+    <string name="dejavu_tip_page_count">ଯେକୌଣସି ପୃଷ୍ଠାକୁ ଫେରିବାକୁ ପୃଷ୍ଠା ସଂଖ୍ୟା ଟାପ୍ କରନ୍ତୁ, କିମ୍ବା ସାଇଟର ସୁରକ୍ଷା ପାଇଁ ଏହାକୁ ଦବାଇ ଧରନ୍ତୁ।</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ବ୍ୟକ୍ତିଗତ ଟ୍ୟାବ୍ କିମ୍ବା କଣ୍ଟେନରରେ ଟ୍ୟାବ୍ ପାଇଁ + ଦବାଇ ଧରନ୍ତୁ।</string>
+    <string name="dejavu_tips_all">ସମସ୍ତ ପରାମର୍ଶ</string>
+    <string name="dejavu_tips_new_features">କେବଳ ନୂଆ ବୈଶିଷ୍ଟ୍ୟ</string>
+    <string name="dejavu_tips_off">ବନ୍ଦ</string>
+    <string name="dejavu_tips_all_summary">ଲୁଚିଥିବା ଜେଶ୍ଚର୍ ବିଷୟରେ ପରାମର୍ଶ, ଏବଂ ଅପଡେଟ୍ ଯାହା ଆଣେ ସେଥିରେ କମଳା ବିନ୍ଦୁ</string>
+    <string name="dejavu_tips_new_features_summary">କେବଳ ଅପଡେଟ୍ ଯାହା ଆଣେ ସେଥିପାଇଁ ପରାମର୍ଶ ଏବଂ କମଳା ବିନ୍ଦୁ</string>
+    <string name="dejavu_tips_off_summary">କୌଣସି ପରାମର୍ଶ କିମ୍ବା କମଳା ବିନ୍ଦୁ ନାହିଁ</string>
 </resources>

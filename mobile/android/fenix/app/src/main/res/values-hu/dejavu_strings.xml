@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Megértettem</string>
     <string name="dejavu_tip_hide">Tippek elrejtése</string>
     <string name="dejavu_settings_tips">Tippek</string>
-    <string name="dejavu_settings_tips_summary">Tippek megjelenítése a rejtett kézmozdulatokról, például az Új lap gomb hosszú megnyomásáról</string>
     <string name="dejavu_new">Új</string>
     <string name="dejavu_menu_screenshot">Teljes oldalas képernyőkép</string>
     <string name="dejavu_screenshot_saving">Képernyőkép mentése…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Húzza oldalra a címsávot a lapok közötti váltáshoz.</string>
     <string name="dejavu_tab_bar_top">Lapsáv felül</string>
     <string name="dejavu_tab_bar_bottom">Lapsáv alul</string>
+    <string name="dejavu_tip_page_count">Koppintson az oldalszámra, hogy bármelyik oldalra visszalépjen, vagy tartsa lenyomva a webhely védelmeihez.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tartsa lenyomva a + gombot egy privát laphoz vagy egy konténerben lévő laphoz.</string>
+    <string name="dejavu_tips_all">Minden tipp</string>
+    <string name="dejavu_tips_new_features">Csak új funkciók</string>
+    <string name="dejavu_tips_off">Ki</string>
+    <string name="dejavu_tips_all_summary">Tippek a rejtett kézmozdulatokról, és narancssárga pöttyök azon, amit a frissítések hoznak</string>
+    <string name="dejavu_tips_new_features_summary">Tippek és narancssárga pöttyök csak arra, amit a frissítések hoznak</string>
+    <string name="dejavu_tips_off_summary">Se tippek, se narancssárga pöttyök</string>
 </resources>

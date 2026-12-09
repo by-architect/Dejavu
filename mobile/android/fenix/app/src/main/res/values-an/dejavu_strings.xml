@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Entendiu</string>
     <string name="dejavu_tip_hide">Amagar os consellos</string>
     <string name="dejavu_settings_tips">Consellos</string>
-    <string name="dejavu_settings_tips_summary">Amostrar consellos sobre cenyos amagaus, como mantener pretau «Nueva pestanya»</string>
     <string name="dejavu_new">Nuevo</string>
     <string name="dejavu_menu_screenshot">Captura d\'a pachina completa</string>
     <string name="dejavu_screenshot_saving">Alzando a captura de pantalla…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Esliza a barra d\'adrezas enta os costaus ta cambiar de pestanya.</string>
     <string name="dejavu_tab_bar_top">Barra de pestanyas dalto</string>
     <string name="dejavu_tab_bar_bottom">Barra de pestanyas abaixo</string>
+    <string name="dejavu_tip_page_count">Toca o contador de pachinas pa tornar a qualsiquier pachina, u mantiene-lo pretau pa las proteccions d\'o puesto.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Mantiene pretau + ta ubrir una pestanya privada u una pestanya en un contenedor.</string>
+    <string name="dejavu_tips_all">Totz os consellos</string>
+    <string name="dejavu_tips_new_features">Nomás funcions nuevas</string>
+    <string name="dejavu_tips_off">Desactivaus</string>
+    <string name="dejavu_tips_all_summary">Consellos sobre cenyos amagaus, y puntos naranchas en o que portan as actualizacions</string>
+    <string name="dejavu_tips_new_features_summary">Consellos y puntos naranchas nomás pa lo que portan as actualizacions</string>
+    <string name="dejavu_tips_off_summary">Garra consello ni punto naranja</string>
 </resources>

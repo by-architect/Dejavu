@@ -575,7 +575,6 @@
     <string name="dejavu_tip_got_it">বুঝেছি</string>
     <string name="dejavu_tip_hide">টিপস লুকান</string>
     <string name="dejavu_settings_tips">টিপস</string>
-    <string name="dejavu_settings_tips_summary">লুকানো জেসচার নিয়ে টিপস দেখান, যেমন “নতুন ট্যাব” চেপে ধরা</string>
     <string name="dejavu_new">নতুন</string>
     <string name="dejavu_menu_screenshot">পুরো পাতার স্ক্রিনশট</string>
     <string name="dejavu_screenshot_saving">স্ক্রিনশট সংরক্ষণ করা হচ্ছে…</string>
@@ -727,4 +726,12 @@
     <string name="dejavu_tab_bar_none_summary">ট্যাব বদলাতে ঠিকানা বারটি পাশে সোয়াইপ করুন।</string>
     <string name="dejavu_tab_bar_top">ট্যাব বার উপরে</string>
     <string name="dejavu_tab_bar_bottom">ট্যাব বার নিচে</string>
+    <string name="dejavu_tip_page_count">যেকোনো পাতায় ফিরে যেতে পাতার সংখ্যায় ট্যাপ করুন, অথবা সাইটের সুরক্ষার জন্য চেপে ধরুন।</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ব্যক্তিগত ট্যাব বা কন্টেইনারে ট্যাব খুলতে + চেপে ধরুন।</string>
+    <string name="dejavu_tips_all">সব টিপস</string>
+    <string name="dejavu_tips_new_features">শুধু নতুন ফিচার</string>
+    <string name="dejavu_tips_off">বন্ধ</string>
+    <string name="dejavu_tips_all_summary">লুকানো জেসচার নিয়ে টিপস, আর আপডেটে যা আসে তাতে কমলা বিন্দু</string>
+    <string name="dejavu_tips_new_features_summary">শুধু আপডেটে যা আসে তার জন্য টিপস ও কমলা বিন্দু</string>
+    <string name="dejavu_tips_off_summary">কোনো টিপস বা কমলা বিন্দু নেই</string>
 </resources>

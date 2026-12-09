@@ -574,7 +574,6 @@
     <string name="dejavu_tip_got_it">Konvedhys</string>
     <string name="dejavu_tip_hide">Kudha kussulyow</string>
     <string name="dejavu_settings_tips">Kussulyow</string>
-    <string name="dejavu_settings_tips_summary">Diskwedhes kussulyow a-dro dhe wayansow kudh, kepar ha synsy “Tab Nowyth”</string>
     <string name="dejavu_new">Nowydh</string>
     <string name="dejavu_menu_screenshot">Skeusen skrin an folen dhien</string>
     <string name="dejavu_screenshot_saving">Ow kwitha an skeusen skrin…</string>
@@ -726,4 +725,12 @@
     <string name="dejavu_tab_bar_none_summary">Skubel an barr trigva a-denewen rag chanjya tab.</string>
     <string name="dejavu_tab_bar_top">Barr tabs a-wartha</string>
     <string name="dejavu_tab_bar_bottom">Barr tabs a-woles</string>
+    <string name="dejavu_tip_page_count">Gwaska niver an folennow rag dehweles dhe folen vyth, po synsy anodho rag difresyansow an wiasva.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Synsy + rag tab privedh, po tab yn kontayner.</string>
+    <string name="dejavu_tips_all">Oll an kussulyow</string>
+    <string name="dejavu_tips_new_features">Feuryow nowydh yn unik</string>
+    <string name="dejavu_tips_off">Dhe-ves</string>
+    <string name="dejavu_tips_all_summary">Kussulyow a-dro dhe wayansow kudh, ha pryckow owraynj war an pyth a dhre nowedhansow</string>
+    <string name="dejavu_tips_new_features_summary">Kussulyow ha pryckow owraynj yn unik rag an pyth a dhre nowedhansow</string>
+    <string name="dejavu_tips_off_summary">Kussul vyth na pryckow owraynj</string>
 </resources>

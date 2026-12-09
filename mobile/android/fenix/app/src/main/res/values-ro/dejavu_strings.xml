@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">Am înțeles</string>
     <string name="dejavu_tip_hide">Ascunde sfaturile</string>
     <string name="dejavu_settings_tips">Sfaturi</string>
-    <string name="dejavu_settings_tips_summary">Afișează sfaturi despre gesturile ascunse, cum ar fi ținerea apăsată pe „Filă nouă”</string>
     <string name="dejavu_new">Nou</string>
     <string name="dejavu_menu_screenshot">Captura întregii pagini</string>
     <string name="dejavu_screenshot_saving">Se salvează captura de ecran…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">Glisează bara de adrese lateral pentru a comuta între file.</string>
     <string name="dejavu_tab_bar_top">Bara de file sus</string>
     <string name="dejavu_tab_bar_bottom">Bara de file jos</string>
+    <string name="dejavu_tip_page_count">Atinge numărul de pagini pentru a reveni la orice pagină sau ține-l apăsat pentru protecțiile site-ului.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Ține apăsat pe + pentru o filă privată sau o filă într-un container.</string>
+    <string name="dejavu_tips_all">Toate sfaturile</string>
+    <string name="dejavu_tips_new_features">Doar funcțiile noi</string>
+    <string name="dejavu_tips_off">Dezactivate</string>
+    <string name="dejavu_tips_all_summary">Sfaturi despre gesturile ascunse și puncte portocalii pe ce aduc actualizările</string>
+    <string name="dejavu_tips_new_features_summary">Sfaturi și puncte portocalii doar pentru ce aduc actualizările</string>
+    <string name="dejavu_tips_off_summary">Fără sfaturi și fără puncte portocalii</string>
 </resources>

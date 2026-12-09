@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">புரிந்தது</string>
     <string name="dejavu_tip_hide">உதவிக்குறிப்புகளை மறை</string>
     <string name="dejavu_settings_tips">உதவிக்குறிப்புகள்</string>
-    <string name="dejavu_settings_tips_summary">புதிய கீற்று பொத்தானை அழுத்திப் பிடிப்பது போன்ற மறைந்திருக்கும் சைகைகள் பற்றிய உதவிக்குறிப்புகளைக் காட்டு</string>
     <string name="dejavu_new">புதியது</string>
     <string name="dejavu_menu_screenshot">முழுப் பக்கத் திரைப்பிடிப்பு</string>
     <string name="dejavu_screenshot_saving">திரைப்பிடிப்பைச் சேமிக்கிறது…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">கீற்றுகளை மாற்ற முகவரிப் பட்டையைப் பக்கவாட்டில் ஸ்வைப் செய்யவும்.</string>
     <string name="dejavu_tab_bar_top">கீற்றுப் பட்டை மேலே</string>
     <string name="dejavu_tab_bar_bottom">கீற்றுப் பட்டை கீழே</string>
+    <string name="dejavu_tip_page_count">எந்தப் பக்கத்திற்கும் திரும்பச் செல்ல பக்க எண்ணிக்கையைத் தட்டவும், அல்லது தளத்தின் பாதுகாப்புகளுக்கு அதை அழுத்திப் பிடிக்கவும்.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">கமுக்கக் கீற்று அல்லது கொள்கலனில் ஒரு கீற்றைத் திறக்க, + பொத்தானை அழுத்திப் பிடிக்கவும்.</string>
+    <string name="dejavu_tips_all">அனைத்து உதவிக்குறிப்புகளும்</string>
+    <string name="dejavu_tips_new_features">புதிய வசதிகள் மட்டும்</string>
+    <string name="dejavu_tips_off">அணைக்கப்பட்டது</string>
+    <string name="dejavu_tips_all_summary">மறைந்திருக்கும் சைகைகள் பற்றிய உதவிக்குறிப்புகள், மற்றும் புதுப்பிப்புகள் கொண்டுவருவதில் ஆரஞ்சுப் புள்ளிகள்</string>
+    <string name="dejavu_tips_new_features_summary">புதுப்பிப்புகள் கொண்டுவருவதற்கு மட்டும் உதவிக்குறிப்புகளும் ஆரஞ்சுப் புள்ளிகளும்</string>
+    <string name="dejavu_tips_off_summary">உதவிக்குறிப்புகளும் இல்லை, ஆரஞ்சுப் புள்ளிகளும் இல்லை</string>
 </resources>

@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Понятно</string>
     <string name="dejavu_tip_hide">Скрыть советы</string>
     <string name="dejavu_settings_tips">Советы</string>
-    <string name="dejavu_settings_tips_summary">Показывать советы о скрытых жестах, например об удержании кнопки «Новая вкладка»</string>
     <string name="dejavu_new">Новое</string>
     <string name="dejavu_menu_screenshot">Снимок экрана всей страницы</string>
     <string name="dejavu_screenshot_saving">Сохранение снимка экрана…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Проведите по адресной строке влево или вправо, чтобы переключить вкладку.</string>
     <string name="dejavu_tab_bar_top">Панель вкладок сверху</string>
     <string name="dejavu_tab_bar_bottom">Панель вкладок снизу</string>
+    <string name="dejavu_tip_page_count">Нажмите на счётчик страниц, чтобы вернуться на любую из них, или удерживайте его, чтобы открыть защиту сайта.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Удерживайте кнопку +, чтобы открыть приватную вкладку или вкладку в контейнере.</string>
+    <string name="dejavu_tips_all">Все советы</string>
+    <string name="dejavu_tips_new_features">Только новые функции</string>
+    <string name="dejavu_tips_off">Выключены</string>
+    <string name="dejavu_tips_all_summary">Советы о скрытых жестах и оранжевые точки на том, что приносят обновления</string>
+    <string name="dejavu_tips_new_features_summary">Советы и оранжевые точки только для того, что приносят обновления</string>
+    <string name="dejavu_tips_off_summary">Ни советов, ни оранжевых точек</string>
 </resources>

@@ -575,7 +575,6 @@
     <string name="dejavu_tip_got_it">સમજાઈ ગયું</string>
     <string name="dejavu_tip_hide">ટિપ્સ છુપાવો</string>
     <string name="dejavu_settings_tips">ટિપ્સ</string>
-    <string name="dejavu_settings_tips_summary">છુપાયેલા હાવભાવ વિશે ટિપ્સ બતાવો, જેમ કે “નવી ટૅબ” દબાવી રાખવી</string>
     <string name="dejavu_new">નવું</string>
     <string name="dejavu_menu_screenshot">પૂર્ણ પૃષ્ઠનો સ્ક્રીનશૉટ</string>
     <string name="dejavu_screenshot_saving">સ્ક્રીનશૉટ સચવાઈ રહ્યો છે…</string>
@@ -727,4 +726,12 @@
     <string name="dejavu_tab_bar_none_summary">ટૅબ બદલવા માટે સરનામાં બારને બાજુમાં સ્વાઇપ કરો.</string>
     <string name="dejavu_tab_bar_top">ટૅબ બાર ઉપર</string>
     <string name="dejavu_tab_bar_bottom">ટૅબ બાર નીચે</string>
+    <string name="dejavu_tip_page_count">કોઈપણ પૃષ્ઠ પર પાછા જવા માટે પૃષ્ઠોની સંખ્યા પર ટૅપ કરો, અથવા સાઇટની સુરક્ષા માટે તેને દબાવી રાખો.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ખાનગી ટૅબ અથવા કન્ટેનરમાં ટૅબ માટે + દબાવી રાખો.</string>
+    <string name="dejavu_tips_all">બધી ટિપ્સ</string>
+    <string name="dejavu_tips_new_features">ફક્ત નવી સુવિધાઓ</string>
+    <string name="dejavu_tips_off">બંધ</string>
+    <string name="dejavu_tips_all_summary">છુપાયેલા હાવભાવ વિશે ટિપ્સ, અને અપડેટ્સ જે લાવે તેના પર નારંગી ટપકાં</string>
+    <string name="dejavu_tips_new_features_summary">ફક્ત અપડેટ્સ જે લાવે તેના માટે ટિપ્સ અને નારંગી ટપકાં</string>
+    <string name="dejavu_tips_off_summary">કોઈ ટિપ્સ નહીં અને કોઈ નારંગી ટપકાં નહીં</string>
 </resources>

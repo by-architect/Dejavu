@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">Entendi</string>
     <string name="dejavu_tip_hide">Ocultar dicas</string>
     <string name="dejavu_settings_tips">Dicas</string>
-    <string name="dejavu_settings_tips_summary">Mostrar dicas sobre gestos ocultos, como manter “Nova aba” pressionado</string>
     <string name="dejavu_new">Novidade</string>
     <string name="dejavu_menu_screenshot">Captura da página inteira</string>
     <string name="dejavu_screenshot_saving">Salvando captura de tela…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">Deslize a barra de endereços para os lados para trocar de aba.</string>
     <string name="dejavu_tab_bar_top">Barra de abas em cima</string>
     <string name="dejavu_tab_bar_bottom">Barra de abas embaixo</string>
+    <string name="dejavu_tip_page_count">Toque no número de páginas para voltar a qualquer página, ou mantenha pressionado para ver as proteções do site.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Mantenha + pressionado para abrir uma aba privativa ou uma aba em um contêiner.</string>
+    <string name="dejavu_tips_all">Todas as dicas</string>
+    <string name="dejavu_tips_new_features">Só novos recursos</string>
+    <string name="dejavu_tips_off">Desativadas</string>
+    <string name="dejavu_tips_all_summary">Dicas sobre gestos ocultos e pontos laranja no que as atualizações trazem</string>
+    <string name="dejavu_tips_new_features_summary">Dicas e pontos laranja só para o que as atualizações trazem</string>
+    <string name="dejavu_tips_off_summary">Sem dicas e sem pontos laranja</string>
 </resources>

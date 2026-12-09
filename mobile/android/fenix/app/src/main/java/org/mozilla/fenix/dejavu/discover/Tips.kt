@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.dejavu.discover
 
+import android.content.Context
 import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
@@ -16,8 +17,15 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.preference.SwitchPreferenceCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.preference.Preference
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.launch
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.features.FeatureTour
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 
 /** How far the finger of the tip about a bar's menu swipes the bar. */
@@ -27,23 +35,78 @@ internal val MENU_SWIPE = 22.dp
 internal enum class TipScreen { HOME, PAGE }
 
 /**
+ * How much the tips and the orange dots of [NewThing] point out, chosen in the settings, from the mode that shows the
+ * most to the one that shows nothing.
+ *
+ * @property key Stable identifier used to remember the choice.
+ * @property label The name of the choice.
+ * @property summary What the choice shows, under the Tips entry of the settings while it is chosen.
+ */
+enum class TipsMode(val key: String, @param:StringRes val label: Int, @param:StringRes val summary: Int) {
+    /** Every tip, once, and the orange dots on what updates brought. */
+    ALL("all", R.string.dejavu_tips_all, R.string.dejavu_tips_all_summary),
+
+    /**
+     * Only what came with an update: the tips about the gestures it brought, see [cameWithUpdate], and the orange dots
+     * on the rest. Hide tips on a tip turns to it, and so did turning the tips off before there were modes.
+     */
+    NEW_FEATURES("new_features", R.string.dejavu_tips_new_features, R.string.dejavu_tips_new_features_summary),
+
+    /** Neither tips nor orange dots. */
+    OFF("off", R.string.dejavu_tips_off, R.string.dejavu_tips_off_summary),
+    ;
+
+    /** Whether the orange dots show. */
+    val showsDots: Boolean
+        get() = this != OFF
+
+    /** Whether this mode shows tips that [other] leaves out. */
+    fun showsMoreThan(other: TipsMode): Boolean = ordinal < other.ordinal
+
+    companion object {
+        /** The mode saved as [key], or `null` for none. */
+        fun fromKey(key: String?): TipsMode? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/**
  * A tip about a gesture that nothing on the screen shows, next to the place it works on. Tips show one at a time, in
  * this order, each once its place is in view, see [Tips].
  *
  * @property key Stable identifier used to remember that the tip was seen.
  * @property text What the tip says, unless its place says otherwise.
+ * @property version The version of Dejavu that brought the gesture, like "4.2": with [TipsMode.NEW_FEATURES], the tip
+ *   shows only where Dejavu was updated from an older one, see [cameWithUpdate].
+ * @property screen The screen the tip shows on.
  */
-internal enum class Tip(val key: String, @param:StringRes val text: Int, val screen: TipScreen = TipScreen.HOME) {
-    WORKSPACE_NAME("workspace_name", R.string.dejavu_tip_workspace_name),
-    NEW_TAB("new_tab", R.string.dejavu_tip_new_tab),
-    PIN("pin", R.string.dejavu_tip_pin),
-    FOLDER("folder", R.string.dejavu_tip_folder),
-    CLEAR("clear", R.string.dejavu_tip_clear),
-    ESSENTIAL_ADD("essential_add", R.string.dejavu_tip_essential_add),
-    ESSENTIAL_HOLD("essential_hold", R.string.dejavu_tip_essential_hold),
-    WORKSPACES("workspaces", R.string.dejavu_tip_workspaces),
-    SPLIT("split", R.string.dejavu_tip_split),
-    PAGE_MENU("page_menu", R.string.dejavu_tip_menu_up, TipScreen.PAGE),
+internal enum class Tip(
+    val key: String,
+    @param:StringRes val text: Int,
+    val version: String,
+    val screen: TipScreen = TipScreen.HOME,
+) {
+    WORKSPACE_NAME("workspace_name", R.string.dejavu_tip_workspace_name, "1.0"),
+    NEW_TAB("new_tab", R.string.dejavu_tip_new_tab, "1.0"),
+    PIN("pin", R.string.dejavu_tip_pin, "1.0"),
+    FOLDER("folder", R.string.dejavu_tip_folder, "1.0"),
+    CLEAR("clear", R.string.dejavu_tip_clear, "3.0"),
+    ESSENTIAL_ADD("essential_add", R.string.dejavu_tip_essential_add, "1.0"),
+    ESSENTIAL_HOLD("essential_hold", R.string.dejavu_tip_essential_hold, "1.0"),
+    WORKSPACES("workspaces", R.string.dejavu_tip_workspaces, "1.0"),
+    SPLIT("split", R.string.dejavu_tip_split, "2.1"),
+    PAGE_MENU("page_menu", R.string.dejavu_tip_menu_up, "1.0", TipScreen.PAGE),
+    PAGE_COUNT("page_count", R.string.dejavu_tip_page_count, "4.0", TipScreen.PAGE),
+    TAB_BAR_NEW_TAB("tab_bar_new_tab", R.string.dejavu_tip_tab_bar_new_tab, "4.2", TipScreen.PAGE),
+}
+
+/** Whether the gesture of this tip came with an update to a Dejavu whose data began with [startVersion]. */
+internal fun Tip.cameWithUpdate(startVersion: String): Boolean = FeatureTour.compareVersions(startVersion, version) < 0
+
+/** Whether this tip shows in [mode] to a Dejavu whose data began with [startVersion]. */
+internal fun Tip.showsIn(mode: TipsMode, startVersion: String): Boolean = when (mode) {
+    TipsMode.ALL -> true
+    TipsMode.NEW_FEATURES -> cameWithUpdate(startVersion)
+    TipsMode.OFF -> false
 }
 
 /** The gesture a ghost finger shows on the place of a tip, over and over while the tip shows. */
@@ -86,7 +149,7 @@ internal class TipTarget(
  * The tips about gestures nothing on the screen shows. Places that a tip points at say so with `tipTarget`, and each
  * screen's [TipHost] shows the first tip not seen yet whose place is in view, after the screen has stayed still for a
  * moment. A tip counts as seen once it closes: by Got it, by a touch anywhere else, or because the user did what it
- * tells, which [done] reports also while it is not showing. Tips can be turned off, and on again in the settings.
+ * tells, which [done] reports also while it is not showing. The settings choose which tips show, see [TipsMode].
  */
 internal object Tips {
     private val targets = mutableStateMapOf<Any, TipTarget>()
@@ -140,11 +203,12 @@ internal object Tips {
     fun targetOf(tip: Tip): TipTarget? = targets.values.firstOrNull { it.tip == tip && it.inView }
 
     /**
-     * The tip to show on [screen], where the tips with keys among [seen] were seen: the one showing, while its place
-     * stays in view, or else the first one due whose place is in view.
+     * The tip to show on [screen], of the ones that [shows] lets through, where the tips with keys among [seen] were
+     * seen: the one showing, while its place stays in view, or else the first one due whose place is in view.
      */
-    fun pick(screen: TipScreen, seen: Set<String>): Tip? {
-        fun due(tip: Tip) = tip.screen == screen && tip.key !in seen && tip !in closed && targetOf(tip) != null
+    fun pick(screen: TipScreen, seen: Set<String>, shows: (Tip) -> Boolean = { true }): Tip? {
+        fun unseen(tip: Tip) = tip.key !in seen && tip !in closed
+        fun due(tip: Tip) = tip.screen == screen && unseen(tip) && shows(tip) && targetOf(tip) != null
         return shown?.takeIf(::due) ?: Tip.entries.firstOrNull(::due)
     }
 
@@ -178,20 +242,56 @@ internal object Tips {
         }
     }
 
-    /** Turns the tips off, or on again, which shows every tip once more. */
-    fun setEnabled(settings: DejavuSettings, enabled: Boolean) {
-        settings.setTipsEnabled(enabled)
-        if (enabled) closed.clear() else shown = null
+    /** Chooses [mode]; a mode that shows more tips than the last one shows each of them once more. */
+    fun setMode(settings: DejavuSettings, mode: TipsMode) {
+        if (mode.showsMoreThan(settings.tipsMode.value)) closed.clear()
+        settings.setTipsMode(mode)
+        if (mode == TipsMode.OFF) shown = null
     }
 
-    /** Makes [preference] the switch that turns the tips on and off. */
-    fun bindSwitch(preference: SwitchPreferenceCompat) {
+    /**
+     * Hides the tips, as Hide tips on a tip does: every tip there is counts as seen, and from then on only updates
+     * bring tips, about what they bring, see [TipsMode.NEW_FEATURES].
+     */
+    fun hideAll(settings: DejavuSettings) {
+        settings.markTipsSeen(Tip.entries.map { it.key })
+        if (settings.tipsMode.value == TipsMode.ALL) settings.setTipsMode(TipsMode.NEW_FEATURES)
+        if (shown != null) {
+            shown = null
+            closedAt = SystemClock.uptimeMillis()
+        }
+    }
+
+    /**
+     * Makes [preference] the choice of the [TipsMode]: its summary tells the chosen one while [owner] shows, and
+     * tapping it asks for another.
+     */
+    fun bindChoice(preference: Preference, owner: LifecycleOwner) {
         val settings = DejavuSettings.get(preference.context)
-        preference.isChecked = settings.tipsEnabled.value
-        preference.setOnPreferenceChangeListener { _, value ->
-            setEnabled(settings, value == true)
+        owner.lifecycleScope.launch {
+            owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                settings.tipsMode.collect { preference.summary = preference.context.getString(it.summary) }
+            }
+        }
+        preference.setOnPreferenceClickListener {
+            askMode(preference.context, settings)
             true
         }
+    }
+
+    private fun askMode(context: Context, settings: DejavuSettings) {
+        val modes = TipsMode.entries
+        MaterialAlertDialogBuilder(context)
+            .setTitle(R.string.dejavu_settings_tips)
+            .setSingleChoiceItems(
+                modes.map { context.getString(it.label) }.toTypedArray(),
+                modes.indexOf(settings.tipsMode.value),
+            ) { dialog, which ->
+                dialog.dismiss()
+                setMode(settings, modes[which])
+            }
+            .setNegativeButton(R.string.dejavu_cancel, null)
+            .show()
     }
 
     private const val NEXT_TIP_PAUSE_MS = 6_000L

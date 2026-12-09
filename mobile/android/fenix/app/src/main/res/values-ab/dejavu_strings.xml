@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Еилкаауп</string>
     <string name="dejavu_tip_hide">Ацхыраарақәа рыҵаҵыхра</string>
     <string name="dejavu_settings_tips">Ацхыраарақәа</string>
-    <string name="dejavu_settings_tips_summary">Иҵәахыу анапқәа ирызку ацхыраарақәа аарԥшра, иаҳҳәап, «Абларҭа ҿыц» аанкылара</string>
     <string name="dejavu_new">Иҿыцу</string>
     <string name="dejavu_menu_screenshot">Адаҟьа зегьы аекрантә ҭыхымҭа</string>
     <string name="dejavu_screenshot_saving">Аекрантә ҭыхымҭа асохранение мҩаԥысуеит…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Абларҭақәа рыԥсахразы, адресқәа рпанель аганахь ишьҭыҵ.</string>
     <string name="dejavu_tab_bar_top">Абларҭақәа рпанель хыхь</string>
     <string name="dejavu_tab_bar_bottom">Абларҭақәа рпанель ҵаҟа</string>
+    <string name="dejavu_tip_page_count">Адаҟьа ахь ахынҳәразы, адаҟьақәа рхыԥхьаӡара иақәыӷәӷәа, ма асаит ахьчарақәа рзы иааныкыл.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Ахатә абларҭа ма аконтейнераҿы абларҭа аартразы, + ааныкыл.</string>
+    <string name="dejavu_tips_all">Ацхыраарақәа зегьы</string>
+    <string name="dejavu_tips_new_features">Иҿыцу мацара</string>
+    <string name="dejavu_tips_off">Иаҿыхуп</string>
+    <string name="dejavu_tips_all_summary">Иҵәахыу анапқәа ирызку ацхыраарақәа, арҿыцрақәа иаагаз апортокал-ҧштәы ҭәыҩақәа</string>
+    <string name="dejavu_tips_new_features_summary">Арҿыцрақәа иаагаз мацара рзы ацхыраарақәеи апортокал-ҧштәы ҭәыҩақәеи</string>
+    <string name="dejavu_tips_off_summary">Ацхыраарақәагьы апортокал-ҧштәы ҭәыҩақәагьы ыҟам</string>
 </resources>

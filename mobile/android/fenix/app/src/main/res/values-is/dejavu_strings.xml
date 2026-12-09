@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Ég skil!</string>
     <string name="dejavu_tip_hide">Fela ábendingar</string>
     <string name="dejavu_settings_tips">Ábendingar</string>
-    <string name="dejavu_settings_tips_summary">Sýna ábendingar um faldar bendingar, eins og að halda „Nýr flipi“ niðri</string>
     <string name="dejavu_new">Nýtt</string>
     <string name="dejavu_menu_screenshot">Skjámynd af allri síðunni</string>
     <string name="dejavu_screenshot_saving">Vistar skjámynd…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Strjúktu veffangastikuna til hliðar til að skipta um flipa.</string>
     <string name="dejavu_tab_bar_top">Flipastika efst</string>
     <string name="dejavu_tab_bar_bottom">Flipastika neðst</string>
+    <string name="dejavu_tip_page_count">Ýttu á síðufjöldann til að fara aftur á hvaða síðu sem er, eða haltu honum niðri fyrir varnir vefsvæðisins.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Haltu + niðri fyrir huliðsflipa eða flipa í hólfi.</string>
+    <string name="dejavu_tips_all">Allar ábendingar</string>
+    <string name="dejavu_tips_new_features">Aðeins nýir eiginleikar</string>
+    <string name="dejavu_tips_off">Slökkt</string>
+    <string name="dejavu_tips_all_summary">Ábendingar um faldar bendingar og appelsínugulir punktar á því sem uppfærslur færa</string>
+    <string name="dejavu_tips_new_features_summary">Ábendingar og appelsínugulir punktar aðeins fyrir það sem uppfærslur færa</string>
+    <string name="dejavu_tips_off_summary">Engar ábendingar og engir appelsínugulir punktar</string>
 </resources>

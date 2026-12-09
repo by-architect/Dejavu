@@ -566,7 +566,6 @@
     <string name="dejavu_tip_got_it">Tuigim</string>
     <string name="dejavu_tip_hide">Folaigh leideanna</string>
     <string name="dejavu_settings_tips">Leideanna</string>
-    <string name="dejavu_settings_tips_summary">Taispeáin leideanna faoi ghothaí folaithe, mar shampla “Cluaisín nua” a choinneáil brúite</string>
     <string name="dejavu_new">Nua</string>
     <string name="dejavu_menu_screenshot">Gabháil an leathanaigh iomláin</string>
     <string name="dejavu_screenshot_saving">Ag sábháil na gabhála scáileáin…</string>
@@ -718,4 +717,12 @@
     <string name="dejavu_tab_bar_none_summary">Svaidhpeáil an barra seoltaí ó thaobh go taobh chun cluaisín eile a roghnú.</string>
     <string name="dejavu_tab_bar_top">Barra cluaisíní ag an mbarr</string>
     <string name="dejavu_tab_bar_bottom">Barra cluaisíní ag an mbun</string>
+    <string name="dejavu_tip_page_count">Brúigh líon na leathanach chun filleadh ar aon leathanach, nó coinnigh brúite é le haghaidh chosaintí an tsuímh.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Coinnigh + brúite chun cluaisín príobháideach a oscailt, nó cluaisín i gcoimeádán.</string>
+    <string name="dejavu_tips_all">Gach leid</string>
+    <string name="dejavu_tips_new_features">Gnéithe nua amháin</string>
+    <string name="dejavu_tips_off">As</string>
+    <string name="dejavu_tips_all_summary">Leideanna faoi ghothaí folaithe, agus poncanna oráiste ar a dtugann nuashonruithe</string>
+    <string name="dejavu_tips_new_features_summary">Leideanna agus poncanna oráiste amháin ar a dtugann nuashonruithe</string>
+    <string name="dejavu_tips_off_summary">Gan leideanna ná poncanna oráiste</string>
 </resources>

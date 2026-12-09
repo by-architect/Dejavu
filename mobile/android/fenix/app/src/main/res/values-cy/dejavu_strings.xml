@@ -574,7 +574,6 @@
     <string name="dejavu_tip_got_it">Iawn</string>
     <string name="dejavu_tip_hide">Cuddio awgrymiadau</string>
     <string name="dejavu_settings_tips">Awgrymiadau</string>
-    <string name="dejavu_settings_tips_summary">Dangos awgrymiadau am ystumiau cudd, fel dal Tab newydd</string>
     <string name="dejavu_new">Newydd</string>
     <string name="dejavu_menu_screenshot">Llun sgrin tudalen lawn</string>
     <string name="dejavu_screenshot_saving">Yn cadw’r llun sgrin…</string>
@@ -726,4 +725,12 @@
     <string name="dejavu_tab_bar_none_summary">Llithrwch y bar cyfeiriad i’r ochr i newid tab.</string>
     <string name="dejavu_tab_bar_top">Bar tabiau ar y brig</string>
     <string name="dejavu_tab_bar_bottom">Bar tabiau ar y gwaelod</string>
+    <string name="dejavu_tip_page_count">Pwyso\'r cyfrif tudalennau i fynd yn ôl i unrhyw dudalen, neu ei ddal i weld amddiffyniadau\'r wefan.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Daliwch + i agor tab preifat, neu dab mewn cynhwysydd.</string>
+    <string name="dejavu_tips_all">Pob awgrym</string>
+    <string name="dejavu_tips_new_features">Nodweddion newydd yn unig</string>
+    <string name="dejavu_tips_off">Diffodd</string>
+    <string name="dejavu_tips_all_summary">Awgrymiadau am ystumiau cudd, a dotiau oren ar yr hyn y mae diweddariadau\'n ei gyflwyno</string>
+    <string name="dejavu_tips_new_features_summary">Awgrymiadau a dotiau oren dim ond ar gyfer yr hyn y mae diweddariadau\'n ei gyflwyno</string>
+    <string name="dejavu_tips_off_summary">Dim awgrymiadau a dim dotiau oren</string>
 </resources>

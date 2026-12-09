@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Sain aru</string>
     <string name="dejavu_tip_hide">Peida vihjed</string>
     <string name="dejavu_settings_tips">Vihjed</string>
-    <string name="dejavu_settings_tips_summary">Näita vihjeid peidetud žestide kohta, nagu nupu „Uus kaart“ all hoidmine</string>
     <string name="dejavu_new">Uus</string>
     <string name="dejavu_menu_screenshot">Terve lehe ekraanipilt</string>
     <string name="dejavu_screenshot_saving">Ekraanipildi salvestamine…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Kaardi vahetamiseks libista aadressiriba külgsuunas.</string>
     <string name="dejavu_tab_bar_top">Kaardiriba üleval</string>
     <string name="dejavu_tab_bar_bottom">Kaardiriba all</string>
+    <string name="dejavu_tip_page_count">Puuduta lehtede arvu, et minna tagasi mis tahes lehele, või hoia seda all saidi kaitsete jaoks.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Hoia nuppu + all, et avada privaatne kaart või kaart konteineris.</string>
+    <string name="dejavu_tips_all">Kõik vihjed</string>
+    <string name="dejavu_tips_new_features">Ainult uued funktsioonid</string>
+    <string name="dejavu_tips_off">Väljas</string>
+    <string name="dejavu_tips_all_summary">Vihjed peidetud žestide kohta ja oranžid täpid sellel, mida uuendused toovad</string>
+    <string name="dejavu_tips_new_features_summary">Vihjed ja oranžid täpid ainult sellele, mida uuendused toovad</string>
+    <string name="dejavu_tips_off_summary">Ei vihjeid ega oranže täppe</string>
 </resources>

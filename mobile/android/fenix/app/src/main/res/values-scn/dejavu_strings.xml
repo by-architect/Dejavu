@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Bonu</string>
     <string name="dejavu_tip_hide">Ammuccia i cunsigghi</string>
     <string name="dejavu_settings_tips">Cunsigghi</string>
-    <string name="dejavu_settings_tips_summary">Ammustra cunsigghi supra i muvimenti ammucciati, comu tèniri prisatu Scheda nova</string>
     <string name="dejavu_new">Novu</string>
     <string name="dejavu_menu_screenshot">Schirmata dâ pàggina sana</string>
     <string name="dejavu_screenshot_saving">Sarvannu a schirmata…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Tira di ciancu a barra di l\'indirizzu pi canciari scheda.</string>
     <string name="dejavu_tab_bar_top">Barra dî schedi susu</string>
     <string name="dejavu_tab_bar_bottom">Barra dî schedi jusu</string>
+    <string name="dejavu_tip_page_count">Tocca u nùmmiru di pàggini pi turnari a qualunqui pàggina, o tènilu prisatu pî prutizzioni dû situ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Teni prisatu + pi na scheda privata, o na scheda nta un cuntinituri.</string>
+    <string name="dejavu_tips_all">Tutti i cunsigghi</string>
+    <string name="dejavu_tips_new_features">Sulu li funzioni novi</string>
+    <string name="dejavu_tips_off">Disattivati</string>
+    <string name="dejavu_tips_all_summary">Cunsigghi supra i muvimenti ammucciati, e punti aranciu supra chiddu ca pòrtanu l\'aggiurnamenti</string>
+    <string name="dejavu_tips_new_features_summary">Cunsigghi e punti aranciu sulu pi chiddu ca pòrtanu l\'aggiurnamenti</string>
+    <string name="dejavu_tips_off_summary">Nuddu cunsigghiu e nuddu puntu aranciu</string>
 </resources>

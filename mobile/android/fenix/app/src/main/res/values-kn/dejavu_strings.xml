@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">ಅರ್ಥವಾಯಿತು</string>
     <string name="dejavu_tip_hide">ಸಲಹೆಗಳನ್ನು ಮರೆಮಾಡು</string>
     <string name="dejavu_settings_tips">ಸಲಹೆಗಳು</string>
-    <string name="dejavu_settings_tips_summary">“ಹೊಸ ಟ್ಯಾಬ್” ಅನ್ನು ಒತ್ತಿ ಹಿಡಿಯುವಂತಹ ಮರೆಯಾದ ಸನ್ನೆಗಳ ಬಗ್ಗೆ ಸಲಹೆಗಳನ್ನು ತೋರಿಸು</string>
     <string name="dejavu_new">ಹೊಸದು</string>
     <string name="dejavu_menu_screenshot">ಪೂರ್ಣ ಪುಟದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್</string>
     <string name="dejavu_screenshot_saving">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ಉಳಿಸಲಾಗುತ್ತಿದೆ…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ಟ್ಯಾಬ್ ಬದಲಾಯಿಸಲು ವಿಳಾಸ ಪಟ್ಟಿಯನ್ನು ಎಡಕ್ಕೆ ಅಥವಾ ಬಲಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ.</string>
     <string name="dejavu_tab_bar_top">ಟ್ಯಾಬ್ ಪಟ್ಟಿ ಮೇಲ್ಭಾಗದಲ್ಲಿ</string>
     <string name="dejavu_tab_bar_bottom">ಟ್ಯಾಬ್ ಪಟ್ಟಿ ಕೆಳಭಾಗದಲ್ಲಿ</string>
+    <string name="dejavu_tip_page_count">ಯಾವುದೇ ಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಲು ಪುಟಗಳ ಸಂಖ್ಯೆಯನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ಸೈಟ್‌ನ ರಕ್ಷಣೆಗಳಿಗಾಗಿ ಅದನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ಖಾಸಗಿ ಟ್ಯಾಬ್ ಅಥವಾ ಕಂಟೇನರ್‌ನಲ್ಲಿ ಟ್ಯಾಬ್‌ಗಾಗಿ + ಅನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.</string>
+    <string name="dejavu_tips_all">ಎಲ್ಲಾ ಸಲಹೆಗಳು</string>
+    <string name="dejavu_tips_new_features">ಹೊಸ ವೈಶಿಷ್ಟ್ಯಗಳು ಮಾತ್ರ</string>
+    <string name="dejavu_tips_off">ಆಫ್</string>
+    <string name="dejavu_tips_all_summary">ಮರೆಯಾದ ಸನ್ನೆಗಳ ಬಗ್ಗೆ ಸಲಹೆಗಳು, ಮತ್ತು ಅಪ್‌ಡೇಟ್‌ಗಳು ತರುವುದರ ಮೇಲೆ ಕಿತ್ತಳೆ ಚುಕ್ಕೆಗಳು</string>
+    <string name="dejavu_tips_new_features_summary">ಅಪ್‌ಡೇಟ್‌ಗಳು ತರುವುದಕ್ಕೆ ಮಾತ್ರ ಸಲಹೆಗಳು ಮತ್ತು ಕಿತ್ತಳೆ ಚುಕ್ಕೆಗಳು</string>
+    <string name="dejavu_tips_off_summary">ಸಲಹೆಗಳೂ ಇಲ್ಲ, ಕಿತ್ತಳೆ ಚುಕ್ಕೆಗಳೂ ಇಲ್ಲ</string>
 </resources>

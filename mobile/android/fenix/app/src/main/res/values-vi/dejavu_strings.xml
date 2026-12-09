@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">Đã hiểu</string>
     <string name="dejavu_tip_hide">Ẩn mẹo</string>
     <string name="dejavu_settings_tips">Mẹo</string>
-    <string name="dejavu_settings_tips_summary">Hiển thị mẹo về các cử chỉ ẩn, như nhấn giữ “Thẻ mới”</string>
     <string name="dejavu_new">Mới</string>
     <string name="dejavu_menu_screenshot">Chụp màn hình toàn trang</string>
     <string name="dejavu_screenshot_saving">Đang lưu ảnh chụp màn hình…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">Vuốt thanh địa chỉ sang một bên để chuyển thẻ.</string>
     <string name="dejavu_tab_bar_top">Thanh thẻ ở trên cùng</string>
     <string name="dejavu_tab_bar_bottom">Thanh thẻ ở dưới cùng</string>
+    <string name="dejavu_tip_page_count">Chạm vào số trang để quay lại bất kỳ trang nào, hoặc nhấn giữ để xem các biện pháp bảo vệ của trang web.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Nhấn giữ + để mở thẻ riêng tư hoặc thẻ trong vùng chứa.</string>
+    <string name="dejavu_tips_all">Tất cả mẹo</string>
+    <string name="dejavu_tips_new_features">Chỉ tính năng mới</string>
+    <string name="dejavu_tips_off">Tắt</string>
+    <string name="dejavu_tips_all_summary">Mẹo về các cử chỉ ẩn, và chấm cam trên những gì bản cập nhật mang lại</string>
+    <string name="dejavu_tips_new_features_summary">Mẹo và chấm cam chỉ cho những gì bản cập nhật mang lại</string>
+    <string name="dejavu_tips_off_summary">Không có mẹo và không có chấm cam</string>
 </resources>

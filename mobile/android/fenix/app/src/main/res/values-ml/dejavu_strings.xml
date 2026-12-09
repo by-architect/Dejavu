@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">മനസ്സിലായി</string>
     <string name="dejavu_tip_hide">നുറുങ്ങുകൾ മറയ്ക്കുക</string>
     <string name="dejavu_settings_tips">നുറുങ്ങുകൾ</string>
-    <string name="dejavu_settings_tips_summary">“പുതിയ ടാബ്” അമർത്തിപ്പിടിക്കുന്നത് പോലുള്ള മറഞ്ഞിരിക്കുന്ന ആംഗ്യങ്ങളെക്കുറിച്ചുള്ള നുറുങ്ങുകൾ കാണിക്കുക</string>
     <string name="dejavu_new">പുതിയത്</string>
     <string name="dejavu_menu_screenshot">മുഴുവൻ താളിന്റെ പ്രതലപ്പിളർപ്പ്</string>
     <string name="dejavu_screenshot_saving">പ്രതലപ്പിളർപ്പ് കരുതിവയ്ക്കുന്നു…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ടാബുകൾ മാറാൻ വിലാസ ബാർ വശങ്ങളിലേക്ക് സ്വൈപ്പ് ചെയ്യുക.</string>
     <string name="dejavu_tab_bar_top">ടാബ് ബാർ മുകളിൽ</string>
     <string name="dejavu_tab_bar_bottom">ടാബ് ബാർ താഴെ</string>
+    <string name="dejavu_tip_page_count">ഏത് താളിലേക്കും മടങ്ങാൻ താളുകളുടെ എണ്ണത്തിൽ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ സൈറ്റിന്റെ സംരക്ഷണങ്ങൾക്കായി അത് അമർത്തിപ്പിടിക്കുക.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">സ്വകാര്യ ടാബിനോ കണ്ടെയ്നറിലെ ടാബിനോ + അമർത്തിപ്പിടിക്കുക.</string>
+    <string name="dejavu_tips_all">എല്ലാ നുറുങ്ങുകളും</string>
+    <string name="dejavu_tips_new_features">പുതിയ സവിശേഷതകൾ മാത്രം</string>
+    <string name="dejavu_tips_off">ഓഫ്</string>
+    <string name="dejavu_tips_all_summary">മറഞ്ഞിരിക്കുന്ന ആംഗ്യങ്ങളെക്കുറിച്ചുള്ള നുറുങ്ങുകൾ, അപ്ഡേറ്റുകൾ കൊണ്ടുവരുന്നവയിൽ ഓറഞ്ച് കുത്തുകൾ</string>
+    <string name="dejavu_tips_new_features_summary">അപ്ഡേറ്റുകൾ കൊണ്ടുവരുന്നവയ്ക്ക് മാത്രം നുറുങ്ങുകളും ഓറഞ്ച് കുത്തുകളും</string>
+    <string name="dejavu_tips_off_summary">നുറുങ്ങുകളും ഓറഞ്ച് കുത്തുകളും ഇല്ല</string>
 </resources>

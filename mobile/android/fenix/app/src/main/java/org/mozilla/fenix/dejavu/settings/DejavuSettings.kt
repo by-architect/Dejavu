@@ -22,6 +22,7 @@ import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.browser.FloatingButtonPlace
 import org.mozilla.fenix.dejavu.browser.LoadingColorsChoice
 import org.mozilla.fenix.dejavu.containers.ContainerPick
+import org.mozilla.fenix.dejavu.discover.TipsMode
 import org.mozilla.fenix.dejavu.history.HistoryGrouping
 import org.mozilla.fenix.dejavu.menu.ActionsBarLayout
 import org.mozilla.fenix.dejavu.menu.AddressBarButtons
@@ -127,7 +128,7 @@ class DejavuSettings private constructor(context: Context) {
     private val _hiddenSelectionKeys = MutableStateFlow(
         prefs.getString(KEY_HIDDEN_SELECTION_ACTIONS, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty(),
     )
-    private val _tipsEnabled = MutableStateFlow(prefs.getBoolean(KEY_TIPS_ENABLED, true))
+    private val _tipsMode = MutableStateFlow(readTipsMode())
     private val _seenTips = MutableStateFlow(readSet(KEY_SEEN_TIPS))
     private val _seenNewThings = MutableStateFlow(readSet(KEY_SEEN_NEW_THINGS))
     private val _essentialsShown = MutableStateFlow(prefs.getBoolean(KEY_ESSENTIALS_SHOWN, true))
@@ -289,8 +290,11 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putBoolean(KEY_WELCOME_SEEN, seen) }
     }
 
-    /** Whether tips point out gestures nothing on the screen shows, see [org.mozilla.fenix.dejavu.discover.Tips]. */
-    val tipsEnabled: StateFlow<Boolean> = _tipsEnabled.asStateFlow()
+    /**
+     * How much the tips about gestures nothing on the screen shows, and the orange dots on what updates brought, point
+     * out, see [TipsMode].
+     */
+    val tipsMode: StateFlow<TipsMode> = _tipsMode.asStateFlow()
 
     /** Keys of the tips that were shown and closed, or whose gesture the user made. */
     val seenTips: StateFlow<Set<String>> = _seenTips.asStateFlow()
@@ -298,19 +302,25 @@ class DejavuSettings private constructor(context: Context) {
     /** Keys of the new things the user looked at, see [org.mozilla.fenix.dejavu.discover.NewThing]. */
     val seenNewThings: StateFlow<Set<String>> = _seenNewThings.asStateFlow()
 
-    /** Turns the tips on or off; turned on, every tip shows again. */
-    fun setTipsEnabled(enabled: Boolean) {
-        _tipsEnabled.value = enabled
-        if (enabled) _seenTips.value = emptySet()
+    /** Chooses [mode]; a mode that shows more tips than the last one shows each of them again. */
+    fun setTipsMode(mode: TipsMode) {
+        val again = mode.showsMoreThan(_tipsMode.value)
+        _tipsMode.value = mode
+        if (again) _seenTips.value = emptySet()
         prefs.edit {
-            putBoolean(KEY_TIPS_ENABLED, enabled)
-            if (enabled) remove(KEY_SEEN_TIPS)
+            putString(KEY_TIPS_MODE, mode.key)
+            if (again) remove(KEY_SEEN_TIPS)
         }
     }
 
-    fun markTipSeen(key: String) = addKey(_seenTips, KEY_SEEN_TIPS, key)
+    /** Counts the tip with [key] as seen. */
+    fun markTipSeen(key: String) = addKeys(_seenTips, KEY_SEEN_TIPS, listOf(key))
 
-    fun markNewThingSeen(key: String) = addKey(_seenNewThings, KEY_SEEN_NEW_THINGS, key)
+    /** Counts the tips with [keys] as seen. */
+    fun markTipsSeen(keys: Collection<String>) = addKeys(_seenTips, KEY_SEEN_TIPS, keys)
+
+    /** Remembers that the user looked at the new thing with [key]. */
+    fun markNewThingSeen(key: String) = addKeys(_seenNewThings, KEY_SEEN_NEW_THINGS, listOf(key))
 
     /**
      * The newest version whose changes the tour of Dejavu 2.0 to 3.0 showed when it started, like "2.0", or `null`
@@ -585,10 +595,27 @@ class DejavuSettings private constructor(context: Context) {
     private fun readSet(key: String): Set<String> =
         prefs.getString(key, null)?.split(",")?.filter { it.isNotBlank() }?.toSet().orEmpty()
 
-    private fun addKey(flow: MutableStateFlow<Set<String>>, prefKey: String, key: String) {
-        if (key in flow.value) return
-        flow.value += key
+    private fun addKeys(flow: MutableStateFlow<Set<String>>, prefKey: String, keys: Collection<String>) {
+        if (flow.value.containsAll(keys)) return
+        flow.value += keys
         prefs.edit { putString(prefKey, flow.value.joinToString(",")) }
+    }
+
+    /**
+     * The mode of the tips the user chose. Before there were modes, the tips could only be turned on or off; off hid
+     * them the way Hide tips does now, so the tips there were then count as seen, and only updates bring new ones.
+     */
+    private fun readTipsMode(): TipsMode {
+        TipsMode.fromKey(prefs.getString(KEY_TIPS_MODE, null))?.let { return it }
+        val mode = if (prefs.getBoolean(KEY_TIPS_ENABLED, true)) TipsMode.ALL else TipsMode.NEW_FEATURES
+        prefs.edit {
+            putString(KEY_TIPS_MODE, mode.key)
+            remove(KEY_TIPS_ENABLED)
+            if (mode == TipsMode.NEW_FEATURES) {
+                putString(KEY_SEEN_TIPS, (readSet(KEY_SEEN_TIPS) + TIPS_OF_THE_SWITCH).joinToString(","))
+            }
+        }
+        return mode
     }
 
     private fun readAddressBarButtons(): AddressBarButtons? {
@@ -714,7 +741,22 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_CLEARED_DATA_AT = "cleared_data_at"
         private const val KEY_WHATS_NEW_SEEN = "whats_new_seen"
         private const val KEY_TIPS_ENABLED = "tips_enabled"
+        private const val KEY_TIPS_MODE = "tips_mode"
         private const val KEY_SEEN_TIPS = "seen_tips"
+
+        // The keys of the tips of Dejavu 3.0 to 4.1, while the tips could only be turned on or off.
+        private val TIPS_OF_THE_SWITCH = listOf(
+            "workspace_name",
+            "new_tab",
+            "pin",
+            "folder",
+            "clear",
+            "essential_add",
+            "essential_hold",
+            "workspaces",
+            "split",
+            "page_menu",
+        )
         private const val KEY_SEEN_NEW_THINGS = "seen_new_things"
         private const val KEY_WORKSPACE_LOCK_TIME = "workspace_lock_time"
         private val DEFAULT_PINNED_ROW_ACTIONS = listOf(TabAction.CLOSE)

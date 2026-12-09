@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">متوجه شدم</string>
     <string name="dejavu_tip_hide">پنهان کردن نکته‌ها</string>
     <string name="dejavu_settings_tips">نکته‌ها</string>
-    <string name="dejavu_settings_tips_summary">نمایش نکته‌هایی دربارهٔ ژست‌های حرکتی پنهان، مثل نگه داشتن «زبانهٔ جدید»</string>
     <string name="dejavu_new">جدید</string>
     <string name="dejavu_menu_screenshot">اسکرین‌شات کل صفحه</string>
     <string name="dejavu_screenshot_saving">در حال ذخیرهٔ اسکرین‌شات…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">برای رفتن به زبانهٔ دیگر، نوار نشانی را به چپ یا راست بکشید.</string>
     <string name="dejavu_tab_bar_top">نوار زبانه‌ها در بالا</string>
     <string name="dejavu_tab_bar_bottom">نوار زبانه‌ها در پایین</string>
+    <string name="dejavu_tip_page_count">روی شمار صفحه‌ها ضربه بزنید تا به هر صفحه‌ای برگردید، یا آن را نگه دارید تا محافظت‌های سایت را ببینید.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">+ را نگه دارید تا یک زبانهٔ خصوصی یا یک زبانه در یک محفظه باز کنید.</string>
+    <string name="dejavu_tips_all">همهٔ نکته‌ها</string>
+    <string name="dejavu_tips_new_features">فقط ویژگی‌های جدید</string>
+    <string name="dejavu_tips_off">خاموش</string>
+    <string name="dejavu_tips_all_summary">نکته‌هایی دربارهٔ ژست‌های پنهان، و نقطه‌های نارنجی روی آنچه به‌روزرسانی‌ها می‌آورند</string>
+    <string name="dejavu_tips_new_features_summary">نکته‌ها و نقطه‌های نارنجی فقط برای آنچه به‌روزرسانی‌ها می‌آورند</string>
+    <string name="dejavu_tips_off_summary">نه نکته‌ای، نه نقطهٔ نارنجی</string>
 </resources>

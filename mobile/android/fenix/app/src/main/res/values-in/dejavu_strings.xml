@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">Paham</string>
     <string name="dejavu_tip_hide">Sembunyikan tips</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Tampilkan tips tentang gestur tersembunyi, seperti menahan “Tab baru”</string>
     <string name="dejavu_new">Baru</string>
     <string name="dejavu_menu_screenshot">Tangkapan layar laman penuh</string>
     <string name="dejavu_screenshot_saving">Menyimpan tangkapan layar…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">Geser bilah alamat ke samping untuk berpindah tab.</string>
     <string name="dejavu_tab_bar_top">Bilah tab di atas</string>
     <string name="dejavu_tab_bar_bottom">Bilah tab di bawah</string>
+    <string name="dejavu_tip_page_count">Ketuk jumlah laman untuk kembali ke laman mana pun, atau tahan untuk perlindungan situs.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tahan + untuk membuka tab pribadi, atau tab dalam wadah.</string>
+    <string name="dejavu_tips_all">Semua tips</string>
+    <string name="dejavu_tips_new_features">Hanya fitur baru</string>
+    <string name="dejavu_tips_off">Nonaktif</string>
+    <string name="dejavu_tips_all_summary">Tips tentang gestur tersembunyi, dan titik oranye pada hal-hal baru dari pembaruan</string>
+    <string name="dejavu_tips_new_features_summary">Tips dan titik oranye hanya untuk hal-hal baru dari pembaruan</string>
+    <string name="dejavu_tips_off_summary">Tanpa tips dan tanpa titik oranye</string>
 </resources>

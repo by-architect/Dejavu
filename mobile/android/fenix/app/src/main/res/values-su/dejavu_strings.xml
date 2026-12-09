@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">Ngarti</string>
     <string name="dejavu_tip_hide">Sumputkeun tips</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Pintonkeun tips ngeunaan réngkak nu nyumput, saperti nahan “Tab Anyar”</string>
     <string name="dejavu_new">Anyar</string>
     <string name="dejavu_menu_screenshot">Téwakan layar sakabéh kaca</string>
     <string name="dejavu_screenshot_saving">Nyimpen téwakan layar…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">Usapkeun bar alamat ka sisi pikeun pindah tab.</string>
     <string name="dejavu_tab_bar_top">Bar tab di luhur</string>
     <string name="dejavu_tab_bar_bottom">Bar tab di handap</string>
+    <string name="dejavu_tip_page_count">Toél jumlah kaca pikeun balik deui ka kaca mana waé, atawa tahan pikeun panyalindungan loka.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tahan + pikeun tab nyamuni, atawa tab dina wadah.</string>
+    <string name="dejavu_tips_all">Sadaya tips</string>
+    <string name="dejavu_tips_new_features">Ngan fitur anyar</string>
+    <string name="dejavu_tips_off">Pareum</string>
+    <string name="dejavu_tips_all_summary">Tips ngeunaan réngkak nu nyumput, jeung titik oranyeu dina naon nu dibawa ku pembaruan</string>
+    <string name="dejavu_tips_new_features_summary">Tips jeung titik oranyeu ngan pikeun naon nu dibawa ku pembaruan</string>
+    <string name="dejavu_tips_off_summary">Teu aya tips jeung titik oranyeu</string>
 </resources>

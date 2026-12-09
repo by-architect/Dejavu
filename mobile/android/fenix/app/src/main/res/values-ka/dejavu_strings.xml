@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">გასაგებია</string>
     <string name="dejavu_tip_hide">რჩევების დამალვა</string>
     <string name="dejavu_settings_tips">რჩევები</string>
-    <string name="dejavu_settings_tips_summary">რჩევების ჩვენება ფარული ჟესტების შესახებ, მაგალითად „ახალი ჩანართი“ ღილაკზე ხანგრძლივად შეხება</string>
     <string name="dejavu_new">სიახლე</string>
     <string name="dejavu_menu_screenshot">მთლიანი გვერდის სურათი</string>
     <string name="dejavu_screenshot_saving">ეკრანის სურათი ინახება…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ჩანართებს შორის გადასართავად გადაფურცლეთ მისამართების ველი გვერდულად.</string>
     <string name="dejavu_tab_bar_top">ჩანართების ზოლი ზემოთ</string>
     <string name="dejavu_tab_bar_bottom">ჩანართების ზოლი ქვემოთ</string>
+    <string name="dejavu_tip_page_count">შეეხეთ გვერდების რაოდენობას, რომ დაბრუნდეთ ნებისმიერ გვერდზე, ან ხანგრძლივად შეეხეთ საიტის დაცვისთვის.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ხანგრძლივად შეეხეთ + ღილაკს პირადი ჩანართის ან კონტეინერში ჩანართის გასახსნელად.</string>
+    <string name="dejavu_tips_all">ყველა რჩევა</string>
+    <string name="dejavu_tips_new_features">მხოლოდ ახალი შესაძლებლობები</string>
+    <string name="dejavu_tips_off">გამორთული</string>
+    <string name="dejavu_tips_all_summary">რჩევები ფარული ჟესტების შესახებ და ნარინჯისფერი წერტილები განახლებების სიახლეებზე</string>
+    <string name="dejavu_tips_new_features_summary">რჩევები და ნარინჯისფერი წერტილები მხოლოდ განახლებების სიახლეებისთვის</string>
+    <string name="dejavu_tips_off_summary">არც რჩევები, არც ნარინჯისფერი წერტილები</string>
 </resources>

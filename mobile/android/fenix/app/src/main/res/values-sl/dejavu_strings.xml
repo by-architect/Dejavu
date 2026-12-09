@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Razumem</string>
     <string name="dejavu_tip_hide">Skrij nasvete</string>
     <string name="dejavu_settings_tips">Nasveti</string>
-    <string name="dejavu_settings_tips_summary">Prikaži nasvete o skritih potezah, kot je pridržanje gumba „Nov zavihek“</string>
     <string name="dejavu_new">Novo</string>
     <string name="dejavu_menu_screenshot">Posnetek cele strani</string>
     <string name="dejavu_screenshot_saving">Shranjevanje posnetka zaslona …</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Povlecite naslovno vrstico vstran, da preklopite med zavihki.</string>
     <string name="dejavu_tab_bar_top">Vrstica z zavihki zgoraj</string>
     <string name="dejavu_tab_bar_bottom">Vrstica z zavihki spodaj</string>
+    <string name="dejavu_tip_page_count">Tapnite število strani, da se vrnete na katerokoli stran, ali ga pridržite za zaščite spletnega mesta.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Pridržite + za zasebni zavihek ali zavihek v vsebniku.</string>
+    <string name="dejavu_tips_all">Vsi nasveti</string>
+    <string name="dejavu_tips_new_features">Samo nove funkcije</string>
+    <string name="dejavu_tips_off">Izklopljeno</string>
+    <string name="dejavu_tips_all_summary">Nasveti o skritih potezah in oranžne pike na tem, kar prinašajo posodobitve</string>
+    <string name="dejavu_tips_new_features_summary">Nasveti in oranžne pike samo za to, kar prinašajo posodobitve</string>
+    <string name="dejavu_tips_off_summary">Brez nasvetov in brez oranžnih pik</string>
 </resources>

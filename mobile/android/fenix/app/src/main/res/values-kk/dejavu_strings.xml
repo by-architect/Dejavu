@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Түсіндім</string>
     <string name="dejavu_tip_hide">Кеңестерді жасыру</string>
     <string name="dejavu_settings_tips">Кеңестер</string>
-    <string name="dejavu_settings_tips_summary">«Жаңа бет» түймесін басып тұру сияқты жасырын ым қимылдары туралы кеңестерді көрсету</string>
     <string name="dejavu_new">Жаңа</string>
     <string name="dejavu_menu_screenshot">Толық парақ скриншоты</string>
     <string name="dejavu_screenshot_saving">Скриншот сақталуда…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Беттер арасында ауысу үшін адрестік жолақты солға не оңға сырғытыңыз.</string>
     <string name="dejavu_tab_bar_top">Беттер жолағы жоғарыда</string>
     <string name="dejavu_tab_bar_bottom">Беттер жолағы төменде</string>
+    <string name="dejavu_tip_page_count">Кез келген параққа оралу үшін парақ санын түртіңіз, ал сайттың қорғаныстары үшін оны басып тұрыңыз.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Жекелік бетін немесе контейнердегі бетті ашу үшін + түймесін басып тұрыңыз.</string>
+    <string name="dejavu_tips_all">Барлық кеңестер</string>
+    <string name="dejavu_tips_new_features">Тек жаңа мүмкіндіктер</string>
+    <string name="dejavu_tips_off">Сөндірулі</string>
+    <string name="dejavu_tips_all_summary">Жасырын ым қимылдары туралы кеңестер және жаңартулар әкелгенге қызғылт сары нүктелер</string>
+    <string name="dejavu_tips_new_features_summary">Кеңестер мен қызғылт сары нүктелер тек жаңартулар әкелген үшін</string>
+    <string name="dejavu_tips_off_summary">Кеңестер де, қызғылт сары нүктелер де жоқ</string>
 </resources>

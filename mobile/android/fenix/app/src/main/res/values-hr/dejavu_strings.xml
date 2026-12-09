@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">Razumijem</string>
     <string name="dejavu_tip_hide">Sakrij savjete</string>
     <string name="dejavu_settings_tips">Savjeti</string>
-    <string name="dejavu_settings_tips_summary">Prikaži savjete o skrivenim gestama, poput zadržavanja „Nova kartica“</string>
     <string name="dejavu_new">Novo</string>
     <string name="dejavu_menu_screenshot">Snimka ekrana cijele stranice</string>
     <string name="dejavu_screenshot_saving">Spremanje snimke ekrana…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">Povucite adresnu traku ulijevo ili udesno za promjenu kartice.</string>
     <string name="dejavu_tab_bar_top">Traka s karticama gore</string>
     <string name="dejavu_tab_bar_bottom">Traka s karticama dolje</string>
+    <string name="dejavu_tip_page_count">Dodirnite broj stranica za povratak na bilo koju stranicu ili ga zadržite za zaštite web-mjesta.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Zadržite + za privatnu karticu ili karticu u spremniku.</string>
+    <string name="dejavu_tips_all">Svi savjeti</string>
+    <string name="dejavu_tips_new_features">Samo nove značajke</string>
+    <string name="dejavu_tips_off">Isključeno</string>
+    <string name="dejavu_tips_all_summary">Savjeti o skrivenim gestama i narančaste točke na onome što donose ažuriranja</string>
+    <string name="dejavu_tips_new_features_summary">Savjeti i narančaste točke samo za ono što donose ažuriranja</string>
+    <string name="dejavu_tips_off_summary">Bez savjeta i bez narančastih točaka</string>
 </resources>

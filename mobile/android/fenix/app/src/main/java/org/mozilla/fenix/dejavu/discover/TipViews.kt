@@ -68,6 +68,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
@@ -89,6 +90,7 @@ import kotlin.math.min
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.features.dataStartVersion
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
 import org.mozilla.fenix.ext.components
@@ -96,8 +98,8 @@ import org.mozilla.fenix.ext.components
 /**
  * Marks this as the place [tip] points at, where a ghost finger does [gesture], touching it [at] across. A list says
  * with [enabled] which of its rows is the place. The tip says [text] here. A place that [drawsItself] draws its ring
- * and finger on itself, as the bars around pages do, where no [TipHost] covers the screen; on the home screen the host
- * draws them over everything.
+ * and finger on itself, as the bars around pages do, where no [TipHost] covers the screen, the ring following its
+ * rounded edge [ringInset] inside it; on the home screen the host draws them over everything.
  */
 @Composable
 internal fun Modifier.tipTarget(
@@ -107,6 +109,7 @@ internal fun Modifier.tipTarget(
     at: Float = CENTER,
     @StringRes text: Int = tip.text,
     drawsItself: Boolean = false,
+    ringInset: Dp = RING_WIDTH,
 ): Modifier {
     val owner = remember { Any() }
     DisposableEffect(owner, enabled) {
@@ -122,18 +125,17 @@ internal fun Modifier.tipTarget(
         drawContent()
         val time = clock.value
         if (showing) {
-            // The bars are pills, which the ring follows inside their edge.
             val place = Rect(Offset.Zero, size)
-            drawTip(place, gesture, at, time, ink, place, ringGap = -RING_WIDTH.toPx(), ringCorner = size.height / 2)
+            drawTip(place, gesture, at, time, ink, place, ringGap = -ringInset.toPx(), ringCorner = size.height / 2)
         }
     }
 }
 
 /**
  * Shows the tips of [screen] while [allowed], once the screen has kept still for a moment: the bubble of the first tip
- * due whose place is in view, and when [drawsTargets], the ring and the finger over its place, drawn across [modifier],
- * which then covers the screen. Touches go through to the screen; one outside the bubble closes it. A menu or a dialog
- * over the screen takes the window's focus, and hides the tip until it closes.
+ * due whose place is in view, of the ones the chosen [TipsMode] shows, and when [drawsTargets], the ring and the finger
+ * over its place, drawn across [modifier], which then covers the screen. Touches go through to the screen; one outside
+ * the bubble closes it. A menu or a dialog over the screen takes the window's focus, and hides the tip until it closes.
  */
 @Composable
 internal fun TipHost(
@@ -146,17 +148,19 @@ internal fun TipHost(
     val settings = remember {
         context.components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) { DejavuSettings.get(context) }
     }
-    val enabled by settings.tipsEnabled.collectAsState()
+    val mode by settings.tipsMode.collectAsState()
     val seen by settings.seenTips.collectAsState()
+    val startVersion = remember { context.dataStartVersion() }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val focused = LocalWindowInfo.current.isWindowFocused
-    val active = allowed && enabled && focused && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+    val active = allowed && mode != TipsMode.OFF && focused && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
     val latestSeen by rememberUpdatedState(seen)
+    val latestMode by rememberUpdatedState(mode)
     LaunchedEffect(screen, active) {
         Tips.hide(screen)
         if (!active) return@LaunchedEffect
         delay(if (screen == TipScreen.PAGE) PAGE_SETTLE_MS else HOME_SETTLE_MS)
-        snapshotFlow { Tips.pick(screen, latestSeen) }.collectLatest { tip ->
+        snapshotFlow { Tips.pick(screen, latestSeen) { it.showsIn(latestMode, startVersion) } }.collectLatest { tip ->
             if (tip != null && Tips.shown != tip) delay(Tips.pauseLeft())
             Tips.show(tip)
         }
@@ -194,7 +198,7 @@ internal fun TipHost(
                 place = target.bounds,
                 placement = placement,
                 onGotIt = { Tips.done(tip) },
-                onHide = { Tips.setEnabled(settings, false) },
+                onHide = { Tips.hideAll(settings) },
                 onTouchedElsewhere = { readable -> if (readable) Tips.done(tip) else Tips.putOff(tip) },
             )
         }

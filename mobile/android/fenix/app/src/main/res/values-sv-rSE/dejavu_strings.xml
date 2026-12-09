@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Jag förstår</string>
     <string name="dejavu_tip_hide">Dölj tips</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Visa tips om dolda gester, som att hålla ned Ny flik</string>
     <string name="dejavu_new">Ny</string>
     <string name="dejavu_menu_screenshot">Skärmdump av hela sidan</string>
     <string name="dejavu_screenshot_saving">Sparar skärmdumpen …</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Svep adressfältet i sidled för att byta flik.</string>
     <string name="dejavu_tab_bar_top">Flikfältet överst</string>
     <string name="dejavu_tab_bar_bottom">Flikfältet nederst</string>
+    <string name="dejavu_tip_page_count">Tryck på sidantalet för att gå tillbaka till valfri sida, eller håll ned det för webbplatsens skydd.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Håll ned + för en privat flik eller en flik i en behållare.</string>
+    <string name="dejavu_tips_all">Alla tips</string>
+    <string name="dejavu_tips_new_features">Bara nya funktioner</string>
+    <string name="dejavu_tips_off">Av</string>
+    <string name="dejavu_tips_all_summary">Tips om dolda gester, och orange prickar på det som uppdateringar för med sig</string>
+    <string name="dejavu_tips_new_features_summary">Tips och orange prickar bara för det som uppdateringar för med sig</string>
+    <string name="dejavu_tips_off_summary">Inga tips och inga orange prickar</string>
 </resources>

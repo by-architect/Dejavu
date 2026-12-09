@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">ᱵᱩᱡᱷᱟᱹᱣ ᱠᱮᱫᱟ</string>
     <string name="dejavu_tip_hide">ᱥᱩᱡᱷᱟᱹᱣ ᱠᱚ ᱩᱠᱩ ᱢᱮ</string>
     <string name="dejavu_settings_tips">ᱥᱩᱡᱷᱟᱹᱣ ᱠᱚ</string>
-    <string name="dejavu_settings_tips_summary">“ᱱᱟᱶᱟ ᱴᱮᱵᱽ” ᱚᱛᱟ ᱫᱚᱦᱚ ᱞᱮᱠᱟᱱ ᱩᱠᱩ ᱪᱤᱱᱦᱟᱹ ᱠᱚ ᱵᱟᱵᱚᱛ ᱥᱩᱡᱷᱟᱹᱣ ᱠᱚ ᱩᱫᱩᱜ ᱢᱮ</string>
     <string name="dejavu_new">ᱱᱟᱶᱟ</string>
     <string name="dejavu_menu_screenshot">ᱯᱩᱨᱟᱹ ᱥᱟᱦᱴᱟ ᱥᱠᱨᱤᱱᱥᱚᱴ</string>
     <string name="dejavu_screenshot_saving">ᱥᱠᱨᱤᱱᱥᱚᱴ ᱥᱟᱧᱪᱟᱣ ᱦᱩᱭ ᱠᱟᱱᱟ…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">ᱴᱮᱵᱽ ᱵᱚᱫᱚᱞ ᱞᱟᱹᱜᱤᱫ ᱴᱷᱤᱠᱟᱱᱟ ᱵᱟᱨ ᱞᱮᱯᱷᱴ ᱥᱮ ᱨᱟᱭᱤᱴ ᱛᱮ ᱥᱣᱟᱭᱤᱯ ᱢᱮ ᱾</string>
     <string name="dejavu_tab_bar_top">ᱪᱮᱛᱟᱱ ᱨᱮ ᱴᱮᱵᱽ ᱵᱟᱨ</string>
     <string name="dejavu_tab_bar_bottom">ᱞᱟᱛᱟᱨ ᱨᱮ ᱴᱮᱵᱽ ᱵᱟᱨ</string>
+    <string name="dejavu_tip_page_count">ᱡᱟᱦᱟᱱ ᱥᱟᱦᱴᱟ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱦᱴᱟ ᱮᱞ ᱚᱛᱟᱭ ᱢᱮ, ᱟᱨᱵᱟᱝ ᱥᱟᱭᱤᱴ ᱨᱮᱭᱟᱜ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱟ ᱫᱚᱦᱚᱭ ᱢᱮ ᱾</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ᱱᱤᱡᱮᱨᱟᱠ ᱴᱮᱵᱽ ᱥᱮ ᱠᱚᱱᱴᱮᱱᱟᱨ ᱨᱮ ᱴᱮᱵᱽ ᱞᱟᱹᱜᱤᱫ + ᱚᱛᱟ ᱫᱚᱦᱚᱭ ᱢᱮ ᱾</string>
+    <string name="dejavu_tips_all">ᱡᱚᱛᱚ ᱥᱩᱡᱷᱟᱹᱣ ᱠᱚ</string>
+    <string name="dejavu_tips_new_features">ᱱᱟᱶᱟ ᱵᱤᱥᱮᱥᱛᱟ ᱜᱮ</string>
+    <string name="dejavu_tips_off">ᱵᱚᱸᱫᱚ</string>
+    <string name="dejavu_tips_all_summary">ᱩᱠᱩ ᱪᱤᱱᱦᱟᱹ ᱠᱚ ᱵᱟᱵᱚᱛ ᱥᱩᱡᱷᱟᱹᱣ ᱠᱚ, ᱟᱨ ᱟᱹᱯᱰᱮᱴ ᱠᱚ ᱡᱟᱦᱟᱸ ᱟᱹᱜᱩᱭᱟ ᱚᱱᱟ ᱨᱮ ᱠᱚᱢᱞᱟ ᱵᱤᱸᱫᱩ ᱠᱚ</string>
+    <string name="dejavu_tips_new_features_summary">ᱟᱹᱯᱰᱮᱴ ᱠᱚ ᱡᱟᱦᱟᱸ ᱟᱹᱜᱩᱭᱟ ᱚᱱᱟ ᱞᱟᱹᱜᱤᱫ ᱜᱮ ᱥᱩᱡᱷᱟᱹᱣ ᱟᱨ ᱠᱚᱢᱞᱟ ᱵᱤᱸᱫᱩ ᱠᱚ</string>
+    <string name="dejavu_tips_off_summary">ᱥᱩᱡᱷᱟᱹᱣ ᱟᱨ ᱠᱚᱢᱞᱟ ᱵᱤᱸᱫᱩ ᱠᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
 </resources>

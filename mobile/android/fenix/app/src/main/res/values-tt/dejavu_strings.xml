@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Аңладым</string>
     <string name="dejavu_tip_hide">Киңәшләрне яшерү</string>
     <string name="dejavu_settings_tips">Киңәшләр</string>
-    <string name="dejavu_settings_tips_summary">Яшерен ишарәләр турында киңәшләр күрсәтү, мәсәлән, Яңа таб төймәсенә басып тору</string>
     <string name="dejavu_new">Яңа</string>
     <string name="dejavu_menu_screenshot">Тулы бит скриншоты</string>
     <string name="dejavu_screenshot_saving">Скриншот саклана…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Таблар арасында күчү өчен адрес юлын ян-якка шудырыгыз.</string>
     <string name="dejavu_tab_bar_top">Таблар юлы өстә</string>
     <string name="dejavu_tab_bar_bottom">Таблар юлы аста</string>
+    <string name="dejavu_tip_page_count">Теләсә кайсы биткә кайту өчен битләр санына басыгыз, яки сайтның сакланулары өчен аңа басып торыгыз.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Хосусый таб яки контейнердә таб ачу өчен + төймәсенә басып торыгыз.</string>
+    <string name="dejavu_tips_all">Барлык киңәшләр</string>
+    <string name="dejavu_tips_new_features">Яңа мөмкинлекләр генә</string>
+    <string name="dejavu_tips_off">Сүнгән</string>
+    <string name="dejavu_tips_all_summary">Яшерен ишарәләр турында киңәшләр һәм яңартулар китергәннәрдә кызгылт сары нокталар</string>
+    <string name="dejavu_tips_new_features_summary">Киңәшләр һәм кызгылт сары нокталар яңартулар китергәннәр өчен генә</string>
+    <string name="dejavu_tips_off_summary">Киңәшләр дә, кызгылт сары нокталар да юк</string>
 </resources>

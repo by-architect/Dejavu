@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Bildim</string>
     <string name="dejavu_tip_hide">Məsləhətləri gizlət</string>
     <string name="dejavu_settings_tips">Məsləhətlər</string>
-    <string name="dejavu_settings_tips_summary">Gizli jestlər haqqında məsləhətlər göstər, məsələn, Yeni vərəq düyməsini basıb saxlamaq</string>
     <string name="dejavu_new">Yeni</string>
     <string name="dejavu_menu_screenshot">Tam səhifə ekran görüntüsü</string>
     <string name="dejavu_screenshot_saving">Ekran görüntüsü saxlanılır…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Vərəqlər arasında keçmək üçün ünvan sətrini yana sürüşdürün.</string>
     <string name="dejavu_tab_bar_top">Vərəq paneli yuxarıda</string>
     <string name="dejavu_tab_bar_bottom">Vərəq paneli aşağıda</string>
+    <string name="dejavu_tip_page_count">İstənilən səhifəyə qayıtmaq üçün səhifə sayına toxunun, saytın qorumaları üçün isə basıb saxlayın.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Məxfi vərəq və ya konteynerdə vərəq açmaq üçün + düyməsini basıb saxlayın.</string>
+    <string name="dejavu_tips_all">Bütün məsləhətlər</string>
+    <string name="dejavu_tips_new_features">Yalnız yeni funksiyalar</string>
+    <string name="dejavu_tips_off">Sönülü</string>
+    <string name="dejavu_tips_all_summary">Gizli jestlər haqqında məsləhətlər və yeniləmələrin gətirdiklərində narıncı nöqtələr</string>
+    <string name="dejavu_tips_new_features_summary">Məsləhətlər və narıncı nöqtələr yalnız yeniləmələrin gətirdikləri üçün</string>
+    <string name="dejavu_tips_off_summary">Nə məsləhət, nə də narıncı nöqtə</string>
 </resources>

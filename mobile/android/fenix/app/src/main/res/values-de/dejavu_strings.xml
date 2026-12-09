@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Verstanden</string>
     <string name="dejavu_tip_hide">Tipps ausblenden</string>
     <string name="dejavu_settings_tips">Tipps</string>
-    <string name="dejavu_settings_tips_summary">Tipps zu versteckten Gesten anzeigen, etwa „Neuer Tab“ gedrückt halten</string>
     <string name="dejavu_new">Neu</string>
     <string name="dejavu_menu_screenshot">Ganzseitiges Bildschirmfoto</string>
     <string name="dejavu_screenshot_saving">Bildschirmfoto wird gespeichert …</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Wische die Adressleiste zur Seite, um den Tab zu wechseln.</string>
     <string name="dejavu_tab_bar_top">Tab-Leiste oben</string>
     <string name="dejavu_tab_bar_bottom">Tab-Leiste unten</string>
+    <string name="dejavu_tip_page_count">Tippe auf die Seitenanzahl, um zu einer beliebigen Seite zurückzugehen, oder halte sie gedrückt für den Schutz der Website.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Halte + gedrückt, um einen privaten Tab oder einen Tab in einem Container zu öffnen.</string>
+    <string name="dejavu_tips_all">Alle Tipps</string>
+    <string name="dejavu_tips_new_features">Nur neue Funktionen</string>
+    <string name="dejavu_tips_off">Aus</string>
+    <string name="dejavu_tips_all_summary">Tipps zu versteckten Gesten und orangefarbene Punkte bei dem, was Updates bringen</string>
+    <string name="dejavu_tips_new_features_summary">Tipps und orangefarbene Punkte nur für das, was Updates bringen</string>
+    <string name="dejavu_tips_off_summary">Keine Tipps und keine orangefarbenen Punkte</string>
 </resources>

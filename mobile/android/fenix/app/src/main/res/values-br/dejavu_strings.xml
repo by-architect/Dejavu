@@ -566,7 +566,6 @@
     <string name="dejavu_tip_got_it">Komprenet am eus!</string>
     <string name="dejavu_tip_hide">Kuzhat an alioù</string>
     <string name="dejavu_settings_tips">Alioù</string>
-    <string name="dejavu_settings_tips_summary">Diskouez alioù diwar-benn ar jestroù kuzh, evel derc’hel war “Ivinell nevez”</string>
     <string name="dejavu_new">Nevez</string>
     <string name="dejavu_menu_screenshot">Tapadenn-skramm ar bajenn a-bezh</string>
     <string name="dejavu_screenshot_saving">Oc’h enrollañ an dapadenn-skramm…</string>
@@ -718,4 +717,12 @@
     <string name="dejavu_tab_bar_none_summary">Riklit ar varrenn chomlec’h a-gostez evit cheñch ivinell.</string>
     <string name="dejavu_tab_bar_top">Barrenn ivinelloù e krec’h</string>
     <string name="dejavu_tab_bar_bottom">Barrenn ivinelloù en traoñ</string>
+    <string name="dejavu_tip_page_count">Pouezañ war niver ar pajennoù evit distreiñ d’unan anezho, pe derc’hel warnañ evit gwarezioù al lec’hienn.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Derc’hit war + evit un ivinell prevez, pe un ivinell en ur c’hontener.</string>
+    <string name="dejavu_tips_all">An holl alioù</string>
+    <string name="dejavu_tips_new_features">Arc’hweladurioù nevez hepken</string>
+    <string name="dejavu_tips_off">Diweredekaet</string>
+    <string name="dejavu_tips_all_summary">Alioù diwar-benn ar jestroù kuzh, ha pikoù orañjez war ar pezh a zegas an hizivadurioù</string>
+    <string name="dejavu_tips_new_features_summary">Alioù ha pikoù orañjez evit ar pezh a zegas an hizivadurioù hepken</string>
+    <string name="dejavu_tips_off_summary">Alioù ebet na pikoù orañjez</string>
 </resources>

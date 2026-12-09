@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Som zrozměł</string>
     <string name="dejavu_tip_hide">Pokazki schowaś</string>
     <string name="dejavu_settings_tips">Pokazki</string>
-    <string name="dejavu_settings_tips_summary">Pokazki wó schowanych gestach pokazaś, na pś. dłujke tłocenje na „Nowy rejtarik“</string>
     <string name="dejavu_new">Nowy</string>
     <string name="dejavu_menu_screenshot">Foto wobrazowki cełego boka</string>
     <string name="dejavu_screenshot_saving">Foto wobrazowki se składujo…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Pótegniśo adresowe pólo na bok, aby rejtarik změnił.</string>
     <string name="dejavu_tab_bar_top">Rědka rejtarikow górjejce</string>
     <string name="dejavu_tab_bar_bottom">Rědka rejtarikow dołojce</string>
+    <string name="dejavu_tip_page_count">Na licbu bokow tłocyś, aby se k bokoju wrośił, abo ju dłujko tłocyś za šćit sedła.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Źarź + tłocony, aby priwatny rejtarik abo rejtarik w kontejnerje wócynił.</string>
+    <string name="dejavu_tips_all">Wšykne pokazki</string>
+    <string name="dejavu_tips_new_features">Jano nowe funkcije</string>
+    <string name="dejavu_tips_off">Wótšaltowane</string>
+    <string name="dejavu_tips_all_summary">Pokazki wó schowanych gestach a oranžowe dypki na tom, což aktualizacije pśinjasu</string>
+    <string name="dejavu_tips_new_features_summary">Pokazki a oranžowe dypki jano za to, což aktualizacije pśinjasu</string>
+    <string name="dejavu_tips_off_summary">Žedne pokazki a žedne oranžowe dypki</string>
 </resources>

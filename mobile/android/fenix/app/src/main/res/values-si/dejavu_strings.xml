@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">තේරුණා</string>
     <string name="dejavu_tip_hide">ඉඟි සඟවන්න</string>
     <string name="dejavu_settings_tips">ඉඟි</string>
-    <string name="dejavu_settings_tips_summary">“නව පටිත්ත” තද කර අල්ලාගෙන සිටීම වැනි සැඟවුණු අභින පිළිබඳ ඉඟි පෙන්වන්න</string>
     <string name="dejavu_new">නව</string>
     <string name="dejavu_menu_screenshot">සම්පූර්ණ පිටුවේ තිරසේයාව</string>
     <string name="dejavu_screenshot_saving">තිරසේයාව සුරකිමින්…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">පටිති මාරු කිරීමට ලිපින තීරුව පැත්තට ස්වයිප් කරන්න.</string>
     <string name="dejavu_tab_bar_top">පටිති තීරුව ඉහළින්</string>
     <string name="dejavu_tab_bar_bottom">පටිති තීරුව පහළින්</string>
+    <string name="dejavu_tip_page_count">ඕනෑම පිටුවකට ආපසු යාමට පිටු ගණන තට්ටු කරන්න, නැතහොත් අඩවියේ ආරක්ෂණ සඳහා එය තද කර අල්ලාගෙන සිටින්න.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">පෞද්ගලික පටිත්තක් හෝ බහාලුමක පටිත්තක් සඳහා + තද කර අල්ලාගෙන සිටින්න.</string>
+    <string name="dejavu_tips_all">සියලු ඉඟි</string>
+    <string name="dejavu_tips_new_features">නව විශේෂාංග පමණි</string>
+    <string name="dejavu_tips_off">අක්‍රියයි</string>
+    <string name="dejavu_tips_all_summary">සැඟවුණු අභින පිළිබඳ ඉඟි, සහ යාවත්කාලීන ගෙන එන දේ මත තැඹිලි තිත්</string>
+    <string name="dejavu_tips_new_features_summary">යාවත්කාලීන ගෙන එන දේ සඳහා පමණක් ඉඟි සහ තැඹිලි තිත්</string>
+    <string name="dejavu_tips_off_summary">ඉඟි හෝ තැඹිලි තිත් නැත</string>
 </resources>

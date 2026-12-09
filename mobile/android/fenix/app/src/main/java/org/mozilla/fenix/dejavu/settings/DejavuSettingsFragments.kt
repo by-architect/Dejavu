@@ -96,6 +96,7 @@ import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.containers.drawable
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.NewThings
+import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.menu.ActionsBarLayout
 import org.mozilla.fenix.dejavu.menu.menuKey
 import org.mozilla.fenix.dejavu.shortcuts.KeyCombo
@@ -199,6 +200,12 @@ class DejavuTabActionsFragment : DejavuComposeFragment(R.string.dejavu_settings_
         )
         var choosing by remember { mutableStateOf<RowAction?>(null) }
         var choosingSwipe by remember { mutableStateOf<SwipeDirection?>(null) }
+        // New in 4.2: the orange dot stays on the swipe actions while this screen shows, and goes once it is left.
+        val context = LocalContext.current
+        val swipesNew = NewThing.SWIPE_ACTIONS in rememberUnseenNewThings()
+        DisposableEffect(Unit) {
+            onDispose { NewThings.seen(context, NewThing.SWIPE_ACTIONS) }
+        }
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             SettingsHint(stringResource(R.string.dejavu_settings_tab_actions_hint))
@@ -218,7 +225,7 @@ class DejavuTabActionsFragment : DejavuComposeFragment(R.string.dejavu_settings_
                     onClick = { openList(list) },
                 )
             }
-            SettingsHeader(stringResource(R.string.dejavu_settings_swipe_actions))
+            SettingsHeader(stringResource(R.string.dejavu_settings_swipe_actions), isNew = swipesNew)
             SwipeDirection.entries.forEachIndexed { index, direction ->
                 IconListItem(
                     label = stringResource(direction.label),

@@ -18,6 +18,7 @@ import org.mozilla.fenix.dejavu.actions.HttpMethod
 import org.mozilla.fenix.dejavu.actions.RowAction
 import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.browser.FloatingButtonPlace
+import org.mozilla.fenix.dejavu.discover.TipsMode
 import org.mozilla.fenix.dejavu.menu.AddressBarButtons
 import org.mozilla.fenix.dejavu.ui.AccentColor
 import org.mozilla.fenix.dejavu.ui.IconStyle
@@ -166,5 +167,51 @@ class DejavuSettingsTest {
         val renamed = action.copy(name = "Linkwarden")
         settings.saveCustomAction(renamed)
         assertEquals(listOf(renamed), newSettings().customActions.value)
+    }
+
+    @Test
+    fun `every tip shows until the user chooses, and a mode that shows more shows the seen tips again`() {
+        val settings = newSettings()
+        assertEquals(TipsMode.ALL, settings.tipsMode.value)
+        settings.markTipsSeen(listOf("split", "pin"))
+
+        settings.setTipsMode(TipsMode.NEW_FEATURES)
+        assertEquals(setOf("split", "pin"), settings.seenTips.value)
+        settings.setTipsMode(TipsMode.OFF)
+        assertEquals(TipsMode.OFF, newSettings().tipsMode.value)
+        assertEquals(setOf("split", "pin"), newSettings().seenTips.value)
+
+        settings.setTipsMode(TipsMode.ALL)
+        assertTrue(settings.seenTips.value.isEmpty())
+        assertTrue(newSettings().seenTips.value.isEmpty())
+        assertEquals(TipsMode.ALL, newSettings().tipsMode.value)
+    }
+
+    @Test
+    fun `tips turned off before there were modes show only what updates bring from then on`() {
+        testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE).edit()
+            .putBoolean("tips_enabled", false)
+            .putString("seen_tips", "new_tab")
+            .commit()
+
+        val settings = newSettings()
+        assertEquals(TipsMode.NEW_FEATURES, settings.tipsMode.value)
+        assertTrue(settings.seenTips.value.containsAll(listOf("new_tab", "split", "page_menu")))
+        assertFalse("page_count" in settings.seenTips.value)
+        assertFalse("tab_bar_new_tab" in settings.seenTips.value)
+        assertEquals(TipsMode.NEW_FEATURES, newSettings().tipsMode.value)
+        assertEquals(settings.seenTips.value, newSettings().seenTips.value)
+    }
+
+    @Test
+    fun `tips left on before there were modes keep showing every tip`() {
+        testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE).edit()
+            .putBoolean("tips_enabled", true)
+            .putString("seen_tips", "new_tab")
+            .commit()
+
+        val settings = newSettings()
+        assertEquals(TipsMode.ALL, settings.tipsMode.value)
+        assertEquals(setOf("new_tab"), settings.seenTips.value)
     }
 }

@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Chapì</string>
     <string name="dejavu_tip_hide">Zuppentar ils cussegls</string>
     <string name="dejavu_settings_tips">Cussegls</string>
-    <string name="dejavu_settings_tips_summary">Mussar cussegls davart gests zuppads, sco tegnair smatgà Nov tab</string>
     <string name="dejavu_new">Nov</string>
     <string name="dejavu_menu_screenshot">Maletg da la pagina entira</string>
     <string name="dejavu_screenshot_saving">Memorisar il maletg dal visur…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Stritga la trav d’adressas da la vart per midar il tab.</string>
     <string name="dejavu_tab_bar_top">Trav da tabs survart</string>
     <string name="dejavu_tab_bar_bottom">Trav da tabs sutvart</string>
+    <string name="dejavu_tip_page_count">Smatgar il dumber da paginas per turnar a mintga pagina, u tegnair smatgà per las protecziuns da la website.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tegna smatgà + per in tab privat u per in tab en in container.</string>
+    <string name="dejavu_tips_all">Tut ils cussegls</string>
+    <string name="dejavu_tips_new_features">Mo novas funcziuns</string>
+    <string name="dejavu_tips_off">Deactivà</string>
+    <string name="dejavu_tips_all_summary">Cussegls davart gests zuppads, e puncts oranschas sin quai che las actualisaziuns portan</string>
+    <string name="dejavu_tips_new_features_summary">Cussegls e puncts oranschas mo per quai che las actualisaziuns portan</string>
+    <string name="dejavu_tips_off_summary">Nagins cussegls e nagins puncts oranschas</string>
 </resources>

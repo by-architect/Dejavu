@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">فئمیم</string>
     <string name="dejavu_tip_hide">قایم کردن نکته یل</string>
     <string name="dejavu_settings_tips">نکته یل</string>
-    <string name="dejavu_settings_tips_summary">نشون دادن نکته یل سی اشاره یل قایم، مثل نگه داشتن «بلگه نۊ»</string>
     <string name="dejavu_new">نۊ</string>
     <string name="dejavu_menu_screenshot">شؽوات ز کل بلگه</string>
     <string name="dejavu_screenshot_saving">زفت کردن شؽوات ز بلگه…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">سی آلشت بلگه، نوار نشۊوی ن و بغل بکش.</string>
     <string name="dejavu_tab_bar_top">نوار بلگه بالا</string>
     <string name="dejavu_tab_bar_bottom">نوار بلگه ژیر</string>
+    <string name="dejavu_tip_page_count">رو شمار صفحه یل بزن تا و هر صفحه‌ای وَرگردی، یا نگهش دار سی محافظت یل سایت.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">+ ن نگه دار سی یه بلگه سیخومی، یا یه بلگه من کانتینر.</string>
+    <string name="dejavu_tips_all">همه نکته یل</string>
+    <string name="dejavu_tips_new_features">تنها ویژگی یل نۊ</string>
+    <string name="dejavu_tips_off">خاموش</string>
+    <string name="dejavu_tips_all_summary">نکته یل سی اشاره یل قایم، و نقطه یل نارنجی رو چیایی که به‌روزرسانی یل میارن</string>
+    <string name="dejavu_tips_new_features_summary">نکته یل و نقطه یل نارنجی تنها سی چیایی که به‌روزرسانی یل میارن</string>
+    <string name="dejavu_tips_off_summary">نه نکته، نه نقطه نارنجی</string>
 </resources>

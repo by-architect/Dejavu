@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Mi faamii</string>
     <string name="dejavu_tip_hide">Masquer les conseils</string>
     <string name="dejavu_settings_tips">Conseils</string>
-    <string name="dejavu_settings_tips_summary">Afficher des conseils sur les beese junngo cachés, comme l\'appui long sur Tabbere hesere</string>
     <string name="dejavu_new">Hesere</string>
     <string name="dejavu_menu_screenshot">Nokittol hello ngo fof</string>
     <string name="dejavu_screenshot_saving">Danndugol nokittol yaynirde…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Fais glisser la barre d\'adresse sur le côté pour changer d\'onglet.</string>
     <string name="dejavu_tab_bar_top">Barre d\'onglets en haut</string>
     <string name="dejavu_tab_bar_bottom">Barre d\'onglets en bas</string>
+    <string name="dejavu_tip_page_count">Touche le nombre de pages pour revenir à n\'importe laquelle, ou appuie longuement pour les protections du site.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Appuie longuement sur + pour ouvrir une tabbere suuriinde, ou une tabbere dans un conteneur.</string>
+    <string name="dejavu_tips_all">Tous les conseils</string>
+    <string name="dejavu_tips_new_features">Seulement les nouveautés</string>
+    <string name="dejavu_tips_off">Désactivés</string>
+    <string name="dejavu_tips_all_summary">Conseils sur les beese junngo cachés, et points orange sur ce qu\'apportent les mises à jour</string>
+    <string name="dejavu_tips_new_features_summary">Conseils et points orange seulement pour ce qu\'apportent les mises à jour</string>
+    <string name="dejavu_tips_off_summary">Ni conseils ni points orange</string>
 </resources>

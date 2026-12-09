@@ -60,6 +60,10 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.toolbar.StartPageActions
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.Tips
+import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
 import org.mozilla.fenix.dejavu.ui.DejavuMenuItem
@@ -143,7 +147,8 @@ private data class ShownCount(
  * shown one when `null`, that Back goes through before it closes the tab, in a ring (see [pageCountOf]). Tapping it
  * lists the tab's pages to go back or forward to one, unless [onTap] does something else, and holding it does
  * [onHold], which opens the site's protections the way tapping the security icon did. A dot marks it, as it marked the
- * icon, when the site's permissions changed or its tracking protection is off. Nothing shows on the homepage.
+ * icon, when the site's permissions changed or its tracking protection is off. Nothing shows on the homepage. A tip
+ * points out both gestures on the shown tab's counter.
  */
 @Composable
 internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Unit)? = null) {
@@ -176,17 +181,19 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Un
     val halo = MaterialTheme.colorScheme.surfaceContainerHigh
     val description = stringResource(R.string.dejavu_tab_page_number, counted.count)
     val holdLabel = stringResource(browserToolbarR.string.mozac_browser_toolbar_content_description_site_info)
+    val tipped = tabId == null
 
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(COUNTER_SIZE)
+            .tipTarget(Tip.PAGE_COUNT, TipGesture.Tap, enabled = tipped, drawsItself = true, ringInset = TIP_RING_INSET)
             .clip(CircleShape)
             .combinedClickable(
                 role = Role.Button,
                 onLongClickLabel = holdLabel.takeIf { onHold != null },
-                onLongClick = onHold,
-                onClick = { if (onTap != null) onTap() else listing = true },
+                onLongClick = onHold?.let { counterAction(tipped, it) },
+                onClick = counterAction(tipped) { if (onTap != null) onTap() else listing = true },
             )
             .semantics { contentDescription = description },
     ) {
@@ -236,6 +243,17 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Un
         }
     }
 }
+
+/** The [action] of a page counter, which on the counter the tip points at, when [tipped], counts that tip as done. */
+private fun counterAction(tipped: Boolean, action: () -> Unit): () -> Unit =
+    if (tipped) {
+        {
+            Tips.done(Tip.PAGE_COUNT)
+            action()
+        }
+    } else {
+        action
+    }
 
 /**
  * The pages of the tab with [tabId], newest first (see [pagesOf]), in a menu growing out of the page counter while
@@ -294,3 +312,6 @@ private val DOT_HALO = 1.5.dp
 private val DOT_INSET = 3.dp
 private val PAGE_ICON_SIZE = 20.dp
 private const val LATE_HISTORY_MS = 1000L
+
+// The ring of the tip about the counter goes round the counter's own ring, a little outside it.
+private val TIP_RING_INSET = (COUNTER_SIZE - RING_SIZE) / 2 - 4.dp

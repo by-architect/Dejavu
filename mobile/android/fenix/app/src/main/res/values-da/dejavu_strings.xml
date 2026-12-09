@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Forstået</string>
     <string name="dejavu_tip_hide">Skjul tips</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Vis tips om skjulte bevægelser, som at holde Nyt faneblad nede</string>
     <string name="dejavu_new">Ny</string>
     <string name="dejavu_menu_screenshot">Skærmbillede af hele siden</string>
     <string name="dejavu_screenshot_saving">Gemmer skærmbillede …</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Stryg adresselinjen til siden for at skifte faneblad.</string>
     <string name="dejavu_tab_bar_top">Fanebladslinje øverst</string>
     <string name="dejavu_tab_bar_bottom">Fanebladslinje nederst</string>
+    <string name="dejavu_tip_page_count">Tryk på sidetælleren for at gå tilbage til enhver side, eller hold den nede for at se webstedets beskyttelse.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Hold + nede for at åbne et privat faneblad eller et faneblad i en beholder.</string>
+    <string name="dejavu_tips_all">Alle tips</string>
+    <string name="dejavu_tips_new_features">Kun nye funktioner</string>
+    <string name="dejavu_tips_off">Fra</string>
+    <string name="dejavu_tips_all_summary">Tips om skjulte bevægelser og orange prikker på det, opdateringer bringer</string>
+    <string name="dejavu_tips_new_features_summary">Tips og orange prikker kun for det, opdateringer bringer</string>
+    <string name="dejavu_tips_off_summary">Ingen tips og ingen orange prikker</string>
 </resources>

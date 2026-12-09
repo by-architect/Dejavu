@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">Entesos</string>
     <string name="dejavu_tip_hide">Amaga els consells</string>
     <string name="dejavu_settings_tips">Consells</string>
-    <string name="dejavu_settings_tips_summary">Mostra consells sobre gestos ocults, com ara mantenir premut «Pestanya nova»</string>
     <string name="dejavu_new">Nou</string>
     <string name="dejavu_menu_screenshot">Captura de pàgina completa</string>
     <string name="dejavu_screenshot_saving">S\'està desant la captura de pantalla…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">Llisqueu la barra d\'adreces cap als costats per canviar de pestanya.</string>
     <string name="dejavu_tab_bar_top">Barra de pestanyes a dalt</string>
     <string name="dejavu_tab_bar_bottom">Barra de pestanyes a baix</string>
+    <string name="dejavu_tip_page_count">Toqueu el comptador de pàgines per tornar a qualsevol pàgina, o manteniu-lo premut per a les proteccions del lloc.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Manteniu premut + per obrir una pestanya privada o una pestanya en un contenidor.</string>
+    <string name="dejavu_tips_all">Tots els consells</string>
+    <string name="dejavu_tips_new_features">Només funcions noves</string>
+    <string name="dejavu_tips_off">Desactivats</string>
+    <string name="dejavu_tips_all_summary">Consells sobre gestos ocults, i punts taronja en el que porten les actualitzacions</string>
+    <string name="dejavu_tips_new_features_summary">Consells i punts taronja només per al que porten les actualitzacions</string>
+    <string name="dejavu_tips_off_summary">Ni consells ni punts taronja</string>
 </resources>

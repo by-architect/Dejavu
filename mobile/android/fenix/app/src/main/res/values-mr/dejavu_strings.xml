@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">समजले</string>
     <string name="dejavu_tip_hide">टिपा लपवा</string>
     <string name="dejavu_settings_tips">टिपा</string>
-    <string name="dejavu_settings_tips_summary">“नवीन टॅब” दाबून धरण्यासारख्या लपलेल्या जेश्चरविषयी टिपा दाखवा</string>
     <string name="dejavu_new">नवीन</string>
     <string name="dejavu_menu_screenshot">पूर्ण पृष्ठाचा स्क्रीनशॉट</string>
     <string name="dejavu_screenshot_saving">स्क्रीनशॉट सेव्ह करत आहे…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">टॅब बदलण्यासाठी पत्ता पट्टी डावीकडे किंवा उजवीकडे स्वाइप करा.</string>
     <string name="dejavu_tab_bar_top">टॅब पट्टी वरती</string>
     <string name="dejavu_tab_bar_bottom">टॅब पट्टी तळाशी</string>
+    <string name="dejavu_tip_page_count">कोणत्याही पृष्ठावर परत जाण्यासाठी पृष्ठांच्या संख्येवर टॅप करा, किंवा साइटच्या संरक्षणासाठी ती दाबून धरा.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">खाजगी टॅबसाठी किंवा कंटेनरमधील टॅबसाठी + दाबून धरा.</string>
+    <string name="dejavu_tips_all">सर्व टिपा</string>
+    <string name="dejavu_tips_new_features">फक्त नवीन वैशिष्ट्ये</string>
+    <string name="dejavu_tips_off">बंद</string>
+    <string name="dejavu_tips_all_summary">लपलेल्या जेश्चरविषयी टिपा, आणि अपडेट्स जे आणतात त्यावर नारिंगी ठिपके</string>
+    <string name="dejavu_tips_new_features_summary">फक्त अपडेट्स जे आणतात त्यासाठी टिपा आणि नारिंगी ठिपके</string>
+    <string name="dejavu_tips_off_summary">टिपा नाहीत आणि नारिंगी ठिपकेही नाहीत</string>
 </resources>

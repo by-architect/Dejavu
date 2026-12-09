@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">تێگەیشتم</string>
     <string name="dejavu_tip_hide">شاردنەوەی ئامۆژگارییەکان</string>
     <string name="dejavu_settings_tips">ئامۆژگارییەکان</string>
-    <string name="dejavu_settings_tips_summary">پیشاندانی ئامۆژگاری دەربارەی جوڵاندنە شاراوەکان، وەک ڕاگرتنی «بازدەری نوێ»</string>
     <string name="dejavu_new">نوێ</string>
     <string name="dejavu_menu_screenshot">وێنەی شاشەی تەواوی پەڕە</string>
     <string name="dejavu_screenshot_saving">پاشەکەوتکردنی وێنەی شاشە…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">بۆ گۆڕینی تاب، شریتی ناونیشان بۆ لای تەنیشت ڕابکێشە.</string>
     <string name="dejavu_tab_bar_top">شریتی تابەکان لە سەرەوە</string>
     <string name="dejavu_tab_bar_bottom">شریتی تابەکان لە خوارەوە</string>
+    <string name="dejavu_tip_page_count">دەست لەسەر ژمارەی پەڕەکان بدە بۆ گەڕانەوە بۆ هەر پەڕەیەک، یان ڕایبگرە بۆ پاراستنەکانی ماڵپەڕ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">+ ڕابگرە بۆ کردنەوەی بازدەرێکی تایبەت، یان بازدەرێک لە کۆنتەینەرێکدا.</string>
+    <string name="dejavu_tips_all">هەموو ئامۆژگارییەکان</string>
+    <string name="dejavu_tips_new_features">تەنها تایبەتمەندییە نوێیەکان</string>
+    <string name="dejavu_tips_off">کوژاوە</string>
+    <string name="dejavu_tips_all_summary">ئامۆژگاری دەربارەی جوڵاندنە شاراوەکان، و خاڵی پرتەقاڵی لەسەر ئەوەی نوێکارییەکان دەیهێنن</string>
+    <string name="dejavu_tips_new_features_summary">ئامۆژگاری و خاڵی پرتەقاڵی تەنها بۆ ئەوەی نوێکارییەکان دەیهێنن</string>
+    <string name="dejavu_tips_off_summary">نە ئامۆژگاری و نە خاڵی پرتەقاڵی</string>
 </resources>

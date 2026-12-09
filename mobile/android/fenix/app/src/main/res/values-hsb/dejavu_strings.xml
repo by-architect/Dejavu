@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Sym zrozumił</string>
     <string name="dejavu_tip_hide">Pokiwy schować</string>
     <string name="dejavu_settings_tips">Pokiwy</string>
-    <string name="dejavu_settings_tips_summary">Pokiwy wo schowanych gestach pokazać, kaž dołhe tłóčenje na „Nowy rajtark“</string>
     <string name="dejavu_new">Nowy</string>
     <string name="dejavu_menu_screenshot">Foto wobrazowki cyłeje strony</string>
     <string name="dejavu_screenshot_saving">Foto wobrazowki so składuje…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Trějće adresowe polo na bok, zo byšće rajtark změnili.</string>
     <string name="dejavu_tab_bar_top">Lajsta rajtarkow horjeka</string>
     <string name="dejavu_tab_bar_bottom">Lajsta rajtarkow deleka</string>
+    <string name="dejavu_tip_page_count">Na ličbu stronow tłóčić, zo by so k někajkej stronje wróćił, abo ju dołho tłóčić za škit sydła.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tłóčće dołho na +, za priwatny rajtark abo rajtark w kontejnerje.</string>
+    <string name="dejavu_tips_all">Wšě pokiwy</string>
+    <string name="dejavu_tips_new_features">Jenož nowe funkcije</string>
+    <string name="dejavu_tips_off">Znjemóžnjene</string>
+    <string name="dejavu_tips_all_summary">Pokiwy wo schowanych gestach a oranžowe dypki na tym, štož aktualizacije přinjesu</string>
+    <string name="dejavu_tips_new_features_summary">Pokiwy a oranžowe dypki jenož za to, štož aktualizacije přinjesu</string>
+    <string name="dejavu_tips_off_summary">Žane pokiwy a žane oranžowe dypki</string>
 </resources>

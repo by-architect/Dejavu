@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">Tuto ciaro</string>
     <string name="dejavu_tip_hide">Sconde i consegi</string>
     <string name="dejavu_settings_tips">Consegi</string>
-    <string name="dejavu_settings_tips_summary">Mostra consegi so i gesti sconti, come tegner strucà Nova scheda</string>
     <string name="dejavu_new">Novo</string>
     <string name="dejavu_menu_screenshot">Screenshot de tuta ła pàgina</string>
     <string name="dejavu_screenshot_saving">Drio salvar el screenshot…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">Scori de łado ła bara dei indirisi par canbiar scheda.</string>
     <string name="dejavu_tab_bar_top">Bara de łe schede in alto</string>
     <string name="dejavu_tab_bar_bottom">Bara de łe schede in baso</string>
+    <string name="dejavu_tip_page_count">Toca el nùmaro de pàgine par tornar a calsiasi pàgina, o tienlo strucà par łe protesion del sito.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tien strucà + par na scheda anonima, o na scheda en un contenidor.</string>
+    <string name="dejavu_tips_all">Tuti i consegi</string>
+    <string name="dejavu_tips_new_features">Soło łe funsion nove</string>
+    <string name="dejavu_tips_off">Dexativài</string>
+    <string name="dejavu_tips_all_summary">Consegi so i gesti sconti, e ponti naransa so quel che porta i ajornamenti</string>
+    <string name="dejavu_tips_new_features_summary">Consegi e ponti naransa soło par quel che porta i ajornamenti</string>
+    <string name="dejavu_tips_off_summary">Gnissun consejo e gnissun ponto naransa</string>
 </resources>

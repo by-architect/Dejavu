@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">知道了</string>
     <string name="dejavu_tip_hide">隱藏提示</string>
     <string name="dejavu_settings_tips">提示</string>
-    <string name="dejavu_settings_tips_summary">顯示隱藏手勢的相關提示，例如長按「開新分頁」</string>
     <string name="dejavu_new">新功能</string>
     <string name="dejavu_menu_screenshot">整頁畫面擷圖</string>
     <string name="dejavu_screenshot_saving">正在儲存畫面擷圖…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">左右滑動網址列即可切換分頁。</string>
     <string name="dejavu_tab_bar_top">分頁列在頂端</string>
     <string name="dejavu_tab_bar_bottom">分頁列在底端</string>
+    <string name="dejavu_tip_page_count">點擊頁數，即可回到任何頁面；長按可查看網站的保護措施。</string>
+    <string name="dejavu_tip_tab_bar_new_tab">長按「+」即可開啟隱私分頁，或在容器中開啟分頁。</string>
+    <string name="dejavu_tips_all">所有提示</string>
+    <string name="dejavu_tips_new_features">僅限新功能</string>
+    <string name="dejavu_tips_off">關閉</string>
+    <string name="dejavu_tips_all_summary">隱藏手勢的相關提示，以及更新內容上的橘色圓點</string>
+    <string name="dejavu_tips_new_features_summary">僅為更新內容顯示提示與橘色圓點</string>
+    <string name="dejavu_tips_off_summary">不顯示提示與橘色圓點</string>
 </resources>

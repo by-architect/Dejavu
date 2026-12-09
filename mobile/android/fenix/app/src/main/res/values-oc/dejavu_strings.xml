@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Comprés</string>
     <string name="dejavu_tip_hide">Amagar los conselhs</string>
     <string name="dejavu_settings_tips">Conselhs</string>
-    <string name="dejavu_settings_tips_summary">Afichar de conselhs suls gèstes amagats, coma téner quichat Onglet novèl</string>
     <string name="dejavu_new">Novèl</string>
     <string name="dejavu_menu_screenshot">Captura de la pagina entièra</string>
     <string name="dejavu_screenshot_saving">Enregistrament de la captura d’ecran…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Fasètz lisar la barra d’adreça de costat per cambiar d’onglet.</string>
     <string name="dejavu_tab_bar_top">Barra d’onglets en naut</string>
     <string name="dejavu_tab_bar_bottom">Barra d’onglets en bas</string>
+    <string name="dejavu_tip_page_count">Tocatz lo nombre de paginas per tornar a quina pagina que siá, o tenètz-lo quichat per las proteccions del site.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tenètz quichat + per un onglet de navegacion privada o un onglet dins un contenidor.</string>
+    <string name="dejavu_tips_all">Totes los conselhs</string>
+    <string name="dejavu_tips_new_features">Sonque las foncionalitats novèlas</string>
+    <string name="dejavu_tips_off">Desactivats</string>
+    <string name="dejavu_tips_all_summary">Conselhs suls gèstes amagats, e ponches irangats sus çò que pòrtan las mesas a jorn</string>
+    <string name="dejavu_tips_new_features_summary">Conselhs e ponches irangats sonque per çò que pòrtan las mesas a jorn</string>
+    <string name="dejavu_tips_off_summary">Pas cap de conselh ni de ponch irangat</string>
 </resources>

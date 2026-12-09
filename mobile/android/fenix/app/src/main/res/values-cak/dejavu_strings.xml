@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Xno\' pa nuwi\'</string>
     <string name="dejavu_tip_hide">Ke\'ewäx taq na\'oj</string>
     <string name="dejavu_settings_tips">Taq na\'oj</string>
-    <string name="dejavu_settings_tips_summary">Kek\'ut taq na\'oj chi kij ewan taq b\'anoj paläj, achi\'el nachäp jun ramaj “K\'ak\'a\' ruwi\'”</string>
     <string name="dejavu_new">K\'ak\'a\'</string>
     <string name="dejavu_menu_screenshot">Tichap ronojel ri ruxaq</string>
     <string name="dejavu_screenshot_saving">Niyak ri chapoj ruwäch…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Tajurula\' ri kikajtz\'ik ochochib\'äl pa ruxkut richin najäl ruwi\'.</string>
     <string name="dejavu_tab_bar_top">Rusamajib\'al ruwi\' ajsik</string>
     <string name="dejavu_tab_bar_bottom">Rusamajib\'al ruwi\' ikim</string>
+    <string name="dejavu_tip_page_count">Tapitz\'a\' rajilab\'al taq ruxaq richin yatzolin pa xab\'achike ruxaq, o tachapa\' jun ramaj richin ri taq chajinïk richin ri ruxaq k\'amaya\'l.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tachapa\' jun ramaj + richin najäq jun ichinan ruwi\' o jun ruwi\' pa jun k\'olib\'äl.</string>
+    <string name="dejavu_tips_all">Ronojel taq na\'oj</string>
+    <string name="dejavu_tips_new_features">Xa xe taq k\'ak\'a\' samaj</string>
+    <string name="dejavu_tips_off">Chupun</string>
+    <string name="dejavu_tips_all_summary">Taq na\'oj chi kij ewan taq b\'anoj, chuqa\' taq naranja retal pa ri nikik\'äm pe ri taq k\'exoj</string>
+    <string name="dejavu_tips_new_features_summary">Taq na\'oj chuqa\' taq naranja retal xa xe richin ri nikik\'äm pe ri taq k\'exoj</string>
+    <string name="dejavu_tips_off_summary">Majun na\'oj chuqa\' majun naranja retal</string>
 </resources>

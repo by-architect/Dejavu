@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Ò capio</string>
     <string name="dejavu_tip_hide">Ascondi i conseggi</string>
     <string name="dejavu_settings_tips">Conseggi</string>
-    <string name="dejavu_settings_tips_summary">Mostra conseggi in scî gesti ascoxi, comme tegnî sciaccou “Neuvo feuggio”</string>
     <string name="dejavu_new">Neuvo</string>
     <string name="dejavu_menu_screenshot">Fòto da pagina intrega</string>
     <string name="dejavu_screenshot_saving">Sarvando a fòto do schermo…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Fa scorrî de lato a barra di indirissi pe cangiâ feuggio.</string>
     <string name="dejavu_tab_bar_top">Barra di feuggi in çimma</string>
     <string name="dejavu_tab_bar_bottom">Barra di feuggi in fondo</string>
+    <string name="dejavu_tip_page_count">Tocca o numero de pagine pe tornâ a qualonque pagina, ò tegnilo sciaccou pe-e proteçioin do scito.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tegni sciaccou + pe \'n feuggio privou, ò pe \'n feuggio inte \'n contenitô.</string>
+    <string name="dejavu_tips_all">Tutti i conseggi</string>
+    <string name="dejavu_tips_new_features">Solo e neuve fonçioin</string>
+    <string name="dejavu_tips_off">Dizativæ</string>
+    <string name="dejavu_tips_all_summary">Conseggi in scî gesti ascoxi, e ponti arançon in sce quello che portan i agiornamenti</string>
+    <string name="dejavu_tips_new_features_summary">Conseggi e ponti arançon solo pe quello che portan i agiornamenti</string>
+    <string name="dejavu_tips_off_summary">Nisciun conseggio e nisciun ponto arançon</string>
 </resources>

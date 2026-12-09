@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Зрозуміло</string>
     <string name="dejavu_tip_hide">Приховати поради</string>
     <string name="dejavu_settings_tips">Поради</string>
-    <string name="dejavu_settings_tips_summary">Показувати поради про приховані жести, як-от утримання кнопки «Нова вкладка»</string>
     <string name="dejavu_new">Нове</string>
     <string name="dejavu_menu_screenshot">Знімок усієї сторінки</string>
     <string name="dejavu_screenshot_saving">Збереження знімка екрана…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Проведіть по панелі адреси вбік, щоб перемкнути вкладку.</string>
     <string name="dejavu_tab_bar_top">Панель вкладок вгорі</string>
     <string name="dejavu_tab_bar_bottom">Панель вкладок внизу</string>
+    <string name="dejavu_tip_page_count">Торкніться лічильника сторінок, щоб повернутися до будь-якої з них, або утримуйте його, щоб відкрити захист сайту.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Утримуйте кнопку +, щоб відкрити приватну вкладку або вкладку в контейнері.</string>
+    <string name="dejavu_tips_all">Усі поради</string>
+    <string name="dejavu_tips_new_features">Лише нові функції</string>
+    <string name="dejavu_tips_off">Вимкнено</string>
+    <string name="dejavu_tips_all_summary">Поради про приховані жести й помаранчеві крапки на тому, що приносять оновлення</string>
+    <string name="dejavu_tips_new_features_summary">Поради й помаранчеві крапки лише для того, що приносять оновлення</string>
+    <string name="dejavu_tips_off_summary">Ні порад, ні помаранчевих крапок</string>
 </resources>

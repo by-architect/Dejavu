@@ -97,19 +97,28 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         super.onViewCreated(view, savedInstanceState)
 
         // Dejavu: orange dots on what is new here, until the user leaves, and on the screens that hold new things: the
-        // menu's settings with the new Full screen and Screenshot buttons, the keyboard shortcuts, and the bars with
-        // the tab sidebar.
+        // menu's settings with the new Full screen and Screenshot buttons, the keyboard shortcuts, the tab actions with
+        // the swipe actions, and the bars with the tab sidebar and the page color switch.
         findPreference<Preference>(getString(R.string.pref_key_dejavu_more_menu))?.let {
             NewThings.follow(it, NewThing.MENU_BUTTONS, viewLifecycleOwner)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_shortcuts))?.let {
             NewThings.follow(it, setOf(NewThing.KEYBOARD_SHORTCUTS), viewLifecycleOwner)
         }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_tab_actions))?.let {
+            NewThings.follow(it, setOf(NewThing.SWIPE_ACTIONS), viewLifecycleOwner)
+        }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_bars))?.let {
-            NewThings.follow(it, setOf(NewThing.TAB_SIDEBAR), viewLifecycleOwner)
+            NewThings.follow(it, NewThing.BARS, viewLifecycleOwner)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_sidebar))?.let {
             NewThings.mark(it, NewThing.TAB_SIDEBAR)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_match_page_color))?.let {
+            NewThings.mark(it, NewThing.MATCH_PAGE_COLOR)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_loading_colors_rainbow))?.parent?.let {
+            NewThings.mark(it, NewThing.LOADING_COLORS)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_animations))?.parent?.let {
             NewThings.mark(it, NewThing.ANIMATIONS)
@@ -159,11 +168,18 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         super.onPause()
         // Dejavu: what is new on this screen was shown once it is left.
         if (!showsBars) {
-            listOf(NewThing.APP_ICON, NewThing.ACCENT_COLOR, NewThing.ICON_STYLE, NewThing.ANIMATIONS).forEach {
-                NewThings.seen(requireContext(), it)
+            listOf(
+                NewThing.APP_ICON,
+                NewThing.ACCENT_COLOR,
+                NewThing.ICON_STYLE,
+                NewThing.ANIMATIONS,
+                NewThing.LOADING_COLORS,
+            ).forEach { NewThings.seen(requireContext(), it) }
+        } else {
+            if (NewThings.isNew(requireContext(), NewThing.TAB_SIDEBAR)) {
+                NewThings.seen(requireContext(), NewThing.TAB_SIDEBAR)
             }
-        } else if (NewThings.isNew(requireContext(), NewThing.TAB_SIDEBAR)) {
-            NewThings.seen(requireContext(), NewThing.TAB_SIDEBAR)
+            NewThings.seen(requireContext(), NewThing.MATCH_PAGE_COLOR)
         }
     }
 

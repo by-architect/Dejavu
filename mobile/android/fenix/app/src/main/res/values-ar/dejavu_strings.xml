@@ -574,7 +574,6 @@
     <string name="dejavu_tip_got_it">فهمت</string>
     <string name="dejavu_tip_hide">إخفاء النصائح</string>
     <string name="dejavu_settings_tips">نصائح</string>
-    <string name="dejavu_settings_tips_summary">عرض نصائح عن الإيماءات المخفية، مثل الضغط مطولًا على «تبويب جديد»</string>
     <string name="dejavu_new">جديد</string>
     <string name="dejavu_menu_screenshot">لقطة شاشة للصفحة كاملة</string>
     <string name="dejavu_screenshot_saving">جارٍ حفظ لقطة الشاشة…</string>
@@ -726,4 +725,12 @@
     <string name="dejavu_tab_bar_none_summary">اسحب شريط العنوان جانبيًا للتبديل بين الألسنة.</string>
     <string name="dejavu_tab_bar_top">شريط الألسنة بالأعلى</string>
     <string name="dejavu_tab_bar_bottom">شريط الألسنة بالأسفل</string>
+    <string name="dejavu_tip_page_count">اضغط على عدد الصفحات للعودة إلى أي صفحة، أو اضغط عليه مطولًا لعرض حمايات الموقع.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">اضغط مطولًا على + لفتح تبويب خاص أو تبويب في حاوية.</string>
+    <string name="dejavu_tips_all">كل النصائح</string>
+    <string name="dejavu_tips_new_features">الميزات الجديدة فقط</string>
+    <string name="dejavu_tips_off">معطّلة</string>
+    <string name="dejavu_tips_all_summary">نصائح عن الإيماءات المخفية، ونقاط برتقالية على ما تجلبه التحديثات</string>
+    <string name="dejavu_tips_new_features_summary">نصائح ونقاط برتقالية لما تجلبه التحديثات فقط</string>
+    <string name="dejavu_tips_off_summary">لا نصائح ولا نقاط برتقالية</string>
 </resources>

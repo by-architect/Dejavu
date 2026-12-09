@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Разбрах</string>
     <string name="dejavu_tip_hide">Скриване на съветите</string>
     <string name="dejavu_settings_tips">Съвети</string>
-    <string name="dejavu_settings_tips_summary">Показване на съвети за скрити жестове, като задържане на „Нов раздел“</string>
     <string name="dejavu_new">Нов</string>
     <string name="dejavu_menu_screenshot">Снимка на цялата страница</string>
     <string name="dejavu_screenshot_saving">Запазване на снимката на екрана…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Плъзнете адресната лента настрани, за да смените раздела.</string>
     <string name="dejavu_tab_bar_top">Лента с раздели отгоре</string>
     <string name="dejavu_tab_bar_bottom">Лента с раздели отдолу</string>
+    <string name="dejavu_tip_page_count">Докоснете броя страници, за да се върнете на всяка от тях, или го задръжте за защитите на сайта.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Задръжте + за поверителен раздел или раздел в контейнер.</string>
+    <string name="dejavu_tips_all">Всички съвети</string>
+    <string name="dejavu_tips_new_features">Само новите функции</string>
+    <string name="dejavu_tips_off">Изключено</string>
+    <string name="dejavu_tips_all_summary">Съвети за скрити жестове и оранжеви точки върху новото от обновленията</string>
+    <string name="dejavu_tips_new_features_summary">Съвети и оранжеви точки само за новото от обновленията</string>
+    <string name="dejavu_tips_off_summary">Без съвети и без оранжеви точки</string>
 </resources>

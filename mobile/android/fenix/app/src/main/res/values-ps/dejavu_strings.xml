@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">پوه شوم</string>
     <string name="dejavu_tip_hide">لارښوونې پټول</string>
     <string name="dejavu_settings_tips">لارښوونې</string>
-    <string name="dejavu_settings_tips_summary">د پټو اشارو په اړه لارښوونې ښودل، لکه د «نوی ټب» نیول</string>
     <string name="dejavu_new">نوی</string>
     <string name="dejavu_menu_screenshot">د بشپړې پاڼې سکرین شاټ</string>
     <string name="dejavu_screenshot_saving">سکرین شاټ خوندي کېږي…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">د ټب د بدلولو لپاره د پتې نوار ښي یا کيڼ لور ته کش کړئ.</string>
     <string name="dejavu_tab_bar_top">د ټبونو نوار پورته</string>
     <string name="dejavu_tab_bar_bottom">د ټبونو نوار لاندې</string>
+    <string name="dejavu_tip_page_count">د پاڼو شمېر کېکاږئ ترڅو هرې پاڼې ته بیرته لاړ شئ، یا یې د وېبپاڼې د ساتنو لپاره ونیسئ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">د شخصي ټب یا په کانتینر کې د ټب لپاره + ونیسئ.</string>
+    <string name="dejavu_tips_all">ټولې لارښوونې</string>
+    <string name="dejavu_tips_new_features">یوازې نوې ځانګړتیاوې</string>
+    <string name="dejavu_tips_off">بند</string>
+    <string name="dejavu_tips_all_summary">د پټو اشارو په اړه لارښوونې، او په هغه څه نارنجي ټکي چې تازه کونې یې راوړي</string>
+    <string name="dejavu_tips_new_features_summary">لارښوونې او نارنجي ټکي یوازې د هغه څه لپاره چې تازه کونې یې راوړي</string>
+    <string name="dejavu_tips_off_summary">نه لارښوونې، نه نارنجي ټکي</string>
 </resources>

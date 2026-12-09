@@ -550,7 +550,6 @@
     <string name="dejavu_tip_got_it">Sapratu</string>
     <string name="dejavu_tip_hide">Slēpt padomus</string>
     <string name="dejavu_settings_tips">Padomi</string>
-    <string name="dejavu_settings_tips_summary">Rādīt padomus par slēptiem žestiem, piemēram, pogas Jauna cilne turēšanu</string>
     <string name="dejavu_new">Jaunums</string>
     <string name="dejavu_menu_screenshot">Visas lapas ekrānuzņēmums</string>
     <string name="dejavu_screenshot_saving">Notiek ekrānuzņēmuma saglabāšana…</string>
@@ -702,4 +701,12 @@
     <string name="dejavu_tab_bar_none_summary">Velciet adreses joslu uz sāniem, lai pārslēgtu cilni.</string>
     <string name="dejavu_tab_bar_top">Ciļņu josla augšā</string>
     <string name="dejavu_tab_bar_bottom">Ciļņu josla apakšā</string>
+    <string name="dejavu_tip_page_count">Pieskarieties lapu skaitam, lai atgrieztos jebkurā lapā, vai turiet to, lai redzētu vietnes aizsardzību.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Turiet pogu +, lai atvērtu privāto cilni vai cilni konteinerā.</string>
+    <string name="dejavu_tips_all">Visi padomi</string>
+    <string name="dejavu_tips_new_features">Tikai jaunas funkcijas</string>
+    <string name="dejavu_tips_off">Izslēgts</string>
+    <string name="dejavu_tips_all_summary">Padomi par slēptiem žestiem un oranži punkti pie tā, ko atnes atjauninājumi</string>
+    <string name="dejavu_tips_new_features_summary">Padomi un oranži punkti tikai tam, ko atnes atjauninājumi</string>
+    <string name="dejavu_tips_off_summary">Ne padomu, ne oranžu punktu</string>
 </resources>

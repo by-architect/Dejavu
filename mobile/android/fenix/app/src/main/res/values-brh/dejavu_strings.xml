@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">سرپد مسٹ</string>
     <string name="dejavu_tip_hide">مشوراک لکاؤ</string>
     <string name="dejavu_settings_tips">مشوراک</string>
-    <string name="dejavu_settings_tips_summary">لکوکا اشاراک نا بارو اٹ مشوراک تس، جیسا کہ «پوسکنو ٹیب اس» اے دبا ہلنگ</string>
     <string name="dejavu_new">پوسکن</string>
     <string name="dejavu_menu_screenshot">کل صفحہ نا اسکرین شاٹ</string>
     <string name="dejavu_screenshot_saving">اسکرین شاٹ سیو ہننا…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ٹیب بدل کننگ کن ڈس بار اے پاسہ غا سوائپ کبو۔</string>
     <string name="dejavu_tab_bar_top">ٹیب بار برز</string>
     <string name="dejavu_tab_bar_bottom">ٹیب بار شیف</string>
+    <string name="dejavu_tip_page_count">ہر صفحہ غا پدا ہننگ کن صفحاک نا گنتی پار ٹیپ کبو، یا سائٹ نا حفاظت کن اونا دبا ہلبو۔</string>
+    <string name="dejavu_tip_tab_bar_new_tab">زاتی ٹیب یا کنٹینر اٹ ٹیب اس ملنگ کن + بٹن اے دبا ہلبو۔</string>
+    <string name="dejavu_tips_all">کُل مشوراک</string>
+    <string name="dejavu_tips_new_features">بس پوسکنو خوبیاک</string>
+    <string name="dejavu_tips_off">بند</string>
+    <string name="dejavu_tips_all_summary">لکوکا اشاراک نا بارو اٹ مشوراک، او اپڈیٹاک نا پوسکنو چیزاتے آ نارنجی نقطہ آک</string>
+    <string name="dejavu_tips_new_features_summary">مشوراک او نارنجی نقطہ آک بس اپڈیٹاک نا پوسکنو چیزاتے کن</string>
+    <string name="dejavu_tips_off_summary">نہ مشوراک، نہ نارنجی نقطہ آک</string>
 </resources>

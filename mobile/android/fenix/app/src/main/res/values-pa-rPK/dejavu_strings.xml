@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">ٹھیک اے</string>
     <string name="dejavu_tip_hide">مشورے لکاؤ</string>
     <string name="dejavu_settings_tips">مشورے</string>
-    <string name="dejavu_settings_tips_summary">لُکے ہوئے اشاریاں بارے مشورے وکھاؤ، جویں “نویں ٹیب کھولھو” نوں دبا کے رکھݨا</string>
     <string name="dejavu_new">نواں</string>
     <string name="dejavu_menu_screenshot">پورے صفحے دا سکرین‌شاٹ</string>
     <string name="dejavu_screenshot_saving">سکرین‌شاٹ سیو ہو رہیا اے…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ٹیب بدلن لئی پتہ بار نوں کھبے یا سجے سوائپ کرو۔</string>
     <string name="dejavu_tab_bar_top">ٹیب بار اُتے</string>
     <string name="dejavu_tab_bar_bottom">ٹیب بار تلے</string>
+    <string name="dejavu_tip_page_count">کسے وی صفحے تے واپس جان لئی صفحیاں دی گنتی تے ٹیپ کرو، یا سائٹ دیاں حفاظتاں لئی اینوں دبا کے رکھو۔</string>
+    <string name="dejavu_tip_tab_bar_new_tab">نجی ٹیب یا کنٹینر وچ ٹیب لئی + نوں دبا کے رکھو۔</string>
+    <string name="dejavu_tips_all">سارے مشورے</string>
+    <string name="dejavu_tips_new_features">صرف نویاں خوبیاں</string>
+    <string name="dejavu_tips_off">بند</string>
+    <string name="dejavu_tips_all_summary">لُکے ہوئے اشاریاں بارے مشورے، تے اپڈیٹاں جو لیاندیاں نیں اوہدے اُتے سنتری بندیاں</string>
+    <string name="dejavu_tips_new_features_summary">صرف اپڈیٹاں جو لیاندیاں نیں اوہدے لئی مشورے تے سنتری بندیاں</string>
+    <string name="dejavu_tips_off_summary">نہ مشورے، نہ سنتری بندیاں</string>
 </resources>

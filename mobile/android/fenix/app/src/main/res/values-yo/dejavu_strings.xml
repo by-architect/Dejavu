@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">Gbà á</string>
     <string name="dejavu_tip_hide">Fi àwọn ìmọ̀ràn pamọ́</string>
     <string name="dejavu_settings_tips">Àwọn ìmọ̀ràn</string>
-    <string name="dejavu_settings_tips_summary">Fi àwọn ìmọ̀ràn hàn nípa àwọn ìfarajúwèé tó farasin, bí dídi bọ́tìnnì Táàbù Tuntun mú</string>
     <string name="dejavu_new">Tuntun</string>
     <string name="dejavu_menu_screenshot">Sikirinṣọ́ọ̀tì gbogbo ojú-ìwé</string>
     <string name="dejavu_screenshot_saving">Ń fi sikirinṣọ́ọ̀tì pamọ́…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">Ra Ọ̀pá Àdírẹ́sì sí ẹ̀gbẹ́ láti yí táàbù padà.</string>
     <string name="dejavu_tab_bar_top">Ọ̀pá táàbù lókè</string>
     <string name="dejavu_tab_bar_bottom">Ọ̀pá táàbù ní ìsàlẹ̀</string>
+    <string name="dejavu_tip_page_count">Tẹ iye ojú-ìwé láti padà sí ojú-ìwé èyíkéyìí, tàbí di í mú fún àwọn ààbò ìkànnì náà.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Di bọ́tìnnì + mú fún táàbù ìkọ̀kọ̀, tàbí táàbù nínú container.</string>
+    <string name="dejavu_tips_all">Gbogbo àwọn ìmọ̀ràn</string>
+    <string name="dejavu_tips_new_features">Àwọn ẹ̀yà tuntun nìkan</string>
+    <string name="dejavu_tips_off">Pípa</string>
+    <string name="dejavu_tips_all_summary">Àwọn ìmọ̀ràn nípa àwọn ìfarajúwèé tó farasin, àti àwọn àmì ọsàn lórí ohun tí àwọn ìmúdójúìwọ̀n mú wá</string>
+    <string name="dejavu_tips_new_features_summary">Àwọn ìmọ̀ràn àti àwọn àmì ọsàn fún ohun tí àwọn ìmúdójúìwọ̀n mú wá nìkan</string>
+    <string name="dejavu_tips_off_summary">Kò sí ìmọ̀ràn, kò sí àmì ọsàn</string>
 </resources>

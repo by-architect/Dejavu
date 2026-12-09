@@ -558,7 +558,6 @@
     <string name="dejavu_tip_got_it">Rozumiem</string>
     <string name="dejavu_tip_hide">Skryť tipy</string>
     <string name="dejavu_settings_tips">Tipy</string>
-    <string name="dejavu_settings_tips_summary">Zobraziť tipy o skrytých gestách, ako je podržanie tlačidla Nová karta</string>
     <string name="dejavu_new">Novinka</string>
     <string name="dejavu_menu_screenshot">Snímka celej stránky</string>
     <string name="dejavu_screenshot_saving">Ukladá sa snímka obrazovky…</string>
@@ -710,4 +709,12 @@
     <string name="dejavu_tab_bar_none_summary">Potiahnutím panela s adresou do strán prepnete kartu.</string>
     <string name="dejavu_tab_bar_top">Panel s kartami hore</string>
     <string name="dejavu_tab_bar_bottom">Panel s kartami dole</string>
+    <string name="dejavu_tip_page_count">Ťuknutím na počet stránok sa vrátite na ľubovoľnú stránku, podržaním zobrazíte ochranu stránky.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Podržaním tlačidla + otvoríte súkromnú kartu alebo kartu v kontajneri.</string>
+    <string name="dejavu_tips_all">Všetky tipy</string>
+    <string name="dejavu_tips_new_features">Len nové funkcie</string>
+    <string name="dejavu_tips_off">Vypnuté</string>
+    <string name="dejavu_tips_all_summary">Tipy o skrytých gestách a oranžové bodky pri tom, čo prinášajú aktualizácie</string>
+    <string name="dejavu_tips_new_features_summary">Tipy a oranžové bodky len pre to, čo prinášajú aktualizácie</string>
+    <string name="dejavu_tips_off_summary">Žiadne tipy ani oranžové bodky</string>
 </resources>

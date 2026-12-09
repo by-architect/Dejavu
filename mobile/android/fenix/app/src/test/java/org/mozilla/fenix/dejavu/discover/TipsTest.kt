@@ -4,12 +4,17 @@
 
 package org.mozilla.fenix.dejavu.discover
 
+import android.content.Context
 import androidx.compose.ui.geometry.Rect
+import mozilla.components.support.test.robolectric.testContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
@@ -72,6 +77,50 @@ class TipsTest {
     }
 
     @Test
+    fun `New features only shows the tips of what came with an update, and Off shows none`() {
+        place(Tip.NEW_TAB)
+        place(Tip.CLEAR)
+
+        assertEquals(Tip.CLEAR, Tips.pick(TipScreen.HOME, emptySet()) { it.showsIn(TipsMode.NEW_FEATURES, "2.0") })
+        assertNull(Tips.pick(TipScreen.HOME, emptySet()) { it.showsIn(TipsMode.NEW_FEATURES, "3.0.0") })
+        assertEquals(Tip.NEW_TAB, Tips.pick(TipScreen.HOME, emptySet()) { it.showsIn(TipsMode.ALL, "4.2.0") })
+        assertNull(Tips.pick(TipScreen.HOME, emptySet()) { it.showsIn(TipsMode.OFF, "1.0") })
+    }
+
+    @Test
+    fun `the newest tips are new to every Dejavu that began before them, and a fresh install has none`() {
+        assertTrue(Tip.TAB_BAR_NEW_TAB.cameWithUpdate("4.1.0"))
+        assertFalse(Tip.PAGE_COUNT.cameWithUpdate("4.1.0"))
+        assertTrue(Tip.PAGE_COUNT.cameWithUpdate("3.0"))
+        Tip.entries.forEach { assertFalse("${it.name} is new to 4.2.0", it.cameWithUpdate("4.2.0")) }
+    }
+
+    @Test
+    fun `Hide tips counts every tip as seen, and leaves the tips to what updates bring`() {
+        val settings = newSettings()
+        place(Tip.CLEAR)
+        Tips.show(Tip.CLEAR)
+
+        Tips.hideAll(settings)
+
+        assertNull(Tips.shown)
+        assertEquals(TipsMode.NEW_FEATURES, settings.tipsMode.value)
+        assertEquals(Tip.entries.map { it.key }.toSet(), settings.seenTips.value)
+    }
+
+    @Test
+    fun `choosing a mode that shows more tips shows the tips closed before once more`() {
+        val settings = newSettings()
+        place(Tip.PIN)
+        Tips.done(Tip.PIN)
+        Tips.setMode(settings, TipsMode.OFF)
+
+        Tips.setMode(settings, TipsMode.ALL)
+
+        assertEquals(Tip.PIN, Tips.pick(TipScreen.HOME, settings.seenTips.value))
+    }
+
+    @Test
     fun `a tip put off before it could be read comes back`() {
         place(Tip.WORKSPACES)
         Tips.show(Tip.WORKSPACES)
@@ -81,6 +130,12 @@ class TipsTest {
         assertNull(Tips.shown)
         assertEquals(Tip.WORKSPACES, Tips.pick(TipScreen.HOME, emptySet()))
     }
+
+    /** Settings as the app reads them when it starts. */
+    private fun newSettings(): DejavuSettings =
+        DejavuSettings::class.java.getDeclaredConstructor(Context::class.java)
+            .apply { isAccessible = true }
+            .newInstance(testContext)
 
     private companion object {
         const val WIDTH = 300

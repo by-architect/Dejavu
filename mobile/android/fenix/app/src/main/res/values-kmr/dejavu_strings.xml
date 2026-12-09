@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Min fêm kir</string>
     <string name="dejavu_tip_hide">Şîretan veşêre</string>
     <string name="dejavu_settings_tips">Şîret</string>
-    <string name="dejavu_settings_tips_summary">Şîretên li ser hereketên tiliyan ên veşartî nîşan bide, wekî bi dirêjahî tikandina li «Hilpekîna nû»</string>
     <string name="dejavu_new">Nû</string>
     <string name="dejavu_menu_screenshot">Wêneyê ekranê yê tevahiya rûpelê</string>
     <string name="dejavu_screenshot_saving">Wêneyê ekranê tê tomarkirin…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Ji bo guhertina hilpekînê, darika navnîşanan ber bi çep an rastê ve bikişîne.</string>
     <string name="dejavu_tab_bar_top">Darika hilpekînan li jor</string>
     <string name="dejavu_tab_bar_bottom">Darika hilpekînan li jêr</string>
+    <string name="dejavu_tip_page_count">Li hejmara rûpelan bitikîne û vegere her rûpelekê, an jî ji bo parastinên malperê bi dirêjahî bitikîne.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Ji bo hilpekîneke taybet an hilpekîneke di konteynerekê de, bi dirêjahî li + bitikîne.</string>
+    <string name="dejavu_tips_all">Hemû şîret</string>
+    <string name="dejavu_tips_new_features">Tenê taybetiyên nû</string>
+    <string name="dejavu_tips_off">Girtî</string>
+    <string name="dejavu_tips_all_summary">Şîretên li ser hereketên veşartî, û xalên porteqalî li ser tiştên ku rojanekirin tînin</string>
+    <string name="dejavu_tips_new_features_summary">Şîret û xalên porteqalî tenê ji bo tiştên ku rojanekirin tînin</string>
+    <string name="dejavu_tips_off_summary">Ne şîret û ne jî xalên porteqalî</string>
 </resources>

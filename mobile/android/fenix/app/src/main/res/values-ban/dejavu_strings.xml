@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">Sampun ngerti</string>
     <string name="dejavu_tip_hide">Engkebang tips</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Edengang tips indik gestur ane kaengkebang, minakadi nekek “Tab Anyar”</string>
     <string name="dejavu_new">Anyar</string>
     <string name="dejavu_menu_screenshot">Tangkapan layar halaman jangkep</string>
     <string name="dejavu_screenshot_saving">Nyimpen tangkapan layar…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">Usap bar alamat ka samping anggon ngentosin tab.</string>
     <string name="dejavu_tab_bar_top">Bar tab di duur</string>
     <string name="dejavu_tab_bar_bottom">Bar tab di beten</string>
+    <string name="dejavu_tip_page_count">Tap angka halaman anggen mawali ka halaman napi ja, utawi tekek anggen pangraksa situs.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Tekek + anggon mukak tab pribadi, utawi tab di wadah.</string>
+    <string name="dejavu_tips_all">Sami tips</string>
+    <string name="dejavu_tips_new_features">Wantah fitur anyar</string>
+    <string name="dejavu_tips_off">Mati</string>
+    <string name="dejavu_tips_all_summary">Tips indik gestur ane kaengkebang, lan titik oranye ring sane kabakta olih pembaruan</string>
+    <string name="dejavu_tips_new_features_summary">Tips lan titik oranye wantah anggen sane kabakta olih pembaruan</string>
+    <string name="dejavu_tips_off_summary">Nenten wenten tips miwah titik oranye</string>
 </resources>

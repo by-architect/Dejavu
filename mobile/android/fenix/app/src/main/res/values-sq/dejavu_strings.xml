@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">E mora vesh</string>
     <string name="dejavu_tip_hide">Fshihi ndihmëzat</string>
     <string name="dejavu_settings_tips">Ndihmëza</string>
-    <string name="dejavu_settings_tips_summary">Shfaq ndihmëza mbi gjeste të fshehura, si mbajtja shtypur e “Skedë e re”</string>
     <string name="dejavu_new">E re</string>
     <string name="dejavu_menu_screenshot">Foto ekrani e krejt faqes</string>
     <string name="dejavu_screenshot_saving">Po ruhet foto ekrani…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Fërkojeni anash shtyllën e adresave, që të ndërroni skedë.</string>
     <string name="dejavu_tab_bar_top">Shtyllë skedash sipër</string>
     <string name="dejavu_tab_bar_bottom">Shtyllë skedash poshtë</string>
+    <string name="dejavu_tip_page_count">Prekni numrin e faqeve, që të ktheheni te cilado faqe, ose mbajeni të shtypur për mbrojtjet e sajtit.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Mbani shtypur + për një skedë private, ose për një skedë në një kontejner.</string>
+    <string name="dejavu_tips_all">Krejt ndihmëzat</string>
+    <string name="dejavu_tips_new_features">Vetëm veçori të reja</string>
+    <string name="dejavu_tips_off">Çaktivizuar</string>
+    <string name="dejavu_tips_all_summary">Ndihmëza mbi gjeste të fshehura, dhe pika portokalli mbi ç’sjellin përditësimet</string>
+    <string name="dejavu_tips_new_features_summary">Ndihmëza dhe pika portokalli vetëm për ç’sjellin përditësimet</string>
+    <string name="dejavu_tips_off_summary">Pa ndihmëza dhe pa pika portokalli</string>
 </resources>

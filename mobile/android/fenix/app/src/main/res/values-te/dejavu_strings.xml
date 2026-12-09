@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">అర్థమైంది</string>
     <string name="dejavu_tip_hide">చిట్కాలను దాచు</string>
     <string name="dejavu_settings_tips">చిట్కాలు</string>
-    <string name="dejavu_settings_tips_summary">కొత్త ట్యాబు బటన్‌ను నొక్కిపట్టుకోవడం వంటి దాగి ఉన్న సైగల గురించి చిట్కాలను చూపించు</string>
     <string name="dejavu_new">కొత్తది</string>
     <string name="dejavu_menu_screenshot">పూర్తి పేజీ తెరపట్టు</string>
     <string name="dejavu_screenshot_saving">తెరపట్టును భద్రపరుస్తోంది…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">ట్యాబ్‌లను మార్చడానికి చిరునామా పట్టీని పక్కకు స్వైప్ చేయండి.</string>
     <string name="dejavu_tab_bar_top">ట్యాబ్ పట్టీ పైన</string>
     <string name="dejavu_tab_bar_bottom">ట్యాబ్ పట్టీ దిగువన</string>
+    <string name="dejavu_tip_page_count">ఏ పేజీకైనా తిరిగి వెళ్ళడానికి పేజీల సంఖ్యను నొక్కండి, లేదా సైటు రక్షణల కోసం దాన్ని నొక్కిపట్టుకోండి.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">అంతరంగిక ట్యాబు లేదా కంటైనర్‌లో ట్యాబు కోసం + బటన్‌ను నొక్కిపట్టుకోండి.</string>
+    <string name="dejavu_tips_all">అన్ని చిట్కాలు</string>
+    <string name="dejavu_tips_new_features">కొత్త సౌలభ్యాలు మాత్రమే</string>
+    <string name="dejavu_tips_off">ఆఫ్</string>
+    <string name="dejavu_tips_all_summary">దాగి ఉన్న సైగల గురించి చిట్కాలు, మరియు నవీకరణలు తెచ్చే వాటిపై నారింజ చుక్కలు</string>
+    <string name="dejavu_tips_new_features_summary">నవీకరణలు తెచ్చే వాటికి మాత్రమే చిట్కాలు మరియు నారింజ చుక్కలు</string>
+    <string name="dejavu_tips_off_summary">చిట్కాలు లేవు, నారింజ చుక్కలు లేవు</string>
 </resources>

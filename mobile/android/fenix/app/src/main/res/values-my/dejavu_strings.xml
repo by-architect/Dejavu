@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">ရပြီ</string>
     <string name="dejavu_tip_hide">အကြံပြုချက်များကို ဖျောက်ရန်</string>
     <string name="dejavu_settings_tips">အကြံပြုချက်များ</string>
-    <string name="dejavu_settings_tips_summary">“တက်ဗ် အသစ်” ကို ဖိထားခြင်းကဲ့သို့ ဝှက်ထားသော လက်ဟန်အမူအရာများအကြောင်း အကြံပြုချက်များ ပြသရန်</string>
     <string name="dejavu_new">အသစ်</string>
     <string name="dejavu_menu_screenshot">စာမျက်နှာအပြည့် စခရင်ရှော့ခ်</string>
     <string name="dejavu_screenshot_saving">စခရင်ရှော့ခ်ကို သိမ်းနေသည်…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">တက်ဘ်များ ပြောင်းရန် လိပ်စာဘားကို ဘေးတိုက် ပွတ်ဆွဲပါ။</string>
     <string name="dejavu_tab_bar_top">တက်ဘ်ဘား အပေါ်တွင်</string>
     <string name="dejavu_tab_bar_bottom">တက်ဘ်ဘား အောက်ခြေတွင်</string>
+    <string name="dejavu_tip_page_count">မည်သည့်စာမျက်နှာသို့မဆို ပြန်သွားရန် စာမျက်နှာအရေအတွက်ကို နှိပ်ပါ၊ သို့မဟုတ် ဆိုက်၏ ကာကွယ်မှုများအတွက် ဖိထားပါ။</string>
+    <string name="dejavu_tip_tab_bar_new_tab">သီးသန့် တက်ဗ် သို့မဟုတ် ကွန်တိန်နာတွင် တက်ဗ်တစ်ခုအတွက် + ကို ဖိထားပါ။</string>
+    <string name="dejavu_tips_all">အကြံပြုချက်အားလုံး</string>
+    <string name="dejavu_tips_new_features">လုပ်ဆောင်ချက်အသစ်များသာ</string>
+    <string name="dejavu_tips_off">ပိတ်ထားသည်</string>
+    <string name="dejavu_tips_all_summary">ဝှက်ထားသော လက်ဟန်များအကြောင်း အကြံပြုချက်များနှင့် အပ်ဒိတ်များ ယူဆောင်လာသည့်အရာများပေါ်ရှိ လိမ္မော်ရောင် အစက်များ</string>
+    <string name="dejavu_tips_new_features_summary">အပ်ဒိတ်များ ယူဆောင်လာသည့်အရာများအတွက်သာ အကြံပြုချက်များနှင့် လိမ္မော်ရောင် အစက်များ</string>
+    <string name="dejavu_tips_off_summary">အကြံပြုချက်များနှင့် လိမ္မော်ရောင် အစက်များ မရှိပါ</string>
 </resources>

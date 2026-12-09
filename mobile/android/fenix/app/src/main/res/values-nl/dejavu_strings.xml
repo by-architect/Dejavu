@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Begrepen</string>
     <string name="dejavu_tip_hide">Tips verbergen</string>
     <string name="dejavu_settings_tips">Tips</string>
-    <string name="dejavu_settings_tips_summary">Tips tonen over verborgen bewegingen, zoals “Nieuw tabblad” ingedrukt houden</string>
     <string name="dejavu_new">Nieuw</string>
     <string name="dejavu_menu_screenshot">Schermafbeelding van hele pagina</string>
     <string name="dejavu_screenshot_saving">Schermafbeelding opslaan…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Veeg de adresbalk opzij om van tabblad te wisselen.</string>
     <string name="dejavu_tab_bar_top">Tabbladenbalk bovenaan</string>
     <string name="dejavu_tab_bar_bottom">Tabbladenbalk onderaan</string>
+    <string name="dejavu_tip_page_count">Tik op de paginateller om naar elke pagina terug te gaan, of houd hem ingedrukt voor de beveiliging van de website.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Houd + ingedrukt voor een privétabblad of een tabblad in een container.</string>
+    <string name="dejavu_tips_all">Alle tips</string>
+    <string name="dejavu_tips_new_features">Alleen nieuwe functies</string>
+    <string name="dejavu_tips_off">Uit</string>
+    <string name="dejavu_tips_all_summary">Tips over verborgen bewegingen, en oranje stippen bij wat updates brengen</string>
+    <string name="dejavu_tips_new_features_summary">Tips en oranje stippen alleen voor wat updates brengen</string>
+    <string name="dejavu_tips_off_summary">Geen tips en geen oranje stippen</string>
 </resources>

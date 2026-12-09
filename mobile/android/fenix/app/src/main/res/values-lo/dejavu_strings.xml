@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">ເຂົ້າໃຈແລ້ວ</string>
     <string name="dejavu_tip_hide">ເຊື່ອງຄຳແນະນຳ</string>
     <string name="dejavu_settings_tips">ຄຳແນະນຳ</string>
-    <string name="dejavu_settings_tips_summary">ສະແດງຄຳແນະນຳກ່ຽວກັບທ່າທາງທີ່ເຊື່ອງໄວ້ ເຊັ່ນ: ການກົດ “ແທັບໃຫມ່” ຄ້າງໄວ້</string>
     <string name="dejavu_new">ໃຫມ່</string>
     <string name="dejavu_menu_screenshot">ຖ່າຍຫນ້າຈໍແບບເຕັມຫນ້າ</string>
     <string name="dejavu_screenshot_saving">ກຳລັງບັນທຶກພາບຫນ້າຈໍ…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">ປັດແຖບທີ່ຢູ່ໄປທາງຂ້າງເພື່ອສະຫຼັບແທັບ.</string>
     <string name="dejavu_tab_bar_top">ແຖບແທັບຢູ່ທາງເທິງ</string>
     <string name="dejavu_tab_bar_bottom">ແຖບແທັບຢູ່ທາງລຸ່ມ</string>
+    <string name="dejavu_tip_page_count">ແຕະຈຳນວນໜ້າເພື່ອກັບໄປໜ້າໃດກໍໄດ້, ຫຼື ກົດຄ້າງໄວ້ເພື່ອເບິ່ງການປົກປ້ອງຂອງເວັບໄຊ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">ກົດ + ຄ້າງໄວ້ ເພື່ອເປີດແທັບສ່ວນຕົວ ຫຼື ແທັບໃນຄອນເທນເນີ.</string>
+    <string name="dejavu_tips_all">ຄຳແນະນຳທັງໝົດ</string>
+    <string name="dejavu_tips_new_features">ສະເພາະຄຸນສົມບັດໃຫມ່</string>
+    <string name="dejavu_tips_off">ປິດ</string>
+    <string name="dejavu_tips_all_summary">ຄຳແນະນຳກ່ຽວກັບທ່າທາງທີ່ເຊື່ອງໄວ້ ແລະ ຈຸດສີສົ້ມໃນສິ່ງທີ່ການອັບເດດນຳມາ</string>
+    <string name="dejavu_tips_new_features_summary">ຄຳແນະນຳ ແລະ ຈຸດສີສົ້ມສະເພາະສິ່ງທີ່ການອັບເດດນຳມາ</string>
+    <string name="dejavu_tips_off_summary">ບໍ່ມີຄຳແນະນຳ ແລະ ບໍ່ມີຈຸດສີສົ້ມ</string>
 </resources>

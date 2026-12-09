@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Apo cumprèndidu</string>
     <string name="dejavu_tip_hide">Cua is cussìgios</string>
     <string name="dejavu_settings_tips">Cussìgios</string>
-    <string name="dejavu_settings_tips_summary">Ammustra cussìgios subra de is gestos cuados, comente mantènnere pretzionadu “Ischeda noa”</string>
     <string name="dejavu_new">Nou</string>
     <string name="dejavu_menu_screenshot">Catura de sa pàgina intrea</string>
     <string name="dejavu_screenshot_saving">Sarvende sa catura de ischermu…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">Iscurre sa barra de indiritzos a manca o a dereta pro cambiare ischeda.</string>
     <string name="dejavu_tab_bar_top">Barra de ischedas in artu</string>
     <string name="dejavu_tab_bar_bottom">Barra de ischedas in bàsciu</string>
+    <string name="dejavu_tip_page_count">Toca su nùmeru de pàginas pro torrare a cale si siat pàgina, o mantènnelu pretzionadu pro is amparos de su situ.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Mantene pretzionadu + pro un\'ischeda privada, o un\'ischeda in un cuntenidore.</string>
+    <string name="dejavu_tips_all">Totu is cussìgios</string>
+    <string name="dejavu_tips_new_features">Isceti is funtziones noas</string>
+    <string name="dejavu_tips_off">Disativados</string>
+    <string name="dejavu_tips_all_summary">Cussìgios subra de is gestos cuados, e puntos arantzu in su chi giughent is atualizatziones</string>
+    <string name="dejavu_tips_new_features_summary">Cussìgios e puntos arantzu isceti pro su chi giughent is atualizatziones</string>
+    <string name="dejavu_tips_off_summary">Nissunu cussìgiu e nissunu puntu arantzu</string>
 </resources>

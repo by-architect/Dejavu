@@ -35,6 +35,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.Preference
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.features.FeatureTour
@@ -47,7 +48,9 @@ import org.mozilla.fenix.utils.isLargeScreenSize
 
 /**
  * What the versions of Dejavu brought, marked with an orange dot until the user looked at it: on the thing itself, and
- * on every step that leads to it, from the settings button of the home screen and the menu through the settings.
+ * on every step that leads to it, from the settings button of the home screen and the menu through the settings. What
+ * a tip can show instead is a [Tip], with its version too; the dots are for the rest. With the tips off, the dots go
+ * too, see [TipsMode].
  *
  * Only an update brings new things: a thing is new to a Dejavu whose data began with a version before the one that
  * brought it, so a fresh install has none, and an update has the ones of the versions it went past.
@@ -102,6 +105,15 @@ internal enum class NewThing(
     /** The tab sidebar and its look, in Customize's bars. */
     TAB_SIDEBAR("tab_sidebar", "4.1", largeScreens = true),
 
+    /** The colors that run through the address bar while a page loads, in Customize. */
+    LOADING_COLORS("loading_colors", "4.2"),
+
+    /** The switch that matches the bars to the page's color, or keeps their own, in Customize's bars. */
+    MATCH_PAGE_COLOR("match_page_color", "4.2"),
+
+    /** What swiping a tab right and left does, in Customize's tab actions. */
+    SWIPE_ACTIONS("swipe_actions", "4.2"),
+
     /**
      * The new chapters of What's new, on top of the settings, which show what has no dot of its own, see
      * [org.mozilla.fenix.dejavu.features.FeatureTour]. A version that adds a chapter gives it its key and version.
@@ -120,15 +132,21 @@ internal enum class NewThing(
             SCREENSHOT,
             KEYBOARD_SHORTCUTS,
             TAB_SIDEBAR,
+            LOADING_COLORS,
+            MATCH_PAGE_COLOR,
+            SWIPE_ACTIONS,
         )
 
         /** The new buttons for the menu and the bars, which wait in the menu's settings. */
         val MENU_BUTTONS = setOf(FULL_SCREEN, SCREENSHOT)
 
+        /** The new things found in Customize's bars. */
+        val BARS = setOf(TAB_SIDEBAR, MATCH_PAGE_COLOR)
+
         /**
          * The entries of the Settings screen that lead to new things, by the key of their setting, with the things each
-         * leads to. On wide windows Customize's bars and the menu's settings are entries of their categories too, see
-         * [org.mozilla.fenix.dejavu.settings.SettingsCategories].
+         * leads to. On wide windows Customize's bars, the tab actions and the menu's settings are entries of their
+         * categories too, see [org.mozilla.fenix.dejavu.settings.SettingsCategories].
          */
         val SETTINGS_ENTRIES: List<Pair<Int, Set<NewThing>>> = listOf(
             R.string.pref_key_dejavu_whats_new to setOf(WHATS_NEW),
@@ -136,7 +154,8 @@ internal enum class NewThing(
             R.string.pref_key_dejavu_tabs_workspaces to setOf(ESSENTIALS),
             R.string.pref_key_dejavu_workspace_lock to setOf(WORKSPACE_LOCK),
             R.string.pref_key_private_browsing to setOf(PRIVATE_BROWSING),
-            R.string.pref_key_dejavu_bars to setOf(TAB_SIDEBAR),
+            R.string.pref_key_dejavu_bars to BARS,
+            R.string.pref_key_dejavu_tab_actions to setOf(SWIPE_ACTIONS),
             R.string.pref_key_dejavu_more_menu to MENU_BUTTONS,
         )
 
@@ -158,19 +177,25 @@ internal object NewThings {
     /** Whether [thing] is new to this Dejavu, see [NewThing], and the user has not looked at it yet. */
     fun isNew(context: Context, thing: NewThing): Boolean = isNew(context, thing, settings(context).seenNewThings.value)
 
-    /** The [NewThing]s new to this Dejavu that the user has not looked at, of the ones whose keys are in [seen]. */
-    fun unseen(context: Context, seen: Set<String>): Set<NewThing> =
-        NewThing.entries.filterTo(mutableSetOf()) { isNew(context, it, seen) }
+    /**
+     * The [NewThing]s whose orange dots show in [mode]: the ones new to this Dejavu that the user has not looked at, of
+     * the ones whose keys are in [seen], or none while the mode shows no dots.
+     */
+    fun unseen(context: Context, seen: Set<String>, mode: TipsMode): Set<NewThing> =
+        if (mode.showsDots) NewThing.entries.filterTo(mutableSetOf()) { isNew(context, it, seen) } else emptySet()
 
     /** Remembers that the user looked at [thing], which loses its dot everywhere. */
     fun seen(context: Context, thing: NewThing) = settings(context).markNewThingSeen(thing.key)
 
     /** Shows the orange dot after the title of [preference] while [thing] is new, the way to it or the thing itself. */
-    fun mark(preference: Preference, thing: NewThing) = preference.showNewDot(isNew(preference.context, thing))
+    fun mark(preference: Preference, thing: NewThing) = markAny(preference, setOf(thing))
 
     /** Shows the orange dot after the title of [preference] while any of [things] is new, the way to them. */
-    fun markAny(preference: Preference, things: Set<NewThing>) =
-        preference.showNewDot(things.any { isNew(preference.context, it) })
+    fun markAny(preference: Preference, things: Set<NewThing>) {
+        val settings = settings(preference.context)
+        val unseen = unseen(preference.context, settings.seenNewThings.value, settings.tipsMode.value)
+        preference.showNewDot(things.any { it in unseen })
+    }
 
     /**
      * Shows the orange dot after the title of [preference] while any of [things] is new, and takes it away as soon as
@@ -179,9 +204,10 @@ internal object NewThings {
     fun follow(preference: Preference, things: Set<NewThing>, owner: LifecycleOwner) {
         owner.lifecycleScope.launch {
             owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                settings(preference.context).seenNewThings.collect { seen ->
-                    preference.showNewDot(things.any { isNew(preference.context, it, seen) })
-                }
+                val settings = settings(preference.context)
+                combine(settings.seenNewThings, settings.tipsMode) { seen, mode ->
+                    unseen(preference.context, seen, mode)
+                }.collect { unseen -> preference.showNewDot(things.any { it in unseen }) }
             }
         }
     }
@@ -193,7 +219,10 @@ internal object NewThings {
         context.components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) { DejavuSettings.get(context) }
 }
 
-/** The [NewThing]s new to this Dejavu that the user has not looked at yet, following as they look. */
+/**
+ * The [NewThing]s new to this Dejavu that the user has not looked at yet, following as they look, and none while the
+ * tips are off, see [NewThings.unseen].
+ */
 @Composable
 internal fun rememberUnseenNewThings(): Set<NewThing> {
     val context = LocalContext.current
@@ -201,7 +230,8 @@ internal fun rememberUnseenNewThings(): Set<NewThing> {
         context.components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) { DejavuSettings.get(context) }
     }
     val seen by settings.seenNewThings.collectAsState()
-    return remember(seen) { NewThings.unseen(context, seen) }
+    val mode by settings.tipsMode.collectAsState()
+    return remember(seen, mode) { NewThings.unseen(context, seen, mode) }
 }
 
 /**

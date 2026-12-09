@@ -534,7 +534,6 @@
     <string name="dejavu_tip_got_it">확인</string>
     <string name="dejavu_tip_hide">팁 숨기기</string>
     <string name="dejavu_settings_tips">팁</string>
-    <string name="dejavu_settings_tips_summary">\'새 탭\' 길게 누르기 등 숨겨진 제스처에 대한 팁 표시</string>
     <string name="dejavu_new">신규</string>
     <string name="dejavu_menu_screenshot">전체 페이지 스크린샷</string>
     <string name="dejavu_screenshot_saving">스크린샷 저장 중…</string>
@@ -686,4 +685,12 @@
     <string name="dejavu_tab_bar_none_summary">주소 표시줄을 옆으로 스와이프하면 탭을 전환할 수 있습니다.</string>
     <string name="dejavu_tab_bar_top">위쪽에 탭 표시줄</string>
     <string name="dejavu_tab_bar_bottom">아래쪽에 탭 표시줄</string>
+    <string name="dejavu_tip_page_count">페이지 수를 눌러 원하는 페이지로 돌아가거나, 길게 눌러 사이트 보호 기능을 확인하세요.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">+를 길게 눌러 사생활 보호 탭이나 컨테이너의 탭을 여세요.</string>
+    <string name="dejavu_tips_all">모든 팁</string>
+    <string name="dejavu_tips_new_features">새 기능만</string>
+    <string name="dejavu_tips_off">끄기</string>
+    <string name="dejavu_tips_all_summary">숨겨진 제스처에 대한 팁과 업데이트로 추가된 항목의 주황색 점</string>
+    <string name="dejavu_tips_new_features_summary">업데이트로 추가된 항목에만 팁과 주황색 점 표시</string>
+    <string name="dejavu_tips_off_summary">팁과 주황색 점을 표시하지 않음</string>
 </resources>

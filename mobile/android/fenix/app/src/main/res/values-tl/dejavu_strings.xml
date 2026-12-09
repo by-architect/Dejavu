@@ -542,7 +542,6 @@
     <string name="dejavu_tip_got_it">Nakuha ko</string>
     <string name="dejavu_tip_hide">Itago ang mga tip</string>
     <string name="dejavu_settings_tips">Mga tip</string>
-    <string name="dejavu_settings_tips_summary">Ipakita ang mga tip tungkol sa mga nakatagong gesture, tulad ng pagpindot nang matagal sa “Bagong Tab”</string>
     <string name="dejavu_new">Bago</string>
     <string name="dejavu_menu_screenshot">Screenshot ng buong pahina</string>
     <string name="dejavu_screenshot_saving">Sine-save ang screenshot…</string>
@@ -694,4 +693,12 @@
     <string name="dejavu_tab_bar_none_summary">I-swipe pahalang ang address bar para lumipat ng tab.</string>
     <string name="dejavu_tab_bar_top">Tab bar sa itaas</string>
     <string name="dejavu_tab_bar_bottom">Tab bar sa ibaba</string>
+    <string name="dejavu_tip_page_count">I-tap ang bilang ng pahina para bumalik sa kahit anong pahina, o pindutin ito nang matagal para sa mga proteksyon ng site.</string>
+    <string name="dejavu_tip_tab_bar_new_tab">Pindutin nang matagal ang + para sa pribadong tab, o tab sa isang container.</string>
+    <string name="dejavu_tips_all">Lahat ng tip</string>
+    <string name="dejavu_tips_new_features">Mga bagong feature lang</string>
+    <string name="dejavu_tips_off">Naka-off</string>
+    <string name="dejavu_tips_all_summary">Mga tip tungkol sa mga nakatagong gesture, at mga orange na tuldok sa dala ng mga update</string>
+    <string name="dejavu_tips_new_features_summary">Mga tip at orange na tuldok para lang sa dala ng mga update</string>
+    <string name="dejavu_tips_off_summary">Walang tip at walang orange na tuldok</string>
 </resources>
