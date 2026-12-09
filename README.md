@@ -147,7 +147,8 @@ start a home automation.
 - **Choose your actions bar:** Pick the buttons of the actions bar below every page, Home and Search included, so the
   buttons you use most are always one tap away.
 - **One list of actions:** Every action, your own included, is in one list. Put each one on pinned tabs, other tabs,
-  folders, the bar for selected tabs, the menu or the actions bar. An action on a folder reaches every tab inside it.
+  folders, the bar for selected tabs, the menu or the actions bar, or run it by swiping a tab left or right on the
+  home screen. An action on a folder reaches every tab inside it.
 
 ### Open links from other apps where they belong
 
@@ -175,8 +176,10 @@ last, or a private tab. Back takes you straight back to the app you came from.
   floats in the middle of the page and Settings opens in two panes. Keyboard shortcuts can be changed in Customize.
 - **Search keywords:** Type @ to pick a search engine, or give engines and bookmarks a keyword to reach them by typing
   it.
+- **HTML files:** Open HTML files from your file manager or other apps, each in a tab of its own, kept apart from your
+  sites and their data.
 - **Private by default:** Telemetry, studies, search suggestions and sponsored content are off until you turn them
-  on, and there are no ads.
+  on, and there are no ads. Secure DNS is on, and moves on to Mullvad or Cloudflare when Quad9 can't be reached.
 - **Gecko engine:** Add-ons like uBlock Origin and Dark Reader, Enhanced Tracking Protection, and sync for bookmarks,
   history and passwords through your Mozilla account.
 
