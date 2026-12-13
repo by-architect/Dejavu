@@ -95,6 +95,7 @@ class DejavuSettings private constructor(context: Context) {
     private val _externalLinkWorkspaceId = MutableStateFlow(prefs.getString(KEY_EXTERNAL_LINK_WORKSPACE, null))
     private val _externalLinkContainer =
         MutableStateFlow(ContainerPick.fromKey(prefs.getString(KEY_EXTERNAL_LINK_CONTAINER, null)))
+    private val _externalLinkAsk = MutableStateFlow(prefs.getBoolean(KEY_EXTERNAL_LINK_ASK, false))
     private val _moreMenuRows = MutableStateFlow(
         MoreMenuLayout.normalized(MoreMenuLayout.fromJson(prefs.getString(KEY_MORE_MENU_ROWS, null)) ?: MoreMenuLayout.DEFAULT),
     )
@@ -119,6 +120,7 @@ class DejavuSettings private constructor(context: Context) {
     private val _homeSearchAtBottom = MutableStateFlow(prefs.getBoolean(KEY_HOME_SEARCH_AT_BOTTOM, false))
     private val _swipeRightKey = MutableStateFlow(prefs.getString(KEY_SWIPE_RIGHT, null))
     private val _swipeLeftKey = MutableStateFlow(prefs.getString(KEY_SWIPE_LEFT, null))
+    private val _homeMediaPlayer = MutableStateFlow(prefs.getBoolean(KEY_HOME_MEDIA_PLAYER, true))
     private val _addressBarButtons = MutableStateFlow(readAddressBarButtons())
     private val _actionsBarKeys = MutableStateFlow(readActionsBar())
     private val _shortcuts = MutableStateFlow(readShortcuts())
@@ -165,6 +167,12 @@ class DejavuSettings private constructor(context: Context) {
 
     /** Container links from other apps open in, or `null` for the default of their workspace. */
     val externalLinkContainer: StateFlow<ContainerPick?> = _externalLinkContainer.asStateFlow()
+
+    /**
+     * Whether each link from another app first asks for the workspace and the container it opens in, starting from
+     * [externalLinkWorkspaceId] and [externalLinkContainer].
+     */
+    val externalLinkAsk: StateFlow<Boolean> = _externalLinkAsk.asStateFlow()
 
     /** Rows of the browser's "More" menu, as keys of its entries. See [MoreMenuLayout]. */
     val moreMenuRows: StateFlow<List<List<String>>> = _moreMenuRows.asStateFlow()
@@ -219,6 +227,10 @@ class DejavuSettings private constructor(context: Context) {
      * the workspaces and the downloads, extensions, bookmarks and history buttons at the top, the other way round.
      */
     val homeSearchAtBottom: StateFlow<Boolean> = _homeSearchAtBottom.asStateFlow()
+
+    /** Whether the home screen shows a player for the media a tab plays. */
+    val homeMediaPlayer: StateFlow<Boolean> = _homeMediaPlayer.asStateFlow()
+
 
     /**
      * The key of the action that swiping the row of a tab on the home screen to the right runs, or `null` while that
@@ -376,6 +388,11 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putString(KEY_EXTERNAL_LINK_CONTAINER, pick?.key) }
     }
 
+    fun setExternalLinkAsk(ask: Boolean) {
+        _externalLinkAsk.value = ask
+        prefs.edit { putBoolean(KEY_EXTERNAL_LINK_ASK, ask) }
+    }
+
     fun setEssentialsPerContainer(enabled: Boolean) {
         _essentialsPerContainer.value = enabled
         prefs.edit { putBoolean(KEY_ESSENTIALS_PER_CONTAINER, enabled) }
@@ -493,6 +510,11 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putString(prefKey, key) }
     }
 
+    fun setHomeMediaPlayer(shown: Boolean) {
+        _homeMediaPlayer.value = shown
+        prefs.edit { putBoolean(KEY_HOME_MEDIA_PLAYER, shown) }
+    }
+
     /** The buttons beside the address bar in [layout]: the ones the user chose, or else the ones it starts with. */
     fun addressBarButtonsIn(layout: BarsLayout): AddressBarButtons =
         _addressBarButtons.value ?: AddressBarButtons.defaultFor(layout)
@@ -584,6 +606,12 @@ class DejavuSettings private constructor(context: Context) {
             val kept = AddressBarButtons(buttons.start.takeUnless { it == key }, buttons.end.takeUnless { it == key })
             if (kept != buttons) setAddressBarButtons(kept)
         }
+    }
+
+    /** Replaces every custom action with [actions], like restoring a backup does. */
+    fun replaceCustomActions(actions: List<CustomAction>) {
+        _customActions.value = actions
+        writeCustomActions()
     }
 
     private fun readKeys(key: String, default: List<TabAction>): List<String> =
@@ -711,6 +739,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_TEMPORARY_CONTAINERS_BY_DEFAULT = "temporary_containers_by_default"
         private const val KEY_EXTERNAL_LINK_WORKSPACE = "external_link_workspace"
         private const val KEY_EXTERNAL_LINK_CONTAINER = "external_link_container"
+        private const val KEY_EXTERNAL_LINK_ASK = "external_link_ask"
         private const val KEY_MORE_MENU_ROWS = "more_menu_rows"
         private const val KEY_MORE_MENU_EDIT_HIDDEN = "more_menu_edit_hidden"
         private const val KEY_SYSTEM_BARS_HIDDEN = "system_bars_hidden"
@@ -730,6 +759,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_HOME_SEARCH_AT_BOTTOM = "home_search_at_bottom"
         private const val KEY_SWIPE_RIGHT = "swipe_right_action"
         private const val KEY_SWIPE_LEFT = "swipe_left_action"
+        private const val KEY_HOME_MEDIA_PLAYER = "home_media_player"
         private const val KEY_ADDRESS_BAR_START = "address_bar_start"
         private const val KEY_ADDRESS_BAR_END = "address_bar_end"
         private const val KEY_ACTIONS_BAR = "actions_bar"

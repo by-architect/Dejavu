@@ -15,6 +15,7 @@
     <include app:graph="@navigation/dejavu_tab_sleep_graph" />
     <include app:graph="@navigation/dejavu_essentials_graph" />
     <include app:graph="@navigation/dejavu_tabs_import_export_graph" />
+    <include app:graph="@navigation/dejavu_backup_graph" />
     <include app:graph="@navigation/dejavu_tracking_protection_graph" />
     <include app:graph="@navigation/dejavu_workspace_lock_graph" />
     <include app:graph="@navigation/dejavu_more_menu_graph" />

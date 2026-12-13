@@ -212,6 +212,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         setupBarsCategory()
         setupMatchPageColorSwitch()
         setupHomeSearchCategory()
+        setupHomeMediaPlayerSwitch()
         setupSystemBarsSwitch()
 
         // if tab strip is enabled, swipe toolbar to switch tabs should not be enabled so the
@@ -426,6 +427,18 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
                 dejavuSettings.setAnimations(newValue == true)
                 genie.isEnabled = newValue == true
+                true
+            }
+        }
+    }
+
+    /** The player on the home screen for the media a tab plays, which Dejavu's own settings keep. */
+    private fun setupHomeMediaPlayerSwitch() {
+        val dejavuSettings = dejavuSettings()
+        requirePreference<SwitchPreferenceCompat>(R.string.pref_key_dejavu_home_media_player).apply {
+            isChecked = dejavuSettings.homeMediaPlayer.value
+            onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                dejavuSettings.setHomeMediaPlayer(newValue == true)
                 true
             }
         }

@@ -486,6 +486,21 @@ class GeckoEngineSession(
         return geckoPermissions.any { it.isExcludedForTrackingProtection }
     }
 
+    // Dejavu: how many engine views show this session, see keepActiveWhileHidden.
+    internal var viewsShowing = 0
+
+    /**
+     * Dejavu: keeps the page active while no view shows it, as a picture-in-picture window does, so a page that pauses
+     * its media once hidden, like YouTube, plays on behind the home screen and in the background (#119). Clearing it
+     * makes the page inactive, as its view would have, unless a view shows it while the app is in the foreground. Call
+     * it on the main thread.
+     */
+    @OptIn(ExperimentalGeckoViewApi::class)
+    fun keepActiveWhileHidden(keep: Boolean, appInForeground: Boolean) {
+        geckoSession.sessionPictureInPicture.setKeepActive(keep)
+        if (!keep && (viewsShowing <= 0 || !appInForeground)) geckoSession.setActive(false)
+    }
+
     /** See [EngineSession.settings] */
     override fun toggleDesktopMode(enable: Boolean, reload: Boolean) {
         val currentMode = geckoSession.settings.userAgentMode

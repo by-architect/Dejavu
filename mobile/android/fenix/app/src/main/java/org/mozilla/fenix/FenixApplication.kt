@@ -119,6 +119,8 @@ import org.mozilla.fenix.components.initializeGlean
 import org.mozilla.fenix.components.metrics.MozillaProductDetector
 import org.mozilla.fenix.components.startMetricsIfEnabled
 import org.mozilla.fenix.dejavu.DejavuDefaults
+import org.mozilla.fenix.dejavu.backup.AutoBackup
+import org.mozilla.fenix.dejavu.backup.GeckoPrefs
 import org.mozilla.fenix.dejavu.browser.UBlockOrigin
 import org.mozilla.fenix.dejavu.dejavuKeepsTab
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
@@ -280,6 +282,8 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
             // start.
             StrictMode.allowThreadDiskWrites().let { policy ->
                 try {
+                    // Dejavu: the prefs of about:config a restored backup holds go into prefs.js before Gecko starts.
+                    GeckoPrefs.applyPending(applicationContext)
                     DejavuDefaults.applyEveryStart(applicationContext)
                     DejavuDefaults.applyOnce(applicationContext)
                     // Dejavu: the animations of every window follow the animations switch of Customize, and the
@@ -296,6 +300,8 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
             // Initialization is split into two phases based on if libmegazord is fully initialized.
             setupEarlyMain()
             setupPostMegazord()
+            // Dejavu: backs up by itself whenever a setting changes.
+            AutoBackup.start(applicationContext, applicationScope)
 
             // [TIMER] Record the end of the `PerfStartup.applicationOnCreate` metric. Note that
             // glean will queue this if the backend is still starting up.

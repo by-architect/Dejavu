@@ -131,6 +131,11 @@ constructor(
     @Synchronized
     override fun render(session: EngineSession) {
         val internalSession = session as GeckoEngineSession
+        // Dejavu: counts the views that show each session, see GeckoEngineSession.keepActiveWhileHidden.
+        if (currentSession !== internalSession) {
+            currentSession?.let { it.viewsShowing -= 1 }
+            internalSession.viewsShowing += 1
+        }
         currentSession = session
 
         if (geckoView.session != internalSession.geckoSession) {
@@ -181,6 +186,8 @@ constructor(
         detachSelectionActionDelegate(currentSession?.geckoSession)
         verticalScrollListener.release()
 
+        // Dejavu: see render.
+        currentSession?.let { it.viewsShowing -= 1 }
         currentSession = null
 
         geckoView.releaseSession()

@@ -209,6 +209,9 @@ fun DejavuHomeScreen(
     val selectedTabId by fenix.core.store.observeAsComposableState { it.selectedTabId }
     // Read only by the downloads button, so download progress redraws nothing else.
     val downloads = fenix.core.store.observeAsComposableState { it.downloadsStatus() }
+    // Read only by the player, so the media moving on redraws nothing else.
+    val media = fenix.core.store.observeAsComposableState { it.homeMedia() }
+    val showsPlayer by settings.homeMediaPlayer.collectAsState()
     val hasClosedTab by fenix.core.store.observeAsComposableState { it.hasClosedTab }
     val hasClipboardLink = rememberClipboardHasLink()
     val restoreComplete by fenix.core.store.observeAsComposableState { it.restoreComplete }
@@ -318,6 +321,7 @@ fun DejavuHomeScreen(
                     left = swipeActionOf(swipeLeftKey, customActions),
                 )
             },
+            media = media.takeIf { showsPlayer },
         )
 
         if (sidebarWidth != null) {

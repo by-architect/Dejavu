@@ -29,6 +29,7 @@ import org.mozilla.fenix.HomeActivity.Companion.PRIVATE_BROWSING_MODE
 import org.mozilla.fenix.components.FxaServer
 import org.mozilla.fenix.components.IntentProcessorType
 import org.mozilla.fenix.components.getType
+import org.mozilla.fenix.dejavu.ExternalLinkAsk
 import org.mozilla.fenix.dejavu.browser.HtmlFileIntentProcessor
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isIntentInternal
@@ -105,6 +106,15 @@ class IntentReceiverActivity : Activity() {
         }
 
         addReferrerInformation(intent)
+
+        // Dejavu: a link from another app may first ask where it opens. The home screen asks, then opens it.
+        val asks = components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {
+            ExternalLinkAsk.holds(this, intent, private)
+        }
+        if (asks) {
+            launch(Intent(), IntentProcessorType.OTHER)
+            return
+        }
 
         if (intent.type == INTENT_TYPE_PDF) {
             val referrerIsFenix = this.isIntentInternal()

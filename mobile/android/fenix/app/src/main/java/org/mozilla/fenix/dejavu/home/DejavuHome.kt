@@ -256,7 +256,8 @@ interface DejavuHomeInteractor : TabEditor {
  * unlocks them, which asks by itself once they are turned to.
  * While a search screen is open over it ([searching]), the system bars' icons follow the theme, see
  * [SystemBarIconsOver]. The essentials show unless [essentialsShown] is off, without the [hiddenEssentials], see
- * [shownEssentials]. Swiping the row of a tab runs one of the [swipeActions], the one chosen for that way.
+ * [shownEssentials]. Swiping the row of a tab runs one of the [swipeActions], the one chosen for that way. Above the
+ * bottom bar, [media] shows the media a tab plays, see [MediaPlayerBar], unless it is `null`.
  */
 @Suppress("LongMethod", "LongParameterList", "CognitiveComplexMethod", "CyclomaticComplexMethod")
 @Composable
@@ -288,6 +289,7 @@ fun DejavuHome(
     isSidebar: Boolean = false,
     dockedWidth: Dp? = null,
     look: SidebarLook = SidebarLook(),
+    media: State<HomeMedia?>? = null,
 ) {
     // The private workspace is an extra last page, there while private tabs are open. Shown as its last tabs close, it
     // stays until they poured away and the pages turned to the workspace before it.
@@ -1006,6 +1008,9 @@ fun DejavuHome(
                     if (dragStack.cards.isNotEmpty()) DragStack(dragStack, blocked = dragging?.blocked == true)
                 }
 
+                if (media != null && activeSelection == null) {
+                    MediaPlayerBar(media = media, onOpen = interactor::onTabClick, compact = isSidebar)
+                }
                 if (activeSelection == null) {
                     if (searchAtBottom) searchBar() else workspaceBar()
                 } else if (selectionTargets != null) {
