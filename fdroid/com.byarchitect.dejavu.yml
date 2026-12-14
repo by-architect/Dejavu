@@ -103,14 +103,15 @@ Builds:
     commit: 191f99684359e7d9cab5b9d34bc4e8ca39b3a042
     timeout: 36000
     sudo:
+      - apt-get update
+      - apt-get install -y cmake make m4 pkg-config python-is-python3 python3-venv
+        python3-zstandard tcl gyp ninja-build bzip2 libffi-dev libsqlite3-dev binutils-dev
+        clang lld llvm libssl-dev libxml2-dev zlib1g-dev nodejs terser rustup
       - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
       - apt-get update
       - apt-get install -y -t bookworm openjdk-17-jdk-headless
       - update-java-alternatives -s java-1.17.0-openjdk-amd64
-      - apt-get install -y cmake make m4 pkg-config python-is-python3 python3-venv
-        python3-zstandard tcl gyp ninja-build bzip2 libffi-dev libsqlite3-dev binutils-dev
-        clang lld llvm libssl-dev libxml2-dev zlib1g-dev nodejs terser rustup
-    output: 
+    output:
       ../srclib/MozFennec/obj/gradle/build/mobile/android/fenix/app/outputs/apk/release/app-*-release-unsigned.apk
     srclibs:
       - MozFennec@FIREFOX-ANDROID_161_0_RELEASE
