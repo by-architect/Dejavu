@@ -40,16 +40,18 @@ import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.mozilla.fenix.dejavu.ui.iconPainter
+import org.mozilla.fenix.dejavu.actions.ShareTarget
+import org.mozilla.fenix.dejavu.actions.rememberActionPainter
 
 /**
- * What swiping a row one way does: [run], marked by [icon], on the error color when it [closes] something, and where
- * the row [ends] once swiped far enough.
+ * What swiping a row one way does: [run], marked by [icon], or by the icon of the app it [share]s to, on the error
+ * color when it [closes] something, and where the row [ends] once swiped far enough.
  */
 internal class SwipeOption(
     @param:DrawableRes val icon: Int,
     val closes: Boolean,
     val ends: SwipeEnd,
+    val share: ShareTarget? = null,
     val run: () -> Unit,
 )
 
@@ -83,8 +85,8 @@ internal fun Modifier.rowSwipe(right: SwipeOption?, left: SwipeOption?): Modifie
             val offset = remember { Animatable(0f) }
             val scope = rememberCoroutineScope()
             val haptics = LocalHapticFeedback.current
-            val rightMark = right?.let { iconPainter(it.icon) }
-            val leftMark = left?.let { iconPainter(it.icon) }
+            val rightMark = right?.let { rememberActionPainter(it.icon, it.share) }
+            val leftMark = left?.let { rememberActionPainter(it.icon, it.share) }
             val scheme = MaterialTheme.colorScheme
 
             // The option of the way a row moved by dx goes, and how far it shows moved: not at all toward a way
@@ -190,7 +192,8 @@ internal fun Modifier.rowSwipe(right: SwipeOption?, left: SwipeOption?): Modifie
                     val inset = INSET.toPx()
                     val x = if (value > 0) inset else size.width - inset - icon
                     translate(left = x, top = (size.height - icon) / 2) {
-                        with(mark) { draw(Size(icon, icon), alpha = shown, colorFilter = ColorFilter.tint(tint)) }
+                        val colorFilter = if (mark.isAppIcon) null else ColorFilter.tint(tint)
+                        with(mark.painter) { draw(Size(icon, icon), alpha = shown, colorFilter = colorFilter) }
                     }
                 }
                 .offset { IntOffset(offset.value.roundToInt(), 0) }

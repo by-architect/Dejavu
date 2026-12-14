@@ -4,9 +4,11 @@
 
 package org.mozilla.fenix.dejavu
 
+import android.graphics.Bitmap
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import io.mockk.every
+import mozilla.components.browser.state.search.SearchEngine
 import mozilla.components.support.test.robolectric.testContext
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -41,4 +43,23 @@ class DejavuDefaultsTest {
         assertFalse(settings.isRemoteDebuggingEnabled)
         assertFalse(switchPreferences.getBoolean(key, true))
     }
+
+    @Test
+    fun `Startpage added by Dejavu searches the whole web, while GitHub and the user's own engines search one site`() {
+        val startpage = engine("https://www.startpage.com/sp/search?query={searchTerms}")
+        val github = engine("https://github.com/search?q={searchTerms}")
+        val bundled = engine("https://www.startpage.com/sp/search?query={searchTerms}", SearchEngine.Type.BUNDLED)
+
+        assertTrue(DejavuDefaults.isAddedWebSearch(startpage))
+        assertFalse(DejavuDefaults.isAddedWebSearch(github))
+        assertFalse(DejavuDefaults.isAddedWebSearch(bundled))
+    }
+
+    private fun engine(url: String, type: SearchEngine.Type = SearchEngine.Type.CUSTOM) = SearchEngine(
+        id = url,
+        name = url,
+        icon = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888),
+        type = type,
+        resultUrls = listOf(url),
+    )
 }

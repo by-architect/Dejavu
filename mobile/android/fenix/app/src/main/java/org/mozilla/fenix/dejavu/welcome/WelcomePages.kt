@@ -80,6 +80,7 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.Components
 import org.mozilla.fenix.components.components
+import org.mozilla.fenix.dejavu.DejavuDefaults
 import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.browser.UBlockOrigin
 import org.mozilla.fenix.dejavu.home.LookChip
@@ -190,7 +191,10 @@ private fun SearchPage() {
     // if it is another kind.
     val engines = remember(search) {
         val all = search.searchEngines.filter { it.type != SearchEngine.Type.APPLICATION }
-        all.filter { (it.isGeneral && it.type != SearchEngine.Type.CUSTOM) || it.id == selected?.id }.ifEmpty { all }
+        all.filter {
+            (it.isGeneral && (it.type != SearchEngine.Type.CUSTOM || DejavuDefaults.isAddedWebSearch(it))) ||
+                it.id == selected?.id
+        }.ifEmpty { all }
     }
     if (!search.complete) {
         CircularProgressIndicator(modifier = Modifier.padding(16.dp).size(24.dp), strokeWidth = 2.dp)

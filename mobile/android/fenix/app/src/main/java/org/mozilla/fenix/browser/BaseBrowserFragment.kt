@@ -41,6 +41,7 @@ import androidx.core.content.getSystemService
 import androidx.core.text.HtmlCompat
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
@@ -240,6 +241,7 @@ import org.mozilla.fenix.dejavu.browser.leaveHiddenPrivateTab
 import org.mozilla.fenix.dejavu.browser.onStatusBarChange
 import org.mozilla.fenix.dejavu.browser.openTabBarNewTab
 import org.mozilla.fenix.dejavu.browser.padForNavigationBar
+import org.mozilla.fenix.dejavu.browser.pageRoomFromSystemBars
 import org.mozilla.fenix.dejavu.browser.restoreDejavuRotationAfterFullscreen
 import org.mozilla.fenix.dejavu.browser.roomAbovePages
 import org.mozilla.fenix.dejavu.browser.showsLockedTab
@@ -1973,16 +1975,29 @@ abstract class BaseBrowserFragment :
             return
         }
 
-        if (isToolbarDynamic(context) && webAppToolbarShouldBeVisible) {
-            getEngineView().setDynamicToolbarMaxHeight(topToolbarHeight + bottomToolbarHeight)
+        // Dejavu: the page keeps clear of the status bar and the navigation bar; only the bars scroll over it (#325).
+        val (statusBarRoom, navigationBarRoom) = systemBarRoomOfPage()
 
-            (getSwipeRefreshLayout().layoutParams as CoordinatorLayout.LayoutParams).behavior =
+        if (isToolbarDynamic(context) && webAppToolbarShouldBeVisible) {
+            val topScrolling = (topToolbarHeight - statusBarRoom).coerceAtLeast(0)
+            val bottomScrolling = (bottomToolbarHeight - navigationBarRoom).coerceAtLeast(0)
+            getEngineView().setDynamicToolbarMaxHeight(topScrolling + bottomScrolling)
+
+            val swipeRefreshParams = getSwipeRefreshLayout().layoutParams as CoordinatorLayout.LayoutParams
+            if (swipeRefreshParams.topMargin != statusBarRoom || swipeRefreshParams.bottomMargin != navigationBarRoom) {
+                swipeRefreshParams.topMargin = statusBarRoom
+                swipeRefreshParams.bottomMargin = navigationBarRoom
+                getSwipeRefreshLayout().requestLayout()
+            }
+            // Without a bar scrolling above it, nothing moves the page down from where a bar left it.
+            if (topScrolling == 0) getSwipeRefreshLayout().translationY = 0f
+            swipeRefreshParams.behavior =
                 EngineViewClippingBehavior(
                     context = context,
                     attrs = null,
                     engineViewParent = getSwipeRefreshLayout(),
-                    topToolbarHeight = topToolbarHeight,
-                    bottomToolbarHeight = bottomToolbarHeight,
+                    topToolbarHeight = topScrolling,
+                    bottomToolbarHeight = bottomScrolling,
                 )
         } else {
             // Ensure webpage's bottom elements are aligned to the very bottom of the engineView.
@@ -1990,8 +2005,8 @@ abstract class BaseBrowserFragment :
 
             // Effectively place the engineView on top/below of the toolbars if that is not dynamic.
             val swipeRefreshParams = getSwipeRefreshLayout().layoutParams as CoordinatorLayout.LayoutParams
-            swipeRefreshParams.topMargin = topToolbarHeight
-            swipeRefreshParams.bottomMargin = bottomToolbarHeight
+            swipeRefreshParams.topMargin = maxOf(topToolbarHeight, statusBarRoom)
+            swipeRefreshParams.bottomMargin = maxOf(bottomToolbarHeight, navigationBarRoom)
         }
     }
 
@@ -2398,7 +2413,7 @@ abstract class BaseBrowserFragment :
         val bottomToolbarHeight =
             getBottomToolbarHeight(
                 includeTabStripIfAvailable = customTabSessionId == null,
-                includeNavBarIfEnabled = customTabSessionId == null,
+                includeNavBarIfEnabled = customTabSessionId == null && !isDejavuBarHiddenByKeyboard(),
                 includeTabGroupsStrip = customTabSessionId == null,
             )
 
@@ -2406,20 +2421,43 @@ abstract class BaseBrowserFragment :
     }
 
     /**
-     * The height the top toolbar takes above the page. Dejavu's address bar keeps below the status bar, which pages run
-     * up behind once the address bar scrolls away, so it takes the status bar's height too. Below pages, the address
-     * bar leaves only the room of the status bar and of the tab bar above them, see [roomAbovePages].
+     * The height the top toolbar takes above the page. Dejavu's address bar keeps below the status bar, so it takes the
+     * status bar's height too, which the page keeps clear of once the address bar scrolled away, see
+     * [systemBarRoomOfPage]. Below pages, the address bar leaves only the room of the status bar and of the tab bar
+     * above them, see [roomAbovePages].
      */
     private fun topToolbarHeightAbovePage(): Int {
         val toolbarHeight = getTopToolbarHeight(includeTabStripIfAvailable = customTabSessionId == null)
         val isDejavuBar = DejavuToolbar.enabled && customTabSessionId == null && toolbarHeight > 0
         if (!isDejavuBar) return toolbarHeight
-        // Dejavu: the tab strip above the address bar keeps below the status bar only while it shows.
-        val stripAtTop = customTabSessionId == null && requireComponents.settings.shouldShowTabStripAtTop
-        val statusBar = view?.let { if (stripAtTop) it.shownStatusBarHeight else it.statusBarHeight } ?: 0
+        val statusBar = view?.let(::statusBarRoom) ?: 0
         val tabBar = toolbarHeight - getTopToolbarHeight(includeTabStripIfAvailable = false)
         val layout = requireContext().barsLayout
         return layout.roomAbovePages(statusBar = statusBar, tabBar = tabBar, addressBar = toolbarHeight - tabBar)
+    }
+
+    /** The room Dejavu's bars keep below the status bar: above the tab strip, only while the status bar shows. */
+    private fun statusBarRoom(view: View): Int =
+        if (requireComponents.settings.shouldShowTabStripAtTop) view.shownStatusBarHeight else view.statusBarHeight
+
+    /**
+     * Whether Dejavu's bar below pages is hidden for the keyboard, as the navigation bar it is part of hides while the
+     * keyboard shows: the page then reaches down to the keyboard instead of keeping room for a bar that is gone.
+     */
+    private fun isDejavuBarHiddenByKeyboard(): Boolean {
+        val view = view ?: return false
+        if (!DejavuToolbar.enabled || customTabSessionId != null) return false
+        return ViewCompat.getRootWindowInsets(view)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+    }
+
+    /**
+     * The room the page keeps from the status bar above it and from the navigation bar below it in Dejavu's browser,
+     * see [pageRoomFromSystemBars]: the bars scroll away over the page, not over the system bars. None in a custom tab.
+     */
+    private fun systemBarRoomOfPage(): Pair<Int, Int> {
+        val view = view ?: return 0 to 0
+        if (!DejavuToolbar.enabled || customTabSessionId != null) return 0 to 0
+        return view.pageRoomFromSystemBars(statusBarRoom(view))
     }
 
     /**
@@ -2701,7 +2739,7 @@ abstract class BaseBrowserFragment :
         val bottomToolbarHeight =
             getBottomToolbarHeight(
                 includeTabStripIfAvailable = customTabSessionId == null,
-                includeNavBarIfEnabled = customTabSessionId == null,
+                includeNavBarIfEnabled = customTabSessionId == null && !isDejavuBarHiddenByKeyboard(),
                 includeTabGroupsStrip = customTabSessionId == null,
             )
 

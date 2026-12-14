@@ -36,7 +36,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -73,14 +73,19 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.compose.list.SwitchListItem
+import org.mozilla.fenix.dejavu.actions.ActionIcon
 import org.mozilla.fenix.dejavu.actions.ActionPlace
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.RowAction
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.SwipeActions
 import org.mozilla.fenix.dejavu.actions.SwipeDirection
 import org.mozilla.fenix.dejavu.actions.fits
 import org.mozilla.fenix.dejavu.actions.icon
 import org.mozilla.fenix.dejavu.actions.label
+import org.mozilla.fenix.dejavu.actions.rememberActionPainter
+import org.mozilla.fenix.dejavu.actions.rememberShareAppIcon
+import org.mozilla.fenix.dejavu.actions.shareTarget
 import org.mozilla.fenix.dejavu.actions.swipeActionOf
 import org.mozilla.fenix.dejavu.actions.swipeChoices
 import org.mozilla.fenix.dejavu.actions.swipes
@@ -241,6 +246,7 @@ class DejavuTabActionsFragment : DejavuComposeFragment(R.string.dejavu_settings_
             actions.forEachIndexed { index, action ->
                 val places = ActionPlace.entries.filter { placements.isIn(action, it) }.map { it.label } +
                     SwipeDirection.entries.filter { swipes.of(it)?.key == action.key }.map { it.label }
+                val actionIcon = rememberActionPainter(action.icon, action.shareTarget)
                 IconListItem(
                     label = action.label,
                     description = if (places.isEmpty()) {
@@ -248,7 +254,8 @@ class DejavuTabActionsFragment : DejavuComposeFragment(R.string.dejavu_settings_
                     } else {
                         places.map { stringResource(it) }.joinToString(", ")
                     },
-                    beforeIconPainter = iconPainter(action.icon),
+                    beforeIconPainter = actionIcon.painter,
+                    beforeIconTint = actionIcon.tint(ListItemDefaults.colors().leadingIconColor),
                     modifier = Modifier.settingsCard(index, actions.size),
                     onClick = { choosing = action },
                 )
@@ -467,6 +474,7 @@ private fun ActionPlacesDialog(
     DejavuDialog(
         title = action.label,
         icon = action.icon,
+        iconImage = rememberShareAppIcon(action.shareTarget),
         onDismissRequest = onDismiss,
         buttons = {
             if (onEdit != null) DejavuDialogButton(text = stringResource(R.string.dejavu_menu_edit), onClick = onEdit)
@@ -532,6 +540,7 @@ private fun SwipeActionDialog(
                 label = action.label,
                 note = swipeNote(action),
                 icon = action.icon,
+                share = action.shareTarget,
                 selected = action.key == chosenKey,
                 onClick = { onChoose(action.key) },
             )
@@ -547,6 +556,7 @@ private fun swipeNote(action: RowAction): String? = when {
     else -> null
 }
 
+@Suppress("LongParameterList")
 @Composable
 private fun SwipeChoiceRow(
     label: String,
@@ -554,6 +564,7 @@ private fun SwipeChoiceRow(
     @DrawableRes icon: Int?,
     selected: Boolean,
     onClick: () -> Unit,
+    share: ShareTarget? = null,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -565,11 +576,7 @@ private fun SwipeChoiceRow(
         RadioButton(selected = selected, onClick = null, modifier = Modifier.padding(horizontal = 8.dp))
         Box(modifier = Modifier.size(24.dp)) {
             if (icon != null) {
-                Icon(
-                    painter = iconPainter(icon),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                ActionIcon(icon = icon, share = share, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Spacer(Modifier.width(12.dp))

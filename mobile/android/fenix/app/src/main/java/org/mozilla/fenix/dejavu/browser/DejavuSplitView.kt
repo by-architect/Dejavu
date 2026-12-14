@@ -472,12 +472,14 @@ internal class SplitPaneFeature(
         restoreEngineView()
     }
 
-    /** The area between the bars, where the two pages go. */
+    /** The area between the bars, where the two pages go, clear of the status bar and the navigation bar too (#325). */
     private fun pageArea(): PixelRect {
         val height = browserLayout.height
         val bars = toolbars().filter { it.isVisible }
-        val top = bars.filter { it.top < height / 2 }.maxOfOrNull { it.bottom } ?: 0
-        val bottom = bars.filter { it.top >= height / 2 }.minOfOrNull { it.top } ?: height
+        val (statusBar, navigationBar) = browserLayout.pageRoomFromSystemBars(browserLayout.statusBarHeight)
+        val top = maxOf(bars.filter { it.top < height / 2 }.maxOfOrNull { it.bottom } ?: 0, statusBar)
+        val bottomBar = bars.filter { it.top >= height / 2 }.minOfOrNull { it.top } ?: height
+        val bottom = minOf(bottomBar, height - navigationBar)
         return PixelRect(0, top, browserLayout.width, bottom)
     }
 

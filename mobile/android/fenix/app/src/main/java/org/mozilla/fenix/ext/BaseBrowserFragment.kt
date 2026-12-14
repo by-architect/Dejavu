@@ -84,7 +84,7 @@ internal fun BaseBrowserFragment.getBottomToolbarHeight(
 
 /**
  * What Dejavu's bar below pages takes, the actions bar or the address bar, with the space below it and the navigation
- * bar, which pages run down behind; nothing when the address bar is the only bar and sits above pages.
+ * bar, which pages keep above; nothing when the address bar is the only bar and sits above pages.
  */
 private fun BaseBrowserFragment.dejavuBottomBarHeight(): Int {
     val bar = requireContext().barsLayout.bottomBarHeight.value

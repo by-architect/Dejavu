@@ -181,9 +181,8 @@ class BrowserToolbarComposable(
                         val isDejavuBarOnTop = isDejavuBar && !currentBarsLayout().addressBarAtBottom
                         when (!shouldUseBottomToolbar) {
                             true ->
-                                // Pages run up to the top of the screen, behind Dejavu's address bar, which keeps
-                                // below the status bar, also while it is hidden; while searching the page shows
-                                // blurred behind everything.
+                                // Pages run up behind Dejavu's address bar, which keeps below the status bar, also
+                                // while it is hidden; while searching the page shows blurred behind everything.
                                 Box {
                                     if (isDejavuBar && isSearching && isFloatingSearch()) {
                                         FloatingSearchScrim(modifier = Modifier.matchParentSize())

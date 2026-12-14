@@ -15,7 +15,6 @@ import android.view.ViewTreeObserver
 import android.view.Window
 import androidx.compose.runtime.snapshotFlow
 import androidx.coordinatorlayout.widget.CoordinatorLayout
-import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.WindowCompat
 import androidx.core.view.children
@@ -23,6 +22,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import kotlin.math.roundToInt
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -36,8 +36,8 @@ import kotlinx.coroutines.launch
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.EngineView
+import mozilla.components.concept.toolbar.ScrollableToolbar
 import mozilla.components.lib.state.ext.flow
-import org.mozilla.fenix.R
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.geckoview.GeckoView
 import org.mozilla.geckoview.captureColumn
@@ -59,16 +59,16 @@ private const val DARK_CLEAR = 0xFF2A2A2E.toInt()
 
 /**
  * Paints what shows above the page, behind Dejavu's address bar and the status bar, in the color along the page's top
- * edge, so the address bar floats over the page as in Candy instead of over a band in the app's color. The status bar's
- * icons turn dark over light pages and light over dark ones, and so does the fade behind them; the navigation bar's
- * icons do the same over the page behind them. While a search screen covers the page, they follow the app's theme
- * again, and so does all of it while a split view shows two pages between bars that stay in place, or while the user
- * turned [matchPageColor] off in Customize. What the engine fills the part of the page it has not painted yet with, as
- * the sidebar is resized and the page with it, takes the color along the page's side, so that part shows as more of
- * the page instead of a strip in the color of the theme.
+ * edge, so the address bar floats over the page as in Candy instead of over a band in the app's color, and what shows
+ * below it, behind the navigation bar, in the color along its bottom edge. The status bar's icons turn dark over light
+ * pages and light over dark ones; the navigation bar's icons do the same over the color below the page. While a search
+ * screen covers the page, they follow the app's theme again, and so does all of it while a split view shows two pages
+ * between bars that stay in place, or while the user turned [matchPageColor] off in Customize. What the engine fills
+ * the part of the page it has not painted yet with, as the sidebar is resized and the page with it, takes the color
+ * along the page's side, so that part shows as more of the page instead of a strip in the color of the theme.
  *
  * @param behindPage The view whose background shows above the page.
- * @param layout The browser layout holding the fade behind the status bar.
+ * @param layout The browser layout holding the cover behind the navigation bar, see [addNavigationBarCover].
  * @param matchPageColor Whether the bars take the color of the page at all, or keep the colors of the workspace.
  * @param restoreTheme Gives the status bar the icons of the app's theme back.
  */
@@ -80,7 +80,7 @@ internal class PageTint(
     private val matchPageColor: StateFlow<Boolean>,
     private val restoreTheme: () -> Unit,
 ) {
-    private var tinted: Int? = null
+    private var tinted: Pair<Int, Int>? = null
     private var clearedTo: Int? = null
     private var untintedEngine: Drawable? = null
     private val untinted = behindPage.background
@@ -140,16 +140,21 @@ internal class PageTint(
         }
         .distinctUntilChanged()
 
-    /** Where the page is in the window, as the address bar scrolls away and back. */
-    private fun pageMoves(): Flow<Int> = callbackFlow {
+    /**
+     * Where the page is in the window, and how far the bars over it moved, as they scroll away and back: the bar below
+     * pages scrolls away without moving the page, but shows another part of it above the navigation bar.
+     */
+    private fun pageMoves(): Flow<Pair<Int, Int>> = callbackFlow {
         val view = engineView.asView()
         val location = IntArray(2)
-        var top = Int.MIN_VALUE
+        var place: Pair<Int, Int>? = null
         val listener = ViewTreeObserver.OnPreDrawListener {
             view.getLocationInWindow(location)
-            if (location[1] != top) {
-                top = location[1]
-                trySend(top)
+            val bars = layout.children.filter { it is ScrollableToolbar }.sumOf { it.translationY.roundToInt() }
+            val now = location[1] to bars
+            if (now != place) {
+                place = now
+                trySend(now)
             }
             true
         }
@@ -161,8 +166,8 @@ internal class PageTint(
     }
 
     /**
-     * Tints like the page of the tab with [tabId] shows at its top and behind the navigation bar now, remembers those
-     * colors for the tab and returns them; `null` when the page could not be pictured.
+     * Tints like the page of the tab with [tabId] shows at its top and bottom edges now, remembers those colors for the
+     * tab and returns them; `null` when the page could not be pictured.
      */
     private suspend fun tintLike(tabId: String): PageColors? {
         val view = geckoView()
@@ -170,7 +175,7 @@ internal class PageTint(
         val edge = captureTopEdge(view, EDGE_SAMPLES)?.valueOrNull() ?: return null
         val top = edge.topEdgeColor()
         edge.recycle()
-        val row = captureRow(view, view.rowBehindNavigationBar(), EDGE_SAMPLES)?.valueOrNull()
+        val row = captureRow(view, view.height - 1, EDGE_SAMPLES)?.valueOrNull()
         val side = captureColumn(view, view.width - 1, EDGE_SAMPLES)?.valueOrNull()
         val colors = PageColors(top, bottom = row?.topEdgeColor() ?: top, side = side?.sideColor() ?: top)
         row?.recycle()
@@ -182,10 +187,11 @@ internal class PageTint(
 
     private fun tint(colors: PageColors) {
         val isLightPage = isLight(colors.top)
-        if (colors.top != tinted) {
-            tinted = colors.top
+        val edges = colors.top to colors.bottom
+        if (edges != tinted) {
+            tinted = edges
             behindPage.setBackgroundColor(colors.top)
-            layout.tintStatusBarScrim(if (isLightPage) Color.WHITE else Color.BLACK)
+            layout.tintNavigationBarCover(colors.bottom)
         }
         if (colors.side != clearedTo) {
             clearedTo = colors.side
@@ -208,7 +214,7 @@ internal class PageTint(
         if (tinted != null) {
             tinted = null
             behindPage.background = untinted
-            layout.tintStatusBarScrim(ContextCompat.getColor(layout.context, R.color.fx_mobile_surface))
+            layout.tintNavigationBarCover(null)
         }
         if (clearedTo != null) {
             clearedTo = null
@@ -248,14 +254,8 @@ internal class PageTint(
     }
 }
 
-/** The color along the top edge of a page, the one of the page behind the navigation bar and the one along its side. */
+/** The colors along the top edge of a page, along its bottom edge, above the navigation bar, and along its side. */
 private data class PageColors(val top: Int, val bottom: Int, val side: Int)
-
-/** The row of [this] page view behind the middle of the navigation bar, or its last row without one. */
-private fun View.rowBehindNavigationBar(): Int {
-    val top = IntArray(2).also(::getLocationInWindow)[1]
-    return (rootView.height - navigationBarHeight / 2 - top).coerceAtMost(height - 1)
-}
 
 /** Whether dark text and icons stand out more than light ones on [color]. */
 private fun isLight(color: Int): Boolean =

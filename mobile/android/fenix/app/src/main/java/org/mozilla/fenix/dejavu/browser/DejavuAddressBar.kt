@@ -74,6 +74,7 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.toolbar.DisplayActions
+import org.mozilla.fenix.dejavu.actions.ActionTapIcon
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
 import org.mozilla.fenix.dejavu.discover.MENU_SWIPE
@@ -521,8 +522,9 @@ private fun SideButton(
             .semantics { contentDescription = look.label }
             .alpha(if (look.enabled) 1f else DISABLED_ALPHA),
     ) {
-        TapIcon(
+        ActionTapIcon(
             icon = look.icon,
+            share = look.share,
             taps = taps,
             tint = if (look.active) colors.onSecondaryContainer else colors.onSurface,
             modifier = Modifier.size(SIDE_ICON_SIZE),

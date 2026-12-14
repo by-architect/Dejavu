@@ -4,7 +4,8 @@
 
 package org.mozilla.fenix.dejavu.browser
 
-import android.graphics.drawable.GradientDrawable
+import android.content.Context
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -12,7 +13,6 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -20,23 +20,17 @@ import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import org.mozilla.fenix.R
 
-// Like Candy's: a light tint at the top of the status bar, fading out a little below it.
-private const val SCRIM_TOP_ALPHA = 0.22f
-private const val SCRIM_MIDDLE_ALPHA = 0.1f
-private const val SCRIM_FADE_DP = 8
-private const val SCRIM_TAG = "dejavu_status_bar_scrim"
-private const val MAX_ALPHA = 255
+private const val NAVIGATION_BAR_COVER_TAG = "dejavu_navigation_bar_cover"
 
 /**
- * Lets pages run from edge to edge, behind the status bar and the navigation bar, keeping [this] browser layout clear
- * only of system bars and display cutouts at its sides. Dejavu's bars keep themselves clear of the status bar and the
- * navigation bar while they show, and of nothing while they are hidden over pages. [onBarsChanged] runs once that room
- * changes, as
- * the place of the page below the address bar and above the actions bar depends on it. A video shown full screen gets
- * the whole screen.
+ * Lets the browser run from edge to edge, keeping [this] browser layout clear only of system bars and display cutouts
+ * at its sides. Dejavu's bars keep themselves clear of the status bar and the navigation bar while they show, and of
+ * nothing while they are hidden over pages; pages keep clear of them too, see [pageRoomFromSystemBars]. [onBarsChanged]
+ * runs once that room changes, also as the keyboard shows or hides over the navigation bar, as the place of the page
+ * depends on it. A video shown full screen gets the whole screen.
  */
 fun View.padForSystemBarsAtSides(window: Window, onBarsChanged: () -> Unit) {
-    var bars: Pair<Int, Int>? = null
+    var bars: Triple<Int, Int, Boolean>? = null
     ViewCompat.setOnApplyWindowInsetsListener(this) { view, insets ->
         val sides = if (window.isFullScreen) {
             Insets.NONE
@@ -44,8 +38,11 @@ fun View.padForSystemBarsAtSides(window: Window, onBarsChanged: () -> Unit) {
             insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
         }
         view.updatePadding(left = sides.left, right = sides.right)
-        val heights = insets.getInsets(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout())
-            .top to insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+        val heights = Triple(
+            insets.getInsets(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()).top,
+            insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom,
+            insets.isVisible(WindowInsetsCompat.Type.ime()),
+        )
         if (heights != bars) {
             bars = heights
             // Not once the layout is gone, as when a link opened in a private tab rebuilt the screen meanwhile.
@@ -57,9 +54,26 @@ fun View.padForSystemBarsAtSides(window: Window, onBarsChanged: () -> Unit) {
 }
 
 /**
- * Keeps the content of [this] view, at the bottom of the browser, above the navigation bar the page runs behind, while
- * it shows. Above the keyboard, the navigation bar is out of the way. A view [contentHeight] tall,
- * like the find in page bar, grows by the room it keeps, so its content keeps its height.
+ * The room a page keeps from the system bars over [this] view while they show, in pixels, above it and below it: the
+ * [statusBarRoom] Dejavu's bars keep below the status bar, and the navigation bar's height unless the keyboard covers
+ * it. Dejavu's bars scroll away over the page, but the page stays clear of the icons of the system bars (#325). None
+ * while the system bars are hidden over pages or for a video shown full screen.
+ */
+internal fun View.pageRoomFromSystemBars(statusBarRoom: Int): Pair<Int, Int> {
+    val insets = ViewCompat.getRootWindowInsets(this) ?: return 0 to 0
+    val top = if (insets.getInsets(WindowInsetsCompat.Type.statusBars()).top > 0) statusBarRoom else 0
+    val bottom = if (insets.isVisible(WindowInsetsCompat.Type.ime())) {
+        0
+    } else {
+        insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+    }
+    return top to bottom
+}
+
+/**
+ * Keeps the content of [this] view, at the bottom of the browser, above the navigation bar while it shows. Above the
+ * keyboard, the navigation bar is out of the way. A view [contentHeight] tall, like the find in page bar, grows by the
+ * room it keeps, so its content keeps its height.
  */
 fun View.padForNavigationBar(contentHeight: Int? = null) {
     val ownPadding = paddingBottom
@@ -81,41 +95,45 @@ fun View.padForNavigationBar(contentHeight: Int? = null) {
 }
 
 /**
- * Adds a light fade from the app's background color behind the status bar to [this] layout, over the page and right
- * above [above], like Candy's, so the status bar's icons stand out a little more over pages scrolled behind it.
+ * Adds a cover over the part of the page behind the navigation bar to [this] browser layout, right above [above] and
+ * below the bars. The page keeps above the navigation bar, see [pageRoomFromSystemBars], but while the address bar
+ * shows above it, it pushes the page down that far behind the navigation bar. The cover is as tall as the navigation
+ * bar while the page keeps clear of it, in the color of the window until [tintNavigationBarCover] gives it another.
  */
-fun CoordinatorLayout.addStatusBarScrim(above: View, window: Window) {
-    if (findViewWithTag<View>(SCRIM_TAG) != null) return
-    val scrim = View(context).apply {
-        tag = SCRIM_TAG
+fun CoordinatorLayout.addNavigationBarCover(above: View, window: Window) {
+    if (findViewWithTag<View>(NAVIGATION_BAR_COVER_TAG) != null) return
+    val cover = View(context).apply {
+        tag = NAVIGATION_BAR_COVER_TAG
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        background = scrimFade(ContextCompat.getColor(context, R.color.fx_mobile_surface))
+        setBackgroundColor(windowColor(context))
     }
     val layoutParams = CoordinatorLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0).apply {
-        gravity = Gravity.TOP
+        gravity = Gravity.BOTTOM
     }
-    addView(scrim, indexOfChild(above) + 1, layoutParams)
-    val fade = (SCRIM_FADE_DP * resources.displayMetrics.density).toInt()
-    ViewCompat.setOnApplyWindowInsetsListener(scrim) { view, insets ->
-        val top = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
-        view.updateLayoutParams { height = if (window.isFullScreen || top == 0) 0 else top + fade }
+    addView(cover, indexOfChild(above) + 1, layoutParams)
+    ViewCompat.setOnApplyWindowInsetsListener(cover) { view, insets ->
+        val bar = if (window.isFullScreen || insets.isVisible(WindowInsetsCompat.Type.ime())) {
+            0
+        } else {
+            insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+        }
+        view.updateLayoutParams { height = bar }
         insets
     }
 }
 
-/** Turns the fade behind the status bar added by [addStatusBarScrim] to [color]. */
-internal fun CoordinatorLayout.tintStatusBarScrim(color: Int) {
-    findViewWithTag<View>(SCRIM_TAG)?.background = scrimFade(color)
+/** Turns the cover added by [addNavigationBarCover] to [color], or to the window's color again for `null`. */
+internal fun CoordinatorLayout.tintNavigationBarCover(color: Int?) {
+    findViewWithTag<View>(NAVIGATION_BAR_COVER_TAG)?.setBackgroundColor(color ?: windowColor(context))
 }
 
-private fun scrimFade(color: Int) = GradientDrawable(
-    GradientDrawable.Orientation.TOP_BOTTOM,
-    intArrayOf(
-        ColorUtils.setAlphaComponent(color, (SCRIM_TOP_ALPHA * MAX_ALPHA).toInt()),
-        ColorUtils.setAlphaComponent(color, (SCRIM_MIDDLE_ALPHA * MAX_ALPHA).toInt()),
-        ColorUtils.setAlphaComponent(color, 0),
-    ),
-)
+/** The color of the window behind the browser, which shows around pages that do not tint it. */
+private fun windowColor(context: Context): Int {
+    val value = TypedValue()
+    val resolved = context.theme.resolveAttribute(android.R.attr.windowBackground, value, true)
+    val isColor = value.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT
+    return if (resolved && isColor) value.data else ContextCompat.getColor(context, R.color.fx_mobile_surface)
+}
 
 /**
  * The height of the status bar over [this] view, or of a camera cutout, which Dejavu's bars keep below. 0 while the

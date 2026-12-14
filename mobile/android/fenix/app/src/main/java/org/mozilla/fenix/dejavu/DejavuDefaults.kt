@@ -5,8 +5,10 @@
 package org.mozilla.fenix.dejavu
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.DrawableRes
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import androidx.work.WorkManager
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
 import mozilla.components.browser.icons.IconRequest
 import mozilla.components.browser.icons.generator.DefaultIconGenerator
 import mozilla.components.browser.state.action.SearchAction
+import mozilla.components.browser.state.search.SearchEngine
 import mozilla.components.browser.state.state.availableSearchEngines
 import mozilla.components.browser.state.state.selectedOrDefaultSearchEngine
 import mozilla.components.browser.state.store.BrowserStore
@@ -43,7 +46,7 @@ internal object DejavuDefaults {
     private const val POCKET_STORIES_WORK_TAG = "mozilla.components.service.pocket.recommendations.refresh.work.tag"
     private const val POCKET_SPONSORED_WORK_TAG = "mozilla.components.service.pocket.sponsored.content.refresh.work.tag"
     private const val KEY_SEARCH_VERSION = "search_defaults_version"
-    private const val SEARCH_VERSION = 1
+    private const val SEARCH_VERSION = 2
 
     // The search engines shown above the address bar from the start; the others are turned on in the search settings.
     private val SHORTCUT_ENGINE_IDS = setOf("google", "ddg", "youtube")
@@ -54,11 +57,53 @@ internal object DejavuDefaults {
         "https://firefox.dns.nextdns.io/" to "https://dns.nextdns.io/",
     )
 
-    // Site searches Dejavu adds to the search engines, as a name, a search URL and the site whose letter is their icon.
+    // The search engines Dejavu adds to the ones Firefox has.
     private val ADDED_ENGINES = listOf(
-        Triple("GitHub", "https://github.com/search?q={searchTerms}", "https://github.com"),
-        Triple("Stack Overflow", "https://stackoverflow.com/search?q={searchTerms}", "https://stackoverflow.com"),
+        AddedEngine("GitHub", "https://github.com/search?q={searchTerms}", "https://github.com", since = 1),
+        AddedEngine(
+            "Stack Overflow",
+            "https://stackoverflow.com/search?q={searchTerms}",
+            "https://stackoverflow.com",
+            since = 1,
+        ),
+        // Startpage's own search box sends searches as a form, which no search engine of Firefox for Android can. It
+        // takes them as a link too, which reloading a page, tabs put to sleep and tabs restored need, and its
+        // suggestions answer only that way (#297).
+        AddedEngine(
+            "Startpage",
+            "https://www.startpage.com/sp/search?query={searchTerms}",
+            "https://www.startpage.com",
+            since = 2,
+            suggestUrl = "https://www.startpage.com/osuggestions?query={searchTerms}",
+            icon = R.drawable.dejavu_engine_startpage,
+            isGeneral = true,
+        ),
     )
+
+    /**
+     * A search engine Dejavu adds to the search engines, see [applySearchShortcutsOnce]. Nothing is downloaded for it.
+     *
+     * @property name Its name.
+     * @property url Its search URL.
+     * @property site The site whose letter is its icon when it has no [icon] of its own.
+     * @property since The version of Dejavu's search defaults that adds it.
+     * @property suggestUrl Where it gives search suggestions, if it does.
+     * @property icon Its own icon.
+     * @property isGeneral Whether it searches the whole web rather than one site, so it can be the default engine.
+     */
+    private class AddedEngine(
+        val name: String,
+        val url: String,
+        val site: String,
+        val since: Int,
+        val suggestUrl: String? = null,
+        @param:DrawableRes val icon: Int? = null,
+        val isGeneral: Boolean = false,
+    )
+
+    /** Whether [engine] is one Dejavu added that searches the whole web, like Startpage, rather than one site. */
+    fun isAddedWebSearch(engine: SearchEngine): Boolean =
+        engine.type == SearchEngine.Type.CUSTOM && ADDED_ENGINES.any { it.isGeneral && it.url in engine.resultUrls }
 
     /**
      * Applies the defaults the first time this Dejavu version runs. Runs before telemetry and experiments start, so
@@ -225,17 +270,18 @@ internal object DejavuDefaults {
 
     /**
      * Picks the search engines shown above the address bar once they have loaded: Google, DuckDuckGo, YouTube and the
-     * default one are on, the others off. GitHub and Stack Overflow join the search engines, off. Someone who already
-     * picked their shortcuts keeps them and only gets the added ones. Their icon is the site's letter, so nothing is
-     * downloaded for them.
+     * default one are on, the others off. GitHub, Stack Overflow and Startpage join the search engines, off above the
+     * address bar, each once: someone who already picked their shortcuts keeps them and only gets the added ones, and
+     * one deleted does not come back.
      */
     fun applySearchShortcutsOnce(context: Context, store: BrowserStore, scope: CoroutineScope) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (prefs.getInt(KEY_SEARCH_VERSION, 0) >= SEARCH_VERSION) return
+        val applied = prefs.getInt(KEY_SEARCH_VERSION, 0)
+        if (applied >= SEARCH_VERSION) return
         scope.launch(Dispatchers.Main) {
             val search = store.stateFlow.first { it.search.complete }.search
             val disabled = search.disabledSearchEngineIds.toSet()
-            if (disabled == ADDITIONAL_BUNDLED_SEARCH_ENGINE_IDS.toSet()) {
+            if (applied < 1 && disabled == ADDITIONAL_BUNDLED_SEARCH_ENGINE_IDS.toSet()) {
                 val shown = SHORTCUT_ENGINE_IDS + setOfNotNull(search.selectedOrDefaultSearchEngine?.id)
                 val engines = search.regionSearchEngines + search.additionalSearchEngines +
                     search.availableSearchEngines + search.customSearchEngines
@@ -248,9 +294,16 @@ internal object DejavuDefaults {
                 }
             }
             val existing = search.customSearchEngines.flatMap { it.resultUrls }.toSet()
-            ADDED_ENGINES.filter { (_, url, _) -> url !in existing }.forEach { (name, url, site) ->
-                val icon = DefaultIconGenerator().generate(context, IconRequest(site)).bitmap
-                val engine = createSearchEngine(name, url, icon)
+            ADDED_ENGINES.filter { it.since > applied && it.url !in existing }.forEach { added ->
+                val icon = added.icon?.let { BitmapFactory.decodeResource(context.resources, it) }
+                    ?: DefaultIconGenerator().generate(context, IconRequest(added.site)).bitmap
+                val engine = createSearchEngine(
+                    name = added.name,
+                    url = added.url,
+                    icon = icon,
+                    suggestUrl = added.suggestUrl,
+                    isGeneral = added.isGeneral,
+                )
                 context.components.useCases.searchUseCases.addSearchEngine(engine)
                 store.dispatch(SearchAction.UpdateDisabledSearchEngineIdsAction(engine.id, isEnabled = false))
             }

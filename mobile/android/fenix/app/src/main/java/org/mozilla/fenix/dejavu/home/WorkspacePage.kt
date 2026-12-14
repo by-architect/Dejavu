@@ -79,12 +79,14 @@ import kotlin.math.abs
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.actions.ActionTapIcon
 import org.mozilla.fenix.dejavu.actions.RowAction
 import org.mozilla.fenix.dejavu.actions.SwipeActions
 import org.mozilla.fenix.dejavu.actions.SwipeDirection
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.actions.icon
 import org.mozilla.fenix.dejavu.actions.label
+import org.mozilla.fenix.dejavu.actions.shareTarget
 import org.mozilla.fenix.dejavu.browser.ClearData
 import org.mozilla.fenix.dejavu.browser.SplitSpace
 import org.mozilla.fenix.dejavu.browser.closeOnMiddleClick
@@ -169,6 +171,8 @@ data class WorkspacePageCallbacks(
     val onNewTabClick: () -> Unit,
     val onNewTabInContainer: (ContainerPick) -> Unit,
     val onNewPrivateTab: () -> Unit,
+    /** Opens the search for a new private tab, from the button at the end of New Tab. */
+    val onNewPrivateTabSearch: () -> Unit,
     val onManageContainers: () -> Unit,
     val onClearUnpinned: () -> Unit,
     /**
@@ -442,6 +446,7 @@ internal fun WorkspacePage(
         }
         return SwipeOption(
             icon = configured.icon,
+            share = configured.shareTarget,
             closes = closes || action == RowAction.BuiltIn(TabAction.DELETE),
             ends = ends,
             run = {
@@ -590,6 +595,7 @@ internal fun WorkspacePage(
                     onClick = callbacks.onNewTabClick,
                     onNewTabInContainer = callbacks.onNewTabInContainer,
                     onNewPrivateTab = callbacks.onNewPrivateTab,
+                    onNewPrivateTabSearch = callbacks.onNewPrivateTabSearch,
                     onManageContainers = callbacks.onManageContainers,
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
@@ -995,7 +1001,7 @@ private fun SectionDivider(
 
 /**
  * "New Tab" opens the search. Long-pressing it lists the containers to open the new tab in, and a shortcut to the
- * container settings.
+ * container settings. The square button at its end opens the search for a new private tab (#329).
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -1006,42 +1012,47 @@ private fun NewTabRow(
     onClick: () -> Unit,
     onNewTabInContainer: (ContainerPick) -> Unit,
     onNewPrivateTab: () -> Unit,
+    onNewPrivateTabSearch: () -> Unit,
     onManageContainers: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val taps = rememberIconTaps()
     Box(modifier = modifier) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RowShape)
-                .combinedClickable(
-                    enabled = enabled,
-                    onClick = {
-                        taps.tap()
-                        onClick()
-                    },
-                    onLongClick = {
-                        Tips.done(Tip.NEW_TAB)
-                        menuOpen = true
-                    },
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RowShape)
+                    .combinedClickable(
+                        enabled = enabled,
+                        onClick = {
+                            taps.tap()
+                            onClick()
+                        },
+                        onLongClick = {
+                            Tips.done(Tip.NEW_TAB)
+                            menuOpen = true
+                        },
+                    )
+                    .padding(horizontal = 12.dp, vertical = 14.dp),
+            ) {
+                TapIcon(
+                    icon = R.drawable.dejavu_ic_new_tab_24,
+                    taps = taps,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(20.dp).padding(start = 3.dp),
                 )
-                .padding(horizontal = 12.dp, vertical = 14.dp),
-        ) {
-            TapIcon(
-                icon = R.drawable.dejavu_ic_new_tab_24,
-                taps = taps,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp).padding(start = 3.dp),
-            )
-            Spacer(Modifier.width(19.dp))
-            Text(
-                text = stringResource(R.string.dejavu_new_tab),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+                Spacer(Modifier.width(19.dp))
+                Text(
+                    text = stringResource(R.string.dejavu_new_tab),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.width(4.dp))
+            NewPrivateTabButton(enabled = enabled, onClick = onNewPrivateTabSearch)
         }
         DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             NewTabPlaceItems(
@@ -1063,6 +1074,35 @@ private fun NewTabRow(
         }
     }
 }
+
+/** The square button at the end of "New Tab", which opens the search for a new private tab. */
+@Composable
+private fun NewPrivateTabButton(enabled: Boolean, onClick: () -> Unit) {
+    val taps = rememberIconTaps()
+    val label = stringResource(R.string.dejavu_new_private_tab)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .padding(end = 4.dp)
+            .size(PRIVATE_TAB_BUTTON_SIZE)
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = CURRENT_ALPHA))
+            .clickable(enabled = enabled, role = Role.Button) {
+                taps.tap()
+                onClick()
+            }
+            .semantics { contentDescription = label },
+    ) {
+        TapIcon(
+            icon = R.drawable.dejavu_ic_private_tab_24,
+            taps = taps,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(20.dp),
+        )
+    }
+}
+
+private val PRIVATE_TAB_BUTTON_SIZE = 40.dp
 
 /**
  * Workspace name with its default container and icon on the left; tapping the name edits the workspace. On the right,
@@ -1618,8 +1658,9 @@ private fun RowActionButton(action: RowAction, onAction: (RowAction) -> Unit) {
             onAction(action)
         },
     ) {
-        TapIcon(
+        ActionTapIcon(
             icon = action.icon,
+            share = action.shareTarget,
             taps = taps,
             contentDescription = action.label,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,

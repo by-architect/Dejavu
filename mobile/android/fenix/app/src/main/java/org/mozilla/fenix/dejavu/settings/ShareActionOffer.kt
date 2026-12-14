@@ -8,10 +8,13 @@ import android.content.Context
 import android.os.Bundle
 import android.os.StrictMode
 import android.widget.Toast
+import androidx.core.graphics.drawable.toBitmap
+import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.FragmentActivity
 import androidx.navigation.Navigation
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.UUID
+import kotlin.math.roundToInt
 import mozilla.components.support.base.log.logger.Logger
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.actions.CustomAction
@@ -38,11 +41,20 @@ fun offerShareAction(
     activityName: String,
     toPerson: Boolean = false,
 ) {
-    val name = namedShareScreens(context, queryShareScreens(context, packageName))
-        .firstOrNull { it.activityName == activityName }?.name ?: label
+    val screens = queryShareScreens(context, packageName)
+    val name = namedShareScreens(context, screens).firstOrNull { it.activityName == activityName }?.name ?: label
     val target = ShareTarget(packageName, activityName)
+    // The action's buttons will show the app's icon, which the question shows too (#97).
+    val iconSize = (OFFER_ICON_SIZE_DP * context.resources.displayMetrics.density).roundToInt()
+    val icon = context.components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {
+        runCatching {
+            screens.firstOrNull { it.activityInfo.name == activityName }?.loadIcon(context.packageManager)
+                ?.toBitmap(iconSize, iconSize)?.toDrawable(context.resources)
+        }.getOrNull()
+    }
     val dialog = MaterialAlertDialogBuilder(context)
         .setTitle(name)
+        .setIcon(icon)
         .setMessage(if (toPerson) R.string.dejavu_share_add_person_text else R.string.dejavu_share_add_to_actions_text)
         .setNegativeButton(R.string.dejavu_cancel, null)
         .setPositiveButton(R.string.dejavu_share_add_to_actions) { _, _ ->
@@ -71,6 +83,8 @@ fun offerShareAction(
     }
     dialog.show()
 }
+
+private const val OFFER_ICON_SIZE_DP = 32
 
 /** The settings screens the user goes through to the tab actions, where share actions are moved and edited. */
 private val TAB_ACTIONS_PATH = listOf(

@@ -53,6 +53,7 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.components.appstate.AppAction.FindInPageAction
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.toolbar.DisplayActions
+import org.mozilla.fenix.dejavu.actions.ActionTapIcon
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.browser.ClearData
 import org.mozilla.fenix.dejavu.browser.DejavuToolbar
@@ -74,7 +75,6 @@ import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.settings.PageBackdrop
-import org.mozilla.fenix.dejavu.ui.TapIcon
 import org.mozilla.fenix.dejavu.ui.rememberIconTaps
 import org.mozilla.fenix.dejavu.workspaces.SplitOrientation
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
@@ -287,8 +287,9 @@ private fun BarButton(item: BarItem, a11yActions: List<CustomAccessibilityAction
                 }
                 .alpha(if (look.enabled) 1f else DISABLED_ALPHA),
         ) {
-            TapIcon(
+            ActionTapIcon(
                 icon = look.icon,
+                share = look.share,
                 taps = taps,
                 tint = if (look.active) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(22.dp),

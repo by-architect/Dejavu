@@ -67,6 +67,8 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.tabstrip.TabSidebarLayout
 import org.mozilla.fenix.components.menu.store.WebExtensionMenuItem
+import org.mozilla.fenix.dejavu.actions.ActionIcon
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.icon
 import org.mozilla.fenix.dejavu.browser.navigationBarRoomPadding
 import org.mozilla.fenix.dejavu.browser.shownMenuTheme
@@ -109,12 +111,16 @@ data class MoreMenuState(
     val splitWays: List<SplitOrientation> = emptyList(),
 )
 
-/** How an entry of the "More" menu looks for the shown tab. */
+/**
+ * How an entry of the "More" menu looks for the shown tab. A share action shows the icon of the app it shares to, its
+ * [share] target, instead of its [icon].
+ */
 internal data class EntryLook(
     val label: String,
     @param:DrawableRes val icon: Int,
     val enabled: Boolean = true,
     val active: Boolean = false,
+    val share: ShareTarget? = null,
 )
 
 @Composable
@@ -123,7 +129,8 @@ internal fun MoreMenuEntry.look(state: MoreMenuState): EntryLook = when (this) {
     is MoreMenuEntry.Tab -> EntryLook(stringResource(action.label), action.icon, enabled = action.canRunOnShownTab(state))
     // A custom action sends the page to a server or to another app, so it does not run on a private tab, like pinning
     // and moving it.
-    is MoreMenuEntry.Custom -> EntryLook(action.name, action.icon, enabled = state.isWebPage && !state.isPrivate)
+    is MoreMenuEntry.Custom ->
+        EntryLook(action.name, action.icon, enabled = state.isWebPage && !state.isPrivate, share = action.share)
     MoreMenuEntry.Home -> EntryLook(stringResource(R.string.dejavu_actions_bar_home), R.drawable.dejavu_ic_home_24)
     MoreMenuEntry.Search ->
         EntryLook(stringResource(R.string.dejavu_actions_bar_search), R.drawable.dejavu_ic_search_24)
@@ -440,9 +447,9 @@ private fun MenuTile(look: EntryLook, onClick: () -> Unit, modifier: Modifier = 
                     },
                 ),
         ) {
-            Icon(
-                painter = iconPainter(look.icon),
-                contentDescription = null,
+            ActionIcon(
+                icon = look.icon,
+                share = look.share,
                 tint = if (look.active) {
                     MaterialTheme.colorScheme.onPrimaryContainer
                 } else {

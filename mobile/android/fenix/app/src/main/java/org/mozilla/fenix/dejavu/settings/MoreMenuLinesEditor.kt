@@ -66,6 +66,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.actions.ActionIcon
 import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.NewThings
@@ -767,9 +768,9 @@ private fun BlockContent(
 
 @Composable
 private fun BlockIcon(entry: MoreMenuEntry) {
-    Icon(
-        painter = iconPainter(entry.icon),
-        contentDescription = null,
+    ActionIcon(
+        icon = entry.icon,
+        share = entry.shareTarget,
         tint = MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.size(22.dp),
     )

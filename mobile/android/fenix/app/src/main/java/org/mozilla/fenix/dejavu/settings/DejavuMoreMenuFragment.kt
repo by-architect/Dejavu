@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.view.MenuProvider
 import androidx.lifecycle.Lifecycle
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.icon
 import org.mozilla.fenix.dejavu.menu.MoreMenuEntry
 
@@ -67,6 +68,10 @@ internal val MoreMenuEntry.icon: Int
         MoreMenuEntry.Home -> R.drawable.dejavu_ic_home_24
         MoreMenuEntry.Search -> R.drawable.dejavu_ic_search_24
     }
+
+/** The app this entry shares to, when it is a share action, whose icon it shows instead of [icon]. */
+internal val MoreMenuEntry.shareTarget: ShareTarget?
+    get() = (this as? MoreMenuEntry.Custom)?.action?.share
 
 internal val MoreMenuEntry.label: String
     @Composable get() = when (this) {

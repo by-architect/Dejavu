@@ -9,6 +9,7 @@ import android.view.Window
 import android.view.WindowManager
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -54,6 +55,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
@@ -161,10 +163,11 @@ fun Modifier.popupGlow(): Modifier {
 enum class DejavuButtonStyle { Primary, Tonal, Danger, DangerText }
 
 /**
- * A dialog in Dejavu's look: [title], with [icon] in a gold circle before it, then [content], which scrolls when it
- * is too tall, and [buttons], laid out from the end by [DejavuButtonRow]. Buttons are usually [DejavuDialogButton]s;
- * a [DejavuButtonGap] pushes the ones before it to the start.
+ * A dialog in Dejavu's look: [title], with [icon] in a gold circle before it, or [iconImage], like the icon of an app,
+ * then [content], which scrolls when it is too tall, and [buttons], laid out from the end by [DejavuButtonRow]. Buttons
+ * are usually [DejavuDialogButton]s; a [DejavuButtonGap] pushes the ones before it to the start.
  */
+@Suppress("LongParameterList")
 @Composable
 fun DejavuDialog(
     title: String,
@@ -172,12 +175,20 @@ fun DejavuDialog(
     buttons: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
+    iconImage: ImageBitmap? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         SideEffect { window?.resizeForKeyboard() }
-        DejavuDialogCard(title = title, buttons = buttons, modifier = modifier, icon = icon, content = content)
+        DejavuDialogCard(
+            title = title,
+            buttons = buttons,
+            modifier = modifier,
+            icon = icon,
+            iconImage = iconImage,
+            content = content,
+        )
     }
 }
 
@@ -191,6 +202,7 @@ fun DejavuDialogCard(
     buttons: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
+    iconImage: ImageBitmap? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -206,7 +218,10 @@ fun DejavuDialogCard(
             .padding(DIALOG_PADDING),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) {
+            if (iconImage != null) {
+                Image(bitmap = iconImage, contentDescription = null, modifier = Modifier.size(40.dp))
+                Spacer(Modifier.width(14.dp))
+            } else if (icon != null) {
                 Box(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier

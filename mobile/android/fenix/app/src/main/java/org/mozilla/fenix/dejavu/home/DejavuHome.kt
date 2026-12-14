@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
@@ -103,6 +104,7 @@ import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.appstate.AppAction.PrivateBrowsingLockAction
+import org.mozilla.fenix.dejavu.actions.ActionIcon
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.RowAction
 import org.mozilla.fenix.dejavu.actions.SwipeActions
@@ -110,6 +112,7 @@ import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.actions.forSplitWays
 import org.mozilla.fenix.dejavu.actions.icon
 import org.mozilla.fenix.dejavu.actions.label
+import org.mozilla.fenix.dejavu.actions.shareTarget
 import org.mozilla.fenix.dejavu.browser.ClearData
 import org.mozilla.fenix.dejavu.browser.SplitSpace
 import org.mozilla.fenix.dejavu.browser.awaitSteadyFrames
@@ -812,11 +815,17 @@ fun DejavuHome(
 
                 val selectionTargets = activeSelection?.let { ActionTargets.of(state, tabs, it) }
                 val splitWays = SplitSpace.supported(LocalConfiguration.current)
+                // Pulling the tabs down from their top starts a search, as tapping the search bar does (#328).
+                val pullToSearch = rememberPullToSearch(
+                    enabled = activeSelection == null && drag == null && !isSidebar,
+                    onSearch = { if (currentHidden) unhide(pagerState.currentPage, then = search) else search() },
+                )
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth()
                         .onSizeChanged { pagesWidth = it.width }
+                        .nestedScroll(pullToSearch.connection)
                         // The drag lives above the pages, so it goes on while they turn to another workspace.
                         .pointerInput(isRtl, stripWidth, touchSlop) {
                             detectDragGesturesAfterLongPress(
@@ -937,6 +946,7 @@ fun DejavuHome(
                                 onNewTabClick = interactor::onSearchClick,
                                 onNewTabInContainer = interactor::onNewTabInContainer,
                                 onNewPrivateTab = newPrivateTab,
+                                onNewPrivateTabSearch = interactor::onNewPrivateTab,
                                 onManageContainers = interactor::onManageContainers,
                                 onClearUnpinned = { interactor.onClearUnpinned(workspace.id) },
                                 onClearData = ::clearData,
@@ -1006,6 +1016,7 @@ fun DejavuHome(
                         }
                     }
                     if (dragStack.cards.isNotEmpty()) DragStack(dragStack, blocked = dragging?.blocked == true)
+                    PullToSearchMark(pullToSearch)
                 }
 
                 if (media != null && activeSelection == null) {
@@ -1223,9 +1234,9 @@ private fun SelectionAction(
             .clickable { onAction(action) }
             .padding(vertical = 8.dp, horizontal = 2.dp),
     ) {
-        Icon(
-            painter = iconPainter(action.icon),
-            contentDescription = null,
+        ActionIcon(
+            icon = action.icon,
+            share = action.shareTarget,
             tint = color,
             modifier = Modifier.size(22.dp),
         )
