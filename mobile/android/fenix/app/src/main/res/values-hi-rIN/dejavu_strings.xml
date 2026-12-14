@@ -726,7 +726,6 @@
     <string name="dejavu_tab_bar_none_summary">टैब बदलने के लिए एड्रेस बार को दाएं-बाएं स्वाइप करें।</string>
     <string name="dejavu_tab_bar_top">टैब बार सबसे ऊपर</string>
     <string name="dejavu_tab_bar_bottom">टैब बार सबसे नीचे</string>
-    <string name="dejavu_tip_page_count">किसी भी पेज पर वापस जाने के लिए पेज की गिनती पर टैप करें, या साइट की सुरक्षा के लिए इसे दबाकर रखें।</string>
     <string name="dejavu_tip_tab_bar_new_tab">प्राइवेट टैब या कंटेनर में टैब के लिए + को दबाकर रखें।</string>
     <string name="dejavu_tips_all">सभी टिप्स</string>
     <string name="dejavu_tips_new_features">सिर्फ़ नई सुविधाएं</string>

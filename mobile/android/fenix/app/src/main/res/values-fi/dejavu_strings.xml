@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Vaihda välilehteä pyyhkäisemällä osoitepalkkia sivuttain.</string>
     <string name="dejavu_tab_bar_top">Välilehtipalkki ylhäällä</string>
     <string name="dejavu_tab_bar_bottom">Välilehtipalkki alhaalla</string>
-    <string name="dejavu_tip_page_count">Palaa mille tahansa sivulle napauttamalla sivumäärää tai pidä sitä painettuna nähdäksesi sivuston suojaukset.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Pidä +-painiketta painettuna avataksesi yksityisen välilehden tai välilehden säiliössä.</string>
     <string name="dejavu_tips_all">Kaikki vinkit</string>
     <string name="dejavu_tips_new_features">Vain uudet ominaisuudet</string>

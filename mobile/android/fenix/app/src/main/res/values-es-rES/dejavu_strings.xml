@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Desliza la barra de direcciones hacia los lados para cambiar de pestaña.</string>
     <string name="dejavu_tab_bar_top">Barra de pestañas arriba</string>
     <string name="dejavu_tab_bar_bottom">Barra de pestañas abajo</string>
-    <string name="dejavu_tip_page_count">Toca el contador de páginas para volver a cualquier página, o mantenlo pulsado para ver las protecciones del sitio.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Mantén pulsado + para abrir una pestaña privada o una pestaña en un contenedor.</string>
     <string name="dejavu_tips_all">Todos los consejos</string>
     <string name="dejavu_tips_new_features">Solo funciones nuevas</string>

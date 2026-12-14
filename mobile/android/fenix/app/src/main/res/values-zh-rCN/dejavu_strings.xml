@@ -685,7 +685,6 @@
     <string name="dejavu_tab_bar_none_summary">左右滑动地址栏即可切换标签页。</string>
     <string name="dejavu_tab_bar_top">标签页栏在顶部</string>
     <string name="dejavu_tab_bar_bottom">标签页栏在底部</string>
-    <string name="dejavu_tip_page_count">点按页数，即可返回任意页面；长按可查看网站的保护措施。</string>
     <string name="dejavu_tip_tab_bar_new_tab">长按“+”，可打开隐私标签页或容器中的标签页。</string>
     <string name="dejavu_tips_all">全部提示</string>
     <string name="dejavu_tips_new_features">仅限新功能</string>

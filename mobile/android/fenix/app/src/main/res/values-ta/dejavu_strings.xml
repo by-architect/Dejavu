@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">கீற்றுகளை மாற்ற முகவரிப் பட்டையைப் பக்கவாட்டில் ஸ்வைப் செய்யவும்.</string>
     <string name="dejavu_tab_bar_top">கீற்றுப் பட்டை மேலே</string>
     <string name="dejavu_tab_bar_bottom">கீற்றுப் பட்டை கீழே</string>
-    <string name="dejavu_tip_page_count">எந்தப் பக்கத்திற்கும் திரும்பச் செல்ல பக்க எண்ணிக்கையைத் தட்டவும், அல்லது தளத்தின் பாதுகாப்புகளுக்கு அதை அழுத்திப் பிடிக்கவும்.</string>
     <string name="dejavu_tip_tab_bar_new_tab">கமுக்கக் கீற்று அல்லது கொள்கலனில் ஒரு கீற்றைத் திறக்க, + பொத்தானை அழுத்திப் பிடிக்கவும்.</string>
     <string name="dejavu_tips_all">அனைத்து உதவிக்குறிப்புகளும்</string>
     <string name="dejavu_tips_new_features">புதிய வசதிகள் மட்டும்</string>

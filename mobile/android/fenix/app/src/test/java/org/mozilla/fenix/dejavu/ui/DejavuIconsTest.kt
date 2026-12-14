@@ -6,6 +6,7 @@ package org.mozilla.fenix.dejavu.ui
 
 import mozilla.components.ui.icons.R as iconsR
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 import org.mozilla.fenix.R
 
@@ -50,6 +51,29 @@ class DejavuIconsTest {
         val shield = R.drawable.dejavu_illustration_shield
         assertEquals(shield, iconIn(IconStyle.FIREFOX, shield))
         assertEquals(R.drawable.dejavu_illustration_rounded_shield, iconIn(IconStyle.ROUNDED, shield))
+    }
+
+    @Test
+    fun `the shield of the address bar comes in every style`() {
+        val shields = listOf(
+            R.drawable.dejavu_ic_shield_24,
+            R.drawable.dejavu_ic_shield_off_24,
+            R.drawable.dejavu_ic_shield_alert_24,
+            R.drawable.dejavu_ic_shield_plain_24,
+        )
+        shields.forEach { shield ->
+            assertEquals(shield, iconIn(IconStyle.DEJAVU, shield))
+            assertNotEquals(shield, iconIn(IconStyle.FIREFOX, shield))
+            assertNotEquals(shield, iconIn(IconStyle.ROUNDED, shield))
+        }
+        assertEquals(
+            R.drawable.dejavu_ic_rounded_verified_user_24,
+            iconIn(IconStyle.ROUNDED, R.drawable.dejavu_ic_shield_24),
+        )
+        assertEquals(
+            iconsR.drawable.mozac_ic_shield_checkmark_24,
+            iconIn(IconStyle.FIREFOX, R.drawable.dejavu_ic_shield_24),
+        )
     }
 
     @Test

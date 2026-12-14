@@ -501,6 +501,24 @@ class GeckoEngineSession(
         if (!keep && (viewsShowing <= 0 || !appInForeground)) geckoSession.setActive(false)
     }
 
+    /**
+     * Dejavu: hands [onResult] the details of the encrypted connection the page came over, for the shield of the
+     * address bar (#327), or `null` for a page that did not come over one, like a page loaded over http. Call it on
+     * the main thread.
+     */
+    fun connectionDetails(onResult: (GeckoSession.ConnectionDetails?) -> Unit) {
+        geckoSession.connectionDetails().then(
+            { details ->
+                onResult(details)
+                GeckoResult<Void>()
+            },
+            { _ ->
+                onResult(null)
+                GeckoResult<Void>()
+            },
+        )
+    }
+
     /** See [EngineSession.settings] */
     override fun toggleDesktopMode(enable: Boolean, reload: Boolean) {
         val currentMode = geckoSession.settings.userAgentMode

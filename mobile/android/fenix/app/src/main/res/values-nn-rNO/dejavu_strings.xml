@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Sveip adresselinja til sida for å byte fane.</string>
     <string name="dejavu_tab_bar_top">Fanelinja øvst</string>
     <string name="dejavu_tab_bar_bottom">Fanelinja nedst</string>
-    <string name="dejavu_tip_page_count">Trykk på sideantalet for å gå tilbake til kva side som helst, eller hald det inne for vern av nettstaden.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Hald inne knappen + for ei privat fane eller ei fane i ein behaldar.</string>
     <string name="dejavu_tips_all">Alle tips</string>
     <string name="dejavu_tips_new_features">Berre nye funksjonar</string>

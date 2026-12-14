@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Превуците адресну траку у страну да промените језичак.</string>
     <string name="dejavu_tab_bar_top">Трака са језичцима горе</string>
     <string name="dejavu_tab_bar_bottom">Трака са језичцима доле</string>
-    <string name="dejavu_tip_page_count">Додирните број страница да се вратите на било коју страницу или га задржите за заштите сајта.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Задржите + за приватни језичак или језичак у контејнеру.</string>
     <string name="dejavu_tips_all">Сви савети</string>
     <string name="dejavu_tips_new_features">Само нове функције</string>

@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Սահեցրեք հասցեագոտին կողք՝ ներդիրների միջև անցնելու համար։</string>
     <string name="dejavu_tab_bar_top">Ներդիրների գոտին վերևում</string>
     <string name="dejavu_tab_bar_bottom">Ներդիրների գոտին ներքևում</string>
-    <string name="dejavu_tip_page_count">Հպեք էջերի քանակին՝ ցանկացած էջին վերադառնալու համար, կամ պահեք այն՝ կայքի պաշտպանությունների համար։</string>
     <string name="dejavu_tip_tab_bar_new_tab">Պահեք +֊ը՝ գաղտնի ներդիր կամ կոնտեյներում ներդիր բացելու համար։</string>
     <string name="dejavu_tips_all">Բոլոր հուշումները</string>
     <string name="dejavu_tips_new_features">Միայն նոր գործառույթներ</string>

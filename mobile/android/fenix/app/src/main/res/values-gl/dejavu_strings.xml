@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Despraza a barra de enderezos cara aos lados para cambiar de lapela.</string>
     <string name="dejavu_tab_bar_top">Barra de lapelas arriba</string>
     <string name="dejavu_tab_bar_bottom">Barra de lapelas abaixo</string>
-    <string name="dejavu_tip_page_count">Toca o contador de páxinas para volver a calquera páxina, ou manteno premido para as proteccións do sitio.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Mantén premido + para abrir unha lapela privada ou unha lapela nun contedor.</string>
     <string name="dejavu_tips_all">Todos os consellos</string>
     <string name="dejavu_tips_new_features">Só funcións novas</string>

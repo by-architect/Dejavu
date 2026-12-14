@@ -141,6 +141,9 @@ internal object MoreMenuSwipe : PanelSwipe()
 /** The swipe the page's details would follow, see [PageInfoMenu]; no bar starts it, so they open without one. */
 internal object PageInfoSwipe : PanelSwipe()
 
+/** The swipe the site's shield would follow, see [ShieldPanel]; no bar starts it, so it opens without one. */
+internal object ShieldSwipe : PanelSwipe()
+
 /** Closes a floating panel, shrinking it back into its bar first. */
 internal interface MenuCloser {
     /** Closes the panel, running [then] once it shrank away, so its work does not hold up the animation. */

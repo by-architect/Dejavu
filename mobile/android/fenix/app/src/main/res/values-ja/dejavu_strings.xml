@@ -685,7 +685,6 @@
     <string name="dejavu_tab_bar_none_summary">アドレスバーを横にスワイプするとタブを切り替えられます。</string>
     <string name="dejavu_tab_bar_top">タブバーを画面上部に表示</string>
     <string name="dejavu_tab_bar_bottom">タブバーを画面下部に表示</string>
-    <string name="dejavu_tip_page_count">ページ数をタップすると好きなページに戻れます。長押しするとサイトの保護設定を開けます。</string>
     <string name="dejavu_tip_tab_bar_new_tab">+ を長押しすると、プライベートタブやコンテナー内のタブを開けます。</string>
     <string name="dejavu_tips_all">すべてのヒント</string>
     <string name="dejavu_tips_new_features">新機能のみ</string>

@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Húzza oldalra a címsávot a lapok közötti váltáshoz.</string>
     <string name="dejavu_tab_bar_top">Lapsáv felül</string>
     <string name="dejavu_tab_bar_bottom">Lapsáv alul</string>
-    <string name="dejavu_tip_page_count">Koppintson az oldalszámra, hogy bármelyik oldalra visszalépjen, vagy tartsa lenyomva a webhely védelmeihez.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Tartsa lenyomva a + gombot egy privát laphoz vagy egy konténerben lévő laphoz.</string>
     <string name="dejavu_tips_all">Minden tipp</string>
     <string name="dejavu_tips_new_features">Csak új funkciók</string>

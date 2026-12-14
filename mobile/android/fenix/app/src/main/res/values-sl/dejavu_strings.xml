@@ -709,7 +709,6 @@
     <string name="dejavu_tab_bar_none_summary">Povlecite naslovno vrstico vstran, da preklopite med zavihki.</string>
     <string name="dejavu_tab_bar_top">Vrstica z zavihki zgoraj</string>
     <string name="dejavu_tab_bar_bottom">Vrstica z zavihki spodaj</string>
-    <string name="dejavu_tip_page_count">Tapnite število strani, da se vrnete na katerokoli stran, ali ga pridržite za zaščite spletnega mesta.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Pridržite + za zasebni zavihek ali zavihek v vsebniku.</string>
     <string name="dejavu_tips_all">Vsi nasveti</string>
     <string name="dejavu_tips_new_features">Samo nove funkcije</string>

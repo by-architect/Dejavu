@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Svep adressfältet i sidled för att byta flik.</string>
     <string name="dejavu_tab_bar_top">Flikfältet överst</string>
     <string name="dejavu_tab_bar_bottom">Flikfältet nederst</string>
-    <string name="dejavu_tip_page_count">Tryck på sidantalet för att gå tillbaka till valfri sida, eller håll ned det för webbplatsens skydd.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Håll ned + för en privat flik eller en flik i en behållare.</string>
     <string name="dejavu_tips_all">Alla tips</string>
     <string name="dejavu_tips_new_features">Bara nya funktioner</string>

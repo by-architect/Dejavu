@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">بەتكۈچ ئالماشتۇرۇش ئۈچۈن ئادرېس بالدىقىنى يانغا سۈرۈڭ.</string>
     <string name="dejavu_tab_bar_top">بەتكۈچ بالدىقى يۇقىرىدا</string>
     <string name="dejavu_tab_bar_bottom">بەتكۈچ بالدىقى تۆۋەندە</string>
-    <string name="dejavu_tip_page_count">خالىغان بەتكە قايتىش ئۈچۈن بەت سانىنى چېكىڭ، ياكى تور بېكەتنىڭ قوغدىلىشى ئۈچۈن ئۇنى بېسىپ تۇرۇڭ.</string>
     <string name="dejavu_tip_tab_bar_new_tab">شەخسىي بەتكۈچ ياكى قاچىدىكى بەتكۈچ ئۈچۈن + نى بېسىپ تۇرۇڭ.</string>
     <string name="dejavu_tips_all">بارلىق كۆرسەتمىلەر</string>
     <string name="dejavu_tips_new_features">پەقەت يېڭى ئىقتىدارلار</string>

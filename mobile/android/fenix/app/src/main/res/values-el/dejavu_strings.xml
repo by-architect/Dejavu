@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Σύρετε πλάγια τη γραμμή διευθύνσεων για εναλλαγή καρτέλας.</string>
     <string name="dejavu_tab_bar_top">Γραμμή καρτελών πάνω</string>
     <string name="dejavu_tab_bar_bottom">Γραμμή καρτελών κάτω</string>
-    <string name="dejavu_tip_page_count">Πατήστε τον αριθμό σελίδων για να γυρίσετε σε όποια θέλετε, ή πατήστε τον παρατεταμένα για τις προστασίες του ιστότοπου.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Πατήστε παρατεταμένα το + για να ανοίξετε μια ιδιωτική καρτέλα ή μια καρτέλα σε περιέκτη.</string>
     <string name="dejavu_tips_all">Όλες οι συμβουλές</string>
     <string name="dejavu_tips_new_features">Μόνο νέες λειτουργίες</string>

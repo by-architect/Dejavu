@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Sekmeler arasında geçiş yapmak için adres çubuğunu yana kaydırın.</string>
     <string name="dejavu_tab_bar_top">Sekme çubuğu üstte</string>
     <string name="dejavu_tab_bar_bottom">Sekme çubuğu altta</string>
-    <string name="dejavu_tip_page_count">Herhangi bir sayfaya dönmek için sayfa sayısına dokunun, sitenin korumaları için basılı tutun.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Gizli sekme veya kapsayıcıda bir sekme açmak için + düğmesine basılı tutun.</string>
     <string name="dejavu_tips_all">Tüm ipuçları</string>
     <string name="dejavu_tips_new_features">Yalnızca yeni özellikler</string>

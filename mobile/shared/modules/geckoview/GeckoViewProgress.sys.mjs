@@ -21,6 +21,13 @@ XPCOMUtils.defineLazyServiceGetter(
   Ci.nsIIDNService
 );
 
+XPCOMUtils.defineLazyServiceGetter(
+  lazy,
+  "SiteSecurityService",
+  "@mozilla.org/ssservice;1",
+  Ci.nsISiteSecurityService
+);
+
 ChromeUtils.defineESModuleGetters(lazy, {
   BrowserTelemetryUtils: "resource://gre/modules/BrowserTelemetryUtils.sys.mjs",
   GleanStopwatch: "resource://gre/modules/GeckoViewTelemetry.sys.mjs",
@@ -175,6 +182,69 @@ var IdentityHandler = {
       aBrowser.browsingContext
     ).then(qwac => {
       aCallback.onSuccess(qwac?.getBase64DERString());
+    });
+  },
+
+  /**
+   * Dejavu: the details of the encrypted connection the page came over, for the shield of the address bar (#327), or
+   * null for a page without one, like one loaded over http. Each detail the connection cannot tell is left out.
+   */
+  connectionDetails(aBrowser, aCallback) {
+    const secInfo = aBrowser.securityUI?.secInfo;
+    if (!secInfo) {
+      aCallback.onSuccess(null);
+      return;
+    }
+    const read = (aGetter, aFallback = null) => {
+      try {
+        return aGetter();
+      } catch (e) {
+        return aFallback;
+      }
+    };
+    let uri = aBrowser.currentURI;
+    try {
+      uri = Services.io.createExposableURI(uri);
+    } catch (e) {}
+    const originAttributes = read(
+      () => aBrowser.contentPrincipal.originAttributes,
+      {}
+    );
+    aCallback.onSuccess({
+      protocolVersion: read(() => secInfo.protocolVersion, -1),
+      cipherName: read(() => secInfo.cipherName),
+      secretKeyLength: read(() => secInfo.secretKeyLength, 0),
+      keyExchangeGroup: read(() => secInfo.keaGroupName),
+      signatureScheme: read(() => secInfo.signatureSchemeName),
+      applicationProtocol: read(() => secInfo.negotiatedNPN),
+      encryptedClientHello: read(() => secInfo.isAcceptedEch, false),
+      privateDns: read(() => secInfo.usedPrivateDNS, false),
+      extendedValidation: read(() => secInfo.isExtendedValidation, false),
+      certificateTransparency: read(
+        () => secInfo.certificateTransparencyStatus,
+        0
+      ),
+      builtInRoot: read(() => secInfo.isBuiltCertChainRootBuiltInRoot, true),
+      strictTransportSecurity: read(
+        () => lazy.SiteSecurityService.isSecureURI(uri, originAttributes),
+        false
+      ),
+      certificateException: read(
+        () =>
+          lazy.OverrideService.hasMatchingOverride(
+            uri.host,
+            uri.port,
+            originAttributes,
+            secInfo.serverCert,
+            {}
+          ),
+        false
+      ),
+      certificateChain: read(
+        () =>
+          secInfo.succeededCertChain.map(aCert => aCert.getBase64DERString()),
+        []
+      ),
     });
   },
 };
@@ -539,6 +609,10 @@ class SecurityTracker extends Tracker {
   qwacStatus(aCallback) {
     IdentityHandler.qwacStatus(this._state, this.browser, aCallback);
   }
+
+  connectionDetails(aCallback) {
+    IdentityHandler.connectionDetails(this.browser, aCallback);
+  }
 }
 
 export class GeckoViewProgress extends GeckoViewModule {
@@ -562,7 +636,10 @@ export class GeckoViewProgress extends GeckoViewModule {
     this.progressFilter.addProgressListener(this, flags);
     this.browser.addProgressListener(this.progressFilter, flags);
     Services.obs.addObserver(this, "oop-frameloader-crashed");
-    this.registerListener("GeckoView:GetQWACStatus");
+    this.registerListener([
+      "GeckoView:GetQWACStatus",
+      "GeckoView:GetConnectionDetails",
+    ]);
   }
 
   onDisable() {
@@ -574,7 +651,10 @@ export class GeckoViewProgress extends GeckoViewModule {
     }
 
     Services.obs.removeObserver(this, "oop-frameloader-crashed");
-    this.unregisterListener("GeckoView:GetQWACStatus");
+    this.unregisterListener([
+      "GeckoView:GetQWACStatus",
+      "GeckoView:GetConnectionDetails",
+    ]);
   }
 
   receiveMessage(aMsg) {
@@ -603,6 +683,9 @@ export class GeckoViewProgress extends GeckoViewModule {
     switch (aEvent) {
       case "GeckoView:GetQWACStatus":
         this._securityTracker.qwacStatus(aCallback);
+        break;
+      case "GeckoView:GetConnectionDetails":
+        this._securityTracker.connectionDetails(aCallback);
         break;
     }
   }

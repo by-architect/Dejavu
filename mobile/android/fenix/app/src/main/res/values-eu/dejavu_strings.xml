@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Pasatu helbide-barra alboetara fitxaz aldatzeko.</string>
     <string name="dejavu_tab_bar_top">Fitxa-barra goian</string>
     <string name="dejavu_tab_bar_bottom">Fitxa-barra behean</string>
-    <string name="dejavu_tip_page_count">Sakatu orri-kontagailua edozein orritara itzultzeko, edo eutsi sakatuta gunearen babesetarako.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Eutsi sakatuta + fitxa pribatu bat edo edukiontzi bateko fitxa bat irekitzeko.</string>
     <string name="dejavu_tips_all">Aholku guztiak</string>
     <string name="dejavu_tips_new_features">Eginbide berriak soilik</string>

@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">I-swipe patagilid ang address bar aron mobalhin og tab.</string>
     <string name="dejavu_tab_bar_top">Tab bar sa taas</string>
     <string name="dejavu_tab_bar_bottom">Tab bar sa ubos</string>
-    <string name="dejavu_tip_page_count">I-tap ang ihap sa page aron mobalik sa bisan unsang page, o pugngi kini para sa mga proteksyon sa site.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Pugngi ang + aron maka-abli og pribadong tab, o tab sa usa ka container.</string>
     <string name="dejavu_tips_all">Tanang tip</string>
     <string name="dejavu_tips_new_features">Bag-ong mga feature lang</string>

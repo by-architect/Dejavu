@@ -709,7 +709,6 @@
     <string name="dejavu_tab_bar_none_summary">Perbraukite adreso lauką į šoną, kad perjungtumėte kortelę.</string>
     <string name="dejavu_tab_bar_top">Kortelių juosta viršuje</string>
     <string name="dejavu_tab_bar_bottom">Kortelių juosta apačioje</string>
-    <string name="dejavu_tip_page_count">Palieskite puslapių skaičių, kad grįžtumėte į bet kurį puslapį, arba palaikykite jį, kad pamatytumėte svetainės apsaugas.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Palaikykite mygtuką +, kad atvertumėte privačiąją kortelę arba kortelę konteineryje.</string>
     <string name="dejavu_tips_all">Visi patarimai</string>
     <string name="dejavu_tips_new_features">Tik naujos funkcijos</string>

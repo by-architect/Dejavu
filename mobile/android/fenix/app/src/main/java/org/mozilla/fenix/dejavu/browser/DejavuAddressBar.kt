@@ -59,9 +59,7 @@ import mozilla.components.browser.state.selector.findTab
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.TabSessionState
-import mozilla.components.compose.browser.toolbar.ActionContainer
 import mozilla.components.compose.browser.toolbar.R as toolbarR
-import mozilla.components.compose.browser.toolbar.concept.Action
 import mozilla.components.compose.browser.toolbar.concept.PageOrigin
 import mozilla.components.compose.browser.toolbar.concept.PageOrigin.Companion.ContextualMenuOption
 import mozilla.components.compose.browser.toolbar.store.BrowserToolbarInteraction.BrowserToolbarEvent
@@ -76,7 +74,6 @@ import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.toolbar.DisplayActions
 import org.mozilla.fenix.dejavu.actions.ActionTapIcon
 import org.mozilla.fenix.dejavu.actions.TabAction
-import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
 import org.mozilla.fenix.dejavu.discover.MENU_SWIPE
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
@@ -107,18 +104,19 @@ import org.mozilla.fenix.dejavu.workspaces.SplitOrientation
 /**
  * Dejavu's address bar while a page is shown: only its state, like Safari's. A field in the app's colors shows the
  * page title in the middle, with the site's domain in small letters below it, and at its end how many pages Back goes
- * through before it closes the tab, which lists them when tapped and opens the site's protections when held, see
- * [PageCounter]. While the page loads, colors run through the domain's letters instead of a loading bar. The tab's
- * container, or the "no container" icon, sits at its start. The bar shows above pages or below them, as the layout of
- * the bars has it, see [BarsLayout], with the button the user chose on each side of the field; a side without one
- * leaves its room to the field. Tapping the bar starts a search, and long-pressing it copies the address or pastes
- * one. Where no actions bar opens the "More" menu, swiping the bar opens it; elsewhere swiping it does nothing.
+ * through before it closes the tab, which lists them when tapped and moves the tab to another container when held, see
+ * [PageCounter]. While the page loads, colors run through the domain's letters instead of a loading bar. The site's
+ * shield sits at its start and opens its protections, see [ShieldButton] (#327). The bar shows above pages or below
+ * them, as the layout of the bars has it, see [BarsLayout], with the button the user chose on each side of the field; a
+ * side without one leaves its room to the field. Tapping the bar starts a search, and long-pressing it copies the
+ * address or pastes one. Where no actions bar opens the "More" menu, swiping the bar opens it; elsewhere swiping it
+ * does nothing.
  *
  * @param store The store of the address bar.
  */
 @Composable
 fun DejavuAddressBar(store: BrowserToolbarStore) {
-    // The menu of the container button looks like Dejavu's other menus.
+    // The menus of the bar's buttons look like Dejavu's other menus.
     DejavuToolbarMenus(shownPopupTheme()) { PageAddressBar(store) }
 }
 
@@ -134,7 +132,6 @@ private fun PageAddressBar(store: BrowserToolbarStore) {
     val sides = rememberSideButtons()
     // Not the whole display state, which changes with every step of the loading bar this bar does not show.
     val origin by store.observeAsComposableState { it.displayState.pageOrigin }
-    val pageActions by store.observeAsComposableState { it.displayState.pageActionsStart }
     val hint = stringResource(origin.hint)
     val text = origin.url?.toString()?.takeIf { it.isNotBlank() } ?: origin.title?.takeIf { it.isNotBlank() } ?: hint
     val url by components.core.store.observeAsComposableState { it.selectedTab?.content?.url }
@@ -185,15 +182,12 @@ private fun PageAddressBar(store: BrowserToolbarStore) {
                     url = url,
                     loading = loading,
                     tabId = null,
-                    container = containerAction(),
+                    onShield = { store.dispatch(DejavuToolbar.ShieldRequested) },
                     onInteraction = { store.dispatch(it) },
                     modifier = Modifier.align(Alignment.Center),
                     translation = translation,
                 ) {
-                    PageCounter(
-                        tabId = null,
-                        onHold = pageActions.siteInfoClick()?.let { event -> { store.dispatch(event) } },
-                    )
+                    PageCounter(tabId = null)
                 }
             }
         }
@@ -224,7 +218,6 @@ private fun PageAddressBar(store: BrowserToolbarStore) {
 private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit) {
     val sides = rememberSideButtons()
     val origin by store.observeAsComposableState { it.displayState.pageOrigin }
-    val shownPageActions by store.observeAsComposableState { it.displayState.pageActionsStart }
     val hint = stringResource(origin.hint)
     val browserStore = components.core.store
     val tabs by browserStore.observeAsComposableState { state -> split.tabIds.mapNotNull { state.findTab(it) } }
@@ -266,9 +259,9 @@ private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit)
                     }
                 },
             )
-        // The page out of focus only shows its container and its page counter; touching them turns to it first.
-        val container = containerAction(tab.id)
-        val holdCounter = if (focused) shownPageActions.siteInfoClick()?.let { event -> { dispatch(event) } } else focus
+        // The page out of focus only shows its shield and its page counter; touching them turns to it first.
+        val onShield = if (focused) ({ dispatch(DejavuToolbar.ShieldRequested) }) else focus
+        val holdCounter = if (focused) null else focus
         val tapCounter = if (focused) null else focus
         val onInteraction: (BrowserToolbarEvent) -> Unit = if (focused) dispatch else ({ focus() })
         if (stacked) {
@@ -278,8 +271,7 @@ private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit)
                 isHint = title == hint,
                 url = tab.content.url,
                 loading = tab.content.loading,
-                container = container,
-                onInteraction = onInteraction,
+                onShield = onShield,
                 modifier = modifier.then(dimmed).then(touched),
             ) {
                 PageCounter(tabId = tab.id, onHold = holdCounter, onTap = tapCounter)
@@ -302,7 +294,7 @@ private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit)
                         url = tab.content.url,
                         loading = tab.content.loading,
                         tabId = tab.id,
-                        container = container,
+                        onShield = onShield,
                         onInteraction = onInteraction,
                         modifier = Modifier.align(Alignment.Center),
                     ) {
@@ -365,9 +357,9 @@ private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit)
 }
 
 /**
- * A page of a split shown top and bottom, in a row of the address field: [container] at its start, the page's [title]
- * and the domain of [url] below it, with colors running through the domain while the page is [loading], and
- * [pageCounter] at its end.
+ * A page of a split shown top and bottom, in a row of the address field: the site's shield at its start, which does
+ * [onShield], the page's [title] and the domain of [url] below it, with colors running through the domain while the
+ * page is [loading], and [pageCounter] at its end.
  */
 @Suppress("LongParameterList")
 @Composable
@@ -377,14 +369,13 @@ private fun SplitPageRow(
     isHint: Boolean,
     url: String,
     loading: Boolean,
-    container: Action?,
-    onInteraction: (BrowserToolbarEvent) -> Unit,
+    onShield: () -> Unit,
     modifier: Modifier = Modifier,
     pageCounter: @Composable () -> Unit,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = modifier.padding(horizontal = FIELD_PADDING)) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(SLOT_SIZE)) {
-            ActionContainer(actions = listOfNotNull(container), onInteraction = onInteraction)
+            ShieldButton(tabId = tabId, onClick = onShield)
         }
         Column(modifier = Modifier.weight(1f).padding(end = TITLE_END_PADDING).clearAndSetSemantics {}) {
             TitleAndDomain(
@@ -418,7 +409,7 @@ internal fun DejavuAddressBarPreview(tab: TabSessionState) {
                     url = tab.content.url,
                     loading = tab.content.loading,
                     tabId = tab.id,
-                    container = containerAction(tab.id),
+                    onShield = {},
                     onInteraction = {},
                     modifier = Modifier.align(Alignment.Center),
                 ) {
@@ -568,11 +559,11 @@ private fun PageOrigin.startSearch(store: BrowserToolbarStore, layout: BarsLayou
 }
 
 /**
- * The rounded field of the address bar: [container] at its start, [text] in the middle, with the domain of [url] in
- * small letters below the text unless the text already says it, and [pageCounter], the tab's [PageCounter], at its
- * end. While the page is [loading], colors run through the domain's letters, those chosen for the tab with [tabId], or
- * the shown tab when `null`. A page that can be translated shows the translate button before the page counter, see
- * [TranslationMark].
+ * The rounded field of the address bar: the site's shield at its start, which does [onShield], [text] in the middle,
+ * with the domain of [url] in small letters below the text unless the text already says it, and [pageCounter], the
+ * tab's [PageCounter], at its end. While the page is [loading], colors run through the domain's letters, those chosen
+ * for the tab with [tabId], or the shown tab when `null`. A page that can be translated shows the translate button
+ * before the page counter, see [TranslationMark], which goes through [onInteraction].
  */
 @Suppress("LongParameterList")
 @Composable
@@ -582,7 +573,7 @@ private fun AddressField(
     url: String?,
     loading: Boolean,
     tabId: String?,
-    container: Action?,
+    onShield: () -> Unit,
     onInteraction: (BrowserToolbarEvent) -> Unit,
     modifier: Modifier = Modifier,
     translation: TranslationMark = TranslationMark.NONE,
@@ -597,7 +588,7 @@ private fun AddressField(
             .padding(horizontal = FIELD_PADDING),
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(SLOT_SIZE)) {
-            ActionContainer(actions = listOfNotNull(container), onInteraction = onInteraction)
+            ShieldButton(tabId = tabId, onClick = onShield)
         }
         // As wide as the translate button, so the title stays in the middle.
         if (translation != TranslationMark.NONE) Spacer(Modifier.width(TRANSLATE_SIZE))
@@ -626,7 +617,7 @@ private fun AddressField(
                 onClick = { onInteraction(DisplayActions.TranslateClicked(Source.AddressBar.PageEnd)) },
             )
         }
-        // As wide as the container's slot, so the title stays in the middle.
+        // As wide as the shield's slot, so the title stays in the middle.
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(SLOT_SIZE)) {
             pageCounter()
         }
@@ -745,25 +736,6 @@ private val ContextualMenuOption.label: Int
         ContextualMenuOption.PasteFromClipboard -> toolbarR.string.mozac_browser_toolbar_long_press_popup_paste
         ContextualMenuOption.LoadFromClipboard -> toolbarR.string.mozac_browser_toolbar_long_press_popup_paste_and_go
     }
-
-/**
- * The button of the container of the tab with [tabId], the shown tab when `null`, or of "no container", which opens
- * the menu to move the tab to another.
- */
-@Composable
-private fun containerAction(tabId: String? = null): Action? {
-    val context = LocalContext.current
-    val browserStore = components.core.store
-    val shown by browserStore.observeAsComposableState { state ->
-        state.tabOrShown(tabId)?.let { tab ->
-            Triple(tab.contextId, state.containers[tab.contextId], tab.content.private)
-        }
-    }
-    val records by remember { DejavuContainerStorage.get(context).records }.collectAsState()
-    return remember(shown, records) {
-        DejavuToolbar.containerAction(context, browserStore.state, browserStore.state.tabOrShown(tabId))
-    }
-}
 
 /** The domain of [url], like "google.com" for "https://www.google.com/search", or `null` for one without a host. */
 internal fun domainOf(url: String): String? = url.toUri().host?.removePrefix("www.")?.takeIf { it.isNotBlank() }

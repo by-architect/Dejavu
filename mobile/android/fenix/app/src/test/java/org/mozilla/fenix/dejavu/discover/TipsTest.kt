@@ -90,9 +90,9 @@ class TipsTest {
     @Test
     fun `the newest tips are new to every Dejavu that began before them, and a fresh install has none`() {
         assertTrue(Tip.TAB_BAR_NEW_TAB.cameWithUpdate("4.1.0"))
-        assertFalse(Tip.PAGE_COUNT.cameWithUpdate("4.1.0"))
-        assertTrue(Tip.PAGE_COUNT.cameWithUpdate("3.0"))
-        Tip.entries.forEach { assertFalse("${it.name} is new to 4.2.0", it.cameWithUpdate("4.2.0")) }
+        assertFalse(Tip.TAB_BAR_NEW_TAB.cameWithUpdate("4.2.0"))
+        assertTrue(Tip.PAGE_COUNT.cameWithUpdate("4.2.0"))
+        Tip.entries.forEach { assertFalse("${it.name} is new to 5.0.0", it.cameWithUpdate("5.0.0")) }
     }
 
     @Test

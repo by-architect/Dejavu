@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Плъзнете адресната лента настрани, за да смените раздела.</string>
     <string name="dejavu_tab_bar_top">Лента с раздели отгоре</string>
     <string name="dejavu_tab_bar_bottom">Лента с раздели отдолу</string>
-    <string name="dejavu_tip_page_count">Докоснете броя страници, за да се върнете на всяка от тях, или го задръжте за защитите на сайта.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Задръжте + за поверителен раздел или раздел в контейнер.</string>
     <string name="dejavu_tips_all">Всички съвети</string>
     <string name="dejavu_tips_new_features">Само новите функции</string>

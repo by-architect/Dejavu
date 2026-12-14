@@ -709,7 +709,6 @@
     <string name="dejavu_tab_bar_none_summary">Přejetím adresního řádku do strany přepnete panel.</string>
     <string name="dejavu_tab_bar_top">Lišta panelů nahoře</string>
     <string name="dejavu_tab_bar_bottom">Lišta panelů dole</string>
-    <string name="dejavu_tip_page_count">Klepnutím na počet stránek se vrátíte na kteroukoli z nich, podržením zobrazíte ochranu stránky.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Podržením tlačítka + otevřete anonymní panel nebo panel v kontejneru.</string>
     <string name="dejavu_tips_all">Všechny tipy</string>
     <string name="dejavu_tips_new_features">Jen nové funkce</string>

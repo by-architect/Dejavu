@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Varaqlar orasida o\'tish uchun manzil panelini yon tomonga suring.</string>
     <string name="dejavu_tab_bar_top">Varaqlar paneli yuqorida</string>
     <string name="dejavu_tab_bar_bottom">Varaqlar paneli pastda</string>
-    <string name="dejavu_tip_page_count">Istalgan sahifaga qaytish uchun sahifalar soniga bosing yoki sayt himoyalari uchun uni bosib turing.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Maxfiy varaq yoki konteynerdagi varaq uchun + tugmasini bosib turing.</string>
     <string name="dejavu_tips_all">Barcha maslahatlar</string>
     <string name="dejavu_tips_new_features">Faqat yangi funksiyalar</string>

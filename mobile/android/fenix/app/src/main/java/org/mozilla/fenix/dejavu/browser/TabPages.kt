@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -33,8 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -46,26 +47,29 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.selector.findTab
-import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.content.HistoryState
 import mozilla.components.browser.state.store.BrowserStore
-import mozilla.components.browser.toolbar.R as browserToolbarR
-import mozilla.components.compose.base.theme.information
 import mozilla.components.compose.base.utils.toLocaleString
-import mozilla.components.compose.browser.toolbar.concept.Action
-import mozilla.components.compose.browser.toolbar.store.BrowserToolbarInteraction.BrowserToolbarEvent
 import mozilla.components.concept.engine.utils.ABOUT_HOME_URL
 import mozilla.components.lib.state.ext.observeAsComposableState
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.components
-import org.mozilla.fenix.components.toolbar.StartPageActions
+import org.mozilla.fenix.dejavu.containers.ContainerIcon
+import org.mozilla.fenix.dejavu.containers.ContainerPick
+import org.mozilla.fenix.dejavu.containers.ContainerRecord
+import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
+import org.mozilla.fenix.dejavu.containers.NoContainerIcon
+import org.mozilla.fenix.dejavu.containers.TemporaryContainerIcon
+import org.mozilla.fenix.dejavu.containers.color
+import org.mozilla.fenix.dejavu.containers.splitTemporary
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
+import org.mozilla.fenix.dejavu.ui.DejavuMenuDivider
 import org.mozilla.fenix.dejavu.ui.DejavuMenuItem
 import org.mozilla.fenix.dejavu.ui.DejavuMenuLabel
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
@@ -109,22 +113,6 @@ internal fun pagesOf(history: HistoryState, title: String, url: String): List<Ta
 private fun isPage(url: String) = url.isNotBlank() && url != ABOUT_HOME_URL
 
 /**
- * What tapping the site's security icon of the address bar does, which holding the page counter does instead: open
- * the site's protections and permissions. `null` where the icon does nothing, as on Firefox's own pages.
- */
-internal fun List<Action>.siteInfoClick(): BrowserToolbarEvent? = firstNotNullOfOrNull { action ->
-    when (action) {
-        is Action.ActionButtonRes -> action.onClick
-        is Action.ActionButton -> action.onClick
-        is Action.AnimatedPillActionRes -> action.onClick
-        else -> null
-    } as? StartPageActions.SiteInfoClicked
-}
-
-private val TabSessionState.marksSiteInfo: Boolean
-    get() = content.permissionHighlights.permissionsChanged || trackingProtection.ignoredOnTrackingProtection
-
-/**
  * Has the browser tell the history of the tab with [tabId] now: on its own, it tells it only every 10 seconds
  * (`browser.sessionstore.interval`). Not for a tab whose page is not loaded, which this would load.
  */
@@ -136,22 +124,23 @@ private fun BrowserStore.askForHistory(tabId: String) {
 private data class ShownCount(
     val tabId: String,
     val count: Int,
-    val marked: Boolean,
     val url: String,
     val canGoBack: Boolean,
     val canGoForward: Boolean,
+    val contextId: String?,
+    val isPrivate: Boolean,
 )
 
 /**
- * The end of the address field, where the site's security icon was: the number of pages of the tab with [tabId], the
- * shown one when `null`, that Back goes through before it closes the tab, in a ring (see [pageCountOf]). Tapping it
- * lists the tab's pages to go back or forward to one, unless [onTap] does something else, and holding it does
- * [onHold], which opens the site's protections the way tapping the security icon did. A dot marks it, as it marked the
- * icon, when the site's permissions changed or its tracking protection is off. Nothing shows on the homepage. A tip
- * points out both gestures on the shown tab's counter.
+ * The end of the address field: the number of pages of the tab with [tabId], the shown one when `null`, that Back goes
+ * through before it closes the tab, in a ring (see [pageCountOf]) in the color of the tab's container. Tapping it lists
+ * the tab's pages to go back or forward to one, unless [onTap] does something else, and holding it opens the menu that
+ * moves the tab to another container, which the container button at the start of the field did before the site's
+ * shield took its place (#327), unless [onHold] does something else. A private tab takes no container, so holding its
+ * counter does nothing. Nothing shows on the homepage. A tip points out both gestures on the shown tab's counter.
  */
 @Composable
-internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Unit)? = null) {
+internal fun PageCounter(tabId: String?, onHold: (() -> Unit)? = null, onTap: (() -> Unit)? = null) {
     val store = components.core.store
     val shown by key(tabId) {
         store.observeAsComposableState { state ->
@@ -159,10 +148,11 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Un
                 ShownCount(
                     tabId = tab.id,
                     count = pageCountOf(tab.content.history, tab.content.url),
-                    marked = tab.marksSiteInfo,
                     url = tab.content.url,
                     canGoBack = tab.content.canGoBack,
                     canGoForward = tab.content.canGoForward,
+                    contextId = tab.contextId,
+                    isPrivate = tab.content.private,
                 )
             }
         }
@@ -176,11 +166,15 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Un
         store.askForHistory(counted.tabId)
     }
     var listing by remember { mutableStateOf(false) }
-    val color = MaterialTheme.colorScheme.onSurface
-    val dot = MaterialTheme.colorScheme.information
-    val halo = MaterialTheme.colorScheme.surfaceContainerHigh
-    val description = stringResource(R.string.dejavu_tab_page_number, counted.count)
-    val holdLabel = stringResource(browserToolbarR.string.mozac_browser_toolbar_content_description_site_info)
+    var pickingContainer by remember { mutableStateOf(false) }
+    val container = containerOf(counted.contextId.takeUnless { counted.isPrivate })
+    val color = container?.color?.color ?: MaterialTheme.colorScheme.onSurface
+    val description = listOfNotNull(
+        stringResource(R.string.dejavu_tab_page_number, counted.count),
+        container?.let { stringResource(R.string.dejavu_toolbar_container, it.name) },
+    ).joinToString(". ")
+    val holdLabel = stringResource(R.string.dejavu_action_change_container)
+    val hold = onHold ?: { pickingContainer = true }.takeUnless { counted.isPrivate }
     val tipped = tabId == null
 
     Box(
@@ -191,55 +185,137 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)?, onTap: (() -> Un
             .clip(CircleShape)
             .combinedClickable(
                 role = Role.Button,
-                onLongClickLabel = holdLabel.takeIf { onHold != null },
-                onLongClick = onHold?.let { counterAction(tipped, it) },
+                onLongClickLabel = holdLabel.takeIf { onHold == null && hold != null },
+                onLongClick = hold?.let { counterAction(tipped, it) },
                 onClick = counterAction(tipped) { if (onTap != null) onTap() else listing = true },
             )
             .semantics { contentDescription = description },
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(RING_SIZE)
-                .drawWithContent {
-                    drawContent()
-                    if (counted.marked) {
-                        val center = Offset(size.width - DOT_INSET.toPx(), DOT_INSET.toPx())
-                        drawCircle(halo, (DOT_RADIUS + DOT_HALO).toPx(), center)
-                        drawCircle(dot, DOT_RADIUS.toPx(), center)
-                    }
-                }
-                .clip(CircleShape)
-                .border(RING_WIDTH, color, CircleShape)
-                .clearAndSetSemantics {},
-        ) {
-            // Counting up slides the number up, as a page opens on top of the others; counting down slides it down.
-            AnimatedContent(
-                targetState = counted.tabId to counted.count,
-                transitionSpec = {
-                    val step = targetState.second.compareTo(initialState.second)
-                    if (targetState.first != initialState.first || step == 0) {
-                        EnterTransition.None togetherWith ExitTransition.None
-                    } else {
-                        (slideInVertically { it * step } + fadeIn()) togetherWith
-                            (slideOutVertically { -it * step } + fadeOut())
-                    }
-                },
-                modifier = Modifier.padding(horizontal = RING_TEXT_PADDING),
-                label = "pageCount",
-            ) { (_, count) ->
-                Text(
-                    text = count.toLocaleString(),
-                    color = color,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
-                    autoSize = TextAutoSize.StepBased(minFontSize = MIN_COUNT_SIZE, maxFontSize = COUNT_SIZE),
-                )
-            }
-        }
+        CounterRing(tabId = counted.tabId, count = counted.count, color = color)
         key(counted.tabId) {
             TabPagesMenu(tabId = counted.tabId, expanded = listing, onDismiss = { listing = false })
+            ContainerMenu(
+                tabId = counted.tabId,
+                current = counted.contextId,
+                expanded = pickingContainer,
+                onDismiss = { pickingContainer = false },
+            )
+        }
+    }
+}
+
+/** [count], the page count of the tab with [tabId], in a ring of [color]. */
+@Composable
+private fun CounterRing(tabId: String, count: Int, color: Color) {
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(RING_SIZE)
+            .clip(CircleShape)
+            .border(RING_WIDTH, color, CircleShape)
+            .clearAndSetSemantics {},
+    ) {
+        // Counting up slides the number up, as a page opens on top of the others; counting down slides it down.
+        AnimatedContent(
+            targetState = tabId to count,
+            transitionSpec = {
+                val step = targetState.second.compareTo(initialState.second)
+                if (targetState.first != initialState.first || step == 0) {
+                    EnterTransition.None togetherWith ExitTransition.None
+                } else {
+                    (slideInVertically { it * step } + fadeIn()) togetherWith
+                        (slideOutVertically { -it * step } + fadeOut())
+                }
+            },
+            modifier = Modifier.padding(horizontal = RING_TEXT_PADDING),
+            label = "pageCount",
+        ) { (_, shown) ->
+            Text(
+                text = shown.toLocaleString(),
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                autoSize = TextAutoSize.StepBased(minFontSize = MIN_COUNT_SIZE, maxFontSize = COUNT_SIZE),
+            )
+        }
+    }
+}
+
+/** The container with [contextId] as Dejavu keeps it, or `null` for none or one Dejavu does not know. */
+@Composable
+private fun containerOf(contextId: String?): ContainerRecord? {
+    val context = LocalContext.current
+    val records by remember { DejavuContainerStorage.get(context).records }.collectAsState()
+    return contextId?.let { id -> records?.firstOrNull { it.contextId == id } }
+}
+
+/**
+ * The containers the tab with [tabId], which is in the container [current] or in none when `null`, can move to, in a
+ * menu growing out of the page counter while [expanded]: no container, the user's containers and a new temporary
+ * one, then the temporary ones. The tab's own is checked; picking another reopens the tab in it.
+ */
+@Composable
+private fun ContainerMenu(tabId: String, current: String?, expanded: Boolean, onDismiss: () -> Unit) {
+    CompositionLocalProvider(LocalPopupTheme provides shownPopupTheme(tabId)) {
+        DejavuDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+            val context = LocalContext.current
+            val records by remember { DejavuContainerStorage.get(context).records }.collectAsState()
+            val (permanent, temporary) = records.orEmpty().splitTemporary()
+            val pick = { choice: ContainerPick ->
+                onDismiss()
+                DejavuToolbar.moveTabToContainer(context, tabId, choice)
+            }
+
+            @Composable
+            fun Item(text: String, checked: Boolean, onClick: () -> Unit, icon: @Composable () -> Unit) {
+                DejavuMenuItem(
+                    text = text,
+                    onClick = onClick,
+                    leadingIcon = icon,
+                    trailingIcon = if (checked) {
+                        {
+                            Icon(
+                                painter = iconPainter(iconsR.drawable.mozac_ic_checkmark_24),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(PAGE_ICON_SIZE),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    maxLines = 1,
+                )
+            }
+
+            DejavuMenuLabel(stringResource(R.string.dejavu_action_change_container))
+            Item(
+                text = stringResource(R.string.dejavu_workspace_no_container),
+                checked = current == null,
+                onClick = { pick(ContainerPick.NoContainer) },
+            ) { NoContainerIcon(size = PAGE_ICON_SIZE) }
+            if (permanent.isNotEmpty()) DejavuMenuDivider()
+            permanent.forEach { record ->
+                Item(
+                    text = record.name,
+                    checked = record.contextId == current,
+                    onClick = { pick(ContainerPick.Container(record.contextId)) },
+                ) { ContainerIcon(record, size = PAGE_ICON_SIZE) }
+            }
+            DejavuMenuDivider()
+            Item(
+                text = stringResource(R.string.dejavu_new_temporary_container),
+                checked = false,
+                onClick = { pick(ContainerPick.Temporary) },
+            ) { TemporaryContainerIcon(size = PAGE_ICON_SIZE) }
+            temporary.forEach { record ->
+                Item(
+                    text = record.name,
+                    checked = record.contextId == current,
+                    onClick = { pick(ContainerPick.Container(record.contextId)) },
+                ) { ContainerIcon(record, size = PAGE_ICON_SIZE) }
+            }
         }
     }
 }
@@ -307,9 +383,6 @@ private val RING_WIDTH = 1.5.dp
 private val RING_TEXT_PADDING = 3.dp
 private val COUNT_SIZE = 12.sp
 private val MIN_COUNT_SIZE = 7.sp
-private val DOT_RADIUS = 4.dp
-private val DOT_HALO = 1.5.dp
-private val DOT_INSET = 3.dp
 private val PAGE_ICON_SIZE = 20.dp
 private const val LATE_HISTORY_MS = 1000L
 

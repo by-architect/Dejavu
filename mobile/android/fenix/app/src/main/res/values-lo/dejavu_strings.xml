@@ -685,7 +685,6 @@
     <string name="dejavu_tab_bar_none_summary">ປັດແຖບທີ່ຢູ່ໄປທາງຂ້າງເພື່ອສະຫຼັບແທັບ.</string>
     <string name="dejavu_tab_bar_top">ແຖບແທັບຢູ່ທາງເທິງ</string>
     <string name="dejavu_tab_bar_bottom">ແຖບແທັບຢູ່ທາງລຸ່ມ</string>
-    <string name="dejavu_tip_page_count">ແຕະຈຳນວນໜ້າເພື່ອກັບໄປໜ້າໃດກໍໄດ້, ຫຼື ກົດຄ້າງໄວ້ເພື່ອເບິ່ງການປົກປ້ອງຂອງເວັບໄຊ.</string>
     <string name="dejavu_tip_tab_bar_new_tab">ກົດ + ຄ້າງໄວ້ ເພື່ອເປີດແທັບສ່ວນຕົວ ຫຼື ແທັບໃນຄອນເທນເນີ.</string>
     <string name="dejavu_tips_all">ຄຳແນະນຳທັງໝົດ</string>
     <string name="dejavu_tips_new_features">ສະເພາະຄຸນສົມບັດໃຫມ່</string>

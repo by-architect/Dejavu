@@ -163,7 +163,7 @@ last, or a private tab. Back takes you straight back to the app you came from.
   favorite sites as essentials at the top of the home screen.
 - **Containers:** Tabs in a container keep their own cookies and site data, so you can stay signed in to two accounts
   at once. A workspace can open all its tabs in a container. Temporary containers delete their data after their last
-  tab is closed.
+  tab is closed. Hold the page count in the address bar to move a tab to another container.
 - **Split view:** Open a link in split view to see two pages at once, or preview a page without leaving the one you
   are reading.
 
@@ -180,6 +180,9 @@ last, or a private tab. Back takes you straight back to the app you came from.
   sites and their data.
 - **Private by default:** Telemetry, studies, search suggestions and sponsored content are off until you turn them
   on, and there are no ads. Secure DNS is on, and moves on to Mullvad or Cloudflare when Quad9 can't be reached.
+- **Site shield:** Tap the shield in the address bar to see how a site is protected: its TLS version, cipher and
+  certificate down to the RSA or ECDSA key and SHA signature, the trackers blocked, uBlock Origin on the site, and
+  whether secure DNS looked it up. Turn tracking protection or secure DNS off for just that site from there.
 - **Gecko engine:** Add-ons like uBlock Origin and Dark Reader, Enhanced Tracking Protection, and sync for bookmarks,
   history and passwords through your Mozilla account.
 

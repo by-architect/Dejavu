@@ -43,11 +43,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import androidx.navigation.NavOptions
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.ContainerState
 import mozilla.components.browser.state.state.SecurityInfo
@@ -55,19 +50,16 @@ import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.TrackingProtectionState
 import mozilla.components.compose.browser.toolbar.R as toolbarR
 import mozilla.components.lib.state.ext.observeAsComposableState
-import mozilla.components.support.ktx.kotlin.getOrigin
-import mozilla.components.support.ktx.kotlin.isContentUrl
 import mozilla.components.support.utils.CertificateUtils
 import mozilla.components.ui.icons.R as iconsR
-import org.mozilla.fenix.NavGraphDirections
 import org.mozilla.fenix.R
-import org.mozilla.fenix.components.Components
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.menu.store.MenuAction
 import org.mozilla.fenix.components.menu.store.MenuStore
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.browser.currentBarsLayout
 import org.mozilla.fenix.dejavu.browser.domainOf
+import org.mozilla.fenix.dejavu.browser.switchToDejavuShield
 import org.mozilla.fenix.dejavu.containers.ContainerColor
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
@@ -232,49 +224,12 @@ internal fun PageInfoMenu(menuStore: MenuStore, navController: NavController, on
                 closer.close()
             },
             onShare = { closer.closeBy { menuStore.dispatch(MenuAction.Navigate.Share) } },
-            onSiteDetails = { closer.closeBy { openSiteDetails(fenix, navController, current) } },
+            onSiteDetails = { closer.closeBy { navController.switchToDejavuShield() } },
             onContainer = { asking = TabAction.CHANGE_CONTAINER },
             onWorkspace = { asking = TabAction.MOVE_TO_WORKSPACE },
         )
     }
 }
-
-/**
- * Opens Fenix's panel of the security, permissions and tracking protection of the site [tab] shows, in place of the
- * page's details, as tapping the security icon of Fenix's address bar does.
- */
-private fun openSiteDetails(components: Components, navController: NavController, tab: TabSessionState) {
-    val scope = CoroutineScope(Dispatchers.Main)
-    scope.launch {
-        val permissions = withContext(Dispatchers.IO) {
-            tab.content.url.getOrigin()?.let { origin ->
-                components.core.geckoSitePermissionsStorage.findSitePermissionsBy(origin, private = tab.content.private)
-            }
-        }
-        components.useCases.trackingProtectionUseCases.containsException(tab.id) { hasException ->
-            scope.launch {
-                if (navController.currentDestination?.id !in SiteDetailsOrigins) return@launch
-                navController.navigate(
-                    NavGraphDirections.actionGlobalTrustPanelFragment(
-                        sessionId = tab.id,
-                        title = tab.content.title,
-                        url = tab.content.url,
-                        isSecured = tab.content.securityInfo.isSecure,
-                        sitePermissions = permissions,
-                        certificate = tab.content.securityInfo.certificate,
-                        permissionHighlights = tab.content.permissionHighlights,
-                        isTrackingProtectionEnabled = tab.trackingProtection.enabled && !hasException,
-                        isLocalPdf = tab.content.url.isContentUrl(),
-                    ),
-                    NavOptions.Builder().setPopUpTo(R.id.browserFragment, false).build(),
-                )
-            }
-        }
-    }
-}
-
-/** Where the panel of the site's security can open from: the page's details, or the page once they went away. */
-private val SiteDetailsOrigins = setOf(R.id.menuDialogFragment, R.id.browserFragment)
 
 @Suppress("LongParameterList")
 @Composable
@@ -360,8 +315,9 @@ private fun AddressCard(url: String, onCopy: () -> Unit, onShare: (() -> Unit)?)
     }
 }
 
+/** A pill shaped button of a card of a panel, with [icon] before [label]. */
 @Composable
-private fun CardButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
+internal fun CardButton(@DrawableRes icon: Int, label: String, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -381,7 +337,7 @@ private fun CardButton(@DrawableRes icon: Int, label: String, onClick: () -> Uni
     }
 }
 
-/** How safe the connection is and the trackers blocked; tapping it opens the site's security and permissions. */
+/** How safe the connection is and the trackers blocked; tapping it opens the site's shield. */
 @Composable
 private fun SecurityCard(info: PageInfo, onSiteDetails: () -> Unit) {
     Column(
@@ -600,8 +556,9 @@ private fun MarkLabels(marks: List<PageMark>) {
     }
 }
 
+/** A card of a panel growing out of the address bar: rounded, in the color of the fields of the app. */
 @Composable
-private fun Modifier.card(): Modifier =
+internal fun Modifier.card(): Modifier =
     fillMaxWidth().clip(RoundedCornerShape(CARD_CORNER)).background(MaterialTheme.colorScheme.surfaceContainerHigh)
 
 private val SITE_ICON_SIZE = 36.dp

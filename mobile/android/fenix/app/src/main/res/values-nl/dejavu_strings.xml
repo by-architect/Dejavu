@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Veeg de adresbalk opzij om van tabblad te wisselen.</string>
     <string name="dejavu_tab_bar_top">Tabbladenbalk bovenaan</string>
     <string name="dejavu_tab_bar_bottom">Tabbladenbalk onderaan</string>
-    <string name="dejavu_tip_page_count">Tik op de paginateller om naar elke pagina terug te gaan, of houd hem ingedrukt voor de beveiliging van de website.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Houd + ingedrukt voor een privétabblad of een tabblad in een container.</string>
     <string name="dejavu_tips_all">Alle tips</string>
     <string name="dejavu_tips_new_features">Alleen nieuwe functies</string>

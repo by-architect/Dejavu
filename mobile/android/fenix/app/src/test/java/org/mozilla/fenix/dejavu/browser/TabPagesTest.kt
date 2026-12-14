@@ -5,14 +5,10 @@
 package org.mozilla.fenix.dejavu.browser
 
 import mozilla.components.browser.state.state.content.HistoryState
-import mozilla.components.compose.browser.toolbar.concept.Action
-import mozilla.components.compose.browser.toolbar.store.BrowserToolbarInteraction.BrowserToolbarEvent
 import mozilla.components.concept.engine.history.HistoryItem
 import mozilla.components.concept.engine.utils.ABOUT_HOME_URL
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
-import org.mozilla.fenix.components.toolbar.StartPageActions
 
 class TabPagesTest {
     private fun history(vararg urls: String, current: Int = urls.lastIndex) = HistoryState(
@@ -63,16 +59,6 @@ class TabPagesTest {
     fun `until the browser tells the history of a tab, only its page is listed`() {
         assertEquals(listOf(TabPage(0, "A page", A, isShown = true)), pagesOf(HistoryState(), title = "A page", url = A))
         assertEquals(emptyList<TabPage>(), pagesOf(HistoryState(), title = "", url = ABOUT_HOME_URL))
-    }
-
-    @Test
-    fun `holding the counter opens what tapping the site's security icon opened, nothing where the icon did nothing`() {
-        val siteInfo = Action.ActionButtonRes(0, 0, onClick = StartPageActions.SiteInfoClicked)
-        val nothing = Action.ActionButtonRes(0, 0, onClick = object : BrowserToolbarEvent {})
-
-        assertEquals(StartPageActions.SiteInfoClicked, listOf(siteInfo).siteInfoClick())
-        assertNull(listOf(nothing).siteInfoClick())
-        assertNull(emptyList<Action>().siteInfoClick())
     }
 
     private companion object {

@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Llisqueu la barra d\'adreces cap als costats per canviar de pestanya.</string>
     <string name="dejavu_tab_bar_top">Barra de pestanyes a dalt</string>
     <string name="dejavu_tab_bar_bottom">Barra de pestanyes a baix</string>
-    <string name="dejavu_tip_page_count">Toqueu el comptador de pàgines per tornar a qualsevol pàgina, o manteniu-lo premut per a les proteccions del lloc.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Manteniu premut + per obrir una pestanya privada o una pestanya en un contenidor.</string>
     <string name="dejavu_tips_all">Tots els consells</string>
     <string name="dejavu_tips_new_features">Només funcions noves</string>

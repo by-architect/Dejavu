@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Таблар арасында күчү өчен адрес юлын ян-якка шудырыгыз.</string>
     <string name="dejavu_tab_bar_top">Таблар юлы өстә</string>
     <string name="dejavu_tab_bar_bottom">Таблар юлы аста</string>
-    <string name="dejavu_tip_page_count">Теләсә кайсы биткә кайту өчен битләр санына басыгыз, яки сайтның сакланулары өчен аңа басып торыгыз.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Хосусый таб яки контейнердә таб ачу өчен + төймәсенә басып торыгыз.</string>
     <string name="dejavu_tips_all">Барлык киңәшләр</string>
     <string name="dejavu_tips_new_features">Яңа мөмкинлекләр генә</string>

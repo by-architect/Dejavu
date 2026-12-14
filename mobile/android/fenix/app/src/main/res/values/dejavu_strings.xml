@@ -342,6 +342,164 @@
     <!-- Page details: label shown when the page was translated. -->
     <string name="dejavu_page_info_translated">Translated</string>
 
+    <!-- The site's shield (#327, #330): the shield at the start of the address bar and the panel it opens, with the connection's security, the trackers blocked, uBlock Origin, secure DNS and the site's permissions. -->
+    <!-- Read by screen readers for the shield at the start of the address bar, and the name of the panel it opens. -->
+    <string name="dejavu_shield">Site protections</string>
+    <!-- Read by screen readers for the shield of the address bar, and shown at the top of its panel, when the page came over a secure connection and trackers are blocked on it. -->
+    <string name="dejavu_shield_look_protected">Secure connection, trackers blocked</string>
+    <!-- The same when the connection is secure but tracking protection is off for the site or in the tab. -->
+    <string name="dejavu_shield_look_unprotected">Secure connection, trackers not blocked</string>
+    <!-- Top of the shield's panel while the page starts loading and its connection is not known yet. -->
+    <string name="dejavu_shield_checking">Checking the connection…</string>
+    <!-- Top of the shield's panel on a page of the browser itself, like about:config. %1$s is the app's name, Dejavu. -->
+    <string name="dejavu_shield_built_in">Page of %1$s</string>
+    <!-- Shield's panel on a page of the browser itself or of an extension. %1$s is the app's name, Dejavu. -->
+    <string name="dejavu_shield_built_in_detail">This page is part of %1$s or of one of its extensions. It didn’t come from a website, so there is no connection, tracker or DNS lookup to check.</string>
+    <!-- Shield's panel on a file of the phone, like a PDF opened from another app. -->
+    <string name="dejavu_shield_local_file">It didn’t come from a website, so there is no connection, tracker or DNS lookup to check.</string>
+    <!-- Shield's panel: under "Connection not secure" for a page loaded over http. -->
+    <string name="dejavu_shield_not_secure">The site doesn’t encrypt this page. Others on the network can read and change what you see and send here.</string>
+    <!-- Shield's panel: under "Connection not secure" when the user told the browser to trust a certificate it did not trust. -->
+    <string name="dejavu_shield_certificate_exception">You added an exception to trust this site’s certificate, which the browser didn’t trust by itself.</string>
+    <!-- Shield's panel: row that shows or hides the details of the connection and its certificate. -->
+    <string name="dejavu_shield_technical_details">Technical details</string>
+    <!-- Shield's panel: heading of the details of the encrypted connection. -->
+    <string name="dejavu_shield_connection">Connection</string>
+    <!-- Shield's panel: the version of TLS, the protocol that encrypts the connection, like "TLS 1.3". -->
+    <string name="dejavu_shield_protocol">Protocol</string>
+    <!-- Shield's panel: under a TLS version older than 1.2. -->
+    <string name="dejavu_shield_outdated_tls">Outdated, no longer considered safe</string>
+    <!-- Shield's panel: the cipher that encrypts what goes over the connection, like "AES-128-GCM". -->
+    <string name="dejavu_shield_cipher">Encryption</string>
+    <!-- Shield's panel: the cipher and the length of its key. %1$s is the cipher, like "AES-128-GCM"; %2$d is the length of its key in bits, like 128. -->
+    <string name="dejavu_shield_cipher_bits">%1$s, %2$d-bit key</string>
+    <!-- Shield's panel: how the keys of the connection were agreed, like "X25519". -->
+    <string name="dejavu_shield_key_exchange">Key exchange</string>
+    <!-- Shield's panel: label of a connection whose keys were agreed in a way that also resists quantum computers. -->
+    <string name="dejavu_shield_post_quantum">Post-quantum</string>
+    <!-- Shield's panel: under the key exchange when it resists quantum computers. -->
+    <string name="dejavu_shield_post_quantum_detail">Post-quantum: safe even from future quantum computers</string>
+    <!-- Shield's panel: how the server signed the start of the connection, like "ECDSA-P256-SHA256". -->
+    <string name="dejavu_shield_handshake_signature">Server signature</string>
+    <!-- Shield's panel: the version of HTTP the page came over, like "HTTP/2". -->
+    <string name="dejavu_shield_http">HTTP version</string>
+    <!-- Shield's panel: Encrypted Client Hello, which hides the name of the site from the network. "Encrypted Client Hello" is the name of the technology. -->
+    <string name="dejavu_shield_ech">Encrypted Client Hello</string>
+    <!-- Shield's panel: value of a detail that is on. -->
+    <string name="dejavu_shield_yes">Yes</string>
+    <!-- Shield's panel: value of a detail that is off. -->
+    <string name="dejavu_shield_no">No</string>
+    <!-- Shield's panel: under Encrypted Client Hello when it was used. -->
+    <string name="dejavu_shield_ech_on">The site’s name is hidden from your network</string>
+    <!-- Shield's panel: under Encrypted Client Hello when it was not used. -->
+    <string name="dejavu_shield_ech_off">Your network can see the site’s name</string>
+    <!-- Shield's panel: HTTP Strict Transport Security, a site's request to be loaded over secure connections only. -->
+    <string name="dejavu_shield_hsts">Strict Transport Security</string>
+    <!-- Shield's panel: under Strict Transport Security when the site asked for it. -->
+    <string name="dejavu_shield_hsts_on">Always loaded over a secure connection</string>
+    <!-- Shield's panel: under Strict Transport Security when the site did not ask for it. -->
+    <string name="dejavu_shield_hsts_off">The site doesn’t ask for it</string>
+    <!-- Shield's panel: Certificate Transparency, public logs that make certificates visible so wrongly made ones are found. -->
+    <string name="dejavu_shield_transparency">Certificate Transparency</string>
+    <!-- Shield's panel: the certificate is in public Certificate Transparency logs. -->
+    <string name="dejavu_shield_transparency_compliant">Publicly logged</string>
+    <!-- Shield's panel: the certificate is not in enough public Certificate Transparency logs. -->
+    <string name="dejavu_shield_transparency_not_compliant">Not publicly logged</string>
+    <!-- Shield's panel: Certificate Transparency does not apply, as for a certificate whose root was added on the phone. -->
+    <string name="dejavu_shield_transparency_not_applicable">Doesn’t apply</string>
+    <!-- Shield's panel: heading of the details of the site's certificate. -->
+    <string name="dejavu_shield_certificate">Certificate</string>
+    <!-- Shield's panel: the name of the site the certificate was issued to. -->
+    <string name="dejavu_shield_issued_to">Issued to</string>
+    <!-- Shield's panel: under "Issued to", how many other site names the certificate is valid for. -->
+    <plurals name="dejavu_shield_other_names">
+        <item quantity="one">Also valid for %d other name</item>
+        <item quantity="other">Also valid for %d other names</item>
+    </plurals>
+    <!-- Shield's panel: the authority that issued the certificate. -->
+    <string name="dejavu_shield_issued_by">Issued by</string>
+    <!-- Shield's panel: how long the certificate is valid. -->
+    <string name="dejavu_shield_valid">Valid</string>
+    <!-- Shield's panel: from when to when the certificate is valid. %1$s and %2$s are dates. -->
+    <string name="dejavu_shield_valid_dates">%1$s – %2$s</string>
+    <!-- Shield's panel: under the dates of a certificate that is no longer valid. -->
+    <string name="dejavu_shield_expired">Expired</string>
+    <!-- Shield's panel: under the dates of a certificate, how many days it stays valid. -->
+    <plurals name="dejavu_shield_expires_in">
+        <item quantity="one">Expires in %d day</item>
+        <item quantity="other">Expires in %d days</item>
+    </plurals>
+    <!-- Shield's panel: the certificate's key, like "RSA, 2048 bits" or "ECDSA P-256". -->
+    <string name="dejavu_shield_public_key">Public key</string>
+    <!-- Shield's panel: a key and its length. %1$s is its algorithm, like "RSA"; %2$d is its length in bits. -->
+    <string name="dejavu_shield_key_bits">%1$s, %2$d bits</string>
+    <!-- Shield's panel: under a key that names its curve, its length. %1$d is its length in bits. -->
+    <string name="dejavu_shield_key_bits_only">%1$d bits</string>
+    <!-- Shield's panel: how the authority signed the certificate, like "SHA-256 with RSA". -->
+    <string name="dejavu_shield_signature">Signature</string>
+    <!-- Shield's panel: a signature. %1$s is the hash, like "SHA-256"; %2$s the algorithm that signs it, like "RSA". -->
+    <string name="dejavu_shield_signed_with">%1$s with %2$s</string>
+    <!-- Shield's panel: the certificates from the site's own up to the root the browser trusts. -->
+    <string name="dejavu_shield_chain">Chain of trust</string>
+    <!-- Shield's panel: under the chain of trust when its root is one the browser trusts by itself. %1$s is the app's name, Dejavu. -->
+    <string name="dejavu_shield_root_built_in">Ends in a root trusted by %1$s</string>
+    <!-- Shield's panel: under the chain of trust when its root was added on the phone, as a company or an app can do to read secure connections. %1$s is the app's name, Dejavu. -->
+    <string name="dejavu_shield_root_added">Ends in a root added on this phone, not one %1$s trusts by itself. Whoever added it may read this connection.</string>
+    <!-- Shield's panel: a qualified certificate under the EU's eIDAS rules, which names the organization behind the site. -->
+    <string name="dejavu_shield_qualified">Qualified certificate</string>
+    <!-- Shield's panel: the certificate's serial number. -->
+    <string name="dejavu_shield_serial">Serial number</string>
+    <!-- Shield's panel: the SHA-256 fingerprint of the certificate. "SHA-256" is the name of the hash. -->
+    <string name="dejavu_shield_fingerprint">SHA-256 fingerprint</string>
+    <!-- Shield's panel: button that opens the whole certificate in a new tab. -->
+    <string name="dejavu_shield_view_certificate">View certificate</string>
+    <!-- Shield's panel: under "Tracking protection" when no tracker was blocked on the page yet. -->
+    <string name="dejavu_shield_trackers_none">On, no trackers found on this page yet</string>
+    <!-- Shield's panel: under "Tracking protection" when its switch is off: the site is an exception to it. -->
+    <string name="dejavu_shield_trackers_off_here">Off for this site, so trackers can follow you here</string>
+    <!-- Shield's panel: under "Tracking protection" when it does not work in this tab. -->
+    <string name="dejavu_shield_trackers_unavailable">Off in this tab. Tap to change it in the protection settings.</string>
+    <!-- Shield's panel: under uBlock Origin, the ad blocker, while it blocks on the site. -->
+    <string name="dejavu_shield_ublock_on">On, blocking ads and trackers on this site</string>
+    <!-- Shield's panel: under uBlock Origin when it blocked nothing on the page yet. -->
+    <string name="dejavu_shield_ublock_none">On, nothing blocked on this page yet</string>
+    <!-- Shield's panel: under uBlock Origin, how many requests it blocked on the page. %1$s is the number as uBlock Origin writes it, like "12" or "1.2k". -->
+    <string name="dejavu_shield_ublock_blocked">On, %1$s blocked on this page</string>
+    <!-- Shield's panel: under uBlock Origin when the user turned it off for the site in its own panel. -->
+    <string name="dejavu_shield_ublock_off_here">Off for this site. Tap to turn it on again.</string>
+    <!-- Shield's panel: under uBlock Origin when the extension itself is turned off. -->
+    <string name="dejavu_shield_ublock_turned_off">Turned off. Tap to turn it on in Extensions.</string>
+    <!-- Shield's panel: under uBlock Origin in a private tab, when it is not allowed to run there. -->
+    <string name="dejavu_shield_ublock_private">Not allowed in private tabs. Tap to allow it in Extensions.</string>
+    <!-- Shield's panel: under uBlock Origin when it is not added. -->
+    <string name="dejavu_shield_ublock_missing">Not added, so ads aren’t blocked</string>
+    <!-- Shield's panel: under uBlock Origin while Dejavu is adding it. -->
+    <string name="dejavu_shield_ublock_adding">Being added…</string>
+    <!-- Shield's panel: button that adds uBlock Origin. -->
+    <string name="dejavu_shield_ublock_add">Add</string>
+    <!-- Shield's panel: under a protection that about:config manages, so it cannot be changed here. "about:config" stays as it is. -->
+    <string name="dejavu_shield_managed">Managed in about:config</string>
+    <!-- Shield's panel: under "DNS over HTTPS" when secure DNS is off. -->
+    <string name="dejavu_shield_dns_off">Off, so your network can see the sites you visit</string>
+    <!-- Shield's panel: under "DNS over HTTPS", the provider and the protection level. %1$s is the provider, like "Quad9"; %2$s the level, like "Max Protection". -->
+    <string name="dejavu_shield_dns_level">%1$s · %2$s</string>
+    <!-- Shield's panel: the site's address was looked up over secure DNS. -->
+    <string name="dejavu_shield_dns_used">Found over secure DNS</string>
+    <!-- Shield's panel: under "Found over secure DNS". -->
+    <string name="dejavu_shield_dns_used_detail">Your network couldn’t see which site this lookup was for</string>
+    <!-- Shield's panel: the site's address was looked up through the network's DNS. -->
+    <string name="dejavu_shield_dns_not_used">Found through your network’s DNS</string>
+    <!-- Shield's panel: under "Found through your network's DNS". -->
+    <string name="dejavu_shield_dns_not_used_detail">Your network could see which site this lookup was for</string>
+    <!-- Shield's panel: switch that turns secure DNS off for the site, by adding it to the exceptions of secure DNS. %1$s is the site's domain, like "example.com". -->
+    <string name="dejavu_shield_dns_site">Secure DNS on %1$s</string>
+    <!-- Shield's panel: under the switch of secure DNS for the site while it is on. %1$s is the provider, like "Quad9". -->
+    <string name="dejavu_shield_dns_site_on">%1$s looks up this site and its subdomains</string>
+    <!-- Shield's panel: under the switch of secure DNS for the site while it is off. -->
+    <string name="dejavu_shield_dns_site_off">An exception: your network’s DNS looks up this site and its subdomains</string>
+    <!-- Shield's panel: button that opens the protection settings. -->
+    <string name="dejavu_shield_settings">Protection settings</string>
+
     <!-- Browser "More" menu -->
     <string name="dejavu_menu_back">Back</string>
     <string name="dejavu_menu_forward">Forward</string>
@@ -1031,8 +1189,8 @@
     <string name="dejavu_tip_menu_up">Swipe this bar up to open the menu.</string>
     <!-- Tip next to the address bar above a web page; pulling it down opens the menu. -->
     <string name="dejavu_tip_menu_down">Pull the address bar down to open the menu.</string>
-    <!-- Tip next to the page count at the end of the address bar, a number in a ring that counts the pages Back goes through. Tapping it lists those pages; holding it opens the site's protections and permissions. -->
-    <string name="dejavu_tip_page_count">Tap the page count to go back to any page, or hold it for the site’s protections.</string>
+    <!-- Tip next to the page count at the end of the address bar, a number in a ring that counts the pages Back goes through, in the color of the tab's container. Tapping it lists those pages; holding it moves the tab to another container. -->
+    <string name="dejavu_tip_page_count_container">Tap the page count to go back to any page, or hold it to move the tab to another container.</string>
     <!-- Tip next to the "+" button of the tab bar above or below a web page; holding it opens a menu with a private tab and the containers. -->
     <string name="dejavu_tip_tab_bar_new_tab">Hold + for a private tab, or a tab in a container.</string>
     <!-- Button of a tip that closes it. -->

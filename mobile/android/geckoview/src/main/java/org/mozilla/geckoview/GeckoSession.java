@@ -62,6 +62,7 @@ import java.util.AbstractSequentialList;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -2677,6 +2678,161 @@ public class GeckoSession {
               }
               return qwac;
             });
+  }
+
+  /**
+   * Dejavu: asks for the details of the encrypted connection the current page came over, which the
+   * shield of Dejavu's address bar shows (#327).
+   *
+   * @return A {@link GeckoResult} which holds the {@link ConnectionDetails}, or null when the page
+   *     did not come over an encrypted connection, like a page loaded over http.
+   */
+  @UiThread
+  public @NonNull GeckoResult<ConnectionDetails> connectionDetails() {
+    return mEventDispatcher
+        .queryBundle("GeckoView:GetConnectionDetails")
+        .map(bundle -> bundle == null ? null : new ConnectionDetails(bundle));
+  }
+
+  /**
+   * Dejavu: the details of the encrypted connection a page came over, see {@link
+   * #connectionDetails()}.
+   */
+  @AnyThread
+  public static class ConnectionDetails {
+    /** The TLS version was not told. */
+    public static final int PROTOCOL_UNKNOWN = -1;
+
+    /** SSL 3.0. */
+    public static final int PROTOCOL_SSL_3 = 0;
+
+    /** TLS 1.0. */
+    public static final int PROTOCOL_TLS_1_0 = 1;
+
+    /** TLS 1.1. */
+    public static final int PROTOCOL_TLS_1_1 = 2;
+
+    /** TLS 1.2. */
+    public static final int PROTOCOL_TLS_1_2 = 3;
+
+    /** TLS 1.3. */
+    public static final int PROTOCOL_TLS_1_3 = 4;
+
+    /** Certificate Transparency does not apply to the certificate, as for a root added by hand. */
+    public static final int TRANSPARENCY_NOT_APPLICABLE = 0;
+
+    /** The certificate was logged in public Certificate Transparency logs, as the policy asks. */
+    public static final int TRANSPARENCY_COMPLIANT = 5;
+
+    /** The certificate came with too few proofs of being logged in Certificate Transparency logs. */
+    public static final int TRANSPARENCY_NOT_ENOUGH_PROOFS = 6;
+
+    /** The proofs of being logged in Certificate Transparency logs came from too few operators. */
+    public static final int TRANSPARENCY_NOT_DIVERSE_PROOFS = 7;
+
+    /** The TLS version, one of the PROTOCOL_ constants. */
+    public final int protocolVersion;
+
+    /** The cipher suite, like "TLS_AES_128_GCM_SHA256", or null when not told. */
+    public final @Nullable String cipherSuite;
+
+    /** The length of the cipher's secret key in bits, or 0 when not told. */
+    public final int secretKeyBits;
+
+    /** The group the keys were agreed in, like "x25519" or "mlkem768x25519", or null. */
+    public final @Nullable String keyExchangeGroup;
+
+    /** The scheme the server signed the handshake with, like "ecdsa_secp256r1_sha256", or null. */
+    public final @Nullable String signatureScheme;
+
+    /** The protocol agreed on for the requests, like "h2", "h3" or "http/1.1", or null. */
+    public final @Nullable String applicationProtocol;
+
+    /** Whether Encrypted Client Hello hid the name of the site from the network. */
+    public final boolean encryptedClientHello;
+
+    /** Whether the address of the server was looked up over secure DNS. */
+    public final boolean privateDns;
+
+    /** Whether the certificate is an Extended Validation one. */
+    public final boolean extendedValidation;
+
+    /** How the certificate meets Certificate Transparency, one of the TRANSPARENCY_ constants. */
+    public final int certificateTransparency;
+
+    /** Whether the certificate chain ends in a root built into the browser, not one added on the device. */
+    public final boolean builtInRoot;
+
+    /** Whether the site asked to be loaded only over https (HTTP Strict Transport Security). */
+    public final boolean strictTransportSecurity;
+
+    /** Whether the certificate is only trusted because the user added an exception for it. */
+    public final boolean certificateException;
+
+    /** The certificates from the site's own to the root, or none when the chain was not built. */
+    public final @NonNull List<X509Certificate> certificateChain;
+
+    /** Empty details, for tests. */
+    protected ConnectionDetails() {
+      protocolVersion = PROTOCOL_UNKNOWN;
+      cipherSuite = null;
+      secretKeyBits = 0;
+      keyExchangeGroup = null;
+      signatureScheme = null;
+      applicationProtocol = null;
+      encryptedClientHello = false;
+      privateDns = false;
+      extendedValidation = false;
+      certificateTransparency = TRANSPARENCY_NOT_APPLICABLE;
+      builtInRoot = true;
+      strictTransportSecurity = false;
+      certificateException = false;
+      certificateChain = Collections.emptyList();
+    }
+
+    /* package */ ConnectionDetails(final GeckoBundle bundle) {
+      protocolVersion = bundle.getInt("protocolVersion", PROTOCOL_UNKNOWN);
+      cipherSuite = emptyToNull(bundle.getString("cipherName"));
+      secretKeyBits = bundle.getInt("secretKeyLength", 0);
+      keyExchangeGroup = emptyToNull(bundle.getString("keyExchangeGroup"));
+      signatureScheme = emptyToNull(bundle.getString("signatureScheme"));
+      applicationProtocol = emptyToNull(bundle.getString("applicationProtocol"));
+      encryptedClientHello = bundle.getBoolean("encryptedClientHello", false);
+      privateDns = bundle.getBoolean("privateDns", false);
+      extendedValidation = bundle.getBoolean("extendedValidation", false);
+      certificateTransparency =
+          bundle.getInt("certificateTransparency", TRANSPARENCY_NOT_APPLICABLE);
+      builtInRoot = bundle.getBoolean("builtInRoot", true);
+      strictTransportSecurity = bundle.getBoolean("strictTransportSecurity", false);
+      certificateException = bundle.getBoolean("certificateException", false);
+      certificateChain = decodeCertificates(bundle.getStringArray("certificateChain"));
+    }
+
+    private static @Nullable String emptyToNull(final @Nullable String value) {
+      return value == null || value.isEmpty() ? null : value;
+    }
+
+    private static @NonNull List<X509Certificate> decodeCertificates(
+        final @Nullable String[] encoded) {
+      if (encoded == null || encoded.length == 0) {
+        return Collections.emptyList();
+      }
+      final List<X509Certificate> certificates = new ArrayList<>(encoded.length);
+      try {
+        final CertificateFactory factory = CertificateFactory.getInstance("X.509");
+        for (final String der : encoded) {
+          if (der == null) {
+            continue;
+          }
+          final byte[] bytes = Base64.decode(der, Base64.NO_WRAP);
+          certificates.add(
+              (X509Certificate) factory.generateCertificate(new ByteArrayInputStream(bytes)));
+        }
+      } catch (final CertificateException | IllegalArgumentException e) {
+        Log.e(LOGTAG, "Failed to decode the certificate chain", e);
+      }
+      return Collections.unmodifiableList(certificates);
+    }
   }
 
   /**

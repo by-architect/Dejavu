@@ -75,10 +75,11 @@ object DejavuMenu {
     private const val ARG_ANCHORED = "dejavu_menu_anchored"
 
     /**
-     * What the menu shows when it opens. The page's details are no part of the "More" menu, but a panel of their own
-     * growing out of the address bar, which the menu's dialog shows the same way, see [PageInfoMenu].
+     * What the menu shows when it opens. The page's details and the site's shield are no part of the "More" menu, but
+     * panels of their own growing out of the address bar, which the menu's dialog shows the same way, see
+     * [PageInfoMenu] and [ShieldPanel].
      */
-    enum class Opening { MENU, EXTENSIONS, SPLIT_PICKER, PAGE_INFO }
+    enum class Opening { MENU, EXTENSIONS, SPLIT_PICKER, PAGE_INFO, SHIELD }
 
     /** Whether Dejavu's menu replaces Fenix's for [accessPoint]. Custom tabs keep Fenix's menu. */
     fun replaces(accessPoint: MenuAccessPoint): Boolean = accessPoint != MenuAccessPoint.External
@@ -212,7 +213,7 @@ object DejavuMenu {
 
 /**
  * The content of the menu dialog when Dejavu replaces Fenix's menu: the "More" menu of the browser, the page's details
- * of the browser, or the extensions of the home screen.
+ * or the site's shield of the browser, or the extensions of the home screen.
  *
  * @param menuStore Fenix's menu store, which carries out the actions Fenix's menu also has.
  * @param accessPoint Where the menu was opened from.
@@ -236,10 +237,14 @@ fun DejavuMenuContent(
     splitWay: SplitOrientation? = null,
     anchored: Boolean = false,
 ) {
-    if (opening == DejavuMenu.Opening.PAGE_INFO && accessPoint == MenuAccessPoint.Browser) {
-        PageInfoMenu(menuStore = menuStore, navController = navController, onDismiss = onDismiss)
-    } else {
-        MoreMenuContent(menuStore, accessPoint, fromTop, opening, navController, onEdit, onDismiss, splitWay, anchored)
+    val browser = accessPoint == MenuAccessPoint.Browser
+    when {
+        browser && opening == DejavuMenu.Opening.PAGE_INFO ->
+            PageInfoMenu(menuStore = menuStore, navController = navController, onDismiss = onDismiss)
+        browser && opening == DejavuMenu.Opening.SHIELD ->
+            ShieldPanel(menuStore = menuStore, navController = navController, onDismiss = onDismiss)
+        else ->
+            MoreMenuContent(menuStore, accessPoint, fromTop, opening, navController, onEdit, onDismiss, splitWay, anchored)
     }
 }
 

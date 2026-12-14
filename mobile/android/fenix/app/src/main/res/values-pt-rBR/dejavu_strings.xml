@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Deslize a barra de endereços para os lados para trocar de aba.</string>
     <string name="dejavu_tab_bar_top">Barra de abas em cima</string>
     <string name="dejavu_tab_bar_bottom">Barra de abas embaixo</string>
-    <string name="dejavu_tip_page_count">Toque no número de páginas para voltar a qualquer página, ou mantenha pressionado para ver as proteções do site.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Mantenha + pressionado para abrir uma aba privativa ou uma aba em um contêiner.</string>
     <string name="dejavu_tips_all">Todas as dicas</string>
     <string name="dejavu_tips_new_features">Só novos recursos</string>

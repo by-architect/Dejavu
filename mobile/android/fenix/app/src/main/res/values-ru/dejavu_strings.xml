@@ -709,7 +709,6 @@
     <string name="dejavu_tab_bar_none_summary">Проведите по адресной строке влево или вправо, чтобы переключить вкладку.</string>
     <string name="dejavu_tab_bar_top">Панель вкладок сверху</string>
     <string name="dejavu_tab_bar_bottom">Панель вкладок снизу</string>
-    <string name="dejavu_tip_page_count">Нажмите на счётчик страниц, чтобы вернуться на любую из них, или удерживайте его, чтобы открыть защиту сайта.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Удерживайте кнопку +, чтобы открыть приватную вкладку или вкладку в контейнере.</string>
     <string name="dejavu_tips_all">Все советы</string>
     <string name="dejavu_tips_new_features">Только новые функции</string>

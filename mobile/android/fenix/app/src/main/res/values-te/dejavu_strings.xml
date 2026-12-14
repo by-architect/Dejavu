@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">ట్యాబ్‌లను మార్చడానికి చిరునామా పట్టీని పక్కకు స్వైప్ చేయండి.</string>
     <string name="dejavu_tab_bar_top">ట్యాబ్ పట్టీ పైన</string>
     <string name="dejavu_tab_bar_bottom">ట్యాబ్ పట్టీ దిగువన</string>
-    <string name="dejavu_tip_page_count">ఏ పేజీకైనా తిరిగి వెళ్ళడానికి పేజీల సంఖ్యను నొక్కండి, లేదా సైటు రక్షణల కోసం దాన్ని నొక్కిపట్టుకోండి.</string>
     <string name="dejavu_tip_tab_bar_new_tab">అంతరంగిక ట్యాబు లేదా కంటైనర్‌లో ట్యాబు కోసం + బటన్‌ను నొక్కిపట్టుకోండి.</string>
     <string name="dejavu_tips_all">అన్ని చిట్కాలు</string>
     <string name="dejavu_tips_new_features">కొత్త సౌలభ్యాలు మాత్రమే</string>

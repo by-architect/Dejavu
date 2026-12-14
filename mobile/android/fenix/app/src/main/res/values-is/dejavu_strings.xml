@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Strjúktu veffangastikuna til hliðar til að skipta um flipa.</string>
     <string name="dejavu_tab_bar_top">Flipastika efst</string>
     <string name="dejavu_tab_bar_bottom">Flipastika neðst</string>
-    <string name="dejavu_tip_page_count">Ýttu á síðufjöldann til að fara aftur á hvaða síðu sem er, eða haltu honum niðri fyrir varnir vefsvæðisins.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Haltu + niðri fyrir huliðsflipa eða flipa í hólfi.</string>
     <string name="dejavu_tips_all">Allar ábendingar</string>
     <string name="dejavu_tips_new_features">Aðeins nýir eiginleikar</string>

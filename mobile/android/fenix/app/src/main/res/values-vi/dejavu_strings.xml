@@ -685,7 +685,6 @@
     <string name="dejavu_tab_bar_none_summary">Vuốt thanh địa chỉ sang một bên để chuyển thẻ.</string>
     <string name="dejavu_tab_bar_top">Thanh thẻ ở trên cùng</string>
     <string name="dejavu_tab_bar_bottom">Thanh thẻ ở dưới cùng</string>
-    <string name="dejavu_tip_page_count">Chạm vào số trang để quay lại bất kỳ trang nào, hoặc nhấn giữ để xem các biện pháp bảo vệ của trang web.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Nhấn giữ + để mở thẻ riêng tư hoặc thẻ trong vùng chứa.</string>
     <string name="dejavu_tips_all">Tất cả mẹo</string>
     <string name="dejavu_tips_new_features">Chỉ tính năng mới</string>

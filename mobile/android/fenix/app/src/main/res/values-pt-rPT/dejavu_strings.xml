@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Deslize a barra de endereço para o lado para mudar de separador.</string>
     <string name="dejavu_tab_bar_top">Barra de separadores em cima</string>
     <string name="dejavu_tab_bar_bottom">Barra de separadores em baixo</string>
-    <string name="dejavu_tip_page_count">Toca no número de páginas para voltar a qualquer página, ou mantém premido para as proteções do site.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Mantém premido o botão + para um separador privado ou um separador num contentor.</string>
     <string name="dejavu_tips_all">Todas as dicas</string>
     <string name="dejavu_tips_new_features">Apenas novas funcionalidades</string>

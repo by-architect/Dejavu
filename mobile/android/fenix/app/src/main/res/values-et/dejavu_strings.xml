@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Kaardi vahetamiseks libista aadressiriba külgsuunas.</string>
     <string name="dejavu_tab_bar_top">Kaardiriba üleval</string>
     <string name="dejavu_tab_bar_bottom">Kaardiriba all</string>
-    <string name="dejavu_tip_page_count">Puuduta lehtede arvu, et minna tagasi mis tahes lehele, või hoia seda all saidi kaitsete jaoks.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Hoia nuppu + all, et avada privaatne kaart või kaart konteineris.</string>
     <string name="dejavu_tips_all">Kõik vihjed</string>
     <string name="dejavu_tips_new_features">Ainult uued funktsioonid</string>

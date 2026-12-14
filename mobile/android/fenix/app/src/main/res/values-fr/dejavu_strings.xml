@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Fais glisser la barre d’adresse sur le côté pour changer d’onglet.</string>
     <string name="dejavu_tab_bar_top">Barre d’onglets en haut</string>
     <string name="dejavu_tab_bar_bottom">Barre d’onglets en bas</string>
-    <string name="dejavu_tip_page_count">Touche le nombre de pages pour revenir à n’importe laquelle, ou maintiens-le appuyé pour les protections du site.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Maintiens + appuyé pour ouvrir un onglet privé ou un onglet dans un conteneur.</string>
     <string name="dejavu_tips_all">Toutes les astuces</string>
     <string name="dejavu_tips_new_features">Nouveautés uniquement</string>

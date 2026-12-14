@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">I-swipe pahalang ang address bar para lumipat ng tab.</string>
     <string name="dejavu_tab_bar_top">Tab bar sa itaas</string>
     <string name="dejavu_tab_bar_bottom">Tab bar sa ibaba</string>
-    <string name="dejavu_tip_page_count">I-tap ang bilang ng pahina para bumalik sa kahit anong pahina, o pindutin ito nang matagal para sa mga proteksyon ng site.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Pindutin nang matagal ang + para sa pribadong tab, o tab sa isang container.</string>
     <string name="dejavu_tips_all">Lahat ng tip</string>
     <string name="dejavu_tips_new_features">Mga bagong feature lang</string>

@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Scorri lateralmente la barra degli indirizzi per cambiare scheda.</string>
     <string name="dejavu_tab_bar_top">Barra delle schede in alto</string>
     <string name="dejavu_tab_bar_bottom">Barra delle schede in basso</string>
-    <string name="dejavu_tip_page_count">Tocca il numero di pagine per tornare a qualsiasi pagina, o tienilo premuto per le protezioni del sito.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Tieni premuto + per una scheda anonima o una scheda in un contenitore.</string>
     <string name="dejavu_tips_all">Tutti i suggerimenti</string>
     <string name="dejavu_tips_new_features">Solo le novità</string>

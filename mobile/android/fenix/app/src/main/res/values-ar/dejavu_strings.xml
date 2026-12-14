@@ -725,7 +725,6 @@
     <string name="dejavu_tab_bar_none_summary">اسحب شريط العنوان جانبيًا للتبديل بين الألسنة.</string>
     <string name="dejavu_tab_bar_top">شريط الألسنة بالأعلى</string>
     <string name="dejavu_tab_bar_bottom">شريط الألسنة بالأسفل</string>
-    <string name="dejavu_tip_page_count">اضغط على عدد الصفحات للعودة إلى أي صفحة، أو اضغط عليه مطولًا لعرض حمايات الموقع.</string>
     <string name="dejavu_tip_tab_bar_new_tab">اضغط مطولًا على + لفتح تبويب خاص أو تبويب في حاوية.</string>
     <string name="dejavu_tips_all">كل النصائح</string>
     <string name="dejavu_tips_new_features">الميزات الجديدة فقط</string>

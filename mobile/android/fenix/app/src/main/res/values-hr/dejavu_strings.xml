@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Povucite adresnu traku ulijevo ili udesno za promjenu kartice.</string>
     <string name="dejavu_tab_bar_top">Traka s karticama gore</string>
     <string name="dejavu_tab_bar_bottom">Traka s karticama dolje</string>
-    <string name="dejavu_tip_page_count">Dodirnite broj stranica za povratak na bilo koju stranicu ili ga zadržite za zaštite web-mjesta.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Zadržite + za privatnu karticu ili karticu u spremniku.</string>
     <string name="dejavu_tips_all">Svi savjeti</string>
     <string name="dejavu_tips_new_features">Samo nove značajke</string>

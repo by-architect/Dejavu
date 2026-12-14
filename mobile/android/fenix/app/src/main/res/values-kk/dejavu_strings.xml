@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Беттер арасында ауысу үшін адрестік жолақты солға не оңға сырғытыңыз.</string>
     <string name="dejavu_tab_bar_top">Беттер жолағы жоғарыда</string>
     <string name="dejavu_tab_bar_bottom">Беттер жолағы төменде</string>
-    <string name="dejavu_tip_page_count">Кез келген параққа оралу үшін парақ санын түртіңіз, ал сайттың қорғаныстары үшін оны басып тұрыңыз.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Жекелік бетін немесе контейнердегі бетті ашу үшін + түймесін басып тұрыңыз.</string>
     <string name="dejavu_tips_all">Барлық кеңестер</string>
     <string name="dejavu_tips_new_features">Тек жаңа мүмкіндіктер</string>

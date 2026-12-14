@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">टॅब बदलण्यासाठी पत्ता पट्टी डावीकडे किंवा उजवीकडे स्वाइप करा.</string>
     <string name="dejavu_tab_bar_top">टॅब पट्टी वरती</string>
     <string name="dejavu_tab_bar_bottom">टॅब पट्टी तळाशी</string>
-    <string name="dejavu_tip_page_count">कोणत्याही पृष्ठावर परत जाण्यासाठी पृष्ठांच्या संख्येवर टॅप करा, किंवा साइटच्या संरक्षणासाठी ती दाबून धरा.</string>
     <string name="dejavu_tip_tab_bar_new_tab">खाजगी टॅबसाठी किंवा कंटेनरमधील टॅबसाठी + दाबून धरा.</string>
     <string name="dejavu_tips_all">सर्व टिपा</string>
     <string name="dejavu_tips_new_features">फक्त नवीन वैशिष्ट्ये</string>

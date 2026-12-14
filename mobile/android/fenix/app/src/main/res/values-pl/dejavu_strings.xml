@@ -709,7 +709,6 @@
     <string name="dejavu_tab_bar_none_summary">Przesuń pasek adresu w bok, aby przełączyć kartę.</string>
     <string name="dejavu_tab_bar_top">Pasek kart na górze</string>
     <string name="dejavu_tab_bar_bottom">Pasek kart na dole</string>
-    <string name="dejavu_tip_page_count">Dotknij liczby stron, aby wrócić do dowolnej strony, lub przytrzymaj ją, aby zobaczyć ochronę witryny.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Przytrzymaj przycisk +, aby otworzyć kartę prywatną lub kartę w kontenerze.</string>
     <string name="dejavu_tips_all">Wszystkie wskazówki</string>
     <string name="dejavu_tips_new_features">Tylko nowe funkcje</string>

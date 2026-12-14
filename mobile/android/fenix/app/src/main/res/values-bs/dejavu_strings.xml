@@ -701,7 +701,6 @@
     <string name="dejavu_tab_bar_none_summary">Prevucite adresnu traku ustranu da promijenite tab.</string>
     <string name="dejavu_tab_bar_top">Traka s tabovima na vrhu</string>
     <string name="dejavu_tab_bar_bottom">Traka s tabovima na dnu</string>
-    <string name="dejavu_tip_page_count">Dodirnite broj stranica da se vratite na bilo koju, ili ga zadržite za zaštite stranice.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Zadržite + da otvorite privatni tab ili tab u kontejneru.</string>
     <string name="dejavu_tips_all">Svi savjeti</string>
     <string name="dejavu_tips_new_features">Samo nove funkcije</string>

@@ -725,7 +725,6 @@
     <string name="dejavu_tab_bar_none_summary">Llithrwch y bar cyfeiriad i’r ochr i newid tab.</string>
     <string name="dejavu_tab_bar_top">Bar tabiau ar y brig</string>
     <string name="dejavu_tab_bar_bottom">Bar tabiau ar y gwaelod</string>
-    <string name="dejavu_tip_page_count">Pwyso\'r cyfrif tudalennau i fynd yn ôl i unrhyw dudalen, neu ei ddal i weld amddiffyniadau\'r wefan.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Daliwch + i agor tab preifat, neu dab mewn cynhwysydd.</string>
     <string name="dejavu_tips_all">Pob awgrym</string>
     <string name="dejavu_tips_new_features">Nodweddion newydd yn unig</string>

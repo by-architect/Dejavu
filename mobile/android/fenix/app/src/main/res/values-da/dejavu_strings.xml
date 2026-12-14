@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">Stryg adresselinjen til siden for at skifte faneblad.</string>
     <string name="dejavu_tab_bar_top">Fanebladslinje øverst</string>
     <string name="dejavu_tab_bar_bottom">Fanebladslinje nederst</string>
-    <string name="dejavu_tip_page_count">Tryk på sidetælleren for at gå tilbage til enhver side, eller hold den nede for at se webstedets beskyttelse.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Hold + nede for at åbne et privat faneblad eller et faneblad i en beholder.</string>
     <string name="dejavu_tips_all">Alle tips</string>
     <string name="dejavu_tips_new_features">Kun nye funktioner</string>

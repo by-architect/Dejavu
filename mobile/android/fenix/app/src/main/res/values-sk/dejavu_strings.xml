@@ -709,7 +709,6 @@
     <string name="dejavu_tab_bar_none_summary">Potiahnutím panela s adresou do strán prepnete kartu.</string>
     <string name="dejavu_tab_bar_top">Panel s kartami hore</string>
     <string name="dejavu_tab_bar_bottom">Panel s kartami dole</string>
-    <string name="dejavu_tip_page_count">Ťuknutím na počet stránok sa vrátite na ľubovoľnú stránku, podržaním zobrazíte ochranu stránky.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Podržaním tlačidla + otvoríte súkromnú kartu alebo kartu v kontajneri.</string>
     <string name="dejavu_tips_all">Všetky tipy</string>
     <string name="dejavu_tips_new_features">Len nové funkcie</string>

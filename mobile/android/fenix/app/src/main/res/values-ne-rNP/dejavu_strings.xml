@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">ट्याब बदल्न ठेगाना पट्टीलाई दायाँ वा बायाँ स्वाइप गर्नुहोस्।</string>
     <string name="dejavu_tab_bar_top">ट्याब पट्टी माथि</string>
     <string name="dejavu_tab_bar_bottom">ट्याब पट्टी तल</string>
-    <string name="dejavu_tip_page_count">कुनै पनि पृष्ठमा फर्कन पृष्ठहरूको सङ्ख्यामा ट्याप गर्नुहोस्, वा साइटका सुरक्षाहरूका लागि यसलाई थिचिराख्नुहोस्।</string>
     <string name="dejavu_tip_tab_bar_new_tab">निजी ट्याब वा कन्टेनरमा ट्याबका लागि + थिचिराख्नुहोस्।</string>
     <string name="dejavu_tips_all">सबै सुझावहरु</string>
     <string name="dejavu_tips_new_features">नयाँ सुविधाहरू मात्र</string>

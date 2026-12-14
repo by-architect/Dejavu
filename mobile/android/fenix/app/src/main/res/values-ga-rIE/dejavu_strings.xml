@@ -717,7 +717,6 @@
     <string name="dejavu_tab_bar_none_summary">Svaidhpeáil an barra seoltaí ó thaobh go taobh chun cluaisín eile a roghnú.</string>
     <string name="dejavu_tab_bar_top">Barra cluaisíní ag an mbarr</string>
     <string name="dejavu_tab_bar_bottom">Barra cluaisíní ag an mbun</string>
-    <string name="dejavu_tip_page_count">Brúigh líon na leathanach chun filleadh ar aon leathanach, nó coinnigh brúite é le haghaidh chosaintí an tsuímh.</string>
     <string name="dejavu_tip_tab_bar_new_tab">Coinnigh + brúite chun cluaisín príobháideach a oscailt, nó cluaisín i gcoimeádán.</string>
     <string name="dejavu_tips_all">Gach leid</string>
     <string name="dejavu_tips_new_features">Gnéithe nua amháin</string>

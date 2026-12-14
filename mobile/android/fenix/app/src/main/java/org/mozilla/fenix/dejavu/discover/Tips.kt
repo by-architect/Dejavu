@@ -95,7 +95,8 @@ internal enum class Tip(
     WORKSPACES("workspaces", R.string.dejavu_tip_workspaces, "1.0"),
     SPLIT("split", R.string.dejavu_tip_split, "2.1"),
     PAGE_MENU("page_menu", R.string.dejavu_tip_menu_up, "1.0", TipScreen.PAGE),
-    PAGE_COUNT("page_count", R.string.dejavu_tip_page_count, "4.0", TipScreen.PAGE),
+    // Holding the page count moved from the site's protections to its container in 5.0, so the tip shows again.
+    PAGE_COUNT("page_count_container", R.string.dejavu_tip_page_count_container, "5.0", TipScreen.PAGE),
     TAB_BAR_NEW_TAB("tab_bar_new_tab", R.string.dejavu_tip_tab_bar_new_tab, "4.2", TipScreen.PAGE),
 }
 

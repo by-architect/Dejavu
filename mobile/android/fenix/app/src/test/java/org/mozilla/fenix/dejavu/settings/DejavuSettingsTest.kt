@@ -197,7 +197,7 @@ class DejavuSettingsTest {
         val settings = newSettings()
         assertEquals(TipsMode.NEW_FEATURES, settings.tipsMode.value)
         assertTrue(settings.seenTips.value.containsAll(listOf("new_tab", "split", "page_menu")))
-        assertFalse("page_count" in settings.seenTips.value)
+        assertFalse("page_count_container" in settings.seenTips.value)
         assertFalse("tab_bar_new_tab" in settings.seenTips.value)
         assertEquals(TipsMode.NEW_FEATURES, newSettings().tipsMode.value)
         assertEquals(settings.seenTips.value, newSettings().seenTips.value)

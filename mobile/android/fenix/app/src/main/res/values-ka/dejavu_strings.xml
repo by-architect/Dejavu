@@ -693,7 +693,6 @@
     <string name="dejavu_tab_bar_none_summary">ჩანართებს შორის გადასართავად გადაფურცლეთ მისამართების ველი გვერდულად.</string>
     <string name="dejavu_tab_bar_top">ჩანართების ზოლი ზემოთ</string>
     <string name="dejavu_tab_bar_bottom">ჩანართების ზოლი ქვემოთ</string>
-    <string name="dejavu_tip_page_count">შეეხეთ გვერდების რაოდენობას, რომ დაბრუნდეთ ნებისმიერ გვერდზე, ან ხანგრძლივად შეეხეთ საიტის დაცვისთვის.</string>
     <string name="dejavu_tip_tab_bar_new_tab">ხანგრძლივად შეეხეთ + ღილაკს პირადი ჩანართის ან კონტეინერში ჩანართის გასახსნელად.</string>
     <string name="dejavu_tips_all">ყველა რჩევა</string>
     <string name="dejavu_tips_new_features">მხოლოდ ახალი შესაძლებლობები</string>

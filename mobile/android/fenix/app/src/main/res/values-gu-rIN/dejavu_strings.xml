@@ -726,7 +726,6 @@
     <string name="dejavu_tab_bar_none_summary">ટૅબ બદલવા માટે સરનામાં બારને બાજુમાં સ્વાઇપ કરો.</string>
     <string name="dejavu_tab_bar_top">ટૅબ બાર ઉપર</string>
     <string name="dejavu_tab_bar_bottom">ટૅબ બાર નીચે</string>
-    <string name="dejavu_tip_page_count">કોઈપણ પૃષ્ઠ પર પાછા જવા માટે પૃષ્ઠોની સંખ્યા પર ટૅપ કરો, અથવા સાઇટની સુરક્ષા માટે તેને દબાવી રાખો.</string>
     <string name="dejavu_tip_tab_bar_new_tab">ખાનગી ટૅબ અથવા કન્ટેનરમાં ટૅબ માટે + દબાવી રાખો.</string>
     <string name="dejavu_tips_all">બધી ટિપ્સ</string>
     <string name="dejavu_tips_new_features">ફક્ત નવી સુવિધાઓ</string>
