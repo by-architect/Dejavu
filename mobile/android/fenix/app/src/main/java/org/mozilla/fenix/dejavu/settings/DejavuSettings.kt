@@ -111,6 +111,7 @@ class DejavuSettings private constructor(context: Context) {
     )
     private val _animations = MutableStateFlow(prefs.getBoolean(KEY_ANIMATIONS, true))
     private val _genieEffect = MutableStateFlow(prefs.getBoolean(KEY_GENIE_EFFECT, true))
+    private val _highRefreshRate = MutableStateFlow(prefs.getBoolean(KEY_HIGH_REFRESH_RATE, true))
     private val _accentColor = MutableStateFlow(AccentColor.of(prefs.getString(KEY_ACCENT_COLOR, null)))
     private val _iconStyle = MutableStateFlow(IconStyle.of(prefs.getString(KEY_ICON_STYLE, null)))
     private val _loadingColors =
@@ -206,6 +207,12 @@ class DejavuSettings private constructor(context: Context) {
      * [org.mozilla.fenix.dejavu.home.PageGenie]. Only while [animations] are on.
      */
     val genieEffect: StateFlow<Boolean> = _genieEffect.asStateFlow()
+
+    /**
+     * Whether pages scroll at the screen's fastest refresh rate, like 120 Hz, see
+     * [org.mozilla.fenix.dejavu.browser.HighRefreshRate].
+     */
+    val highRefreshRate: StateFlow<Boolean> = _highRefreshRate.asStateFlow()
 
     /** The accent color picked in Customize, see [AccentColor]. */
     val accentColor: StateFlow<AccentColor> = _accentColor.asStateFlow()
@@ -449,6 +456,11 @@ class DejavuSettings private constructor(context: Context) {
     fun setGenieEffect(on: Boolean) {
         _genieEffect.value = on
         prefs.edit { putBoolean(KEY_GENIE_EFFECT, on) }
+    }
+
+    fun setHighRefreshRate(on: Boolean) {
+        _highRefreshRate.value = on
+        prefs.edit { putBoolean(KEY_HIGH_REFRESH_RATE, on) }
     }
 
     fun setAccentColor(accent: AccentColor) {
@@ -749,6 +761,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_FULL_SCREEN_BUTTON_HEIGHT = "full_screen_button_height"
         private const val KEY_ANIMATIONS = "animations"
         private const val KEY_GENIE_EFFECT = "genie_effect"
+        private const val KEY_HIGH_REFRESH_RATE = "high_refresh_rate"
         private const val KEY_ACCENT_COLOR = "accent_color"
         private const val KEY_ICON_STYLE = "icon_style"
         private const val KEY_LOADING_COLORS = "loading_colors"

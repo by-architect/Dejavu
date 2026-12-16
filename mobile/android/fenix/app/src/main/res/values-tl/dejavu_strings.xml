@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">I-unmute</string>
     <string name="dejavu_share_add_person_text">Nagbahagi ka sa isang tao sa app na ito. Hindi sinasabi ng Android sa Dejavu kung sino iyon, kaya magdagdag ng aksyon at piliin siya nang isang beses: pagkatapos ay direkta itong magbabahagi sa kanya sa isang tap.</string>
     <string name="dejavu_share_pick_person">Pumili ng tao</string>
+    <string name="dejavu_settings_high_refresh_rate">Mataas na refresh rate</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Nag-i-scroll ang mga page sa pinakamabilis na rate ng iyong screen, gaya ng 120 Hz. Gumagamit ng kaunti pang baterya.</string>
 </resources>

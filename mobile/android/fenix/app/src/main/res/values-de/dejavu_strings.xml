@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Ton einschalten</string>
     <string name="dejavu_share_add_person_text">Du hast mit einer Person in dieser App geteilt. Android verrät Dejavu nicht, wer es war. Füge also eine Aktion hinzu und wähle die Person einmal aus: Dann teilt sie mit einem Tippen direkt mit ihr.</string>
     <string name="dejavu_share_pick_person">Person auswählen</string>
+    <string name="dejavu_settings_high_refresh_rate">Hohe Bildwiederholrate</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Seiten scrollen mit der höchsten Bildwiederholrate des Bildschirms, z. B. 120 Hz. Verbraucht etwas mehr Akku.</string>
 </resources>

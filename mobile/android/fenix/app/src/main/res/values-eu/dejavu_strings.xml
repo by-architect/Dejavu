@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Desmututu</string>
     <string name="dejavu_share_add_person_text">Aplikazio honetan pertsona batekin partekatu duzu. Androidek ez dio Dejavuri esaten nor zen; beraz, gehitu ekintza bat eta aukeratu pertsona hori behin: gero zuzenean partekatuko du harekin sakatze bakarrean.</string>
     <string name="dejavu_share_pick_person">Aukeratu pertsona bat</string>
+    <string name="dejavu_settings_high_refresh_rate">Freskatze-maiztasun altua</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Orriak pantailaren maiztasun azkarrenean korritzen dira, adibidez 120 Hz-tan. Bateria pixka bat gehiago erabiltzen du.</string>
 </resources>

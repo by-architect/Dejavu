@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Reactivar le sono</string>
     <string name="dejavu_share_add_person_text">Tu ha compartite con un persona in iste application. Android non dice a Dejavu qui illo esseva, alora adde un action e selige le persona un vice: postea illo compartira directemente con illa con un toccata.</string>
     <string name="dejavu_share_pick_person">Seliger un persona</string>
+    <string name="dejavu_settings_high_refresh_rate">Alte frequentia de actualisation</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Le paginas defila al frequentia le plus rapide de tu schermo, como 120 Hz. Usa un pauc plus de batteria.</string>
 </resources>

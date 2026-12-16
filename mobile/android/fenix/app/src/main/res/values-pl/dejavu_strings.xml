@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Włącz dźwięk</string>
     <string name="dejavu_share_add_person_text">Udostępniono jednej osobie w tej aplikacji. Android nie mówi Dejavu, kto to był, więc dodaj akcję i wybierz tę osobę raz: potem udostępnisz jej wszystko jednym dotknięciem.</string>
     <string name="dejavu_share_pick_person">Wybierz osobę</string>
+    <string name="dejavu_settings_high_refresh_rate">Wysoka częstotliwość odświeżania</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Strony przewijają się z najwyższą częstotliwością ekranu, np. 120 Hz. Zużywa trochę więcej baterii.</string>
 </resources>

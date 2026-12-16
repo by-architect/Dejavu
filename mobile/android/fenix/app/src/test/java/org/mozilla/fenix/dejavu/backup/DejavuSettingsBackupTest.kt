@@ -81,6 +81,7 @@ class DejavuSettingsBackupTest {
             setFullScreenButton(FloatingButtonPlace(atEnd = false, height = 0.25f))
             setAnimations(false)
             setGenieEffect(false)
+            setHighRefreshRate(false)
             setAccentColor(AccentColor.entries.last())
             setIconStyle(IconStyle.entries.last())
             setLoadingColors(LoadingColorsChoice.entries.last())

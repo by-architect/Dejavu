@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">توار ملا کبو</string>
     <string name="dejavu_share_add_person_text">نی دا ایپ اٹ اسہ بندغ اسے تو بشخا۔ Android Dejavu ئے پاپک کہ او دیر اسک، ہرانا سوب آن اسہ ایکشن شامل کبو و اوڑا اسہ وار چُن: پدا او اسہ ٹیپ اٹ سیدہ اوڑتو بشخ کیک۔</string>
     <string name="dejavu_share_pick_person">اسہ بندغ چُن</string>
+    <string name="dejavu_settings_high_refresh_rate">تیز ریفریش ریٹ</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">صفحہ اسکرین نا تیزوکا ریٹ آ حرکت کیرہ، داسہ 120 Hz۔ ہلکس گیشتر بیٹری خرچ کیک۔</string>
 </resources>

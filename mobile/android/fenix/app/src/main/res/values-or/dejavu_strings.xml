@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">ଅନମ୍ୟୁଟ୍ କରନ୍ତୁ</string>
     <string name="dejavu_share_add_person_text">ଆପଣ ଏହି ଆପ୍‌ରେ ଜଣେ ବ୍ୟକ୍ତିଙ୍କ ସହ ସେୟାର କଲେ। ସେ କିଏ ଥିଲେ Android Dejavuକୁ କହେ ନାହିଁ, ତେଣୁ ଏକ କାର୍ଯ୍ୟ ଯୋଡନ୍ତୁ ଏବଂ ତାଙ୍କୁ ଥରେ ବାଛନ୍ତୁ: ତା’ପରେ ଏହା ଗୋଟିଏ ଟ୍ୟାପ୍‌ରେ ସିଧାସଳଖ ତାଙ୍କ ସହ ସେୟାର କରିବ।</string>
     <string name="dejavu_share_pick_person">ଜଣେ ବ୍ୟକ୍ତିଙ୍କୁ ବାଛନ୍ତୁ</string>
+    <string name="dejavu_settings_high_refresh_rate">ଉଚ୍ଚ ରିଫ୍ରେସ ରେଟ</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">ପୃଷ୍ଠାଗୁଡ଼ିକ ଆପଣଙ୍କ ସ୍କ୍ରିନର ସବୁଠାରୁ ଦ୍ରୁତ ହାରରେ ସ୍କ୍ରୋଲ ହୁଏ, ଯେପରି 120 Hz। ଟିକିଏ ଅଧିକ ବ୍ୟାଟେରୀ ବ୍ୟବହାର କରେ।</string>
 </resources>

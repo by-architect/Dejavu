@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">ئاۋازلىق</string>
     <string name="dejavu_share_add_person_text">سىز بۇ ئەپتە بىر ئادەم بىلەن ھەمبەھىرلىدىڭىز. Android ئۇنىڭ كىملىكىنى Dejavu غا ئېيتمايدۇ، شۇڭا بىر مەشغۇلات قوشۇپ، ئۇنى بىر قېتىم تاللاڭ: ئاندىن ئۇ بىر چېكىش بىلەنلا بىۋاسىتە ئۇنىڭ بىلەن ھەمبەھىرلەيدۇ.</string>
     <string name="dejavu_share_pick_person">ئادەم تاللاڭ</string>
+    <string name="dejavu_settings_high_refresh_rate">يۇقىرى يېڭىلاش سۈرئىتى</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">بەتلەر ئېكرانىڭىزنىڭ ئەڭ تېز سۈرئىتىدە سىيرىلىدۇ، مەسىلەن 120 Hz. سەل كۆپرەك توك سەرپ قىلىدۇ.</string>
 </resources>

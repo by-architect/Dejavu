@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">Ieslēgt skaņu</string>
     <string name="dejavu_share_add_person_text">Jūs kopīgojāt ar vienu cilvēku šajā lietotnē. Android nepasaka Dejavu, kas tas bija, tāpēc pievienojiet darbību un vienreiz izvēlieties šo cilvēku: pēc tam tā ar vienu pieskārienu kopīgos tieši viņam.</string>
     <string name="dejavu_share_pick_person">Izvēlēties cilvēku</string>
+    <string name="dejavu_settings_high_refresh_rate">Augsta atsvaidzes intensitāte</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Lapas ritina ar ekrāna lielāko atsvaidzes intensitāti, piemēram, 120 Hz. Patērē nedaudz vairāk akumulatora.</string>
 </resources>

@@ -404,7 +404,7 @@ class WorkspaceRepository private constructor(context: Context) {
         state.copy(
             pins = state.pins - removed.toSet(),
             tabTitles = state.titlesKeptFrom(removed),
-            tabSyncIds = state.syncIdsKeptFrom(removed),
+            tabSyncIds = if (renewsSyncIds()) state.syncIdsRenewedFor(removed) else state.syncIdsKeptFrom(removed),
         )
     }
 
@@ -647,7 +647,9 @@ class WorkspaceRepository private constructor(context: Context) {
     ): PinnedItem {
         val customTitle = tabTitles[source.tabId]
         // A pin takes over the id its tab synced under, so other devices pin that tab instead of opening another.
-        val syncId = syncIdOf(source.tabId).takeIf { id -> pins.none { it.id == id } }
+        // Zen takes in essentials that way, but not always pinned tabs, see [renewsSyncIds].
+        val takeOver = essential || !renewsSyncIds()
+        val syncId = syncIdOf(source.tabId).takeIf { id -> takeOver && pins.none { it.id == id } }
         return PinnedItem(
             id = syncId ?: newId(),
             workspaceId = workspaceId,
@@ -671,6 +673,10 @@ class WorkspaceRepository private constructor(context: Context) {
     /** The ids of [removed] pins, which their open tabs sync under from now on. */
     private fun WorkspaceState.syncIdsKeptFrom(removed: List<PinnedItem>): Map<String, String> =
         tabSyncIds + removed.filter { it.tabId != null && it.tabId != it.id }.associate { it.tabId!! to it.id }
+
+    /** New ids for the open tabs of [removed] pins to sync under from now on, see [renewsSyncIds]. */
+    private fun WorkspaceState.syncIdsRenewedFor(removed: List<PinnedItem>): Map<String, String> =
+        tabSyncIds + removed.mapNotNull { it.tabId }.associateWith { newId() }
 
     private fun WorkspaceState.moved(itemIds: Set<String>, folderId: String?): WorkspaceState {
         val folder = folderId?.let { id -> pins.firstOrNull { it.id == id && it.isFolder } }
@@ -747,5 +753,14 @@ class WorkspaceRepository private constructor(context: Context) {
 
         /** Returns the repository if it has already been loaded, without touching the disk. */
         fun peek(): WorkspaceRepository? = instance
+
+        /**
+         * Whether a tab pinned or unpinned here syncs under a new id instead of keeping its own, set by workspace sync.
+         * When another device pins or unpins a tab in place, Zen moves it into the space it shows rather than into the
+         * tab's own (#307). Under a new id, Zen closes the old tab and opens the new one in its own space. Only needed
+         * while tabs that are not pinned are synced, as otherwise the change never leaves this device.
+         */
+        @Volatile
+        var renewsSyncIds: () -> Boolean = { false }
     }
 }

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Slå på lyd</string>
     <string name="dejavu_share_add_person_text">Du delte med éin person i denne appen. Android fortel ikkje Dejavu kven det var, så legg til ei handling og vel personen éin gong: då deler ho rett til dei med eitt trykk.</string>
     <string name="dejavu_share_pick_person">Vel ein person</string>
+    <string name="dejavu_settings_high_refresh_rate">Høg oppdateringsfrekvens</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Sider rullar med den høgaste frekvensen til skjermen, til dømes 120 Hz. Brukar litt meir batteri.</string>
 </resources>

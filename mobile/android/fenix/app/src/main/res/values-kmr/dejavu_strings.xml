@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Dengê veke</string>
     <string name="dejavu_share_add_person_text">Te di vê sepanê de bi kesekî re parve kir. Android ji Dejavuyê re nabêje ew kî bû, ji ber vê yekê çalakiyekê lê zêde bike û wî carekê hilbijêre: paşê ew bi yek tikandinê rasterast bi wî re parve dike.</string>
     <string name="dejavu_share_pick_person">Kesekî hilbijêre</string>
+    <string name="dejavu_settings_high_refresh_rate">Rêjeya nûkirinê ya bilind</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Rûpel bi rêjeya herî bilez a ekrana te digerin, wek 120 Hz. Hinekî zêdetir bateryayê bi kar tîne.</string>
 </resources>

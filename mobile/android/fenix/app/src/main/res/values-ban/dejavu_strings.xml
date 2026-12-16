@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">Idupang suara</string>
     <string name="dejavu_share_add_person_text">Ragane ngabagiang ring asiki anak ring aplikasi puniki. Android nenten nguningayang ring Dejavu sira punika, dados tambahang aksi tur pilih ipun apisan: selanturnyane ngabagiang langsung ring ipun antuk asiki tap.</string>
     <string name="dejavu_share_pick_person">Pilih anak</string>
+    <string name="dejavu_settings_high_refresh_rate">Refresh rate tegeh</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Kaca makisid manut kecepatan layar sane pinih becik, sakadi 120 Hz. Nganggen baterai akidik malih.</string>
 </resources>

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Rimette u sonu</string>
     <string name="dejavu_share_add_person_text">Avete spartutu cù una persona in st’appiecazione. Android ùn dice micca à Dejavu quale era, allora aghjunghjite un’azzione è sceglitela una volta : dopu sparterà direttamente cun ella cù un tocciu.</string>
     <string name="dejavu_share_pick_person">Sceglie una persona</string>
+    <string name="dejavu_settings_high_refresh_rate">Frequenza d’attualizazione alta</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">E pagine sfilanu à a frequenza più rapida di u vostru screnu, cum’è 120 Hz. Adopra un pocu di più a bateria.</string>
 </resources>

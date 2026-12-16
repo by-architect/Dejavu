@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">取消静音</string>
     <string name="dejavu_share_add_person_text">您在此应用中分享给了某个人。Android 不会告诉 Dejavu 对方是谁，因此请添加一个操作并选择对方一次：之后只需轻点一下即可直接分享给对方。</string>
     <string name="dejavu_share_pick_person">选择一个人</string>
+    <string name="dejavu_settings_high_refresh_rate">高刷新率</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">页面以屏幕的最高刷新率滚动，例如 120Hz。耗电量会略有增加。</string>
 </resources>

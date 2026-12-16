@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Ovozni yoqish</string>
     <string name="dejavu_share_add_person_text">Siz bu ilovada bir kishi bilan ulashdingiz. Android Dejavu\'ga u kim ekanini aytmaydi, shuning uchun amal qo\'shing va uni bir marta tanlang: keyin u bir bosishda to\'g\'ridan-to\'g\'ri unga ulashadi.</string>
     <string name="dejavu_share_pick_person">Kishini tanlash</string>
+    <string name="dejavu_settings_high_refresh_rate">Yuqori yangilanish chastotasi</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Sahifalar ekraningizning eng tez chastotasida aylanadi, masalan 120 Hz. Batareyani biroz koʻproq sarflaydi.</string>
 </resources>

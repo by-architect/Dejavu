@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Lûd oan</string>
     <string name="dejavu_share_add_person_text">Jo hawwe mei ien persoan dield yn dizze app. Android fertelt Dejavu net wa’t dat wie, dus foegje in aksje ta en kies dy persoan ien kear: dan dielt it direkt mei har mei ien tik.</string>
     <string name="dejavu_share_pick_person">Persoan kieze</string>
+    <string name="dejavu_settings_high_refresh_rate">Hege ferfarskingsfrekwinsje</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Siden skowe mei de rapste frekwinsje fan jo skerm, lykas 120 Hz. Brûkt wat mear batterij.</string>
 </resources>

@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Załōncz klang</string>
     <string name="dejavu_share_add_person_text">Podzielōno sie z jednōm ôsobōm we tyj aplikacyji. Android niy padŏ Dejavu, fto to bōł, tōż przidej akcyjo i wybier ta ôsoba roz: potym bydzie dzielić prosto ś niōm jednym tkniyńciym.</string>
     <string name="dejavu_share_pick_person">Wybier ôsoba</string>
+    <string name="dejavu_settings_high_refresh_rate">Wysoko czynstotliwość ôdświyżanio</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Zajty przewijajōm sie z nojsrogszōm czynstotliwościōm ekranu, np. 120 Hz. Używo trocha wiyncyj bateryje.</string>
 </resources>

@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">Hurungkeun sora</string>
     <string name="dejavu_share_add_person_text">Anjeun ngabagikeun ka hiji jalma dina aplikasi ieu. Android henteu ngabéjaan Dejavu saha éta, jadi tambahkeun aksi jeung pilih manéhna sakali: saterusna bakal ngabagikeun langsung ka manéhna ku sakali ketok.</string>
     <string name="dejavu_share_pick_person">Pilih jalma</string>
+    <string name="dejavu_settings_high_refresh_rate">Laju refresh luhur</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Kaca ngagulung dina laju panggancangna layar anjeun, saperti 120 Hz. Ngagunakeun batré saeutik leuwih loba.</string>
 </resources>

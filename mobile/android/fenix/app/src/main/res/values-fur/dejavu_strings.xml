@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Torne a meti il sun</string>
     <string name="dejavu_share_add_person_text">Tu âs condividût cuntune persone in cheste aplicazion. Android nol dîs a Dejavu cui che al jere, duncje zonte une azion e sielzile une volte: dopo e condividarà dret cun jê cuntun tocj.</string>
     <string name="dejavu_share_pick_person">Sielç une persone</string>
+    <string name="dejavu_settings_high_refresh_rate">Frecuence di inzornament alte</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Lis pagjinis a scorin ae frecuence plui svelte dal to schermi, come 120 Hz. Al dopre un pôc di plui la batarie.</string>
 </resources>

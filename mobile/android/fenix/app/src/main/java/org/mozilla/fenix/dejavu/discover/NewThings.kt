@@ -114,6 +114,9 @@ internal enum class NewThing(
     /** What swiping a tab right and left does, in Customize's tab actions. */
     SWIPE_ACTIONS("swipe_actions", "4.2"),
 
+    /** The switch for the screen's fastest refresh rate as pages scroll, among the animations in Customize. */
+    HIGH_REFRESH_RATE("high_refresh_rate", "5.0"),
+
     /**
      * The new chapters of What's new, on top of the settings, which show what has no dot of its own, see
      * [org.mozilla.fenix.dejavu.features.FeatureTour]. A version that adds a chapter gives it its key and version.
@@ -135,6 +138,7 @@ internal enum class NewThing(
             LOADING_COLORS,
             MATCH_PAGE_COLOR,
             SWIPE_ACTIONS,
+            HIGH_REFRESH_RATE,
         )
 
         /** The new buttons for the menu and the bars, which wait in the menu's settings. */

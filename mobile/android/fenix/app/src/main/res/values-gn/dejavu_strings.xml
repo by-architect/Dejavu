@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Ñe’ẽ jey</string>
     <string name="dejavu_share_add_person_text">Remoherakuã peteĩ tapicha ndive ko tembipuru’ípe. Android ndohechaukái Dejavu-pe máva pa, upévare embojuaju peteĩ tembiapo ha eiporavo chupe peteĩ jey: upéi omoherakuãta hendápe peteĩ jopýpe.</string>
     <string name="dejavu_share_pick_person">Eiporavo peteĩ tapicha</string>
+    <string name="dejavu_settings_high_refresh_rate">Mbohekopyahu pya\'e</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Kuatiarogue oñemongu\'e ne mba\'erechaha pya\'eveháicha, 120 Hz-icha. Oipuru michĩmi ve batería.</string>
 </resources>

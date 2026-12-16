@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Restablir lo son</string>
     <string name="dejavu_share_add_person_text">Avètz partejat amb una persona dins aquesta aplicacion. Android ditz pas a Dejavu qual èra, apondètz doncas una accion e causissètz-la un còp : puèi partejarà dirèctament amb ela d’un sol tòc.</string>
     <string name="dejavu_share_pick_person">Causir una persona</string>
+    <string name="dejavu_settings_high_refresh_rate">Frequéncia d’actualizacion elevada</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Las paginas desfilan a la frequéncia mai rapida de vòstre ecran, coma 120 Hz. Consomís un pauc mai de bataria.</string>
 </resources>

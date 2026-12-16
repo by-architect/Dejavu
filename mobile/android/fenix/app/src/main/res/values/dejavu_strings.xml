@@ -637,6 +637,7 @@
     <!-- Settings: Customize, how Dejavu's screens, menus and buttons move -->
     <string name="pref_key_dejavu_animations" translatable="false">pref_key_dejavu_animations</string>
     <string name="pref_key_dejavu_genie_effect" translatable="false">pref_key_dejavu_genie_effect</string>
+    <string name="pref_key_dejavu_high_refresh_rate" translatable="false">pref_key_dejavu_high_refresh_rate</string>
     <!-- Heading over the animation switches in Customize. -->
     <string name="dejavu_settings_animations">Animations</string>
     <!-- Switch that turns every animation of Dejavu's screens, menus and buttons on or off. Web pages keep their own. -->
@@ -645,6 +646,9 @@
     <!-- Switch of the "genie" animation: the pages the buttons of the home screen open pour out of their button, like a genie out of a lamp, and go back into it. -->
     <string name="dejavu_settings_genie_effect">Genie effect</string>
     <string name="dejavu_settings_genie_effect_summary">Bookmarks, history, downloads, settings and your account pour out of their buttons on the home screen and back in.</string>
+    <!-- Switch that has Dejavu ask the phone for its screen's fastest refresh rate, like 90 or 120 Hz, while the user scrolls. "Hz" is hertz, refreshes per second. -->
+    <string name="dejavu_settings_high_refresh_rate">High refresh rate</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Pages scroll at your screen’s fastest rate, like 120 Hz. Uses a little more battery.</string>
 
     <!-- Settings: Customize, the accent color and the style of the icons -->
     <string name="pref_key_dejavu_accent_color" translatable="false">pref_key_dejavu_accent_color</string>

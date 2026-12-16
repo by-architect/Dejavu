@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Κατάργηση σίγασης</string>
     <string name="dejavu_share_add_person_text">Μοιραστήκατε με ένα άτομο σε αυτή την εφαρμογή. Το Android δεν λέει στο Dejavu ποιο ήταν, οπότε προσθέστε μια ενέργεια και επιλέξτε το μία φορά: έπειτα θα μοιράζεται απευθείας μαζί του με ένα πάτημα.</string>
     <string name="dejavu_share_pick_person">Επιλογή ατόμου</string>
+    <string name="dejavu_settings_high_refresh_rate">Υψηλός ρυθμός ανανέωσης</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Οι σελίδες κυλούν με τον ταχύτερο ρυθμό της οθόνης σας, π.χ. 120 Hz. Καταναλώνει λίγη περισσότερη μπαταρία.</string>
 </resources>

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Taasta heli</string>
     <string name="dejavu_share_add_person_text">Jagasid selles rakenduses ühe inimesega. Android ei ütle Dejavule, kes see oli, seega lisa tegevus ja vali see inimene üks kord: siis jagab see ühe puudutusega otse temaga.</string>
     <string name="dejavu_share_pick_person">Vali inimene</string>
+    <string name="dejavu_settings_high_refresh_rate">Kõrge värskendussagedus</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Lehed kerivad ekraani suurima sagedusega, näiteks 120 Hz. Kulutab veidi rohkem akut.</string>
 </resources>

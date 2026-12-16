@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">Uključi zvuk</string>
     <string name="dejavu_share_add_person_text">Podijeljeno je s jednom osobom u ovoj aplikaciji. Android ne govori Dejavuu tko je to bio, zato dodaj radnju i odaberi tu osobu jednom: tada dijeli izravno s njom jednim dodirom.</string>
     <string name="dejavu_share_pick_person">Odaberi osobu</string>
+    <string name="dejavu_settings_high_refresh_rate">Visoka brzina osvježavanja</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Stranice se pomiču najvećom brzinom vašeg zaslona, npr. 120 Hz. Troši malo više baterije.</string>
 </resources>

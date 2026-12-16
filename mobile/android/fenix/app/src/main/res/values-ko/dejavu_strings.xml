@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">음소거 해제</string>
     <string name="dejavu_share_add_person_text">이 앱에서 한 사람에게 공유했습니다. Android는 그 사람이 누구인지 Dejavu에 알려주지 않으므로 작업을 추가하고 그 사람을 한 번 선택하세요. 그러면 한 번 탭으로 바로 그 사람에게 공유합니다.</string>
     <string name="dejavu_share_pick_person">사람 선택</string>
+    <string name="dejavu_settings_high_refresh_rate">높은 화면 주사율</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">페이지가 화면의 가장 빠른 주사율(예: 120Hz)로 스크롤됩니다. 배터리를 조금 더 사용합니다.</string>
 </resources>

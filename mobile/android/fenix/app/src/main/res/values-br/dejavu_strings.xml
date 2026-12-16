@@ -803,4 +803,6 @@
     <string name="dejavu_media_unmute">Dimudañ</string>
     <string name="dejavu_share_add_person_text">Rannet hoc’h eus gant un den en arload-mañ. Android ne lavar ket da Dejavu piv e oa, neuze ouzhpennit un ober ha dibabit anezhañ ur wech: goude e rann war-eeun gantañ en ur stokadenn.</string>
     <string name="dejavu_share_pick_person">Dibab un den</string>
+    <string name="dejavu_settings_high_refresh_rate">Feur azbevaat uhel</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Ar pajennoù a ruilh gant feur buanañ ho skramm, evel 120 Hz. Implijout a ra un tammig muioc\'h a dredan.</string>
 </resources>

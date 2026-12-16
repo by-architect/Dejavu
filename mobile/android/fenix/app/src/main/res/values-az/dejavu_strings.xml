@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Səsi aç</string>
     <string name="dejavu_share_add_person_text">Bu tətbiqdə bir nəfərlə paylaşdınız. Android bunun kim olduğunu Dejavu-ya demir, ona görə bir əməliyyat əlavə edin və həmin şəxsi bir dəfə seçin: sonra bir toxunuşla birbaşa ona paylaşacaq.</string>
     <string name="dejavu_share_pick_person">Şəxs seçin</string>
+    <string name="dejavu_settings_high_refresh_rate">Yüksək yenilənmə tezliyi</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Səhifələr ekranınızın ən sürətli tezliyində sürüşür, məsələn 120 Hz. Bir az daha çox batareya istifadə edir.</string>
 </resources>

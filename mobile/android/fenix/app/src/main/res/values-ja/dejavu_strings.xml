@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">ミュート解除</string>
     <string name="dejavu_share_add_person_text">このアプリで 1 人の相手と共有しました。Android は相手が誰かを Dejavu に伝えないため、操作を追加して相手を一度選んでください。以降はタップ 1 回でその相手に直接共有します。</string>
     <string name="dejavu_share_pick_person">相手を選択</string>
+    <string name="dejavu_settings_high_refresh_rate">高リフレッシュレート</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">ページを画面の最大リフレッシュレート（120Hz など）でスクロールします。バッテリーの消費が少し増えます。</string>
 </resources>

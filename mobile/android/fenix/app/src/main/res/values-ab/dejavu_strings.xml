@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Абжьы аҿакра</string>
     <string name="dejavu_share_add_person_text">Ари апрограмма аҟны уаҩык иахь ишәшеит. Android Dejavu иазеиҭанаҳәом иара дызустцәаз, убри аҟнытә аҟаҵара шәҭаҵа, знык далышәх: нас акы иақәыӷәӷәара ала ииашаны иара иахь ишоит.</string>
     <string name="dejavu_share_pick_person">Уаҩык алхтәуп</string>
+    <string name="dejavu_settings_high_refresh_rate">Аекран ирласу арҿыцра</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Адаҟьақәа аекран зегь реиҳа ирласу арҿыцра ала ихынҳәуеит, 120 Гц еиԥш. Абатариа маҷк еиҳа ахархәара амоуп.</string>
 </resources>

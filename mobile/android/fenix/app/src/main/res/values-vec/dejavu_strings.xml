@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">Ativa el son</string>
     <string name="dejavu_share_add_person_text">Te ghè condivizo co na persona inte sta app. Android no\'l ghe dise a Dejavu chi che el jera, donca zonta n’asion e sielzi ła persona na olta: dopo ła condividarà dreto co eła co un toco.</string>
     <string name="dejavu_share_pick_person">Sielzi na persona</string>
+    <string name="dejavu_settings_high_refresh_rate">Frequensa de axornamento alta</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Łe pàxine łe score a ła frequensa pì vełose del to schermo, come 120 Hz. Dòpara un fià de pì ła bataria.</string>
 </resources>

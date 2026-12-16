@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">හඬ සක්‍රිය කරන්න</string>
     <string name="dejavu_share_add_person_text">ඔබ මෙම යෙදුමේ එක් පුද්ගලයෙකු සමඟ බෙදා ගත්තා. ඒ කවුද කියා Android, Dejavu ට නොකියයි, එබැවින් ක්‍රියාවක් එක් කර ඔවුන්ව වරක් තෝරන්න: පසුව එය එක් තට්ටුවකින් කෙලින්ම ඔවුන් සමඟ බෙදා ගනී.</string>
     <string name="dejavu_share_pick_person">පුද්ගලයෙකු තෝරන්න</string>
+    <string name="dejavu_settings_high_refresh_rate">ඉහළ නැවුම් කිරීමේ අනුපාතය</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">පිටු ඔබගේ තිරයේ වේගවත්ම අනුපාතයෙන් අනුචලනය වේ, උදා. 120 Hz. මඳක් වැඩිපුර බැටරිය භාවිත කරයි.</string>
 </resources>

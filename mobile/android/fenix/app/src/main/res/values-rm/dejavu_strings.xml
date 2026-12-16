@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Activar il tun</string>
     <string name="dejavu_share_add_person_text">Ti has cundividì cun ina persuna en questa app. Android na di betg a Dejavu tgi che quai era, perquai agiunta in’acziun e tscherna la persuna ina giada: lura cundivida ella directamain cun ella cun in tip.</string>
     <string name="dejavu_share_pick_person">Tscherner ina persuna</string>
+    <string name="dejavu_settings_high_refresh_rate">Frequenza d\'actualisaziun auta</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Las paginas sa movan cun la frequenza la pli spert da tes visur, sco 120 Hz. Dovra in pau dapli battaria.</string>
 </resources>

@@ -123,6 +123,9 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         findPreference<Preference>(getString(R.string.pref_key_dejavu_animations))?.parent?.let {
             NewThings.mark(it, NewThing.ANIMATIONS)
         }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_high_refresh_rate))?.let {
+            NewThings.mark(it, NewThing.HIGH_REFRESH_RATE)
+        }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_icon_style))?.parent?.let {
             NewThings.mark(it, NewThing.ICON_STYLE)
         }
@@ -174,6 +177,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
                 NewThing.ICON_STYLE,
                 NewThing.ANIMATIONS,
                 NewThing.LOADING_COLORS,
+                NewThing.HIGH_REFRESH_RATE,
             ).forEach { NewThings.seen(requireContext(), it) }
         } else {
             if (NewThings.isNew(requireContext(), NewThing.TAB_SIDEBAR)) {
@@ -409,11 +413,18 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     }
 
     /**
-     * Turns Dejavu's animations, and the genie of the home screen's buttons among them, on or off, which Dejavu's own
-     * settings keep.
+     * Turns Dejavu's animations, and the genie of the home screen's buttons among them, on or off, and the screen's
+     * fastest refresh rate for scrolling, which Dejavu's own settings keep.
      */
     private fun setupAnimationSwitches() {
         val dejavuSettings = dejavuSettings()
+        requirePreference<SwitchPreferenceCompat>(R.string.pref_key_dejavu_high_refresh_rate).apply {
+            isChecked = dejavuSettings.highRefreshRate.value
+            onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                dejavuSettings.setHighRefreshRate(newValue == true)
+                true
+            }
+        }
         val genie = requirePreference<SwitchPreferenceCompat>(R.string.pref_key_dejavu_genie_effect).apply {
             isChecked = dejavuSettings.genieEffect.value
             isEnabled = dejavuSettings.animations.value

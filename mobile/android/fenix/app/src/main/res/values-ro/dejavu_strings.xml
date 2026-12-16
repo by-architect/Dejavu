@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">Activează sunetul</string>
     <string name="dejavu_share_add_person_text">Ai partajat cu o persoană în această aplicație. Android nu îi spune lui Dejavu cine a fost, așa că adaugă o acțiune și alege persoana o dată: apoi va partaja direct cu ea dintr-o atingere.</string>
     <string name="dejavu_share_pick_person">Alege o persoană</string>
+    <string name="dejavu_settings_high_refresh_rate">Rată de reîmprospătare ridicată</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Paginile derulează la cea mai mare rată a ecranului, cum ar fi 120 Hz. Consumă puțin mai multă baterie.</string>
 </resources>

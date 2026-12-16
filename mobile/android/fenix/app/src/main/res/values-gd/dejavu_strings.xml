@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Dì-mhùch</string>
     <string name="dejavu_share_add_person_text">Cho-roinn thu le aon neach san aplacaid seo. Chan innis Android do Dejavu cò bh’ ann, mar sin cuir gnìomh ris is tagh an neach aon turas: an uairsin co-roinnidh e gu dìreach leotha le aon thogail.</string>
     <string name="dejavu_share_pick_person">Tagh neach</string>
+    <string name="dejavu_settings_high_refresh_rate">Reat ath-nuadhachaidh àrd</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Bidh duilleagan a’ sgroladh aig an reat as luaithe aig an sgrìn agad, mar 120 Hz. Cleachdaidh e beagan a bharrachd dhen bhataraidh.</string>
 </resources>

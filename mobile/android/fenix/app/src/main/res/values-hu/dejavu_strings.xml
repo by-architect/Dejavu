@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Némítás feloldása</string>
     <string name="dejavu_share_add_person_text">Egy személlyel osztott meg ebben az alkalmazásban. Az Android nem mondja meg a Dejavunak, ki volt az, ezért adjon hozzá egy műveletet, és válassza ki egyszer: ezután egy koppintással közvetlenül neki oszt meg.</string>
     <string name="dejavu_share_pick_person">Személy kiválasztása</string>
+    <string name="dejavu_settings_high_refresh_rate">Magas frissítési gyakoriság</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Az oldalak a képernyő leggyorsabb frissítési gyakoriságával görögnek, például 120 Hz-cel. Kicsit több akkumulátort használ.</string>
 </resources>

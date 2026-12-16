@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">ביטול השתקה</string>
     <string name="dejavu_share_add_person_text">שיתפת עם אדם אחד באפליקציה הזו. Android לא מגלה ל־Dejavu מי זה היה, לכן יש להוסיף פעולה ולבחור את האדם פעם אחת: מאז היא תשתף ישירות איתו בנגיעה אחת.</string>
     <string name="dejavu_share_pick_person">בחירת אדם</string>
+    <string name="dejavu_settings_high_refresh_rate">קצב רענון גבוה</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">הדפים נגללים בקצב המהיר ביותר של המסך שלך, כמו 120 הרץ. צורך מעט יותר סוללה.</string>
 </resources>

@@ -803,4 +803,6 @@
     <string name="dejavu_media_unmute">Díbhalbhaigh</string>
     <string name="dejavu_share_add_person_text">Chomhroinn tú le duine amháin san aip seo. Ní insíonn Android do Dejavu cé a bhí ann, mar sin cuir gníomh leis agus roghnaigh an duine uair amháin: ansin comhroinnfidh sé go díreach leo le tapáil amháin.</string>
     <string name="dejavu_share_pick_person">Roghnaigh duine</string>
+    <string name="dejavu_settings_high_refresh_rate">Ráta athnuachana ard</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Scrollann leathanaigh ag an ráta is tapúla ar do scáileán, mar shampla 120 Hz. Úsáideann sé beagán níos mó cadhnra.</string>
 </resources>

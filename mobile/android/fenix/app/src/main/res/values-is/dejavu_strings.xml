@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Afþagga</string>
     <string name="dejavu_share_add_person_text">Þú deildir með einni manneskju í þessu forriti. Android segir Dejavu ekki hver það var, svo bættu við aðgerð og veldu manneskjuna einu sinni: þá deilir hún beint til hennar með einni snertingu.</string>
     <string name="dejavu_share_pick_person">Velja manneskju</string>
+    <string name="dejavu_settings_high_refresh_rate">Há endurnýjunartíðni</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Síður skrunast á hraðasta tíðni skjásins, t.d. 120 Hz. Notar aðeins meiri rafhlöðu.</string>
 </resources>

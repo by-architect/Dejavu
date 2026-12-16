@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">I-unmute</string>
     <string name="dejavu_share_add_person_text">Nakipag-share ka sa usa ka tawo niini nga app. Wala gisulti sa Android sa Dejavu kinsa kadto, busa pagdugang og aksyon ug pilia siya kausa: unya mo-share kini direkta kaniya sa usa ka tap.</string>
     <string name="dejavu_share_pick_person">Pagpili og tawo</string>
+    <string name="dejavu_settings_high_refresh_rate">Taas nga refresh rate</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Ang mga panid mo-scroll sa pinakapaspas nga rate sa imong screen, sama sa 120 Hz. Mogamit og gamay pang baterya.</string>
 </resources>

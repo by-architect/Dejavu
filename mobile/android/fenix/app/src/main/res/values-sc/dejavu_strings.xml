@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Ativa su sonu</string>
     <string name="dejavu_share_add_person_text">As cumpartzidu cun una persone in custa aplicatzione. Android no narat a Dejavu chie fiat, duncas agiunghe un’atzione e sèbera·dda una borta: a pustis at a cumpartzire deretu cun issa cun unu tocu.</string>
     <string name="dejavu_share_pick_person">Sèbera una persone</string>
+    <string name="dejavu_settings_high_refresh_rate">Frecuèntzia de atualizatzione arta</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Is pàginas iscurrent a sa frecuèntzia prus lestra de s’ischermu tuo, comente 120 Hz. Impreat unu pagu de prus de bateria.</string>
 </resources>

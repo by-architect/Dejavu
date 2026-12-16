@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Дыбысын қосу</string>
     <string name="dejavu_share_add_person_text">Сіз осы қолданбада бір адаммен бөлістіңіз. Android Dejavu-ға оның кім екенін айтпайды, сондықтан әрекет қосып, оны бір рет таңдаңыз: содан кейін ол бір түртумен тікелей соған бөліседі.</string>
     <string name="dejavu_share_pick_person">Адамды таңдау</string>
+    <string name="dejavu_settings_high_refresh_rate">Жоғары жаңарту жиілігі</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Беттер экраныңыздың ең жылдам жиілігімен айналады, мысалы 120 Гц. Батареяны сәл көбірек жұмсайды.</string>
 </resources>

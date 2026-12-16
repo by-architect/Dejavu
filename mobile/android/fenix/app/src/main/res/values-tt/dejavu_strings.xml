@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Тавышны кабызу</string>
     <string name="dejavu_share_add_person_text">Сез бу кушымтада бер кеше белән уртаклаштыгыз. Android Dejavu-га аның кем икәнен әйтми, шуңа күрә гамәл өстәгез һәм аны бер тапкыр сайлагыз: аннары ул бер басу белән турыдан-туры аңа уртаклаша.</string>
     <string name="dejavu_share_pick_person">Кешене сайлау</string>
+    <string name="dejavu_settings_high_refresh_rate">Югары яңарту ешлыгы</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Битләр экраныгызның иң тиз ешлыгында әйләнә, мәсәлән 120 Гц. Батареяне бераз күбрәк тота.</string>
 </resources>

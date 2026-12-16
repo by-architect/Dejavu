@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Slå lyd til</string>
     <string name="dejavu_share_add_person_text">Du delte med én person i denne app. Android fortæller ikke Dejavu, hvem det var, så tilføj en handling og vælg personen én gang: så deler den direkte med dem med ét tryk.</string>
     <string name="dejavu_share_pick_person">Vælg en person</string>
+    <string name="dejavu_settings_high_refresh_rate">Høj opdateringshastighed</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Sider ruller med skærmens hurtigste hastighed, fx 120 Hz. Bruger lidt mere strøm.</string>
 </resources>

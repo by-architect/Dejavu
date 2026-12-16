@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Увімкнути звук</string>
     <string name="dejavu_share_add_person_text">Ви поділилися з однією людиною в цьому застосунку. Android не каже Dejavu, хто це був, тож додайте дію та виберіть людину один раз: тоді вона ділитиметься з нею одним дотиком.</string>
     <string name="dejavu_share_pick_person">Вибрати людину</string>
+    <string name="dejavu_settings_high_refresh_rate">Висока частота оновлення</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Сторінки прокручуються з найвищою частотою вашого екрана, наприклад 120 Гц. Трохи більше витрачає заряд.</string>
 </resources>

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Միացնել ձայնը</string>
     <string name="dejavu_share_add_person_text">Դուք կիսվել եք մեկ անձի հետ այս հավելվածում։ Android-ը Dejavu-ին չի ասում, թե ով էր դա, ուստի ավելացրեք գործողություն և ընտրեք նրան մեկ անգամ․ հետո այն մեկ հպումով ուղղակիորեն կկիսվի նրա հետ։</string>
     <string name="dejavu_share_pick_person">Ընտրել անձ</string>
+    <string name="dejavu_settings_high_refresh_rate">Թարմացման բարձր հաճախականություն</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Էջերը թերթվում են ձեր էկրանի ամենաարագ հաճախականությամբ, օրինակ՝ 120 Հց։ Մի փոքր ավելի շատ մարտկոց է ծախսում։</string>
 </resources>

@@ -271,6 +271,7 @@ object DejavuSync {
                 },
             )
         }
+        WorkspaceRepository.renewsSyncIds = { _status.value.let { it.normalTabs && it.source == DejavuSyncSource.ZEN } }
 
         scope.launch(Dispatchers.Main) {
             // The fetch client comes with the Gecko runtime, which is created on the main thread.

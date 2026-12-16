@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">Bunyikan</string>
     <string name="dejavu_share_add_person_text">Anda berbagi ke satu orang di aplikasi ini. Android tidak memberi tahu Dejavu siapa orang itu, jadi tambahkan tindakan dan pilih orang itu sekali: setelah itu tindakan akan berbagi langsung kepadanya dengan satu ketukan.</string>
     <string name="dejavu_share_pick_person">Pilih orang</string>
+    <string name="dejavu_settings_high_refresh_rate">Kecepatan refresh tinggi</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Halaman bergulir dengan kecepatan tercepat layar Anda, seperti 120 Hz. Menggunakan sedikit lebih banyak baterai.</string>
 </resources>

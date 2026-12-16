@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Vklopi zvok</string>
     <string name="dejavu_share_add_person_text">V tej aplikaciji ste delili z eno osebo. Android Dejavuju ne pove, kdo je bil, zato dodajte dejanje in osebo enkrat izberite: nato bo z enim dotikom delilo neposredno z njo.</string>
     <string name="dejavu_share_pick_person">Izberi osebo</string>
+    <string name="dejavu_settings_high_refresh_rate">Visoka hitrost osveževanja</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Strani se pomikajo z najvišjo hitrostjo zaslona, npr. 120 Hz. Porabi nekoliko več baterije.</string>
 </resources>

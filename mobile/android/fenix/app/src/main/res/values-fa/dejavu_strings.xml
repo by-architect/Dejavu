@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">صدادار</string>
     <string name="dejavu_share_add_person_text">شما در این برنامه با یک نفر هم‌رسانی کردید. Android به Dejavu نمی‌گوید او چه کسی بود، پس یک کنش بیفزایید و او را یک بار انتخاب کنید: سپس با یک ضربه مستقیم با او هم‌رسانی می‌کند.</string>
     <string name="dejavu_share_pick_person">انتخاب یک نفر</string>
+    <string name="dejavu_settings_high_refresh_rate">نرخ نوسازی بالا</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">صفحه‌ها با سریع‌ترین نرخ صفحه‌نمایش شما پیمایش می‌شوند، مثلاً ۱۲۰ هرتز. کمی باتری بیشتری مصرف می‌کند.</string>
 </resources>

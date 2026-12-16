@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">បើកសំឡេង</string>
     <string name="dejavu_share_add_person_text">អ្នកបានចែករំលែកទៅមនុស្សម្នាក់នៅក្នុងកម្មវិធីនេះ។ Android មិនប្រាប់ Dejavu ថាជានរណាទេ ដូច្នេះសូមបន្ថែមសកម្មភាព ហើយជ្រើសរើសគាត់ម្ដង៖ បន្ទាប់មកវានឹងចែករំលែកទៅគាត់ដោយផ្ទាល់ក្នុងការចុចតែម្ដង។</string>
     <string name="dejavu_share_pick_person">ជ្រើសរើសមនុស្ស</string>
+    <string name="dejavu_settings_high_refresh_rate">អត្រាធ្វើឱ្យស្រស់ខ្ពស់</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">ទំព័ររំកិលក្នុងអត្រាលឿនបំផុតនៃអេក្រង់របស់អ្នក ដូចជា 120 Hz។ ប្រើថ្មច្រើនជាងបន្តិច។</string>
 </resources>

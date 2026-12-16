@@ -811,4 +811,6 @@
     <string name="dejavu_media_unmute">Ri son arta</string>
     <string name="dejavu_share_add_person_text">Ty a gesrannas gans unn den y’n app ma. Ny lever Android dhe Dejavu piw o, ytho keworr oberenn ha dewis ev unwyth: wosa henna, hi a gesrann yn ewn ganso gans unn tapp.</string>
     <string name="dejavu_share_pick_person">Dewis den</string>
+    <string name="dejavu_settings_high_refresh_rate">Kevradh nowedhi ughel</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Folennow a rol orth kevradh an skrin an moyha uskis, kepar ha 120 Hz. Ow tevnydhya nebes moy a vatri.</string>
 </resources>

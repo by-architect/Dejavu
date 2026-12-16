@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Poista mykistys</string>
     <string name="dejavu_share_add_person_text">Jaoit yhdelle henkilölle tässä sovelluksessa. Android ei kerro Dejavulle, kuka se oli, joten lisää toiminto ja valitse henkilö kerran: sen jälkeen se jakaa suoraan hänelle yhdellä napautuksella.</string>
     <string name="dejavu_share_pick_person">Valitse henkilö</string>
+    <string name="dejavu_settings_high_refresh_rate">Korkea virkistystaajuus</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Sivut vierivät näytön nopeimmalla taajuudella, esimerkiksi 120 Hz. Kuluttaa hieman enemmän akkua.</string>
 </resources>

@@ -811,4 +811,6 @@
     <string name="dejavu_media_unmute">إلغاء كتم الصوت</string>
     <string name="dejavu_share_add_person_text">لقد شاركت مع شخص واحد في هذا التطبيق. لا يخبر Android متصفح Dejavu بمن كان، لذا أضف إجراءً واختر هذا الشخص مرة واحدة: بعدها يشارك معه مباشرة بلمسة واحدة.</string>
     <string name="dejavu_share_pick_person">اختر شخصًا</string>
+    <string name="dejavu_settings_high_refresh_rate">معدل تحديث عالٍ</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">تُمرَّر الصفحات بأعلى معدل تحديث لشاشتك، مثل 120 هرتز. يستهلك البطارية أكثر قليلًا.</string>
 </resources>

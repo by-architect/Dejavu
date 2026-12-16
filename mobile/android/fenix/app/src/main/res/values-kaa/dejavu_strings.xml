@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Dawıstı qosıw</string>
     <string name="dejavu_share_add_person_text">Siz usı baǵdarlamada bir adam menen bólistińiz. Android Dejavu-ǵa onıń kim ekenin aytpaydı, sonlıqtan áreket qosıp, onı bir ret tańlań: keyin ol bir basıw menen tikkeley oǵan bólisedi.</string>
     <string name="dejavu_share_pick_person">Adamdı tańlaw</string>
+    <string name="dejavu_settings_high_refresh_rate">Joqarı jańalanıw jiyiligi</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Betler ekranıńızdıń eń tez jiyiliginde aylanadı, mısalı 120 Hz. Batareyanı azǵana kóbirek sarıplaydı.</string>
 </resources>

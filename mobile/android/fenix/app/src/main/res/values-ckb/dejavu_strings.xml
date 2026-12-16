@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">لابردنی بێدەنگی</string>
     <string name="dejavu_share_add_person_text">لەم ئەپەدا لەگەڵ کەسێک هاوبەشیت کرد. Android بە Dejavu نالێت کێ بوو، بۆیە کردارێک زیاد بکە و جارێک هەڵیبژێرە: پاشان بە یەک دەستلێدان ڕاستەوخۆ لەگەڵی هاوبەش دەکات.</string>
     <string name="dejavu_share_pick_person">کەسێک هەڵبژێرە</string>
+    <string name="dejavu_settings_high_refresh_rate">ڕێژەی نوێکردنەوەی بەرز</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">پەڕەکان بە خێراترین ڕێژەی شاشەکەت دەجوڵێن، وەک 120 هێرتز. کەمێک باتری زیاتر بەکاردەهێنێت.</string>
 </resources>

@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">Activar sonido</string>
     <string name="dejavu_share_add_person_text">Compartiste con una persona en esta app. Android no le dice a Dejavu quién era, así que agregá una acción y elegila una vez: después comparte directo con ella con un toque.</string>
     <string name="dejavu_share_pick_person">Elegir una persona</string>
+    <string name="dejavu_settings_high_refresh_rate">Frecuencia de actualización alta</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Las páginas se desplazan a la frecuencia más rápida de tu pantalla, como 120 Hz. Usa un poco más de batería.</string>
 </resources>

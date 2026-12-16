@@ -92,7 +92,8 @@
             android:summary="@string/dejavu_loading_colors_custom_summary" />
     </androidx.preference.PreferenceCategory>
 
-    <!-- Dejavu: how much Dejavu's screens move, see DejavuMotion. -->
+    <!-- Dejavu: how much Dejavu's screens move, see DejavuMotion, and how often the screen refreshes as pages scroll,
+         see HighRefreshRate. -->
     <androidx.preference.PreferenceCategory
         android:layout="@layout/preference_cat_style"
         android:title="@string/dejavu_settings_animations"
@@ -109,6 +110,12 @@
             android:persistent="false"
             android:title="@string/dejavu_settings_genie_effect"
             android:summary="@string/dejavu_settings_genie_effect_summary" />
+        <androidx.preference.SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            android:key="@string/pref_key_dejavu_high_refresh_rate"
+            android:persistent="false"
+            android:title="@string/dejavu_settings_high_refresh_rate"
+            android:summary="@string/dejavu_settings_high_refresh_rate_summary" />
     </androidx.preference.PreferenceCategory>
 
     <!-- Dejavu: the tab actions and the menu are set up here, and the bars, the tab bar and the gestures, and the

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">آواز کھولو</string>
     <string name="dejavu_share_add_person_text">تساں ایں ایپ وچ ہک بندے نال شیئر کیتا۔ Android، Dejavu کوں نہیں ݙسیندا جو او کوݨ ہا، ایں سانگے ہک عمل شامل کرو تے اوں کوں ہک واری چُݨو: ول ایہ ہک ٹیپ وچ سدھا اوندے نال شیئر کریسی۔</string>
     <string name="dejavu_share_pick_person">ہک بندہ چُݨو</string>
+    <string name="dejavu_settings_high_refresh_rate">اُچی ریفریش ریٹ</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">صفحے تہاݙی سکرین دی سبھ توں تیز ریٹ تے سکرول تھیندے ہن، جیویں 120 Hz۔ تھوڑی ودھ بیٹری ورتیندا ہے۔</string>
 </resources>

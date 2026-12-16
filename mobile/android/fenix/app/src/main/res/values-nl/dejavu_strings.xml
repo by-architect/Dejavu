@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Dempen opheffen</string>
     <string name="dejavu_share_add_person_text">Je hebt met één persoon gedeeld in deze app. Android vertelt Dejavu niet wie dat was, dus voeg een actie toe en kies diegene één keer: daarna deel je met één tik direct met hen.</string>
     <string name="dejavu_share_pick_person">Persoon kiezen</string>
+    <string name="dejavu_settings_high_refresh_rate">Hoge verversingssnelheid</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Pagina’s scrollen met de hoogste verversingssnelheid van het scherm, zoals 120 Hz. Gebruikt iets meer batterij.</string>
 </resources>

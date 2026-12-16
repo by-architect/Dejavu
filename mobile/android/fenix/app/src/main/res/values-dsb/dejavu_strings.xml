@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Zuk zašaltowaś</string>
     <string name="dejavu_share_add_person_text">Sćo w toś tom nałoženju z jadneju wósobu źělił. Android Dejavu njegroni, chto to jo był, pśidajśo pótakem akciju a wubjeŕśo wósobu jaden raz: pótom wóna z jadnym dotyknjenim direktnje z njeju źěli.</string>
     <string name="dejavu_share_pick_person">Wósobu wubraś</string>
+    <string name="dejavu_settings_high_refresh_rate">Wusoka frekwenca aktualizěrowanja</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Boki se z nejwušeju frekwencu wašeje wobrazowki pśesuwaju, na pśikład 120 Hz. Trjeba trochu wěcej baterije.</string>
 </resources>

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Titzij ruch\'ab\'äl</string>
     <string name="dejavu_share_add_person_text">Xakomonij rik\'in jun winäq pa re chokoy re\'. Android man nub\'ij ta chi re Dejavu achike ri\', ruma ri\' tatz\'aqatisaj jun b\'anob\'äl chuqa\' tacha\' jun mul: k\'a ri\' xtukomonij choj rik\'in pa jun ch\'ikonem.</string>
     <string name="dejavu_share_pick_person">Ticha\' jun winäq</string>
+    <string name="dejavu_settings_high_refresh_rate">Anin titzolïx ri ruwäch</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Ri taq ruxaq yeb\'iyin rik\'in ri anin rub\'eyal ri ruwäch, achi\'el 120 Hz. Nrokisaj ch\'aqa\' chik ruchuq\'a\' ri batería.</string>
 </resources>

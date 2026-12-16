@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">غږ پرانیستل</string>
     <string name="dejavu_share_add_person_text">تاسو په دې اپ کې له یو کس سره شریک کړل. Android، Dejavu ته نه وايي چې هغه څوک و، نو یوه کړنه زیاته کړئ او هغه یو ځل وټاکئ: بیا به په یوه ټک کې نیغ په نیغه له هغه سره شریکوي.</string>
     <string name="dejavu_share_pick_person">یو کس ټاکل</string>
+    <string name="dejavu_settings_high_refresh_rate">د تازه کولو لوړه کچه</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">پاڼې ستاسو د پردې په ترټولو چټکه کچه سکرول کېږي، لکه 120 Hz. لږ نوره بیټري لګوي.</string>
 </resources>

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">سسی آچ</string>
     <string name="dejavu_share_add_person_text">بو اپ‌ده بیر نفر ایله پایلاشدینیز. Android اونون کیم اولدوغونو Dejavu-یا دئمیر، بونا گؤره بیر عملیات اَلاوه ائدین و اونو بیر دفعه سئچین: سونرا بیر توخونوشلا دوز اونا پایلاشار.</string>
     <string name="dejavu_share_pick_person">بیر نفر سئچین</string>
+    <string name="dejavu_settings_high_refresh_rate">یوکسک یئنیله‌مه تئزلیگی</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">صفحه‌لر اکرانینیزین ان سورعتلی تئزلیگینده سوروشور، مثلاً 120 هرتز. بیر آز داها چوخ باتری ایشله‌دیر.</string>
 </resources>

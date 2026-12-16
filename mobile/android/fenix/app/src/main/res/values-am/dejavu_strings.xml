@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">ድምጸ-ከል አንሳ</string>
     <string name="dejavu_share_add_person_text">በዚህ መተግበሪያ ውስጥ ለአንድ ሰው አጋርተዋል። Android ማን እንደሆነ ለDejavu አይነግረውም፣ ስለዚህ እርምጃ ያክሉ እና ሰውየውን አንድ ጊዜ ይምረጡ፦ ከዚያ በአንድ መታ ማድረግ በቀጥታ ለእነሱ ያጋራል።</string>
     <string name="dejavu_share_pick_person">ሰው ይምረጡ</string>
+    <string name="dejavu_settings_high_refresh_rate">ከፍተኛ የማደሻ ፍጥነት</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">ገጾች በማያ ገጽዎ ፈጣኑ ፍጥነት ይሸበለላሉ፣ ለምሳሌ 120 Hz። ትንሽ ተጨማሪ ባትሪ ይጠቀማል።</string>
 </resources>

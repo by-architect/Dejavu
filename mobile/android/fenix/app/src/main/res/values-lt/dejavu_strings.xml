@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Įjungti garsą</string>
     <string name="dejavu_share_add_person_text">Pasidalinote su vienu žmogumi šioje programėlėje. Android nepasako Dejavu, kas tai buvo, todėl pridėkite veiksmą ir vieną kartą pasirinkite tą žmogų: tada jis vienu bakstelėjimu dalinsis tiesiai su juo.</string>
     <string name="dejavu_share_pick_person">Pasirinkti žmogų</string>
+    <string name="dejavu_settings_high_refresh_rate">Didelis atnaujinimo dažnis</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Puslapiai slenka didžiausiu jūsų ekrano dažniu, pvz., 120 Hz. Naudoja šiek tiek daugiau baterijos.</string>
 </resources>

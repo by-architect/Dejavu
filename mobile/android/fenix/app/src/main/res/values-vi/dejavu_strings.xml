@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">Bật tiếng</string>
     <string name="dejavu_share_add_person_text">Bạn đã chia sẻ với một người trong ứng dụng này. Android không cho Dejavu biết đó là ai, vì vậy hãy thêm một thao tác và chọn người đó một lần: sau đó thao tác sẽ chia sẻ thẳng đến họ chỉ với một lần chạm.</string>
     <string name="dejavu_share_pick_person">Chọn một người</string>
+    <string name="dejavu_settings_high_refresh_rate">Tốc độ làm mới cao</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Trang cuộn ở tốc độ làm mới cao nhất của màn hình, như 120 Hz. Tốn pin hơn một chút.</string>
 </resources>

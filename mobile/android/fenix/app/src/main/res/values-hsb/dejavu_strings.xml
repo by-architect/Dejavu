@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Zwuk zapinyć</string>
     <string name="dejavu_share_add_person_text">Sće w tutym nałoženju z jednej wosobu dźělił. Android Dejavu njepraji, štó to bě, přidajće tuž akciju a wubjerće wosobu jónu: potom wona z jednym dótknjenjom direktnje z njej dźěli.</string>
     <string name="dejavu_share_pick_person">Wosobu wubrać</string>
+    <string name="dejavu_settings_high_refresh_rate">Wysoka frekwenca aktualizacije</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Strony so z najspěšnišej frekwencu wašeje wobrazowki suwaja, na přikład 120 Hz. Trjeba trochu wjace baterije.</string>
 </resources>

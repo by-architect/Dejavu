@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Kkes asgugem</string>
     <string name="dejavu_share_add_person_text">Tbḍiḍ d yan umdan g usnas-ad. Android ur yettini i Dejavu manwa ad yellan, ihi rnu tigawt tferneḍ-t yat n twalt: dffir ad yebḍu srid yid-s s yan usiti.</string>
     <string name="dejavu_share_pick_person">Fren amdan</string>
+    <string name="dejavu_settings_high_refresh_rate">Tazzla n usmiren tameqqrant</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Tisniwin ttmussun s tazzla tameqqrant n ugdil-nnek, am 120 Hz. Tsseqdac drus n tbaṭrit nniḍen.</string>
 </resources>

@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">وا صدا کردن</string>
     <string name="dejavu_share_add_person_text">تو وا یه نفر من ای برنومه رسۊوی کردی. Android وا Dejavu نمیگه کی بیده، پس یه کار ٱووردن کو و یه بار پسندش کو: بعد وا یه ضربه یکراست سیش رسۊوی می‌کنه.</string>
     <string name="dejavu_share_pick_person">یه نفر پسند کو</string>
+    <string name="dejavu_settings_high_refresh_rate">نرخ تازه‌سازی بالا</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">بلگه‌یا وا تندترین نرخ صفحه نمایش شما جم می‌خورن، چی 120 هرتز. یه کمی باتری بیشتر خرج می‌کنه.</string>
 </resources>

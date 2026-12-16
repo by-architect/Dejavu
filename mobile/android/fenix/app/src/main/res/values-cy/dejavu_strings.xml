@@ -811,4 +811,6 @@
     <string name="dejavu_media_unmute">Dad-dewi</string>
     <string name="dejavu_share_add_person_text">Rydych wedi rhannu ag un person yn yr ap hwn. Dyw Android ddim yn dweud wrth Dejavu pwy oedd e, felly ychwanegwch weithred a’i ddewis unwaith: yna bydd yn rhannu’n syth ag ef mewn un tap.</string>
     <string name="dejavu_share_pick_person">Dewis person</string>
+    <string name="dejavu_settings_high_refresh_rate">Cyfradd adnewyddu uchel</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Mae tudalennau’n sgrolio ar gyfradd gyflymaf eich sgrin, fel 120 Hz. Yn defnyddio ychydig mwy o fatri.</string>
 </resources>

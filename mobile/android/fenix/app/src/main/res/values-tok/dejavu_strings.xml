@@ -771,4 +771,6 @@
     <string name="dejavu_media_unmute">o kalama</string>
     <string name="dejavu_share_add_person_text">sina pana tawa jan wan lon ilo ni. ilo Android li toki ala e jan ni tawa ilo Dejavu. ni la o pana e pali, o wile e jan ni lon tenpo wan: tenpo kama la pali li pana tawa ona lon luka wan.</string>
     <string name="dejavu_share_pick_person">o wile e jan</string>
+    <string name="dejavu_settings_high_refresh_rate">sitelen lukin li sin mute</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">lipu li tawa kepeken sin pi wawa nanpa wan pi sitelen lukin sina, sama 120 Hz. ona li kepeken e wawa pi ilo wawa lili.</string>
 </resources>

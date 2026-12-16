@@ -145,6 +145,7 @@ import org.mozilla.fenix.debugsettings.gleandebugtools.DefaultGleanDebugToolsSto
 import org.mozilla.fenix.debugsettings.ui.FenixOverlay
 import org.mozilla.fenix.dejavu.ExternalLinkAsk
 import org.mozilla.fenix.dejavu.actions.ShareChoices
+import org.mozilla.fenix.dejavu.browser.HighRefreshRate
 import org.mozilla.fenix.dejavu.browser.TabSleepMiddleware
 import org.mozilla.fenix.dejavu.settings.DejavuPreferenceCards
 import org.mozilla.fenix.dejavu.settings.PageBackdropCallbacks
@@ -1373,6 +1374,8 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
 
     override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
         ProfilerMarkers.addForDispatchTouchEvent(components.core.engine.profiler, ev)
+        // Dejavu: scroll at the screen's fastest refresh rate (#333).
+        HighRefreshRate.onTouch(window, ev)
         return super.dispatchTouchEvent(ev)
     }
 

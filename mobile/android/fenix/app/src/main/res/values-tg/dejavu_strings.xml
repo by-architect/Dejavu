@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">Фаъол кардани садо</string>
     <string name="dejavu_share_add_person_text">Шумо дар ин барнома бо як нафар мубодила кардед. Android ба Dejavu намегӯяд, ки ӯ кӣ буд, бинобар ин амале илова кунед ва ӯро як бор интихоб кунед: баъд он бо як зарба бевосита бо ӯ мубодила мекунад.</string>
     <string name="dejavu_share_pick_person">Интихоби шахс</string>
+    <string name="dejavu_settings_high_refresh_rate">Басомади баланди навсозӣ</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Саҳифаҳо бо басомади баландтарини экрани шумо ҳаракат мекунанд, масалан 120 Гс. Каме бештар батарея сарф мекунад.</string>
 </resources>

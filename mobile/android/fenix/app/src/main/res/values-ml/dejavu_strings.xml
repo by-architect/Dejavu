@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">ശബ്ദം ഓണാക്കുക</string>
     <string name="dejavu_share_add_person_text">നിങ്ങൾ ഈ ആപ്പിൽ ഒരാളുമായി പങ്കിട്ടു. അത് ആരാണെന്ന് Android Dejavu-നോട് പറയില്ല, അതിനാൽ ഒരു പ്രവർത്തനം ചേർത്ത് അവരെ ഒരിക്കൽ തിരഞ്ഞെടുക്കുക: പിന്നീട് ഒറ്റ ടാപ്പിൽ നേരിട്ട് അവരുമായി പങ്കിടും.</string>
     <string name="dejavu_share_pick_person">ഒരാളെ തിരഞ്ഞെടുക്കുക</string>
+    <string name="dejavu_settings_high_refresh_rate">ഉയർന്ന റിഫ്രഷ് റേറ്റ്</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">പേജുകൾ നിങ്ങളുടെ സ്ക്രീനിന്റെ ഏറ്റവും വേഗതയുള്ള നിരക്കിൽ സ്ക്രോൾ ചെയ്യും, ഉദാഹരണത്തിന് 120 Hz. അൽപ്പം കൂടുതൽ ബാറ്ററി ഉപയോഗിക്കും.</string>
 </resources>

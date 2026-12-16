@@ -787,4 +787,6 @@
     <string name="dejavu_media_unmute">ᱟᱥᱟᱲ ᱮᱦᱚᱵ ᱢᱮ</string>
     <string name="dejavu_share_add_person_text">ᱟᱢ ᱱᱚᱶᱟ ᱮᱯ ᱨᱮ ᱢᱤᱫ ᱦᱚᱲ ᱥᱟᱶ ᱦᱟᱹᱴᱤᱧ ᱟᱢ ᱾ Android ᱫᱚ Dejavu ᱵᱟᱭ ᱞᱟᱹᱭ ᱮᱫᱟ ᱚᱱᱟ ᱫᱚ ᱚᱠᱚᱭ ᱛᱟᱦᱮᱸᱫ ᱠᱟᱫᱮᱭᱟ, ᱚᱱᱟᱛᱮ ᱢᱤᱫ ᱮᱠᱥᱚᱱ ᱥᱮᱞᱮᱫᱽ ᱢᱮ ᱟᱨ ᱚᱱᱟ ᱦᱚᱲ ᱢᱤᱫ ᱫᱷᱟᱣ ᱵᱟᱪᱷᱟᱣ ᱢᱮ: ᱤᱱᱟᱹ ᱛᱟᱭᱚᱢ ᱢᱤᱫ ᱴᱤᱯᱟᱹᱣ ᱛᱮ ᱥᱚᱡᱷᱮ ᱩᱱᱤ ᱥᱟᱶ ᱦᱟᱹᱴᱤᱧ ᱟ ᱾</string>
     <string name="dejavu_share_pick_person">ᱢᱤᱫ ᱦᱚᱲ ᱵᱟᱪᱷᱟᱣ ᱢᱮ</string>
+    <string name="dejavu_settings_high_refresh_rate">ᱩᱪᱷ ᱨᱤᱯᱷᱨᱮᱥ ᱨᱮᱴ</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">ᱥᱟᱦᱴᱟ ᱠᱚ ᱟᱢᱟᱜ ᱥᱠᱨᱤᱱ ᱨᱮᱭᱟᱜ ᱡᱚᱛᱚ ᱠᱷᱚᱱ ᱞᱚᱜᱚᱱ ᱨᱮᱴ ᱛᱮ ᱥᱠᱨᱚᱞ ᱦᱩᱭᱩᱜ ᱠᱟᱱᱟ, ᱡᱮᱞᱠᱟ 120 Hz ᱾ ᱤᱫᱤ ᱵᱟᱹᱲᱛᱤ ᱵᱮᱴᱨᱤ ᱵᱮᱵᱷᱟᱨ ᱮᱫᱟᱭ ᱾</string>
 </resources>

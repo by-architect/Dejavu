@@ -779,4 +779,6 @@
     <string name="dejavu_media_unmute">ხმის ჩართვა</string>
     <string name="dejavu_share_add_person_text">ამ აპში ერთ ადამიანს გაუზიარეთ. Android არ ეუბნება Dejavu-ს, ვინ იყო ეს, ამიტომ დაამატეთ მოქმედება და ერთხელ აირჩიეთ ის: შემდეგ ერთი შეხებით პირდაპირ მას გაუზიარებს.</string>
     <string name="dejavu_share_pick_person">ადამიანის არჩევა</string>
+    <string name="dejavu_settings_high_refresh_rate">მაღალი განახლების სიხშირე</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">გვერდები ეკრანის უმაღლესი სიხშირით გადაიხვევა, მაგალითად 120 ჰც. ცოტა მეტ ბატარეას ხარჯავს.</string>
 </resources>

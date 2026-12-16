@@ -57,7 +57,7 @@ class NewThingsTest {
 
     @Test
     fun `a fresh install has nothing new, whatever the screen`() {
-        listOf("4.2.0", "4.2.1").forEach { start ->
+        listOf("5.0.0", "5.0.1").forEach { start ->
             NewThing.entries.forEach {
                 assertFalse("${it.name} is new from $start", it.cameWithUpdate(start, largeScreen = true))
                 assertFalse("${it.name} is new from $start", it.cameWithUpdate(start, largeScreen = false))
@@ -67,11 +67,16 @@ class NewThingsTest {
 
     @Test
     fun `an update brings what the versions after the one it began with brought`() {
+        val from42 = NewThing.entries.filter { it.cameWithUpdate("4.2.0", largeScreen = true) }.toSet()
         val from41 = NewThing.entries.filter { it.cameWithUpdate("4.1.0", largeScreen = true) }.toSet()
         val from40 = NewThing.entries.filter { it.cameWithUpdate("4.0", largeScreen = true) }.toSet()
         val from30 = NewThing.entries.filter { it.cameWithUpdate("3.0", largeScreen = true) }.toSet()
 
-        assertEquals(setOf(NewThing.LOADING_COLORS, NewThing.MATCH_PAGE_COLOR, NewThing.SWIPE_ACTIONS), from41)
+        assertEquals(setOf(NewThing.HIGH_REFRESH_RATE), from42)
+        assertEquals(
+            from42 + setOf(NewThing.LOADING_COLORS, NewThing.MATCH_PAGE_COLOR, NewThing.SWIPE_ACTIONS),
+            from41,
+        )
         assertEquals(
             from41 + setOf(NewThing.KEYBOARD_SHORTCUTS, NewThing.TAB_SIDEBAR, NewThing.WHATS_NEW),
             from40,

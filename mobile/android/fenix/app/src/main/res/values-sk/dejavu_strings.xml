@@ -795,4 +795,6 @@
     <string name="dejavu_media_unmute">Zrušiť stlmenie</string>
     <string name="dejavu_share_add_person_text">Zdieľali ste s jednou osobou v tejto aplikácii. Android Dejavu nepovie, kto to bol, preto pridajte akciu a vyberte ju raz: potom bude zdieľať priamo s ňou jedným ťuknutím.</string>
     <string name="dejavu_share_pick_person">Vybrať osobu</string>
+    <string name="dejavu_settings_high_refresh_rate">Vysoká obnovovacia frekvencia</string>
+    <string name="dejavu_settings_high_refresh_rate_summary">Stránky sa posúvajú najvyššou frekvenciou vašej obrazovky, napríklad 120 Hz. Spotrebuje o niečo viac batérie.</string>
 </resources>
