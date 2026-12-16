@@ -92,16 +92,15 @@ internal object StarterWorkspaces {
     }
 
     /**
-     * The wallpapers the workspaces of a fresh install start with, by workspace id: gold for Home and the aurora for
-     * Work, for those that still have the colors they started with.
+     * The wallpapers the workspaces of a fresh install start with, by workspace id: a blurred white, or a blurred black
+     * when the app starts [dark], which suit everyone, for Home and Work while they still have the colors they started
+     * with.
      */
-    fun firstWallpapers(state: WorkspaceState): Map<String, WallpaperArt> {
+    fun firstWallpapers(state: WorkspaceState, dark: Boolean): Map<String, WallpaperArt> {
+        val art = if (dark) WallpaperArt.BLACK else WallpaperArt.WHITE
         val home = state.workspaces.firstOrNull()?.takeIf { it.theme == WorkspaceTheme.Gold }
         val works = state.workspaces.filter { it.id in state.starters && it.theme == WorkTheme }
-        return buildMap {
-            home?.let { put(it.id, WallpaperArt.GOLD) }
-            works.forEach { put(it.id, WallpaperArt.AURORA) }
-        }
+        return (listOfNotNull(home) + works).associate { it.id to art }
     }
 
     private fun newId() = UUID.randomUUID().toString()

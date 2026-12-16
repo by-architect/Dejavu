@@ -19,6 +19,7 @@ import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpaper
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpapers
 import org.mozilla.fenix.utils.Settings
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class WelcomeTest {
@@ -65,7 +66,7 @@ class WelcomeTest {
     }
 
     @Test
-    fun `a fresh install gets Work next to Home, with the gold wallpaper for Home and the aurora for Work`() {
+    fun `a fresh install gets Work next to Home, both with the blurred white wallpaper in its light look`() {
         val repository = newRepository()
         val wallpapers = newWallpapers()
         val home = repository.state.value.workspaces.single()
@@ -75,9 +76,29 @@ class WelcomeTest {
         val workspaces = repository.state.value.workspaces
         assertEquals(home.id, workspaces.first().id)
         assertEquals(2, workspaces.size)
-        assertEquals(WallpaperArt.GOLD, WallpaperArt.of(waitForWallpaper(wallpapers, home.id)))
-        assertEquals(WallpaperArt.AURORA, WallpaperArt.of(waitForWallpaper(wallpapers, workspaces.last().id)))
+        val homeWallpaper = waitForWallpaper(wallpapers, home.id)
+        val workWallpaper = waitForWallpaper(wallpapers, workspaces.last().id)
+        assertEquals(WallpaperArt.WHITE, WallpaperArt.of(homeWallpaper))
+        assertEquals(WallpaperArt.WHITE, WallpaperArt.of(workWallpaper))
+        assertTrue(homeWallpaper!!.lightLook)
+        assertTrue(workWallpaper!!.lightLook)
         assertEquals(WorkspaceTheme.Gold, workspaces.first().theme)
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    fun `a fresh install in the dark theme starts with the blurred black wallpaper in its dark look`() {
+        val repository = newRepository()
+        val wallpapers = newWallpapers()
+        val home = repository.state.value.workspaces.single()
+
+        Welcome.giveFirstLook(testContext, repository, wallpapers)
+
+        val workspaces = repository.state.value.workspaces
+        val homeWallpaper = waitForWallpaper(wallpapers, home.id)
+        assertEquals(WallpaperArt.BLACK, WallpaperArt.of(homeWallpaper))
+        assertEquals(WallpaperArt.BLACK, WallpaperArt.of(waitForWallpaper(wallpapers, workspaces.last().id)))
+        assertFalse(homeWallpaper!!.lightLook)
     }
 
     @Test

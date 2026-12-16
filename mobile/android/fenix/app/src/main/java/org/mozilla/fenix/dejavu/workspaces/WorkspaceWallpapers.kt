@@ -100,7 +100,7 @@ class WorkspaceWallpapers private constructor(context: Context) {
     /**
      * Gives each workspace of [arts], by its id, the wallpaper a fresh Dejavu starts it with, drawn for a screen of
      * [screenWidth] by [screenHeight] pixels, unless it has a wallpaper, or one is given or taken away before it is
-     * drawn.
+     * drawn. A pale one shows in its light look, see [WorkspaceWallpaper.lightLook].
      */
     fun giveFirstWallpapers(arts: Map<String, WallpaperArt>, screenWidth: Int, screenHeight: Int) {
         val due = arts.filterKeys { it !in _wallpapers.value }
@@ -109,7 +109,8 @@ class WorkspaceWallpapers private constructor(context: Context) {
         io.launch {
             tidied.join()
             due.forEach { (workspaceId, art) ->
-                val wallpaper = importArt(art, screenWidth, screenHeight) ?: return@forEach
+                val wallpaper = importArt(art, screenWidth, screenHeight)?.copy(lightLook = !art.isDeep)
+                    ?: return@forEach
                 if ((changes[workspaceId] ?: 0) == before[workspaceId] && workspaceId !in _wallpapers.value) {
                     set(workspaceId, wallpaper)
                 } else {

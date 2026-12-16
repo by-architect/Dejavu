@@ -5,6 +5,7 @@
 package org.mozilla.fenix.dejavu.welcome
 
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -53,8 +54,8 @@ object Welcome {
 
     /**
      * Gives a fresh Dejavu the examples it starts with, see [StarterWorkspaces], and its workspaces their first look:
-     * the wallpapers they start with, while they still have the colors they started with and no wallpaper. The
-     * workspaces are saved first, so the wallpapers stay with them.
+     * the wallpapers they start with, white or, in the dark theme, black, while they still have the colors they started
+     * with and no wallpaper. The workspaces are saved first, so the wallpapers stay with them.
      */
     fun giveFirstLook(context: Context, repository: WorkspaceRepository, wallpapers: WorkspaceWallpapers) {
         repository.giveStarters(
@@ -63,7 +64,9 @@ object Welcome {
         )
         // Fetched while the welcome pages show, so the home screen has them once they close.
         loadStarterIcons(context, repository)
-        val looks = StarterWorkspaces.firstWallpapers(repository.state.value)
+        val dark = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK ==
+            Configuration.UI_MODE_NIGHT_YES
+        val looks = StarterWorkspaces.firstWallpapers(repository.state.value, dark)
         if (looks.isEmpty()) return
         repository.save()
         val screen = context.resources.displayMetrics
