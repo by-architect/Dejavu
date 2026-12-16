@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Vegerîne</string>
     <string name="dejavu_backup_sync_note">Qadên te bi Zen re tên hevdemkirin, ji ber vê yekê tiştê ku tu vedigerînî diçe Zen jî, û hevdemkirin dikare dîsa wî biguherîne.</string>
     <string name="dejavu_backup_zen_restore">Ji Zen vegerîne</string>
-    <string name="dejavu_backup_zen_hint">Zen qadên te di zen-sessions.jsonlz4 de, di peldanka profîla xwe ya li ser komputera te de, tomar dike, bi kopiyên kevntir di zen-sessions-backup de. Yekê ji wan li ser vê telefonê kopî bike, bi containers.json re ji bo navên konteynerên xwe, û li vir hilbijêre.</string>
     <string name="dejavu_backup_zen_choice">Qadên Zen li kêleka yên te zêde bike, an yên xwe bi wan biguherîne. Hilpekînên ku niha vekirî ne vekirî dimînin.</string>
     <string name="dejavu_backup_zen_unpinned">Hilpekînên ne-sabît jî veke</string>
     <string name="dejavu_backup_zen_unpinned_count">Hilpekînên ne-sabît: %1$d. Bêyî barkirinê vedibin.</string>
-    <string name="dejavu_backup_zen_left_out">Hin hilpekîn konteyneran bi kar tînin ku van dosyeyan nav nedane wan, ji ber vê yekê bêyî konteyner vedibin. Ji bo ku wan biparêzî, containers.json ya heman profîla Zen jî hilbijêre.</string>
     <string name="dejavu_backup_zen_add">Zêde bike</string>
     <string name="dejavu_backup_zen_replace">Biguherîne</string>
     <string name="dejavu_backup_saved">Paşkeft hate tomarkirin</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ev paşkeft ji guhertoyeke nûtir a Dejavu ye. Ji bo vegerandina wê, Dejavu nû bike.</string>
     <string name="dejavu_backup_zen_restored">Ji Zen hate vegerandin</string>
     <string name="dejavu_backup_zen_failed">Ji Zen nehat vegerandin. Dîsa biceribîne.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 an yek ji kopiyên wê yên di zen-sessions-backup de hilbijêre.</string>
     <string name="dejavu_custom_action_kind_request">Daxwazekê bişîne</string>
     <string name="dejavu_custom_action_kind_share">Bi sepanekê re parve bike</string>
     <string name="dejavu_share_action_app">Sepan</string>

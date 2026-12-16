@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">שחזור</string>
     <string name="dejavu_backup_sync_note">מרחבי העבודה שלכם מסתנכרנים עם Zen, ולכן מה שתשחזרו יעבור גם ל-Zen, והסנכרון עשוי לשנות אותו שוב.</string>
     <string name="dejavu_backup_zen_restore">שחזור מ-Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen שומר את מרחבי העבודה שלכם בקובץ zen-sessions.jsonlz4 בתיקיית הפרופיל שלו במחשב שלכם, ועותקים ישנים יותר בתיקייה zen-sessions-backup. העתיקו אחד מהם לטלפון הזה, יחד עם הקובץ containers.json עבור שמות המארזים שלכם, ובחרו אותם כאן.</string>
     <string name="dejavu_backup_zen_choice">אפשר להוסיף את מרחבי העבודה של Zen לצד שלכם, או להחליף את שלכם בהם. לשוניות שפתוחות עכשיו יישארו פתוחות.</string>
     <string name="dejavu_backup_zen_unpinned">פתיחה גם של לשוניות לא מוצמדות</string>
     <string name="dejavu_backup_zen_unpinned_count">לשוניות לא מוצמדות: %1$d. הן נפתחות בלי להיטען.</string>
-    <string name="dejavu_backup_zen_left_out">חלק מהלשוניות משתמשות במארזים ששמותיהם לא מופיעים בקבצים האלה, ולכן הן נפתחות בלי מארז. כדי לשמור אותם, בחרו גם את containers.json מאותו פרופיל Zen.</string>
     <string name="dejavu_backup_zen_add">הוספה</string>
     <string name="dejavu_backup_zen_replace">החלפה</string>
     <string name="dejavu_backup_saved">הגיבוי נשמר</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">הגיבוי הזה הוא מגרסה חדשה יותר של Dejavu. יש לעדכן את Dejavu כדי לשחזר אותו.</string>
     <string name="dejavu_backup_zen_restored">שוחזר מ-Zen</string>
     <string name="dejavu_backup_zen_failed">לא ניתן היה לשחזר מ-Zen. נא לנסות שוב.</string>
-    <string name="dejavu_backup_zen_bad_file">יש לבחור את zen-sessions.jsonlz4, או אחד מהעותקים שלו מהתיקייה zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">שליחת בקשה</string>
     <string name="dejavu_custom_action_kind_share">שיתוף לאפליקציה</string>
     <string name="dejavu_share_action_app">אפליקציה</string>

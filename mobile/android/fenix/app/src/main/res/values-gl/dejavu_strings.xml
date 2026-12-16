@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Os teus espazos de traballo sincronízanse con Zen, así que o que restaures tamén vai a Zen, e a sincronización pode volver cambialo.</string>
     <string name="dejavu_backup_zen_restore">Restaurar desde Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen garda os teus espazos de traballo en zen-sessions.jsonlz4, no cartafol do seu perfil no teu ordenador, con copias máis antigas en zen-sessions-backup. Copia unha a este teléfono, con containers.json para os nomes dos teus contedores, e escólleos aquí.</string>
     <string name="dejavu_backup_zen_choice">Engade os espazos de traballo de Zen xunto aos teus, ou substitúe os teus por eles. As lapelas que están abertas agora seguen abertas.</string>
     <string name="dejavu_backup_zen_unpinned">Abrir tamén as lapelas non fixadas</string>
     <string name="dejavu_backup_zen_unpinned_count">Lapelas non fixadas: %1$d. Ábrense sen cargar.</string>
-    <string name="dejavu_backup_zen_left_out">Algunhas lapelas usan contedores que estes ficheiros non nomean, así que se abren sen contedor. Escolle tamén containers.json do mesmo perfil de Zen para mantelos.</string>
     <string name="dejavu_backup_zen_add">Engadir</string>
     <string name="dejavu_backup_zen_replace">Substituír</string>
     <string name="dejavu_backup_saved">Copia de seguranza gardada</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Esta copia de seguranza é dunha versión máis nova de Dejavu. Actualiza Dejavu para restauralá.</string>
     <string name="dejavu_backup_zen_restored">Restaurado desde Zen</string>
     <string name="dejavu_backup_zen_failed">Non se puido restaurar desde Zen. Téntao de novo.</string>
-    <string name="dejavu_backup_zen_bad_file">Escolle zen-sessions.jsonlz4 ou unha das súas copias de zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Enviar unha solicitude</string>
     <string name="dejavu_custom_action_kind_share">Compartir cunha aplicación</string>
     <string name="dejavu_share_action_app">Aplicación</string>

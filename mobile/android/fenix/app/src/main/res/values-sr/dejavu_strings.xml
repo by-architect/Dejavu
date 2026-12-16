@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Врати</string>
     <string name="dejavu_backup_sync_note">Ваши радни простори се синхронизују са Zen-ом, па оно што вратите иде и у Zen, а синхронизација то може поново да измени.</string>
     <string name="dejavu_backup_zen_restore">Врати из Zen-а</string>
-    <string name="dejavu_backup_zen_hint">Zen чува ваше радне просторе у датотеци zen-sessions.jsonlz4 у фасцикли свог профила на вашем рачунару, а старије копије у zen-sessions-backup. Копирајте једну на овај телефон, заједно са containers.json за називе ваших контејнера, и изаберите их овде.</string>
     <string name="dejavu_backup_zen_choice">Додајте радне просторе из Zen-а поред својих или своје замените њима. Језичци који су сада отворени остају отворени.</string>
     <string name="dejavu_backup_zen_unpinned">Отвори и незакачене језичке</string>
     <string name="dejavu_backup_zen_unpinned_count">Незакачени језичци: %1$d. Отварају се без учитавања.</string>
-    <string name="dejavu_backup_zen_left_out">Неки језичци користе контејнере које ове датотеке не именују, па се отварају без контејнера. Изаберите и containers.json из истог Zen профила да бисте их задржали.</string>
     <string name="dejavu_backup_zen_add">Додај</string>
     <string name="dejavu_backup_zen_replace">Замени</string>
     <string name="dejavu_backup_saved">Резервна копија је сачувана</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Ова резервна копија је из новије верзије Dejavu-а. Ажурирајте Dejavu да бисте је вратили.</string>
     <string name="dejavu_backup_zen_restored">Враћено из Zen-а</string>
     <string name="dejavu_backup_zen_failed">Није могуће вратити из Zen-а. Покушајте поново.</string>
-    <string name="dejavu_backup_zen_bad_file">Изаберите zen-sessions.jsonlz4 или једну од његових копија из zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Пошаљи захтев</string>
     <string name="dejavu_custom_action_kind_share">Подели у апликацију</string>
     <string name="dejavu_share_action_app">Апликација</string>

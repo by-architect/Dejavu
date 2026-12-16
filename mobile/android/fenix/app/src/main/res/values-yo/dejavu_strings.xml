@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">Mú padà bọ̀ sípò</string>
     <string name="dejavu_backup_sync_note">A ń ṣe sync àwọn ibi-iṣẹ́ rẹ pẹ̀lú Zen, nítorí náà ohun tí o bá mú padà bọ̀ sípò yóò lọ sí Zen pẹ̀lú, sync sì lè tún yí i padà.</string>
     <string name="dejavu_backup_zen_restore">Mú padà bọ̀ sípò láti Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen ń pa àwọn ibi-iṣẹ́ rẹ mọ́ sínú zen-sessions.jsonlz4 nínú fódà profile rẹ̀ lórí kọ̀mpútà rẹ, pẹ̀lú àwọn ẹ̀dà àtijọ́ nínú zen-sessions-backup. Ṣe ẹ̀dà ọ̀kan sórí fóònù yìí, pẹ̀lú containers.json fún orúkọ àwọn container rẹ, kí o sì yan wọ́n níbí.</string>
     <string name="dejavu_backup_zen_choice">Fi àwọn ibi-iṣẹ́ Zen kún àwọn ibi-iṣẹ́ rẹ, tàbí fi wọ́n rọ́pò àwọn ibi-iṣẹ́ rẹ. Àwọn táàbù tí ó ṣí báyìí yóò máa wà ní ṣíṣí.</string>
     <string name="dejavu_backup_zen_unpinned">Ṣí àwọn táàbù tí a kò fi Pin sí pẹ̀lú</string>
     <string name="dejavu_backup_zen_unpinned_count">Àwọn táàbù tí a kò fi Pin sí: %1$d. Wọ́n máa ń ṣí láìgbé ojú-ìwé wọn wá.</string>
-    <string name="dejavu_backup_zen_left_out">Àwọn táàbù kan ń lo àwọn container tí àwọn fáìlì wọ̀nyí kò dárúkọ, nítorí náà wọ́n ń ṣí láìsí container. Yan containers.json láti profile Zen kan náà pẹ̀lú kí o lè pa wọ́n mọ́.</string>
     <string name="dejavu_backup_zen_add">Fi kún</string>
     <string name="dejavu_backup_zen_replace">Rọ́pò</string>
     <string name="dejavu_backup_saved">A ti fi ẹ̀dà ìpamọ́ pamọ́</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">Ẹ̀dà ìpamọ́ yìí wá láti Dejavu tí ó tuntun jù. Ṣe update Dejavu láti mú un padà bọ̀ sípò.</string>
     <string name="dejavu_backup_zen_restored">A ti mú padà bọ̀ sípò láti Zen</string>
     <string name="dejavu_backup_zen_failed">A kò lè mú padà bọ̀ sípò láti Zen. Tún gbìyànjú.</string>
-    <string name="dejavu_backup_zen_bad_file">Yan zen-sessions.jsonlz4, tàbí ọ̀kan nínú àwọn ẹ̀dà rẹ̀ láti zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Fi request ránṣẹ́</string>
     <string name="dejavu_custom_action_kind_share">Pín sí áàpù kan</string>
     <string name="dejavu_share_action_app">Áàpù</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">ਬਹਾਲ ਕਰੋ</string>
     <string name="dejavu_backup_sync_note">ਤੁਹਾਡੀਆਂ ਵਰਕਸਪੇਸਾਂ Zen ਨਾਲ ਸਿੰਕ ਹੁੰਦੀਆਂ ਹਨ, ਇਸ ਲਈ ਜੋ ਤੁਸੀਂ ਬਹਾਲ ਕਰਦੇ ਹੋ, ਉਹ Zen ਵਿੱਚ ਵੀ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਸਿੰਕ ਇਸਨੂੰ ਦੁਬਾਰਾ ਬਦਲ ਸਕਦਾ ਹੈ।</string>
     <string name="dejavu_backup_zen_restore">Zen ਤੋਂ ਬਹਾਲ ਕਰੋ</string>
-    <string name="dejavu_backup_zen_hint">Zen ਤੁਹਾਡੀਆਂ ਵਰਕਸਪੇਸਾਂ ਨੂੰ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਉੱਤੇ ਆਪਣੇ ਪਰੋਫਾਇਲ ਫੋਲਡਰ ਵਿੱਚ zen-sessions.jsonlz4 ਵਿੱਚ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਪੁਰਾਣੀਆਂ ਕਾਪੀਆਂ zen-sessions-backup ਵਿੱਚ। ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਨੂੰ ਇਸ ਫ਼ੋਨ ‘ਤੇ ਕਾਪੀ ਕਰੋ, ਕੰਟੇਨਰਾਂ ਦੇ ਨਾਂਵਾਂ ਲਈ containers.json ਸਮੇਤ, ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਇੱਥੇ ਚੁਣੋ।</string>
     <string name="dejavu_backup_zen_choice">Zen ਦੀਆਂ ਵਰਕਸਪੇਸਾਂ ਨੂੰ ਆਪਣੀਆਂ ਵਰਕਸਪੇਸਾਂ ਦੇ ਨਾਲ ਜੋੜੋ, ਜਾਂ ਆਪਣੀਆਂ ਵਰਕਸਪੇਸਾਂ ਨੂੰ ਇਹਨਾਂ ਨਾਲ ਬਦਲ ਦਿਓ। ਹੁਣ ਖੁੱਲ੍ਹੀਆਂ ਟੈਬਾਂ ਖੁੱਲ੍ਹੀਆਂ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
     <string name="dejavu_backup_zen_unpinned">ਪਿੰਨ ਨਾ ਕੀਤੀਆਂ ਟੈਬਾਂ ਵੀ ਖੋਲ੍ਹੋ</string>
     <string name="dejavu_backup_zen_unpinned_count">ਪਿੰਨ ਨਾ ਕੀਤੀਆਂ ਟੈਬਾਂ: %1$d। ਇਹ ਲੋਡ ਕੀਤੇ ਬਿਨਾਂ ਖੁੱਲ੍ਹਦੀਆਂ ਹਨ।</string>
-    <string name="dejavu_backup_zen_left_out">ਕੁਝ ਟੈਬਾਂ ਉਹ ਕੰਟੇਨਰ ਵਰਤਦੀਆਂ ਹਨ ਜਿਨ੍ਹਾਂ ਦੇ ਨਾਂ ਇਹਨਾਂ ਫ਼ਾਇਲਾਂ ਵਿੱਚ ਨਹੀਂ ਹਨ, ਇਸ ਲਈ ਉਹ ਕੰਟੇਨਰ ਤੋਂ ਬਿਨਾਂ ਖੁੱਲ੍ਹਦੀਆਂ ਹਨ। ਇਹਨਾਂ ਨੂੰ ਰੱਖਣ ਲਈ ਉਸੇ Zen ਪਰੋਫਾਇਲ ਦੀ containers.json ਵੀ ਚੁਣੋ।</string>
     <string name="dejavu_backup_zen_add">ਜੋੜੋ</string>
     <string name="dejavu_backup_zen_replace">ਬਦਲੋ</string>
     <string name="dejavu_backup_saved">ਬੈਕਅੱਪ ਸੰਭਾਲਿਆ</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ਇਹ ਬੈਕਅੱਪ Dejavu ਦੇ ਨਵੇਂ ਵਰਜਨ ਦਾ ਹੈ। ਇਸਨੂੰ ਬਹਾਲ ਕਰਨ ਲਈ Dejavu ਅੱਪਡੇਟ ਕਰੋ।</string>
     <string name="dejavu_backup_zen_restored">Zen ਤੋਂ ਬਹਾਲ ਕੀਤਾ</string>
     <string name="dejavu_backup_zen_failed">Zen ਤੋਂ ਬਹਾਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4, ਜਾਂ zen-sessions-backup ਵਿੱਚੋਂ ਇਸਦੀ ਕੋਈ ਕਾਪੀ ਚੁਣੋ।</string>
     <string name="dejavu_custom_action_kind_request">ਬੇਨਤੀ ਭੇਜੋ</string>
     <string name="dejavu_custom_action_kind_share">ਐਪ ਨਾਲ ਸਾਂਝਾ ਕਰੋ</string>
     <string name="dejavu_share_action_app">ਐਪ</string>

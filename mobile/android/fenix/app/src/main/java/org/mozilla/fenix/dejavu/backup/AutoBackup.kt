@@ -39,11 +39,11 @@ import org.mozilla.fenix.ext.components
 /**
  * Backs Dejavu up by itself whenever a setting changes, like Aegis backs up its vault after every change: a few seconds
  * after the last change, a new backup goes to the folder of automatic backups, see [BackupFolder], and only the newest
- * [Status.keep] stay there. Every setting a backup holds counts, see [BackupStores], with the custom actions, the prefs
- * of about:config, the site permissions, the search engines, the containers, the wallpapers and the workspaces with
- * their pinned tabs. Opening and closing tabs alone does not, but a day after the last backup the next start or change
- * makes one anyway, with the tabs as they are then. Nothing is written when nothing changed since the last backup, see
- * [BackupJson.fingerprint].
+ * [Status.keep] stay there, besides the ones the user pinned. Every setting a backup holds counts, see [BackupStores],
+ * with the custom actions, the prefs of about:config, the site permissions, the search engines, the containers, the
+ * wallpapers and the workspaces with their pinned tabs. Opening and closing tabs alone does not, but a day after the
+ * last backup the next start or change makes one anyway, with the tabs as they are then. Nothing is written when
+ * nothing changed since the last backup, see [BackupJson.fingerprint].
  */
 internal object AutoBackup {
     const val PREFS_NAME = "dejavu_backup"
@@ -201,7 +201,8 @@ internal object AutoBackup {
             val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
             runCatching { resolver.takePersistableUriPermission(treeUri, flags) }
         }
-        if (old != null && old != treeUri) {
+        // Zen's backup folder may be the same one, which still needs reading.
+        if (old != null && old != treeUri && old != ZenBackupFolder.get(context)) {
             runCatching {
                 resolver.releasePersistableUriPermission(
                     old,
@@ -305,10 +306,21 @@ internal object AutoBackup {
             }
         }
 
-    /** Deletes the oldest automatic backups of [folder], so only the newest [keep] stay. */
+    /**
+     * Pins [file], or unpins it for `false`, see [BackupFile.pinned]: a pinned backup stays besides the newest
+     * [Status.keep] ones. An unpinned one goes with the next backup once it is older than those. Returns whether it is
+     * pinned or unpinned now.
+     */
+    suspend fun setPinned(file: BackupFile, pinned: Boolean): Boolean = withContext(Dispatchers.IO) {
+        mutex.withLock {
+            file.pinned == pinned || file.rename(BackupZip.pinnedName(file.name, pinned))
+        }
+    }
+
+    /** Deletes the oldest automatic backups of [folder] that are not pinned, so only the newest [keep] of them stay. */
     @VisibleForTesting
     internal fun prune(folder: BackupFolder, keep: Int) {
-        folder.list().drop(keep.coerceAtLeast(1)).forEach { it.delete() }
+        folder.list().filterNot { it.pinned }.drop(keep.coerceAtLeast(1)).forEach { it.delete() }
     }
 
     private fun internalFolder(context: Context) = BackupFolder.Internal(File(context.filesDir, INTERNAL_FOLDER))

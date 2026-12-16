@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">復元</string>
     <string name="dejavu_backup_sync_note">ワークスペースはZenと同期されているため、復元した内容はZenにも反映され、同期によって再び変更される場合があります。</string>
     <string name="dejavu_backup_zen_restore">Zenから復元</string>
-    <string name="dejavu_backup_zen_hint">Zenはワークスペースを、パソコン上のプロファイルフォルダーにあるzen-sessions.jsonlz4に保存し、古いコピーをzen-sessions-backupに置いています。そのうち1つを、コンテナー名用のcontainers.jsonと一緒にこのスマートフォンにコピーし、ここで選択してください。</string>
     <string name="dejavu_backup_zen_choice">Zenのワークスペースを自分のワークスペースの隣に追加するか、自分のワークスペースをZenのものに置き換えます。現在開いているタブは開いたままになります。</string>
     <string name="dejavu_backup_zen_unpinned">ピン留めされていないタブも開く</string>
     <string name="dejavu_backup_zen_unpinned_count">ピン留めされていないタブ: %1$d。読み込まずに開きます。</string>
-    <string name="dejavu_backup_zen_left_out">一部のタブは、これらのファイルに名前がないコンテナーを使っているため、コンテナーなしで開きます。それらを残すには、同じZenプロファイルのcontainers.jsonも選択してください。</string>
     <string name="dejavu_backup_zen_add">追加</string>
     <string name="dejavu_backup_zen_replace">置き換え</string>
     <string name="dejavu_backup_saved">バックアップを保存しました</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">このバックアップは、より新しいバージョンのDejavuで作成されました。復元するにはDejavuを更新してください。</string>
     <string name="dejavu_backup_zen_restored">Zenから復元しました</string>
     <string name="dejavu_backup_zen_failed">Zenから復元できませんでした。もう一度お試しください。</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4、またはzen-sessions-backupにあるそのコピーのいずれかを選択してください。</string>
     <string name="dejavu_custom_action_kind_request">リクエストを送信</string>
     <string name="dejavu_custom_action_kind_share">アプリに共有</string>
     <string name="dejavu_share_action_app">アプリ</string>

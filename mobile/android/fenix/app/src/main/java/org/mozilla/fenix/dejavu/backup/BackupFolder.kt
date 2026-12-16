@@ -19,6 +19,10 @@ import java.io.OutputStream
  * @property name Its file name, like dejavu-auto-2026-12-12-153000.zip.
  * @property modifiedAt When it was last written, in milliseconds.
  * @property size Its size in bytes.
+ * @property open Opens it to read.
+ * @property delete Deletes it, and tells whether it went.
+ * @property rename Gives it another name, like the one that pins it, see [BackupZip.pinnedName], and tells whether it
+ *   got it.
  */
 internal class BackupFile(
     val name: String,
@@ -26,10 +30,15 @@ internal class BackupFile(
     val size: Long,
     val open: () -> InputStream,
     val delete: () -> Boolean,
+    val rename: (String) -> Boolean,
 ) {
     /** Why it was made, as its name tells. */
     val kind: BackupKind?
         get() = BackupKind.entries.firstOrNull { it != BackupKind.MANUAL && name.startsWith("dejavu-${it.key}-") }
+
+    /** Whether the user pinned it, see [BackupZip.isPinnedName]. */
+    val pinned: Boolean
+        get() = BackupZip.isPinnedName(name)
 }
 
 /**
@@ -49,7 +58,14 @@ internal sealed interface BackupFolder {
             dir.listFiles().orEmpty()
                 .filter { it.isFile && isAutomaticName(it.name) }
                 .map { file ->
-                    BackupFile(file.name, file.lastModified(), file.length(), file::inputStream, file::delete)
+                    BackupFile(
+                        name = file.name,
+                        modifiedAt = file.lastModified(),
+                        size = file.length(),
+                        open = file::inputStream,
+                        delete = file::delete,
+                        rename = { name -> isAutomaticName(name) && file.renameTo(File(dir, name)) },
+                    )
                 }
                 .sortedWith(NEWEST_FIRST)
 
@@ -87,21 +103,45 @@ internal sealed interface BackupFolder {
             val files = mutableListOf<BackupFile>()
             resolver.query(children, columns, null, null, null)?.use { cursor ->
                 while (cursor.moveToNext()) {
-                    val name = cursor.getString(1) ?: continue
+                    val name = cursor.getString(NAME_COLUMN) ?: continue
                     if (!isAutomaticName(name)) continue
-                    val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, cursor.getString(0))
+                    val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, cursor.getString(ID_COLUMN))
+                    val open = { resolver.openInputStream(uri) ?: throw FileNotFoundException(uri.toString()) }
                     files += BackupFile(
                         name = name,
-                        modifiedAt = cursor.getLong(2),
-                        size = cursor.getLong(3),
-                        open = { resolver.openInputStream(uri) ?: throw FileNotFoundException(uri.toString()) },
+                        modifiedAt = cursor.getLong(MODIFIED_COLUMN),
+                        size = cursor.getLong(SIZE_COLUMN),
+                        open = open,
                         delete = {
                             runCatching { DocumentsContract.deleteDocument(resolver, uri) }.getOrDefault(false)
                         },
+                        rename = { newName -> isAutomaticName(newName) && rename(uri, open, newName) },
                     )
                 }
             } ?: throw FileNotFoundException(treeUri.toString())
             return files.sortedWith(NEWEST_FIRST)
+        }
+
+        /**
+         * Renames the backup at [uri] to [newName]. Where the folder cannot rename files, the backup is written anew
+         * under that name from [open], and the old file goes.
+         */
+        private fun rename(uri: Uri, open: () -> InputStream, newName: String): Boolean {
+            val renamed = runCatching { DocumentsContract.renameDocument(resolver, uri, newName) }.getOrNull()
+            return renamed != null || copyAs(uri, open, newName)
+        }
+
+        /** Writes the backup at [uri] anew as [newName] from [open] and deletes it, or else deletes the copy. */
+        private fun copyAs(uri: Uri, open: () -> InputStream, newName: String): Boolean {
+            val copy = runCatching {
+                DocumentsContract.createDocument(resolver, folderUri, BackupZip.MIME_TYPE, newName)
+            }.getOrNull() ?: return false
+            val copied = runCatching {
+                val output = resolver.openOutputStream(copy, "wt") ?: throw FileNotFoundException(copy.toString())
+                output.use { open().use { input -> input.copyTo(it) } }
+            }.isSuccess
+            runCatching { DocumentsContract.deleteDocument(resolver, if (copied) uri else copy) }
+            return copied
         }
 
         override fun create(name: String): OutputStream {
@@ -120,6 +160,12 @@ internal sealed interface BackupFolder {
 
     companion object {
         private val TIME_IN_NAME = Regex("\\d{4}-\\d{2}-\\d{2}-\\d{6}")
+
+        // The columns a picked folder lists its files with, in the order they are asked for.
+        private const val ID_COLUMN = 0
+        private const val NAME_COLUMN = 1
+        private const val MODIFIED_COLUMN = 2
+        private const val SIZE_COLUMN = 3
 
         // The names of automatic backups tell when they were made, to the second, whatever the folder says.
         private val NEWEST_FIRST = compareByDescending<BackupFile> { TIME_IN_NAME.find(it.name)?.value.orEmpty() }

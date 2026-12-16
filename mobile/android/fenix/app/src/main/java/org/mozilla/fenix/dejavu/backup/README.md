@@ -43,7 +43,8 @@ belong to this install rather than to the user are left out: counters, dates, id
 
 `AutoBackup` backs up by itself a few seconds after any of those settings changes, and once a day with the open tabs.
 It keeps the newest backups (10 unless the user chose otherwise) in a folder inside Dejavu, or in a folder the user
-picked, which stays when Dejavu is uninstalled. Nothing is written when the settings are the same as in the last backup
-(`BackupJson.fingerprint`). Restoring first saves a backup of how things are (`BackupKind.BEFORE_RESTORE`), then Dejavu
-restarts so every setting is read anew; the prefs of about:config go into `prefs.js` at that start, before Gecko reads
-it (`GeckoPrefs.applyPending`).
+picked, which stays when Dejavu is uninstalled. A backup the user pinned stays besides those and is not counted with
+them; the pin is `-pinned` at the end of its file name (`BackupZip.isPinnedName`), so it stays with the file. Nothing
+is written when the settings are the same as in the last backup (`BackupJson.fingerprint`). Restoring first saves a
+backup of how things are (`BackupKind.BEFORE_RESTORE`), then Dejavu restarts so every setting is read anew; the prefs of
+about:config go into `prefs.js` at that start, before Gecko reads it (`GeckoPrefs.applyPending`).

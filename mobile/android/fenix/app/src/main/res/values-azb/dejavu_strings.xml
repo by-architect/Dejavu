@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">گئری قایتار</string>
     <string name="dejavu_backup_sync_note">ایش ساحه‌لرینیز Zen ایله همگام‌سازی اولونور، بونا گؤره گئری قایتاردیغینیز شئی Zen-ه ده گئدیر و همگام‌سازی اونو یئنه ده دَییشه بیلر.</string>
     <string name="dejavu_backup_zen_restore">Zen-دن گئری قایتار</string>
-    <string name="dejavu_backup_zen_hint">Zen ایش ساحه‌لرینیزی کومپیوترینیزده اونون پروفیل پوشه‌سینده zen-sessions.jsonlz4 فایلیندا ساخلاییر، داها کؤهنه کوپیالاری ایسه zen-sessions-backup-دا ساخلانیر. اونلاردان بیرینی، کانتینر آدلارینیز اوچون containers.json ایله بیرلیکده، بو تلفنه کوپی ائدین و بورادا سئچین.</string>
     <string name="dejavu_backup_zen_choice">Zen-ین ایش ساحه‌لرینی سیزینکیلرین یانینا اَلاوه ائدین، یا دا سیزینکیلری اونلارلا عوض ائدین. ایندی آچیق اولان تاغلار آچیق قالیر.</string>
     <string name="dejavu_backup_zen_unpinned">برکیدیلمه‌میش تاغلاری دا آچ</string>
     <string name="dejavu_backup_zen_unpinned_count">برکیدیلمه‌میش تاغلار: %1$d. اونلار یوکلنمه‌دن آچیلیر.</string>
-    <string name="dejavu_backup_zen_left_out">بعضی تاغلار بو فایل‌لاردا آدی اولمایان کانتینرلردن ایستیفاده ائدیر، بونا گؤره کانتینرسیز آچیلیر. اونلاری ساخلاماق اوچون عئینی Zen پروفیلیندن containers.json فایلینی دا سئچین.</string>
     <string name="dejavu_backup_zen_add">اَلاوه ات</string>
     <string name="dejavu_backup_zen_replace">عوض ائت</string>
     <string name="dejavu_backup_saved">یدک نوسخه ساخلاندی</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">بو یدک نوسخه Dejavu-نون داها یئنی ورسییاسیندان‌دیر. اونو گئری قایتارماق اوچون Dejavu-نو یئنیله‌یین.</string>
     <string name="dejavu_backup_zen_restored">Zen-دن گئری قایتاریلدی</string>
     <string name="dejavu_backup_zen_failed">Zen-دن گئری قایتاریلا بیلمه‌دی. یئنیدن چالیشین.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 فایلینی یا دا zen-sessions-backup ایچینده‌کی کوپیالاریندان بیرینی سئچین.</string>
     <string name="dejavu_custom_action_kind_request">سورغو گؤندر</string>
     <string name="dejavu_custom_action_kind_share">اپا پایلاش</string>
     <string name="dejavu_share_action_app">اپ</string>

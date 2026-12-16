@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Bərpa et</string>
     <string name="dejavu_backup_sync_note">İş sahələriniz Zen ilə sinxronlaşdırılır, ona görə bərpa etdikləriniz Zen-ə də gedir, sinxronlaşdırma isə onu yenidən dəyişə bilər.</string>
     <string name="dejavu_backup_zen_restore">Zen-dən bərpa et</string>
-    <string name="dejavu_backup_zen_hint">Zen iş sahələrinizi kompüterinizdəki profil qovluğunda zen-sessions.jsonlz4 faylında, köhnə nüsxələri isə zen-sessions-backup qovluğunda saxlayır. Birini konteyner adlarınız üçün containers.json ilə birlikdə bu telefona kopyalayın və burada seçin.</string>
     <string name="dejavu_backup_zen_choice">Zen-in iş sahələrini sizinkilərin yanına əlavə edin və ya sizinkiləri onlarla əvəz edin. İndi açıq olan vərəqlər açıq qalır.</string>
     <string name="dejavu_backup_zen_unpinned">Bərkidilməmiş vərəqləri də aç</string>
     <string name="dejavu_backup_zen_unpinned_count">Bərkidilməmiş vərəqlər: %1$d. Yüklənmədən açılır.</string>
-    <string name="dejavu_backup_zen_left_out">Bəzi vərəqlər bu faylların adını çəkmədiyi konteynerlərdən istifadə edir, ona görə konteynersiz açılır. Onları saxlamaq üçün eyni Zen profilindən containers.json faylını da seçin.</string>
     <string name="dejavu_backup_zen_add">Əlavə et</string>
     <string name="dejavu_backup_zen_replace">Əvəz et</string>
     <string name="dejavu_backup_saved">Ehtiyat nüsxə saxlanıldı</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Bu ehtiyat nüsxə Dejavu-nun daha yeni versiyasındandır. Bərpa etmək üçün Dejavu-nu yeniləyin.</string>
     <string name="dejavu_backup_zen_restored">Zen-dən bərpa edildi</string>
     <string name="dejavu_backup_zen_failed">Zen-dən bərpa etmək mümkün olmadı. Yenidən cəhd edin.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 faylını və ya zen-sessions-backup qovluğundakı nüsxələrindən birini seçin.</string>
     <string name="dejavu_custom_action_kind_request">Sorğu göndər</string>
     <string name="dejavu_custom_action_kind_share">Tətbiqə paylaş</string>
     <string name="dejavu_share_action_app">Tətbiq</string>

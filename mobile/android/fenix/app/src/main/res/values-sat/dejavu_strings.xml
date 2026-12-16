@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">ᱨᱤᱥᱴᱚᱨ ᱢᱮ</string>
     <string name="dejavu_backup_sync_note">ᱟᱢᱟᱜ ᱣᱟᱨᱠᱥᱯᱮᱥ ᱠᱚ Zen ᱥᱟᱶ ᱥᱤᱝᱠ ᱦᱩᱭ ᱟ, ᱚᱱᱟᱛᱮ ᱟᱢ ᱨᱤᱥᱴᱚᱨ ᱞᱮᱱ ᱠᱚ ᱦᱚᱸ Zen ᱛᱮ ᱥᱮᱱᱚᱜ ᱟ, ᱟᱨ ᱥᱤᱝᱠ ᱫᱚ ᱚᱱᱟ ᱠᱚ ᱫᱩᱦᱲᱟ ᱵᱚᱫᱚᱞ ᱫᱟᱲᱮᱭᱟᱜ ᱟ ᱾</string>
     <string name="dejavu_backup_zen_restore">Zen ᱠᱷᱚᱱ ᱨᱤᱥᱴᱚᱨ ᱢᱮ</string>
-    <string name="dejavu_backup_zen_hint">Zen ᱫᱚ ᱟᱢᱟᱜ ᱣᱟᱨᱠᱥᱯᱮᱥ ᱠᱚ ᱟᱢᱟᱜ ᱠᱟᱢᱯᱭᱩᱴᱚᱨ ᱨᱮ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱯᱨᱚᱯᱷᱟᱭᱞ ᱯᱷᱚᱞᱰᱚᱨ ᱨᱮ zen-sessions.jsonlz4 ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱟ, ᱟᱨ ᱢᱟᱲᱟᱝ ᱨᱮᱭᱟᱜ ᱠᱚᱯᱤ ᱠᱚ zen-sessions-backup ᱨᱮ ᱾ ᱢᱤᱫᱴᱟᱹᱝ ᱠᱚᱯᱤ ᱱᱚᱶᱟ ᱯᱷᱚᱱ ᱛᱮ ᱠᱚᱯᱤ ᱢᱮ, ᱟᱢᱟᱜ ᱠᱚᱱᱴᱮᱱᱟᱨ ᱧᱩᱛᱩᱢ ᱠᱚ ᱞᱟᱹᱜᱤᱫ containers.json ᱥᱟᱶ, ᱟᱨ ᱱᱚᱰᱮ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
     <string name="dejavu_backup_zen_choice">Zen ᱨᱮᱭᱟᱜ ᱣᱟᱨᱠᱥᱯᱮᱥ ᱠᱚ ᱟᱢᱟᱜ ᱣᱟᱨᱠᱥᱯᱮᱥ ᱠᱚ ᱥᱟᱶ ᱥᱮᱞᱮᱫᱽ ᱢᱮ, ᱥᱮ ᱟᱢᱟᱜ ᱣᱟᱨᱠᱥᱯᱮᱥ ᱠᱚ ᱚᱱᱟ ᱠᱚ ᱛᱮ ᱵᱚᱫᱚᱞ ᱢᱮ ᱾ ᱱᱤᱛᱚᱜ ᱡᱷᱤᱡᱽ ᱟᱠᱟᱱ ᱴᱮᱵᱽ ᱠᱚ ᱡᱷᱤᱡᱽ ᱨᱮᱜᱮ ᱛᱟᱦᱮᱸ ᱟ ᱾</string>
     <string name="dejavu_backup_zen_unpinned">ᱟᱹᱱᱯᱤᱱ ᱴᱮᱵᱽ ᱠᱚ ᱦᱚᱸ ᱡᱷᱤᱡᱽ ᱢᱮ</string>
     <string name="dejavu_backup_zen_unpinned_count">ᱟᱹᱱᱯᱤᱱ ᱴᱮᱵᱽ ᱠᱚ: %1$d ᱾ ᱚᱱᱟ ᱠᱚ ᱞᱚᱰ ᱵᱟᱭ ᱠᱟᱛᱮ ᱡᱷᱤᱡᱽ ᱟ ᱾</string>
-    <string name="dejavu_backup_zen_left_out">ᱡᱟᱦᱟᱸ ᱴᱮᱵᱽ ᱠᱚ ᱱᱚᱶᱟ ᱨᱮᱫᱽ ᱨᱮ ᱧᱩᱛᱩᱢ ᱵᱟᱹᱱᱩᱜ ᱠᱟᱱ ᱠᱚᱱᱴᱮᱱᱟᱨ ᱵᱮᱵᱷᱟᱨ ᱟ, ᱚᱱᱟ ᱠᱚ ᱠᱚᱱᱴᱮᱱᱟᱨ ᱵᱟᱹᱱᱩᱜ ᱛᱮ ᱡᱷᱤᱡᱽ ᱟ ᱾ ᱚᱱᱟ ᱠᱚ ᱥᱟᱧᱪᱟᱣ ᱞᱟᱹᱜᱤᱫ Zen ᱨᱮᱭᱟᱜ ᱚᱱᱟ ᱜᱮ ᱯᱨᱚᱯᱷᱟᱭᱞ ᱠᱷᱚᱱ containers.json ᱦᱚᱸ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
     <string name="dejavu_backup_zen_add">ᱥᱮᱞᱮᱫᱽ ᱢᱮ</string>
     <string name="dejavu_backup_zen_replace">ᱵᱚᱫᱚᱞ ᱢᱮ</string>
     <string name="dejavu_backup_saved">ᱵᱮᱠᱚᱯ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">ᱱᱚᱶᱟ ᱵᱮᱠᱚᱯ ᱫᱚ Dejavu ᱨᱮᱭᱟᱜ ᱱᱟᱶᱟ ᱵᱷᱚᱨᱥᱚᱱ ᱠᱷᱚᱱ ᱠᱟᱱᱟ ᱾ ᱨᱤᱥᱴᱚᱨ ᱞᱟᱹᱜᱤᱫ Dejavu ᱟᱯᱰᱮᱴ ᱢᱮ ᱾</string>
     <string name="dejavu_backup_zen_restored">Zen ᱠᱷᱚᱱ ᱨᱤᱥᱴᱚᱨ ᱮᱱᱟ</string>
     <string name="dejavu_backup_zen_failed">Zen ᱠᱷᱚᱱ ᱨᱤᱥᱴᱚᱨ ᱵᱟᱭ ᱦᱩᱭ ᱮᱱᱟ ᱾ ᱫᱩᱦᱲᱟ ᱠᱚᱨᱩᱢᱩᱴᱩ ᱢᱮ ᱾</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4, ᱥᱮ zen-sessions-backup ᱠᱷᱚᱱ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱠᱚᱯᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
     <string name="dejavu_custom_action_kind_request">ᱢᱤᱫ ᱨᱤᱠᱣᱮᱥᱴ ᱵᱷᱮᱡᱟᱭ ᱢᱮ</string>
     <string name="dejavu_custom_action_kind_share">ᱢᱤᱫ ᱮᱯ ᱛᱮ ᱦᱟᱹᱴᱤᱧ ᱢᱮ</string>
     <string name="dejavu_share_action_app">ᱮᱯ</string>

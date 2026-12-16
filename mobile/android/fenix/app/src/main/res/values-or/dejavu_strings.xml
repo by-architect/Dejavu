@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">ପୁନଃସ୍ଥାପନ କରନ୍ତୁ</string>
     <string name="dejavu_backup_sync_note">ଆପଣଙ୍କ କାର୍ଯ୍ୟକ୍ଷେତ୍ର Zen ସହିତ ସିଙ୍କ ହୁଏ, ତେଣୁ ଆପଣ ଯାହା ପୁନଃସ୍ଥାପନ କରନ୍ତି ତାହା Zen କୁ ମଧ୍ୟ ଯାଏ, ଏବଂ ସିଙ୍କ ଏହାକୁ ପୁଣି ବଦଳାଇପାରେ।</string>
     <string name="dejavu_backup_zen_restore">Zen ରୁ ପୁନଃସ୍ଥାପନ କରନ୍ତୁ</string>
-    <string name="dejavu_backup_zen_hint">Zen ଆପଣଙ୍କ କାର୍ଯ୍ୟକ୍ଷେତ୍ରକୁ ଆପଣଙ୍କ କମ୍ପ୍ୟୁଟରରେ ଥିବା ଏହାର ପ୍ରୋଫାଇଲ୍ ଫୋଲଡରରେ zen-sessions.jsonlz4 ରେ ରଖେ, ଏବଂ ପୁରୁଣା ନକଲଗୁଡ଼ିକୁ zen-sessions-backup ରେ। ସେଥିରୁ ଗୋଟିଏକୁ, ଆପଣଙ୍କ କଣ୍ଟେନର ନାମ ପାଇଁ containers.json ସହିତ, ଏହି ଫୋନ୍‌କୁ ନକଲ କରନ୍ତୁ ଏବଂ ଏଠାରେ ବାଛନ୍ତୁ।</string>
     <string name="dejavu_backup_zen_choice">ଆପଣଙ୍କ କାର୍ଯ୍ୟକ୍ଷେତ୍ର ପାଖରେ Zen ର କାର୍ଯ୍ୟକ୍ଷେତ୍ର ଯୋଡନ୍ତୁ, କିମ୍ବା ଆପଣଙ୍କ କାର୍ଯ୍ୟକ୍ଷେତ୍ରକୁ ସେଗୁଡ଼ିକ ଦ୍ୱାରା ବଦଳାନ୍ତୁ। ବର୍ତ୍ତମାନ ଖୋଲା ଥିବା ଟ୍ୟାବ୍ ଖୋଲା ରହିବ।</string>
     <string name="dejavu_backup_zen_unpinned">ପିନ୍ ହୋଇନଥିବା ଟ୍ୟାବ୍ ମଧ୍ୟ ଖୋଲନ୍ତୁ</string>
     <string name="dejavu_backup_zen_unpinned_count">ପିନ୍ ହୋଇନଥିବା ଟ୍ୟାବ୍: %1$d। ସେଗୁଡ଼ିକ ଲୋଡ୍ ନହୋଇ ଖୋଲେ।</string>
-    <string name="dejavu_backup_zen_left_out">କିଛି ଟ୍ୟାବ୍ ଏପରି କଣ୍ଟେନର ବ୍ୟବହାର କରନ୍ତି ଯାହାର ନାମ ଏହି ଫାଇଲଗୁଡ଼ିକରେ ନାହିଁ, ତେଣୁ ସେଗୁଡ଼ିକ କଣ୍ଟେନର ବିନା ଖୋଲେ। ସେଗୁଡ଼ିକୁ ରଖିବାକୁ ସମାନ Zen ପ୍ରୋଫାଇଲ୍‌ର containers.json ମଧ୍ୟ ବାଛନ୍ତୁ।</string>
     <string name="dejavu_backup_zen_add">ଯୋଡନ୍ତୁ</string>
     <string name="dejavu_backup_zen_replace">ବଦଳାନ୍ତୁ</string>
     <string name="dejavu_backup_saved">ବ୍ୟାକଅପ୍ ସଞ୍ଚୟ ହେଲା</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ଏହି ବ୍ୟାକଅପ୍ Dejavu ର ଏକ ନୂଆ ସଂସ୍କରଣରୁ। ଏହାକୁ ପୁନଃସ୍ଥାପନ କରିବାକୁ Dejavu ଅପଡେଟ୍ କରନ୍ତୁ।</string>
     <string name="dejavu_backup_zen_restored">Zen ରୁ ପୁନଃସ୍ଥାପିତ ହେଲା</string>
     <string name="dejavu_backup_zen_failed">Zen ରୁ ପୁନଃସ୍ଥାପନ ହୋଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 ବାଛନ୍ତୁ, କିମ୍ବା zen-sessions-backup ରୁ ଏହାର ଏକ ନକଲ ବାଛନ୍ତୁ।</string>
     <string name="dejavu_custom_action_kind_request">ଅନୁରୋଧ ପଠାନ୍ତୁ</string>
     <string name="dejavu_custom_action_kind_share">ଏକ ଆପ୍‌କୁ ସେୟାର୍ କରନ୍ତୁ</string>
     <string name="dejavu_share_action_app">ଆପ୍</string>

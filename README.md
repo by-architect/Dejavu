@@ -172,6 +172,8 @@ last, or a private tab. Back takes you straight back to the app you came from.
 - **Sync with Zen and Firefox:** Your workspaces, with their colors and icons, containers, pinned tabs, essentials and
   folders stay the same in Zen on your computer and in Dejavu on your other devices. Unpinned tabs can sync too. Or
   follow Firefox: each of your computers and phones gets its own workspace, with its pinned tabs and tab groups.
+- **Backups:** Dejavu backs up every setting and workspace by itself, to a folder you pick if you like, and keeps the
+  newest backups plus the ones you pin. It also brings your workspaces in from the backup folder of Zen.
 - **Tablets and keyboards:** On large screens, tabs, workspaces and the page controls can sit in a sidebar, search
   floats in the middle of the page and Settings opens in two panes. Keyboard shortcuts can be changed in Customize.
 - **Search keywords:** Type @ to pick a search engine, or give engines and bookmarks a keyword to reach them by typing

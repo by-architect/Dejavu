@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">ወደነበረበት መልስ</string>
     <string name="dejavu_backup_sync_note">የስራ ቦታዎችዎ ከZen ጋር ይመሳሰላሉ፣ ስለዚህ ወደነበረበት የሚመልሱት ወደ Zenም ይሄዳል፣ ማመሳሰሉም እንደገና ሊቀይረው ይችላል።</string>
     <string name="dejavu_backup_zen_restore">ከZen ወደነበረበት መልስ</string>
-    <string name="dejavu_backup_zen_hint">Zen የስራ ቦታዎችዎን በኮምፒውተርዎ ላይ ባለው የመገለጫ አቃፊው ውስጥ በ zen-sessions.jsonlz4 ውስጥ ያስቀምጣል፣ የቆዩ ቅጂዎች ደግሞ በ zen-sessions-backup ውስጥ አሉ። አንዱን ወደዚህ ስልክ ይቅዱ፣ ከ containers.json ጋር ለመያዣዎችዎ ስሞች፣ እና እዚህ ይምረጧቸው።</string>
     <string name="dejavu_backup_zen_choice">የZen የስራ ቦታዎችን ከእርስዎ ጎን ያክሉ፣ ወይም የእርስዎን በእነሱ ይተኩ። አሁን የተከፈቱ ትሮች ክፍት ሆነው ይቆያሉ።</string>
     <string name="dejavu_backup_zen_unpinned">ያልተሰኩ ትሮችንም ክፈት</string>
     <string name="dejavu_backup_zen_unpinned_count">ያልተሰኩ ትሮች፦ %1$d። ሳይጫኑ ይከፈታሉ።</string>
-    <string name="dejavu_backup_zen_left_out">አንዳንድ ትሮች እነዚህ ፋይሎች የማይሰይሟቸውን መያዣዎች ይጠቀማሉ፣ ስለዚህ ያለ መያዣ ይከፈታሉ። እነሱን ለማቆየት ከተመሳሳዩ የZen መገለጫ containers.json ንም ይምረጡ።</string>
     <string name="dejavu_backup_zen_add">አክል</string>
     <string name="dejavu_backup_zen_replace">ተካ</string>
     <string name="dejavu_backup_saved">ምትኬ ተቀምጧል</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ይህ ምትኬ የተሰራው በአዲስ የDejavu ስሪት ነው። ወደነበረበት ለመመለስ Dejavuን ያዘምኑ።</string>
     <string name="dejavu_backup_zen_restored">ከZen ወደነበረበት ተመልሷል</string>
     <string name="dejavu_backup_zen_failed">ከZen ወደነበረበት መመለስ አልተቻለም። እንደገና ይሞክሩ።</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 ን፣ ወይም ከ zen-sessions-backup ውስጥ ካሉት ቅጂዎቹ አንዱን ይምረጡ።</string>
     <string name="dejavu_custom_action_kind_request">ጥያቄ ላክ</string>
     <string name="dejavu_custom_action_kind_share">ለመተግበሪያ አጋራ</string>
     <string name="dejavu_share_action_app">መተግበሪያ</string>

@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Ripristina</string>
     <string name="dejavu_backup_sync_note">I to spasi de laoro i se sincroniza co Zen, alora cuel che te ripristini el va anca so Zen, e ła sincronizasion ła pol canbiarlo ancora.</string>
     <string name="dejavu_backup_zen_restore">Ripristina da Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen el tien i to spasi de laoro in zen-sessions.jsonlz4, inte ła cartela del so profiło so’l to computer, co łe copie pì vece in zen-sessions-backup. Copia un de łori so sto tełèfono, co containers.json par i nomi dei to contenidori, e sielzi i file cuà.</string>
     <string name="dejavu_backup_zen_choice">Gionta i spasi de laoro de Zen visin ai to, o sostituisi i to co łori. Łe schede verte adeso łe resta verte.</string>
     <string name="dejavu_backup_zen_unpinned">Verxi anca łe schede no fisà</string>
     <string name="dejavu_backup_zen_unpinned_count">Schede no fisà: %1$d. Łe se verxe sensa caricar.</string>
-    <string name="dejavu_backup_zen_left_out">Algune schede łe dopara contenidori che sti file no i nomena, alora łe se verxe sensa contenidor. Sielzi anca containers.json del steso profiło de Zen par tegnerli.</string>
     <string name="dejavu_backup_zen_add">Gionta</string>
     <string name="dejavu_backup_zen_replace">Sostituisi</string>
     <string name="dejavu_backup_saved">Copia de sicuresa salvà</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Sta copia de sicuresa ła vien da na version pì nova de Dejavu. Ajorna Dejavu par ripristinarła.</string>
     <string name="dejavu_backup_zen_restored">Ripristinà da Zen</string>
     <string name="dejavu_backup_zen_failed">No xe stà posibiłe ripristinar da Zen. Prova da novo.</string>
-    <string name="dejavu_backup_zen_bad_file">Sielzi zen-sessions.jsonlz4, o una de łe so copie da zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Manda na richiesta</string>
     <string name="dejavu_custom_action_kind_share">Condividi co n’app</string>
     <string name="dejavu_share_action_app">App</string>

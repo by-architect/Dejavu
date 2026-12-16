@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">بیرته راګرځول</string>
     <string name="dejavu_backup_sync_note">ستاسو ساحې له Zen سره همغږي کېږي، نو هغه څه چې بیرته یې راګرځوئ Zen ته هم ځي، او همغږي کول ښايي بیا یې بدل کړي.</string>
     <string name="dejavu_backup_zen_restore">له Zen څخه بیرته راګرځول</string>
-    <string name="dejavu_backup_zen_hint">Zen ستاسو ساحې په خپل پروفایل پوښه کې، ستاسو په کمپیوټر کې، په zen-sessions.jsonlz4 کې ساتي، او زړې کاپي په zen-sessions-backup کې. یو یې دې تلیفون ته کاپي کړئ، د کانتینرونو د نومونو لپاره له containers.json سره، او دلته یې وټاکئ.</string>
     <string name="dejavu_backup_zen_choice">د Zen ساحې ستاسو ساحو ته ورزیاتې کړئ، یا ستاسو ساحې په هغو بدلې کړئ. هغه ټبونه چې اوس خلاص دي خلاص پاتې کېږي.</string>
     <string name="dejavu_backup_zen_unpinned">نه پین شوي ټبونه هم خلاصول</string>
     <string name="dejavu_backup_zen_unpinned_count">نه پین شوي ټبونه: %1$d. دوی پرته له بارولو خلاصېږي.</string>
-    <string name="dejavu_backup_zen_left_out">ځینې ټبونه هغه کانتینرونه کاروي چې دا دوتنې یې نومونه نه لري، نو دوی پرته له کانتینره خلاصېږي. د ساتلو لپاره د Zen له همدې پروفایل څخه containers.json هم وټاکئ.</string>
     <string name="dejavu_backup_zen_add">زیاتول</string>
     <string name="dejavu_backup_zen_replace">بدلول</string>
     <string name="dejavu_backup_saved">بیک اپ خوندي شو</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">دا بیک اپ د Dejavu له نوې نسخې څخه دی. د بیرته راګرځولو لپاره Dejavu تازه کړئ.</string>
     <string name="dejavu_backup_zen_restored">له Zen څخه بیرته راګرځول شو</string>
     <string name="dejavu_backup_zen_failed">له Zen څخه بیرته نه شو راګرځول. بیا هڅه وکړئ.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 یا د zen-sessions-backup څخه یې یوه کاپي وټاکئ.</string>
     <string name="dejavu_custom_action_kind_request">غوښتنه لېږل</string>
     <string name="dejavu_custom_action_kind_share">ایپ ته شریکول</string>
     <string name="dejavu_share_action_app">ایپ</string>

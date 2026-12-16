@@ -755,11 +755,9 @@
     <string name="dejavu_backup_restore_button">Adfer</string>
     <string name="dejavu_backup_sync_note">Mae eich gweithleoedd yn cydweddu â Zen, felly mae’r hyn rydych chi’n ei adfer yn mynd i Zen hefyd, ac efallai y bydd cydweddu yn ei newid eto.</string>
     <string name="dejavu_backup_zen_restore">Adfer o Zen</string>
-    <string name="dejavu_backup_zen_hint">Mae Zen yn cadw eich gweithleoedd yn zen-sessions.jsonlz4 yn ei ffolder proffil ar eich cyfrifiadur, gyda chopïau hŷn yn zen-sessions-backup. Copïwch un i’r ffôn hwn, gyda containers.json ar gyfer enwau eich cynwysyddion, a dewiswch nhw yma.</string>
     <string name="dejavu_backup_zen_choice">Ychwanegwch weithleoedd Zen wrth ymyl eich rhai chi, neu amnewidiwch eich rhai chi â nhw. Mae’r tabiau sydd ar agor nawr yn aros ar agor.</string>
     <string name="dejavu_backup_zen_unpinned">Agor tabiau heb eu pinio hefyd</string>
     <string name="dejavu_backup_zen_unpinned_count">Tabiau heb eu pinio: %1$d. Maen nhw’n agor heb lwytho.</string>
-    <string name="dejavu_backup_zen_left_out">Mae rhai tabiau’n defnyddio cynwysyddion nad ydyn nhw’n cael eu henwi yn y ffeiliau hyn, felly maen nhw’n agor heb gynhwysydd. Dewiswch containers.json o’r un proffil Zen hefyd i’w cadw.</string>
     <string name="dejavu_backup_zen_add">Ychwanegu</string>
     <string name="dejavu_backup_zen_replace">Amnewid</string>
     <string name="dejavu_backup_saved">Copi wrth gefn wedi’i gadw</string>
@@ -770,7 +768,6 @@
     <string name="dejavu_backup_too_new">Mae’r copi wrth gefn hwn o fersiwn mwy newydd o Dejavu. Diweddarwch Dejavu i’w adfer.</string>
     <string name="dejavu_backup_zen_restored">Wedi’u hadfer o Zen</string>
     <string name="dejavu_backup_zen_failed">Methu adfer o Zen. Ceisiwch eto.</string>
-    <string name="dejavu_backup_zen_bad_file">Dewiswch zen-sessions.jsonlz4, neu un o’i gopïau o zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Anfon cais</string>
     <string name="dejavu_custom_action_kind_share">Rhannu i ap</string>
     <string name="dejavu_share_action_app">Ap</string>

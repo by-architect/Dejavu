@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">I-restore</string>
     <string name="dejavu_backup_sync_note">Ang imong mga workspace ma-sync sa Zen, busa ang imong i-restore moadto usab sa Zen, ug mahimong usbon kini pag-usab sa sync.</string>
     <string name="dejavu_backup_zen_restore">I-restore gikan sa Zen</string>
-    <string name="dejavu_backup_zen_hint">Gitipigan sa Zen ang imong mga workspace sa zen-sessions.jsonlz4 sa profile folder niini sa imong kompyuter, uban sa mas karaang mga kopya sa zen-sessions-backup. Kopyaha ang usa niini ngadto niini nga telepono, uban sa containers.json para sa mga ngalan sa imong mga container, ug pilia kini dinhi.</string>
     <string name="dejavu_backup_zen_choice">Idugang ang mga workspace sa Zen tupad sa imong mga workspace, o ilisi ang imong mga workspace niini. Ang mga tab nga naabli karon magpabilin nga abli.</string>
     <string name="dejavu_backup_zen_unpinned">Ablihi usab ang mga tab nga dili naka-pin</string>
     <string name="dejavu_backup_zen_unpinned_count">Dili naka-pin nga mga tab: %1$d. Maabli kini nga walay pag-load.</string>
-    <string name="dejavu_backup_zen_left_out">Ang ubang mga tab naggamit og mga container nga wala ngalana niini nga mga file, busa maabli kini nga walay container. Pilia usab ang containers.json gikan sa samang Zen profile aron mapabilin kini.</string>
     <string name="dejavu_backup_zen_add">Idugang</string>
     <string name="dejavu_backup_zen_replace">Ilisi</string>
     <string name="dejavu_backup_saved">Natipigan ang backup</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Kini nga backup gikan sa mas bag-ong Dejavu. I-update ang Dejavu aron ma-restore kini.</string>
     <string name="dejavu_backup_zen_restored">Na-restore gikan sa Zen</string>
     <string name="dejavu_backup_zen_failed">Dili ma-restore gikan sa Zen. Sulayi pag-usab.</string>
-    <string name="dejavu_backup_zen_bad_file">Pilia ang zen-sessions.jsonlz4, o usa sa mga kopya niini gikan sa zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Magpadala og request</string>
     <string name="dejavu_custom_action_kind_share">I-share sa usa ka app</string>
     <string name="dejavu_share_action_app">App</string>

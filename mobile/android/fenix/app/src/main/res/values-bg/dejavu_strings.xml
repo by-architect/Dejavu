@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Възстановяване</string>
     <string name="dejavu_backup_sync_note">Работните ви пространства се синхронизират със Zen, затова възстановеното отива и в Zen, а синхронизирането може да го промени отново.</string>
     <string name="dejavu_backup_zen_restore">Възстановяване от Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen пази работните ви пространства във файла zen-sessions.jsonlz4 в папката на профила си на компютъра ви, а по-старите копия — в zen-sessions-backup. Копирайте един от тях на този телефон, заедно с containers.json за имената на контейнерите, и ги изберете тук.</string>
     <string name="dejavu_backup_zen_choice">Добавете работните пространства от Zen към вашите или заменете вашите с тях. Отворените в момента раздели остават отворени.</string>
     <string name="dejavu_backup_zen_unpinned">Отваряне и на незакачените раздели</string>
     <string name="dejavu_backup_zen_unpinned_count">Незакачени раздели: %1$d. Отварят се без зареждане.</string>
-    <string name="dejavu_backup_zen_left_out">Някои раздели използват контейнери, които тези файлове не назовават, затова се отварят без контейнер. Изберете и containers.json от същия профил на Zen, за да ги запазите.</string>
     <string name="dejavu_backup_zen_add">Добавяне</string>
     <string name="dejavu_backup_zen_replace">Замяна</string>
     <string name="dejavu_backup_saved">Резервното копие е запазено</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Това резервно копие е от по-нова версия на Dejavu. Актуализирайте Dejavu, за да го възстановите.</string>
     <string name="dejavu_backup_zen_restored">Възстановено от Zen</string>
     <string name="dejavu_backup_zen_failed">Възстановяването от Zen не успя. Опитайте отново.</string>
-    <string name="dejavu_backup_zen_bad_file">Изберете zen-sessions.jsonlz4 или някое от копията му в zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Изпращане на заявка</string>
     <string name="dejavu_custom_action_kind_share">Споделяне с приложение</string>
     <string name="dejavu_share_action_app">Приложение</string>

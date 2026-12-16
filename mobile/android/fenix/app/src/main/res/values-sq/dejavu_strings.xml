@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Riktheje</string>
     <string name="dejavu_backup_sync_note">Hapësirat tuaja të punës njëkohësohen me Zen-in, ndaj ç’riktheni shkon edhe te Zen-i, dhe njëkohësimi mund ta ndryshojë sërish.</string>
     <string name="dejavu_backup_zen_restore">Riktheje nga Zen-i</string>
-    <string name="dejavu_backup_zen_hint">Zen-i i mban hapësirat tuaja të punës te zen-sessions.jsonlz4 në dosjen e profilit të tij në kompjuterin tuaj, me kopje më të vjetra te zen-sessions-backup. Kopjojeni një prej tyre në këtë telefon, me containers.json për emrat e kontejnerëve, dhe zgjidhni ato këtu.</string>
     <string name="dejavu_backup_zen_choice">Shtoni hapësirat e punës të Zen-it pranë tuajave, ose zëvendësoni tuajat me to. Skedat e hapura tani mbeten të hapura.</string>
     <string name="dejavu_backup_zen_unpinned">Hap edhe skedat e pafiksuara</string>
     <string name="dejavu_backup_zen_unpinned_count">Skeda të pafiksuara: %1$d. Hapen pa u ngarkuar.</string>
-    <string name="dejavu_backup_zen_left_out">Disa skeda përdorin kontejnerë që këto kartela s’i emërtojnë, ndaj hapen pa kontejner. Zgjidhni edhe containers.json nga i njëjti profil Zen, që t’i mbani.</string>
     <string name="dejavu_backup_zen_add">Shto</string>
     <string name="dejavu_backup_zen_replace">Zëvendëso</string>
     <string name="dejavu_backup_saved">Kopjeruajtja u ruajt</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Kjo kopjeruajtje është nga një version më i ri i Dejavu-së. Përditësoni Dejavu-n që ta riktheni.</string>
     <string name="dejavu_backup_zen_restored">U rikthye nga Zen-i</string>
     <string name="dejavu_backup_zen_failed">S’u rikthye dot nga Zen-i. Riprovoni.</string>
-    <string name="dejavu_backup_zen_bad_file">Zgjidhni zen-sessions.jsonlz4, ose një nga kopjet e tij te zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Dërgo një kërkesë</string>
     <string name="dejavu_custom_action_kind_share">Ndaje me një aplikacion</string>
     <string name="dejavu_share_action_app">Aplikacion</string>

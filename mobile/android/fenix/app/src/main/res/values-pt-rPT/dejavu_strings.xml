@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Os teus espaços de trabalho sincronizam com o Zen, por isso o que restaurares também vai para o Zen, e a sincronização pode alterá-lo novamente.</string>
     <string name="dejavu_backup_zen_restore">Restaurar a partir do Zen</string>
-    <string name="dejavu_backup_zen_hint">O Zen guarda os teus espaços de trabalho em zen-sessions.jsonlz4, na pasta do perfil dele no teu computador, com cópias mais antigas em zen-sessions-backup. Copia um para este telemóvel, com containers.json para os nomes dos teus contentores, e escolhe-os aqui.</string>
     <string name="dejavu_backup_zen_choice">Adiciona os espaços de trabalho do Zen junto aos teus, ou substitui os teus por eles. Os separadores abertos agora continuam abertos.</string>
     <string name="dejavu_backup_zen_unpinned">Abrir também separadores não fixados</string>
     <string name="dejavu_backup_zen_unpinned_count">Separadores não fixados: %1$d. Abrem sem carregar.</string>
-    <string name="dejavu_backup_zen_left_out">Alguns separadores usam contentores que estes ficheiros não nomeiam, por isso abrem sem contentor. Escolhe também o containers.json do mesmo perfil do Zen para os manter.</string>
     <string name="dejavu_backup_zen_add">Adicionar</string>
     <string name="dejavu_backup_zen_replace">Substituir</string>
     <string name="dejavu_backup_saved">Cópia de segurança guardada</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Esta cópia de segurança é de um Dejavu mais recente. Atualiza o Dejavu para a restaurar.</string>
     <string name="dejavu_backup_zen_restored">Restaurado a partir do Zen</string>
     <string name="dejavu_backup_zen_failed">Não foi possível restaurar a partir do Zen. Tente novamente.</string>
-    <string name="dejavu_backup_zen_bad_file">Escolhe o zen-sessions.jsonlz4, ou uma das cópias dele em zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Enviar um pedido</string>
     <string name="dejavu_custom_action_kind_share">Partilhar para uma aplicação</string>
     <string name="dejavu_share_action_app">Aplicação</string>

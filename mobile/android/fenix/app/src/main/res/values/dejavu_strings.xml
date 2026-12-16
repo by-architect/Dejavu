@@ -1426,18 +1426,22 @@
     <string name="dejavu_backup_restore_button">Restore</string>
     <!-- Shown in the dialogs that confirm restoring, when the workspaces of this phone sync with Zen, a browser for computers, through the Mozilla account. -->
     <string name="dejavu_backup_sync_note">Your workspaces sync with Zen, so what you restore goes to Zen too, and sync may change it again.</string>
-    <!-- Button that opens files from Zen, a browser for computers, to bring its workspaces here. Also the title of the dialog that confirms it. -->
+    <!-- Button that brings the workspaces of Zen, a browser for computers, here from the newest backup in the folder Zen backs up to. Also the title of the dialog that confirms it. -->
     <string name="dejavu_backup_zen_restore">Restore from Zen</string>
-    <!-- Text below that button. "zen-sessions.jsonlz4", "zen-sessions-backup" and "containers.json" are names of files and folders of Zen and stay as they are. -->
-    <string name="dejavu_backup_zen_hint">Zen keeps your workspaces in zen-sessions.jsonlz4 in its profile folder on your computer, with older copies in zen-sessions-backup. Copy one to this phone, with containers.json for your container names, and pick them here.</string>
+    <!-- Shown under "Restore from Zen" once the user picked the folder Zen backs up to. %1$s is the name of that folder, like "Restore Firefox". -->
+    <string name="dejavu_backup_zen_from_folder">From the newest backup in %1$s</string>
+    <!-- Entry of the backup screen that shows the folder Zen backs up to, and picks another one. -->
+    <string name="dejavu_backup_zen_folder">Zen’s backup folder</string>
+    <!-- Text below the Zen entries of the backup screen. "Restore Firefox" is the name Zen gives the folder it backs up to and stays as it is. "zen-sessions.jsonlz4" and "containers.json" are names of files of Zen and stay as they are. -->
+    <string name="dejavu_backup_zen_folder_hint">Turn on backups in Zen’s settings, then copy or sync the folder Zen backs up to, Restore Firefox, to this phone and pick it here. Dejavu brings in the workspaces of the newest backup in it. A copy of Zen’s profile folder, with zen-sessions.jsonlz4 and containers.json, works too.</string>
     <!-- Text of the dialog that confirms restoring from Zen, above its buttons Add and Replace. -->
     <string name="dejavu_backup_zen_choice">Add Zen’s workspaces next to yours, or replace yours with them. Tabs open now stay open.</string>
     <!-- Switch of the dialog that confirms restoring from Zen: whether the tabs Zen has open that are not pinned come along too. -->
     <string name="dejavu_backup_zen_unpinned">Also open unpinned tabs</string>
     <!-- Text below that switch. %1$d is how many unpinned tabs come along. They open without loading their pages until they are shown. -->
     <string name="dejavu_backup_zen_unpinned_count">Unpinned tabs: %1$d. They open without loading.</string>
-    <!-- Shown in that dialog when tabs from Zen use containers whose names the picked files do not hold. "containers.json" is the name of a file of Zen and stays as it is. -->
-    <string name="dejavu_backup_zen_left_out">Some tabs use containers these files don’t name, so they open without one. Pick containers.json from the same Zen profile too to keep them.</string>
+    <!-- Shown in that dialog when tabs from Zen use containers that the backup doesn’t name, so they open without a container. -->
+    <string name="dejavu_backup_zen_containers_left_out">Some tabs use containers this backup doesn’t name, so they open without one.</string>
     <!-- Button of that dialog that adds Zen's workspaces next to the ones on this phone. -->
     <string name="dejavu_backup_zen_add">Add</string>
     <!-- Button of that dialog that removes the workspaces on this phone and puts Zen's in their place. -->
@@ -1458,8 +1462,14 @@
     <string name="dejavu_backup_zen_restored">Restored from Zen</string>
     <!-- Short message when bringing workspaces from Zen failed. -->
     <string name="dejavu_backup_zen_failed">Couldn’t restore from Zen. Try again.</string>
-    <!-- Short message when the chosen files hold no workspaces of Zen. "zen-sessions.jsonlz4" and "zen-sessions-backup" are names of a file and a folder of Zen and stay as they are. -->
-    <string name="dejavu_backup_zen_bad_file">Pick zen-sessions.jsonlz4, or one of its copies from zen-sessions-backup.</string>
+    <!-- Short message when the folder the user picked holds no backup of Zen. "Restore Firefox" is the name Zen gives the folder it backs up to and stays as it is. -->
+    <string name="dejavu_backup_zen_no_backup">There’s no Zen backup in this folder. Pick the folder Zen backs up to, Restore Firefox.</string>
+    <!-- Short message when the newest backup of Zen is protected with a password, which Dejavu can’t open. -->
+    <string name="dejavu_backup_zen_encrypted">A password protects this Zen backup, so Dejavu can’t open it. Turn off the backup password in Zen’s settings, then try again.</string>
+    <!-- Short message when the folder Zen backs up to, picked before, can no longer be opened, as when it was deleted. -->
+    <string name="dejavu_backup_zen_folder_gone">Dejavu can’t open Zen’s backup folder anymore. Pick it again.</string>
+    <!-- Short message when the newest backup of Zen holds no workspaces. -->
+    <string name="dejavu_backup_zen_no_workspaces">This Zen backup holds no workspaces.</string>
     <!-- Choice at the top of the custom action editor: the action sends a web request to a server, like custom actions always did. -->
     <string name="dejavu_custom_action_kind_request">Send a request</string>
     <!-- Choice at the top of the custom action editor: the action shares the links of its tabs to an app on the phone, like WhatsApp or Signal. -->
@@ -1532,6 +1542,16 @@
     <string name="dejavu_backup_restore_replaces_all">Restoring replaces the settings, workspaces, pinned tabs and essentials on this phone. Tabs open now stay open, and a backup of how things are now is saved first.</string>
     <!-- Last line of the dialog that confirms restoring a backup. -->
     <string name="dejavu_backup_restart_note">Dejavu restarts to finish restoring.</string>
+    <!-- Read out by screen readers for the pin button at the end of a saved backup. A pinned backup is never deleted to make room for newer ones. -->
+    <string name="dejavu_backup_pin">Pin backup</string>
+    <!-- Read out by screen readers for the pin button at the end of a pinned backup, which unpins it. -->
+    <string name="dejavu_backup_unpin">Unpin backup</string>
+    <!-- Shown next to a saved backup the user pinned. -->
+    <string name="dejavu_backup_pinned">Pinned</string>
+    <!-- Text below the list of saved backups. -->
+    <string name="dejavu_backup_pin_hint">Tap the pin of a backup to keep it. Pinned backups stay until you unpin them, and the backups to keep are counted without them.</string>
+    <!-- Short message when a saved backup could not be pinned or unpinned, as when its folder doesn’t let Dejavu rename files. -->
+    <string name="dejavu_backup_pin_failed">Couldn’t change the backup. Try again.</string>
     <!-- Read out by screen readers for the button of the player on the home screen that mutes the media a tab plays. -->
     <string name="dejavu_media_mute">Mute</string>
     <!-- Read out by screen readers for the button of the player on the home screen that turns the sound of the media back on. -->

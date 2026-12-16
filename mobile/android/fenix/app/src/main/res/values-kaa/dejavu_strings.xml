@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Qayta tiklew</string>
     <string name="dejavu_backup_sync_note">Jumıs maydanlarıńız Zen menen sinxronlastırıladı, sonlıqtan qayta tiklegenińiz Zen-ge de ótedi, hám sinxronlastırıw onı qayta ózgertiwi múmkin.</string>
     <string name="dejavu_backup_zen_restore">Zen-nen qayta tiklew</string>
-    <string name="dejavu_backup_zen_hint">Zen jumıs maydanlarıńızdı kompyuterińizdegi profil papkasındaǵı zen-sessions.jsonlz4 faylında saqlaydı, onıń eski nusqaları zen-sessions-backup ishinde bar. Birin usı telefonǵa, konteyner atları ushın containers.json menen birge kóshiriń hám bul jerde tańlań.</string>
     <string name="dejavu_backup_zen_choice">Zen-niń jumıs maydanların óz jumıs maydanlarıńızǵa qosıń yamasa óz jumıs maydanlarıńızdı olar menen almastırıń. Házir ashıq betler ashıq qaladı.</string>
     <string name="dejavu_backup_zen_unpinned">Bekitilmegen betlerdi de ashıw</string>
     <string name="dejavu_backup_zen_unpinned_count">Bekitilmegen betler: %1$d. Olar júklenbey ashıladı.</string>
-    <string name="dejavu_backup_zen_left_out">Ayırım betler usı fayllarda atı kórsetilmegen konteynerlerdi paydalanadı, sonlıqtan olar konteynersiz ashıladı. Olardı saqlap qalıw ushın Zen-niń sol profilinen containers.json faylın da tańlań.</string>
     <string name="dejavu_backup_zen_add">Qosıw</string>
     <string name="dejavu_backup_zen_replace">Almastırıw</string>
     <string name="dejavu_backup_saved">Zapas nusqası saqlandı</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Bul zapas nusqası Dejavu-dıń jańaraq nusqasınan. Qayta tiklew ushın Dejavu-nı jańalań.</string>
     <string name="dejavu_backup_zen_restored">Zen-nen qayta tiklendi</string>
     <string name="dejavu_backup_zen_failed">Zen-nen qayta tiklew múmkin bolmadı. Qayta urınıp kóriń.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 yamasa onıń zen-sessions-backup ishindegi nusqalarınan birin tańlań.</string>
     <string name="dejavu_custom_action_kind_request">Soraw jiberiw</string>
     <string name="dejavu_custom_action_kind_share">Baǵdarlamaǵa bólisiw</string>
     <string name="dejavu_share_action_app">Baǵdarlama</string>

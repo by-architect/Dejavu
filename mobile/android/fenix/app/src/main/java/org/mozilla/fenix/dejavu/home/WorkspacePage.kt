@@ -1001,7 +1001,7 @@ private fun SectionDivider(
 
 /**
  * "New Tab" opens the search. Long-pressing it lists the containers to open the new tab in, and a shortcut to the
- * container settings. The square button at its end opens the search for a new private tab (#329).
+ * container settings. The private tab button at its end opens the search for a new private tab (#329).
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -1075,7 +1075,7 @@ private fun NewTabRow(
     }
 }
 
-/** The square button at the end of "New Tab", which opens the search for a new private tab. */
+/** The button at the end of "New Tab", which opens the search for a new private tab. */
 @Composable
 private fun NewPrivateTabButton(enabled: Boolean, onClick: () -> Unit) {
     val taps = rememberIconTaps()
@@ -1086,7 +1086,6 @@ private fun NewPrivateTabButton(enabled: Boolean, onClick: () -> Unit) {
             .padding(end = 4.dp)
             .size(PRIVATE_TAB_BUTTON_SIZE)
             .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = CURRENT_ALPHA))
             .clickable(enabled = enabled, role = Role.Button) {
                 taps.tap()
                 onClick()

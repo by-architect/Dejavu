@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Obnovit</string>
     <string name="dejavu_backup_sync_note">Vaše pracovní prostory se synchronizují se Zenem, takže to, co obnovíte, se dostane i do Zenu a synchronizace to může znovu změnit.</string>
     <string name="dejavu_backup_zen_restore">Obnovit ze Zenu</string>
-    <string name="dejavu_backup_zen_hint">Zen ukládá vaše pracovní prostory do souboru zen-sessions.jsonlz4 ve složce profilu na vašem počítači, starší kopie jsou v zen-sessions-backup. Zkopírujte jeden z nich do tohoto telefonu spolu se souborem containers.json s názvy kontejnerů a vyberte je zde.</string>
     <string name="dejavu_backup_zen_choice">Přidejte pracovní prostory ze Zenu vedle svých, nebo jimi své nahraďte. Právě otevřené panely zůstanou otevřené.</string>
     <string name="dejavu_backup_zen_unpinned">Otevřít i nepřipnuté panely</string>
     <string name="dejavu_backup_zen_unpinned_count">Nepřipnuté panely: %1$d. Otevřou se bez načtení.</string>
-    <string name="dejavu_backup_zen_left_out">Některé panely používají kontejnery, jejichž názvy v těchto souborech nejsou, takže se otevřou bez kontejneru. Chcete-li je zachovat, vyberte i soubor containers.json ze stejného profilu Zenu.</string>
     <string name="dejavu_backup_zen_add">Přidat</string>
     <string name="dejavu_backup_zen_replace">Nahradit</string>
     <string name="dejavu_backup_saved">Záloha uložena</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Tato záloha pochází z novější verze Dejavu. Chcete-li ji obnovit, aktualizujte Dejavu.</string>
     <string name="dejavu_backup_zen_restored">Obnoveno ze Zenu</string>
     <string name="dejavu_backup_zen_failed">Obnovení ze Zenu se nepodařilo. Zkuste to znovu.</string>
-    <string name="dejavu_backup_zen_bad_file">Vyberte zen-sessions.jsonlz4 nebo jednu z jeho kopií ze zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Odeslat požadavek</string>
     <string name="dejavu_custom_action_kind_share">Sdílet do aplikace</string>
     <string name="dejavu_share_action_app">Aplikace</string>

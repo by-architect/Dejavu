@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Atkurti</string>
     <string name="dejavu_backup_sync_note">Jūsų darbo erdvės sinchronizuojamos su Zen, todėl tai, ką atkursite, pateks ir į Zen, o sinchronizavimas gali tai vėl pakeisti.</string>
     <string name="dejavu_backup_zen_restore">Atkurti iš Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen jūsų darbo erdves laiko faile zen-sessions.jsonlz4 savo profilio aplanke jūsų kompiuteryje, o senesnes kopijas – aplanke zen-sessions-backup. Nukopijuokite vieną iš jų į šį telefoną kartu su containers.json, kad išliktų konteinerių pavadinimai, ir pasirinkite juos čia.</string>
     <string name="dejavu_backup_zen_choice">Pridėkite Zen darbo erdves šalia savųjų arba pakeiskite savąsias jomis. Šiuo metu atvertos kortelės lieka atvertos.</string>
     <string name="dejavu_backup_zen_unpinned">Taip pat atverti neprisegtas korteles</string>
     <string name="dejavu_backup_zen_unpinned_count">Neprisegtos kortelės: %1$d. Jos atveriamos be įkėlimo.</string>
-    <string name="dejavu_backup_zen_left_out">Kai kurios kortelės naudoja konteinerius, kurių šie failai nemini, todėl atveriamos be konteinerio. Kad jie išliktų, pasirinkite ir to paties Zen profilio containers.json.</string>
     <string name="dejavu_backup_zen_add">Pridėti</string>
     <string name="dejavu_backup_zen_replace">Pakeisti</string>
     <string name="dejavu_backup_saved">Atsarginė kopija įrašyta</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Ši atsarginė kopija sukurta naujesne Dejavu versija. Atnaujinkite Dejavu, kad ją atkurtumėte.</string>
     <string name="dejavu_backup_zen_restored">Atkurta iš Zen</string>
     <string name="dejavu_backup_zen_failed">Nepavyko atkurti iš Zen. Bandykite dar kartą.</string>
-    <string name="dejavu_backup_zen_bad_file">Pasirinkite zen-sessions.jsonlz4 arba vieną jo kopijų iš zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Siųsti užklausą</string>
     <string name="dejavu_custom_action_kind_share">Dalintis per programą</string>
     <string name="dejavu_share_action_app">Programa</string>

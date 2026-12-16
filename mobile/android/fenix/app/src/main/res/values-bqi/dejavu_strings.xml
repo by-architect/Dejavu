@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">بازیابی</string>
     <string name="dejavu_backup_sync_note">فضا یلت با Zen همگام می‌بن، سی همی چیزی که بازیابی می‌کنی بره Zen ام می‌ره، و همگامی ممکنه دوباره آلشتش کنه.</string>
     <string name="dejavu_backup_zen_restore">بازیابی ز Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen فضا یلت ره من zen-sessions.jsonlz4 من پوشه پروفایلش رو کامپیوترت نگه می‌داره، و کپی یل کهنه‌تر من zen-sessions-backup. یکیش ره بره ای گوشی کپی کو، با containers.json بره نام کانتینر یلت، و اینه پسندشون کو.</string>
     <string name="dejavu_backup_zen_choice">فضا یل Zen ره کنار فضا یلت بیار، یا فضا یلت ره وا اونا عوض کو. بلگه یلی که الان وازن واز می‌مونن.</string>
     <string name="dejavu_backup_zen_unpinned">بلگه یل سنجاق‌نوابیده ام واز کو</string>
     <string name="dejavu_backup_zen_unpinned_count">بلگه یل سنجاق‌نوابیده: %1$d. بدون بار وابیڌن واز می‌بن.</string>
-    <string name="dejavu_backup_zen_left_out">چن تا بلگه کانتینر یلی کار می‌بره که ای فایل یل نامشون ره نارن، سی همی بدون کانتینر واز می‌بن. containers.json ره ام ز همو پروفایل Zen پسند کو تا نگهشون داری.</string>
     <string name="dejavu_backup_zen_add">ٱووردن</string>
     <string name="dejavu_backup_zen_replace">عوض کردن</string>
     <string name="dejavu_backup_saved">پشتیوان ذخیره وابی</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ای پشتیوان ز یه نسخه نۊتر Dejavu یه. بره بازیابیش، Dejavu ره تازه کو.</string>
     <string name="dejavu_backup_zen_restored">ز Zen بازیابی وابی</string>
     <string name="dejavu_backup_zen_failed">ز Zen بازیابی نوابی. دوباره امتحان کو.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 ره پسند کو، یا یکی ز کپی یلش ره ز zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">رسۊوی یه درخواست</string>
     <string name="dejavu_custom_action_kind_share">یک رسۊوی بره یه برنومه</string>
     <string name="dejavu_share_action_app">برنومه</string>

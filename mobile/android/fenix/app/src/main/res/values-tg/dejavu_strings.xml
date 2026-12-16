@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Барқарор кардан</string>
     <string name="dejavu_backup_sync_note">Фазоҳои шумо бо Zen ҳамоҳанг мешаванд, бинобар ин он чизе ки барқарор мекунед, ба Zen низ меравад ва ҳамоҳангсозӣ метавонад онро боз тағйир диҳад.</string>
     <string name="dejavu_backup_zen_restore">Барқарор кардан аз Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen фазоҳои шуморо дар файли zen-sessions.jsonlz4 дар ҷузвдони профили худ дар компютери шумо нигоҳ медорад ва нусхаҳои куҳнатарро дар zen-sessions-backup. Яке аз онҳоро ба ин телефон нусха бардоред, ҳамроҳи containers.json барои номҳои контейнерҳои шумо, ва онҳоро дар ин ҷо интихоб кунед.</string>
     <string name="dejavu_backup_zen_choice">Фазоҳои Zen-ро ба фазоҳои худ илова кунед ё фазоҳои худро бо онҳо иваз кунед. Варақаҳое, ки ҳоло кушодаанд, кушода мемонанд.</string>
     <string name="dejavu_backup_zen_unpinned">Варақаҳои начаспонидашударо низ кушодан</string>
     <string name="dejavu_backup_zen_unpinned_count">Варақаҳои начаспонидашуда: %1$d. Онҳо бе боркунӣ кушода мешаванд.</string>
-    <string name="dejavu_backup_zen_left_out">Баъзе варақаҳо контейнерҳоеро истифода мебаранд, ки номи онҳо дар ин файлҳо нест, бинобар ин онҳо бе контейнер кушода мешаванд. Барои нигоҳ доштани онҳо containers.json-ро аз ҳамон профили Zen низ интихоб кунед.</string>
     <string name="dejavu_backup_zen_add">Илова кардан</string>
     <string name="dejavu_backup_zen_replace">Иваз кардан</string>
     <string name="dejavu_backup_saved">Нусхаи эҳтиётӣ нигоҳ дошта шуд</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ин нусхаи эҳтиётӣ аз версияи навтари Dejavu мебошад. Барои барқарор кардани он Dejavu-ро навсозӣ кунед.</string>
     <string name="dejavu_backup_zen_restored">Аз Zen барқарор карда шуд</string>
     <string name="dejavu_backup_zen_failed">Барқарорсозӣ аз Zen иҷро нашуд. Аз нав кӯшиш кунед.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 ё яке аз нусхаҳои онро аз zen-sessions-backup интихоб кунед.</string>
     <string name="dejavu_custom_action_kind_request">Фиристодани дархост</string>
     <string name="dejavu_custom_action_kind_share">Мубодила ба барнома</string>
     <string name="dejavu_share_action_app">Барнома</string>

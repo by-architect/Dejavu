@@ -36,6 +36,29 @@ class Glow(val color: Int, val x: Float, val y: Float, val reach: Float, val str
  * @property ground The color under the glows.
  */
 enum class WallpaperArt(val key: String, val ground: Int, val glows: List<Glow>) {
+    /** A blurred white, which a fresh install starts with in the light theme. */
+    WHITE(
+        "white",
+        0xFFF7F7F9.toInt(),
+        listOf(
+            Glow(0xFFE2E5EC.toInt(), 0.08f, 0.1f, 0.6f, 0.85f),
+            Glow(0xFFFFFFFF.toInt(), 0.92f, 0.42f, 0.42f, 0.9f),
+            Glow(0xFFD9DCE4.toInt(), 0.22f, 0.95f, 0.62f, 0.75f),
+            Glow(0xFFEEEAE4.toInt(), 0.95f, 0.92f, 0.4f, 0.55f),
+        ),
+    ),
+
+    /** A blurred black, which a fresh install starts with in the dark theme. */
+    BLACK(
+        "black",
+        0xFF050506.toInt(),
+        listOf(
+            Glow(0xFF30333C.toInt(), 0.08f, 0.1f, 0.55f, 0.95f),
+            Glow(0xFF3E414A.toInt(), 0.95f, 0.42f, 0.36f, 0.7f),
+            Glow(0xFF24262D.toInt(), 0.28f, 0.97f, 0.6f, 0.95f),
+            Glow(0xFF2B2D34.toInt(), 0.96f, 0.92f, 0.4f, 0.75f),
+        ),
+    ),
     GOLD(
         "gold",
         0xFF0F0A06.toInt(),

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Ripristine</string>
     <string name="dejavu_backup_sync_note">I tiei spazis di lavôr a vegnin sincronizâts cun Zen, duncje ce che tu ripristinis al va ancje in Zen, e la sincronizazion e pues cambiâlu di gnûf.</string>
     <string name="dejavu_backup_zen_restore">Ripristine di Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen al ten i tiei spazis di lavôr in zen-sessions.jsonlz4, te cartele dal so profîl sul to computer, cun copiis plui vecjis in zen-sessions-backup. Copie un di lôr su chest telefon, adun cun containers.json pai nons dai contenidôrs, e sielç i file achì.</string>
     <string name="dejavu_backup_zen_choice">Zonte i spazis di lavôr di Zen dongje dai tiei, o sostituìs i tiei cun chei. Lis schedis vierzudis cumò a restin vierzudis.</string>
     <string name="dejavu_backup_zen_unpinned">Vierç ancje lis schedis no fissadis</string>
     <string name="dejavu_backup_zen_unpinned_count">Schedis no fissadis: %1$d. A si vierzin cence cjamâ lis pagjinis.</string>
-    <string name="dejavu_backup_zen_left_out">Ciertis schedis a doprin contenidôrs che no son in chescj file, duncje a si vierzin cence contenidôr. Sielç ancje containers.json dal stes profîl di Zen par tignî i contenidôrs.</string>
     <string name="dejavu_backup_zen_add">Zonte</string>
     <string name="dejavu_backup_zen_replace">Sostituìs</string>
     <string name="dejavu_backup_saved">Copie di sigurece salvade</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Cheste copie di sigurece e ven di une version plui gnove di Dejavu. Inzorne Dejavu par ripristinâle.</string>
     <string name="dejavu_backup_zen_restored">Ripristinât di Zen</string>
     <string name="dejavu_backup_zen_failed">Impussibil ripristinâ di Zen. Torne prove.</string>
-    <string name="dejavu_backup_zen_bad_file">Sielç zen-sessions.jsonlz4, o une des sôs copiis di zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Mande une richieste</string>
     <string name="dejavu_custom_action_kind_share">Condivît cuntune aplicazion</string>
     <string name="dejavu_share_action_app">Aplicazion</string>

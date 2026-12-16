@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">Khôi phục</string>
     <string name="dejavu_backup_sync_note">Không gian làm việc của bạn được đồng bộ hóa với Zen, nên những gì bạn khôi phục cũng sẽ đến Zen, và đồng bộ hóa có thể thay đổi chúng lần nữa.</string>
     <string name="dejavu_backup_zen_restore">Khôi phục từ Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen lưu không gian làm việc của bạn trong zen-sessions.jsonlz4 ở thư mục hồ sơ của nó trên máy tính, cùng các bản sao cũ hơn trong zen-sessions-backup. Hãy sao chép một tập tin sang điện thoại này, cùng với containers.json để có tên các vùng chứa, rồi chọn chúng tại đây.</string>
     <string name="dejavu_backup_zen_choice">Thêm các không gian làm việc của Zen cạnh không gian làm việc của bạn, hoặc thay thế không gian làm việc của bạn bằng chúng. Các thẻ đang mở hiện tại vẫn được giữ mở.</string>
     <string name="dejavu_backup_zen_unpinned">Mở cả các thẻ chưa ghim</string>
     <string name="dejavu_backup_zen_unpinned_count">Thẻ chưa ghim: %1$d. Chúng mở ra mà không tải trang.</string>
-    <string name="dejavu_backup_zen_left_out">Một số thẻ dùng các vùng chứa mà những tập tin này không nêu tên, nên chúng mở mà không có vùng chứa. Hãy chọn thêm containers.json từ cùng hồ sơ Zen để giữ lại chúng.</string>
     <string name="dejavu_backup_zen_add">Thêm</string>
     <string name="dejavu_backup_zen_replace">Thay thế</string>
     <string name="dejavu_backup_saved">Đã lưu bản sao lưu</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">Bản sao lưu này đến từ phiên bản Dejavu mới hơn. Hãy cập nhật Dejavu để khôi phục nó.</string>
     <string name="dejavu_backup_zen_restored">Đã khôi phục từ Zen</string>
     <string name="dejavu_backup_zen_failed">Không thể khôi phục từ Zen. Hãy thử lại.</string>
-    <string name="dejavu_backup_zen_bad_file">Hãy chọn zen-sessions.jsonlz4, hoặc một trong các bản sao của nó trong zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Gửi yêu cầu</string>
     <string name="dejavu_custom_action_kind_share">Chia sẻ đến ứng dụng</string>
     <string name="dejavu_share_action_app">Ứng dụng</string>

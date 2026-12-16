@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">복원</string>
     <string name="dejavu_backup_sync_note">작업 공간이 Zen과 동기화되므로 복원한 내용도 Zen으로 전송되며, 동기화로 다시 바뀔 수 있습니다.</string>
     <string name="dejavu_backup_zen_restore">Zen에서 복원</string>
-    <string name="dejavu_backup_zen_hint">Zen은 작업 공간을 컴퓨터의 프로필 폴더에 있는 zen-sessions.jsonlz4에 저장하며, 이전 사본은 zen-sessions-backup에 있습니다. 그중 하나를 컨테이너 이름이 담긴 containers.json과 함께 이 휴대폰으로 복사한 다음, 여기서 선택하세요.</string>
     <string name="dejavu_backup_zen_choice">Zen의 작업 공간을 내 작업 공간 옆에 추가하거나 내 작업 공간을 Zen의 것으로 교체합니다. 지금 열려 있는 탭은 그대로 열려 있습니다.</string>
     <string name="dejavu_backup_zen_unpinned">고정되지 않은 탭도 열기</string>
     <string name="dejavu_backup_zen_unpinned_count">고정되지 않은 탭: %1$d개. 페이지를 불러오지 않고 열립니다.</string>
-    <string name="dejavu_backup_zen_left_out">일부 탭은 이 파일들에 이름이 없는 컨테이너를 사용하므로 컨테이너 없이 열립니다. 컨테이너를 유지하려면 같은 Zen 프로필의 containers.json도 선택하세요.</string>
     <string name="dejavu_backup_zen_add">추가</string>
     <string name="dejavu_backup_zen_replace">교체</string>
     <string name="dejavu_backup_saved">백업을 저장했습니다</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">이 백업은 더 최신 버전의 Dejavu에서 만든 것입니다. 복원하려면 Dejavu를 업데이트하세요.</string>
     <string name="dejavu_backup_zen_restored">Zen에서 복원했습니다</string>
     <string name="dejavu_backup_zen_failed">Zen에서 복원할 수 없습니다. 다시 시도하세요.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 또는 zen-sessions-backup에 있는 사본 중 하나를 선택하세요.</string>
     <string name="dejavu_custom_action_kind_request">요청 보내기</string>
     <string name="dejavu_custom_action_kind_share">앱으로 공유</string>
     <string name="dejavu_share_action_app">앱</string>

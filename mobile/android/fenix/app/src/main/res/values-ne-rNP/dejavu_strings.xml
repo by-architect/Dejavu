@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">पुनर्स्थापना गर्नुहोस्</string>
     <string name="dejavu_backup_sync_note">तपाईंका कार्यक्षेत्रहरु Zen सँग सिंक हुन्छन्, त्यसैले तपाईंले पुनर्स्थापना गरेको कुरा Zen मा पनि जान्छ, र सिंकले यसलाई फेरि परिवर्तन गर्न सक्छ।</string>
     <string name="dejavu_backup_zen_restore">Zen बाट पुनर्स्थापना गर्नुहोस्</string>
-    <string name="dejavu_backup_zen_hint">Zen ले तपाईंका कार्यक्षेत्रहरु तपाईंको कम्प्युटरमा रहेको आफ्नो प्रोफाइल फोल्डरभित्र zen-sessions.jsonlz4 मा राख्छ, पुराना प्रतिलिपिहरु zen-sessions-backup मा हुन्छन्। एउटा यो फोनमा प्रतिलिपि गर्नुहोस्, कन्टेनरका नामहरुका लागि containers.json सहित, र यहाँ तिनलाई छान्नुहोस्।</string>
     <string name="dejavu_backup_zen_choice">Zen का कार्यक्षेत्रहरु तपाईंका कार्यक्षेत्रहरुसँगै थप्नुहोस्, वा तपाईंका कार्यक्षेत्रहरु तिनले बदल्नुहोस्। अहिले खुला ट्याबहरु खुलै रहन्छन्।</string>
     <string name="dejavu_backup_zen_unpinned">पिन नगरिएका ट्याबहरु पनि खोल्नुहोस्</string>
     <string name="dejavu_backup_zen_unpinned_count">पिन नगरिएका ट्याबहरु: %1$d। तिनीहरु लोड नभई खुल्छन्।</string>
-    <string name="dejavu_backup_zen_left_out">केही ट्याबहरुले यी फाइलहरुमा नाम नभएका कन्टेनरहरु प्रयोग गर्छन्, त्यसैले तिनीहरु कन्टेनर बिना खुल्छन्। तिनलाई राख्न त्यही Zen प्रोफाइलको containers.json पनि छान्नुहोस्।</string>
     <string name="dejavu_backup_zen_add">थप्नुहोस्</string>
     <string name="dejavu_backup_zen_replace">बदल्नुहोस्</string>
     <string name="dejavu_backup_saved">ब्याकअप सुरक्षित गरियो</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">यो ब्याकअप Dejavu को नयाँ संस्करणको हो। यसलाई पुनर्स्थापना गर्न Dejavu अपडेट गर्नुहोस्।</string>
     <string name="dejavu_backup_zen_restored">Zen बाट पुनर्स्थापना गरियो</string>
     <string name="dejavu_backup_zen_failed">Zen बाट पुनर्स्थापना गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 वा zen-sessions-backup बाट यसको कुनै प्रतिलिपि छान्नुहोस्।</string>
     <string name="dejavu_custom_action_kind_request">अनुरोध पठाउनुहोस्</string>
     <string name="dejavu_custom_action_kind_share">एपमा सेयर गर्नुहोस्</string>
     <string name="dejavu_share_action_app">एप</string>

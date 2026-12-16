@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">ກູ້ຄືນ</string>
     <string name="dejavu_backup_sync_note">ພື້ນທີ່ເຮັດວຽກຂອງທ່ານຊິງຄ໌ກັບ Zen, ສິ່ງທີ່ທ່ານກູ້ຄືນຈຶ່ງຈະໄປທີ່ Zen ນຳ, ແລະ ການຊິງຄ໌ອາດປ່ຽນມັນອີກ.</string>
     <string name="dejavu_backup_zen_restore">ກູ້ຄືນຈາກ Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen ເກັບພື້ນທີ່ເຮັດວຽກຂອງທ່ານໄວ້ໃນ zen-sessions.jsonlz4 ໃນໂຟນເດີໂປຣໄຟລ໌ຂອງມັນຢູ່ຄອມພິວເຕີຂອງທ່ານ, ມີສຳເນົາເກົ່າກວ່າຢູ່ໃນ zen-sessions-backup. ສຳເນົາອັນໃດອັນໜຶ່ງມາໃສ່ໂທລະສັບເຄື່ອງນີ້ ພ້ອມກັບ containers.json ສຳລັບຊື່ຄອນເທນເນີຂອງທ່ານ, ແລ້ວເລືອກພວກມັນຢູ່ບ່ອນນີ້.</string>
     <string name="dejavu_backup_zen_choice">ເພີ່ມພື້ນທີ່ເຮັດວຽກຂອງ Zen ໄວ້ຂ້າງພື້ນທີ່ເຮັດວຽກຂອງທ່ານ, ຫຼື ແທນທີ່ຂອງທ່ານດ້ວຍພວກມັນ. ແທັບທີ່ເປີດຢູ່ດຽວນີ້ຈະຍັງເປີດຢູ່.</string>
     <string name="dejavu_backup_zen_unpinned">ເປີດແທັບທີ່ບໍ່ໄດ້ປັກໄວ້ນຳ</string>
     <string name="dejavu_backup_zen_unpinned_count">ແທັບທີ່ບໍ່ໄດ້ປັກໄວ້: %1$d. ພວກມັນເປີດໂດຍບໍ່ໂຫຼດ.</string>
-    <string name="dejavu_backup_zen_left_out">ບາງແທັບໃຊ້ຄອນເທນເນີທີ່ບໍ່ມີຊື່ໃນໄຟລ໌ເຫຼົ່ານີ້, ດັ່ງນັ້ນມັນຈະເປີດໂດຍບໍ່ມີຄອນເທນເນີ. ເລືອກ containers.json ຈາກໂປຣໄຟລ໌ Zen ດຽວກັນນຳເພື່ອເກັບໄວ້.</string>
     <string name="dejavu_backup_zen_add">ເພີ່ມ</string>
     <string name="dejavu_backup_zen_replace">ແທນທີ່</string>
     <string name="dejavu_backup_saved">ບັນທຶກການສຳຮອງແລ້ວ</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">ການສຳຮອງນີ້ມາຈາກ Dejavu ລຸ້ນທີ່ໃໝ່ກວ່າ. ອັບເດດ Dejavu ເພື່ອກູ້ຄືນມັນ.</string>
     <string name="dejavu_backup_zen_restored">ກູ້ຄືນຈາກ Zen ແລ້ວ</string>
     <string name="dejavu_backup_zen_failed">ບໍ່ສາມາດກູ້ຄືນຈາກ Zen ໄດ້. ລອງໃໝ່ອີກຄັ້ງ.</string>
-    <string name="dejavu_backup_zen_bad_file">ເລືອກ zen-sessions.jsonlz4 ຫຼື ສຳເນົາອັນໃດອັນໜຶ່ງຂອງມັນຈາກ zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">ສົ່ງຄຳຮ້ອງຂໍ</string>
     <string name="dejavu_custom_action_kind_share">ແບ່ງປັນໄປຫາ App</string>
     <string name="dejavu_share_action_app">App</string>

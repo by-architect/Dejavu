@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">Pulihkeun</string>
     <string name="dejavu_backup_sync_note">Rohangan anjeun disingkronkeun jeung Zen, jadi nu dipulihkeun ogé asup ka Zen, sarta singkronisasi bisa ngarobahna deui.</string>
     <string name="dejavu_backup_zen_restore">Pulihkeun ti Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen nyimpen rohangan anjeun dina zen-sessions.jsonlz4 dina map profilna di komputer anjeun, jeung salinan nu leuwih heubeul dina zen-sessions-backup. Salin salah sahijina ka telepon ieu, jeung containers.json pikeun ngaran wadah anjeun, tuluy pilih di dieu.</string>
     <string name="dejavu_backup_zen_choice">Tambahkeun rohangan Zen gigireun rohangan anjeun, atawa gantikeun rohangan anjeun ku éta. Tab nu dibuka ayeuna tetep dibuka.</string>
     <string name="dejavu_backup_zen_unpinned">Buka ogé tab nu teu disemat</string>
     <string name="dejavu_backup_zen_unpinned_count">Tab nu teu disemat: %1$d. Muka tanpa dimuat.</string>
-    <string name="dejavu_backup_zen_left_out">Sababaraha tab maké wadah nu teu disebut dina berkas ieu, jadi muka tanpa wadah. Pilih ogé containers.json tina profil Zen nu sarua pikeun ngajaga éta.</string>
     <string name="dejavu_backup_zen_add">Tambahkeun</string>
     <string name="dejavu_backup_zen_replace">Gantikeun</string>
     <string name="dejavu_backup_saved">Cadangan disimpen</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">Cadangan ieu ti Dejavu nu leuwih anyar. Update Dejavu pikeun mulihkeunana.</string>
     <string name="dejavu_backup_zen_restored">Dipulihkeun ti Zen</string>
     <string name="dejavu_backup_zen_failed">Teu bisa mulihkeun ti Zen. Cobaan deui.</string>
-    <string name="dejavu_backup_zen_bad_file">Pilih zen-sessions.jsonlz4, atawa salah sahiji salinanna tina zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Kirim request</string>
     <string name="dejavu_custom_action_kind_share">Bagikeun ka aplikasi</string>
     <string name="dejavu_share_action_app">Aplikasi</string>

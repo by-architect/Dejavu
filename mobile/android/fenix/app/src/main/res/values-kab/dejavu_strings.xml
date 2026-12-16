@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Err-d</string>
     <string name="dejavu_backup_sync_note">Imukan n umahil-ik ttwasdukklen akked Zen, ihi ayen i d-terreḍ ad iṛuḥ daɣen ɣer Zen, yerna asdukel yezmer ad t-ibeddel tikkelt-nniḍen.</string>
     <string name="dejavu_backup_zen_restore">Err-d seg Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen yeḥrez imukan n umahil-ik deg zen-sessions.jsonlz4, deg ukaram n umaɣnu-ines ɣef uselkim-ik, d tineɣlin tiqburin deg zen-sessions-backup. Nɣel yiwen ɣer tiliɣri-agi, akked containers.json i yismawen n yisenduqen-ik, syen fren-iten da.</string>
     <string name="dejavu_backup_zen_choice">Rnu imukan n umahil n Zen ɣer tama n wid-ik, neɣ beddel wid-ik s wid n Zen. Iccaren yeldin tura ad qqimen yeldin.</string>
     <string name="dejavu_backup_zen_unpinned">Ldi daɣen iccaren ur yessersen ara</string>
     <string name="dejavu_backup_zen_unpinned_count">Iccaren ur yessersen ara: %1$d. Ad ldin war asali.</string>
-    <string name="dejavu_backup_zen_left_out">Kra n yiccaren sseqdacen isenduqen ur d-ttbanen ara deg yifuyla-agi, ihi ad ldin war asenduq. Fren daɣen containers.json seg umaɣnu n Zen kifkif akken ad ten-teṭṭfeḍ.</string>
     <string name="dejavu_backup_zen_add">Rnu</string>
     <string name="dejavu_backup_zen_replace">Beddel</string>
     <string name="dejavu_backup_saved">Aḥraz yettwasekles</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Aḥraz-agi yekka-d seg lqem amaynut n Dejavu. Leqqem Dejavu akken ad t-terreḍ-d.</string>
     <string name="dejavu_backup_zen_restored">Yettwarra-d seg Zen</string>
     <string name="dejavu_backup_zen_failed">Ur nezmir ara ad nerr-d seg Zen. Ɛreḍ tikkelt-nniḍen.</string>
-    <string name="dejavu_backup_zen_bad_file">Fren zen-sessions.jsonlz4, neɣ yiwet seg tneɣlin-is seg zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Azen asuter</string>
     <string name="dejavu_custom_action_kind_share">Bḍu ɣer usnas</string>
     <string name="dejavu_share_action_app">Asnas</string>

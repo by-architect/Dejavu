@@ -7,6 +7,7 @@ package org.mozilla.fenix.dejavu.backup
 import android.content.Context
 import androidx.core.content.edit
 import java.io.File
+import kotlinx.coroutines.runBlocking
 import mozilla.components.support.test.robolectric.testContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -83,6 +84,65 @@ class AutoBackupTest {
 
         AutoBackup.prune(BackupFolder.Internal(dir), keep = 0)
         assertEquals(1, BackupFolder.Internal(dir).list().size)
+    }
+
+    @Test
+    fun `pinned backups stay and are not counted with the ones kept`() {
+        val dir = folder.newFolder("backups")
+        (1..7).forEach { day -> file(dir, "dejavu-auto-2026-12-0$day-120000.zip") }
+        file(dir, "dejavu-before-restore-2026-12-01-090000-pinned.zip")
+
+        val second = BackupFolder.Internal(dir).list().single { it.name == "dejavu-auto-2026-12-02-120000.zip" }
+        assertTrue(runBlocking { AutoBackup.setPinned(second, pinned = true) })
+        AutoBackup.prune(BackupFolder.Internal(dir), keep = 3)
+
+        assertEquals(
+            listOf(
+                "dejavu-auto-2026-12-07-120000.zip",
+                "dejavu-auto-2026-12-06-120000.zip",
+                "dejavu-auto-2026-12-05-120000.zip",
+                "dejavu-auto-2026-12-02-120000-pinned.zip",
+                "dejavu-before-restore-2026-12-01-090000-pinned.zip",
+            ),
+            BackupFolder.Internal(dir).list().map { it.name },
+        )
+        val listed = BackupFolder.Internal(dir).list()
+        assertEquals(listOf(false, false, false, true, true), listed.map { it.pinned })
+        assertEquals(BackupKind.BEFORE_RESTORE, listed.last().kind)
+    }
+
+    @Test
+    fun `an unpinned backup goes once it is older than the ones kept`() {
+        val dir = folder.newFolder("backups")
+        file(dir, "dejavu-auto-2026-12-01-120000-pinned.zip")
+        (2..4).forEach { day -> file(dir, "dejavu-auto-2026-12-0$day-120000.zip") }
+
+        val pinned = BackupFolder.Internal(dir).list().single { it.pinned }
+        assertTrue(runBlocking { AutoBackup.setPinned(pinned, pinned = false) })
+        assertTrue(File(dir, "dejavu-auto-2026-12-01-120000.zip").exists())
+        AutoBackup.prune(BackupFolder.Internal(dir), keep = 3)
+
+        assertEquals(
+            listOf(
+                "dejavu-auto-2026-12-02-120000.zip",
+                "dejavu-auto-2026-12-03-120000.zip",
+                "dejavu-auto-2026-12-04-120000.zip",
+            ),
+            dir.list()!!.sorted(),
+        )
+    }
+
+    @Test
+    fun `the pin of a backup is a mark at the end of its name`() {
+        val name = "dejavu-auto-2026-12-12-100000.zip"
+        val pinned = BackupZip.pinnedName(name, pinned = true)
+        assertEquals("dejavu-auto-2026-12-12-100000-pinned.zip", pinned)
+        assertEquals(pinned, BackupZip.pinnedName(pinned, pinned = true))
+        assertEquals(name, BackupZip.pinnedName(pinned, pinned = false))
+        assertEquals(name, BackupZip.pinnedName(name, pinned = false))
+        assertTrue(BackupZip.isPinnedName(pinned))
+        assertFalse(BackupZip.isPinnedName(name))
+        assertTrue(BackupFolder.isAutomaticName(pinned))
     }
 
     @Test

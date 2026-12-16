@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">i-Restore</string>
     <string name="dejavu_backup_sync_note">Ang imo mga workspace nagasync upod ang Zen, gani ang imo gina-restore makadto man sa Zen, kag mahimo ini nga mabaylo liwat sang sync.</string>
     <string name="dejavu_backup_zen_restore">i-Restore halin sa Zen</string>
-    <string name="dejavu_backup_zen_hint">Ginatipigan sang Zen ang imo mga workspace sa zen-sessions.jsonlz4 sa folder sang profile sini sa imo computer, upod ang mas tigulang nga mga kopya sa zen-sessions-backup. Kopyaha ang isa sa sini nga telepono, upod ang containers.json para sa mga ngalan sang imo mga container, kag pilia ini diri.</string>
     <string name="dejavu_backup_zen_choice">Idugang ang mga workspace sang Zen sa tupad sang imo, ukon ilisan ang imo sang sa Zen. Ang mga tab nga bukas subong magapabilin nga bukas.</string>
     <string name="dejavu_backup_zen_unpinned">Buksan man ang indi naka-pin nga mga tab</string>
     <string name="dejavu_backup_zen_unpinned_count">Indi naka-pin nga mga tab: %1$d. Magaabli ini nga wala ma-load.</string>
-    <string name="dejavu_backup_zen_left_out">Ang iban nga mga tab nagagamit sang mga container nga wala ginapangalan sang sini nga mga file, gani magaabli ini nga wala sing container. Pilia man ang containers.json halin sa pareho nga profile sang Zen agud mapabilin ini.</string>
     <string name="dejavu_backup_zen_add">Idugang</string>
     <string name="dejavu_backup_zen_replace">Ilisan</string>
     <string name="dejavu_backup_saved">Natipigan ang backup</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ini nga backup halin sa mas bag-o nga Dejavu. i-Update ang Dejavu para ma-restore ini.</string>
     <string name="dejavu_backup_zen_restored">Na-restore halin sa Zen</string>
     <string name="dejavu_backup_zen_failed">Wala ma-restore halin sa Zen. Tilawi liwat.</string>
-    <string name="dejavu_backup_zen_bad_file">Pilia ang zen-sessions.jsonlz4, ukon isa sang mga kopya sini halin sa zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Magpadala sang request</string>
     <string name="dejavu_custom_action_kind_share">i-Share sa isa ka app</string>
     <string name="dejavu_share_action_app">App</string>

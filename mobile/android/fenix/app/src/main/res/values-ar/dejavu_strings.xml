@@ -755,11 +755,9 @@
     <string name="dejavu_backup_restore_button">استعادة</string>
     <string name="dejavu_backup_sync_note">تُزامَن مساحات عملك مع Zen، لذا ما تستعيده يصل إلى Zen أيضًا، وقد تغيّره المزامنة مرة أخرى.</string>
     <string name="dejavu_backup_zen_restore">استعادة من Zen</string>
-    <string name="dejavu_backup_zen_hint">يحفظ Zen مساحات عملك في zen-sessions.jsonlz4 داخل مجلد ملفه الشخصي على حاسوبك، مع نسخ أقدم في zen-sessions-backup. انسخ واحدًا منها إلى هذا الهاتف مع containers.json لأسماء حاوياتك، ثم اخترهما هنا.</string>
     <string name="dejavu_backup_zen_choice">أضف مساحات عمل Zen إلى جانب مساحات عملك، أو استبدل بها مساحات عملك. تبقى التبويبات المفتوحة حاليًا مفتوحة.</string>
     <string name="dejavu_backup_zen_unpinned">افتح التبويبات غير المثبتة أيضًا</string>
     <string name="dejavu_backup_zen_unpinned_count">التبويبات غير المثبتة: %1$d. تُفتح دون تحميل صفحاتها.</string>
-    <string name="dejavu_backup_zen_left_out">تستخدم بعض التبويبات حاويات لا تذكرها هذه الملفات، لذا تُفتح بدون حاوية. اختر أيضًا containers.json من ملف Zen الشخصي نفسه للإبقاء عليها.</string>
     <string name="dejavu_backup_zen_add">إضافة</string>
     <string name="dejavu_backup_zen_replace">استبدال</string>
     <string name="dejavu_backup_saved">حُفظت النسخة الاحتياطية</string>
@@ -770,7 +768,6 @@
     <string name="dejavu_backup_too_new">هذه النسخة الاحتياطية من إصدار أحدث من Dejavu. حدِّث Dejavu لاستعادتها.</string>
     <string name="dejavu_backup_zen_restored">تمت الاستعادة من Zen</string>
     <string name="dejavu_backup_zen_failed">تعذّرت الاستعادة من Zen. حاول مرة أخرى.</string>
-    <string name="dejavu_backup_zen_bad_file">اختر zen-sessions.jsonlz4، أو إحدى نسخه من zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">إرسال طلب</string>
     <string name="dejavu_custom_action_kind_share">مشاركة عبر تطبيق</string>
     <string name="dejavu_share_action_app">التطبيق</string>

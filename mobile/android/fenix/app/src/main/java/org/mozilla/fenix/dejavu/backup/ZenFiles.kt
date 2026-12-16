@@ -59,14 +59,10 @@ internal object ZenFiles {
     /** Files larger than this are not read; a session of thousands of tabs stays well below it. */
     const val MAX_SIZE = 64L * 1024 * 1024
 
-    /** The types a file to pick may have; the files of a Zen profile have no type a phone knows. */
-    val OPEN_TYPES = arrayOf("*/*")
-
     /** Reads the file [bytes], or returns `null` when it is none of the files of [ZenFile]. */
     fun read(bytes: ByteArray): ZenFile? {
         val content = if (MozLz4.isMozLz4(bytes)) MozLz4.decompress(bytes) else bytes
-        val text = content?.toString(Charsets.UTF_8)?.removePrefix(BYTE_ORDER_MARK) ?: return null
-        val root = runCatching { JSONObject(text) }.getOrNull() ?: return null
+        val root = content?.let(ZenJson::readRoot) ?: return null
         sessionOf(root)?.let { return ZenFile.Session(it) }
         root.optJSONArray("identities")?.let { return ZenFile.Containers(containersOf(it)) }
         val syncIds = root.optJSONObject("containers")?.takeIf { root.has("uploaded") } ?: return null
@@ -140,8 +136,6 @@ internal object ZenFiles {
                 null
             }
         }.filter { (id, guid) -> id > 0 && guid.isNotEmpty() }.toMap()
-
-    private const val BYTE_ORDER_MARK = "﻿"
 }
 
 /** The objects of this array, leaving out anything else; none for no array. */

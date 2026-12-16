@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Taasta</string>
     <string name="dejavu_backup_sync_note">Sinu tööruume sünkroonitakse Zeniga, seega läheb taastatu ka Zenisse ja sünkroonimine võib seda uuesti muuta.</string>
     <string name="dejavu_backup_zen_restore">Taasta Zenist</string>
-    <string name="dejavu_backup_zen_hint">Zen hoiab sinu tööruume sinu arvutis oma profiilikaustas failis zen-sessions.jsonlz4, vanemad koopiad kaustas zen-sessions-backup. Kopeeri üks neist sellesse telefoni koos failiga containers.json oma konteinerite nimede jaoks ja vali need siin.</string>
     <string name="dejavu_backup_zen_choice">Lisa Zeni tööruumid enda omade kõrvale või asenda enda omad nendega. Praegu avatud kaardid jäävad avatuks.</string>
     <string name="dejavu_backup_zen_unpinned">Ava ka kinnitamata kaardid</string>
     <string name="dejavu_backup_zen_unpinned_count">Kinnitamata kaarte: %1$d. Need avatakse laadimata.</string>
-    <string name="dejavu_backup_zen_left_out">Mõned kaardid kasutavad konteinereid, mille nimesid need failid ei sisalda, seega avatakse need ilma konteinerita. Nende säilitamiseks vali ka sama Zeni profiili fail containers.json.</string>
     <string name="dejavu_backup_zen_add">Lisa</string>
     <string name="dejavu_backup_zen_replace">Asenda</string>
     <string name="dejavu_backup_saved">Varukoopia salvestatud</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">See varukoopia pärineb uuemast Dejavust. Taastamiseks uuenda Dejavut.</string>
     <string name="dejavu_backup_zen_restored">Taastatud Zenist</string>
     <string name="dejavu_backup_zen_failed">Zenist taastamine ebaõnnestus. Proovi uuesti.</string>
-    <string name="dejavu_backup_zen_bad_file">Vali zen-sessions.jsonlz4 või mõni selle koopia kaustast zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Saada päring</string>
     <string name="dejavu_custom_action_kind_share">Jaga äppi</string>
     <string name="dejavu_share_action_app">Äpp</string>

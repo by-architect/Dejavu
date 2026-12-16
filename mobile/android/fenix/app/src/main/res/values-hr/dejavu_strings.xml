@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Obnovi</string>
     <string name="dejavu_backup_sync_note">Vaši se radni prostori sinkroniziraju sa Zenom, pa ono što obnovite odlazi i u Zen, a sinkronizacija to može ponovno promijeniti.</string>
     <string name="dejavu_backup_zen_restore">Obnovi iz Zena</string>
-    <string name="dejavu_backup_zen_hint">Zen sprema vaše radne prostore u zen-sessions.jsonlz4 u mapi svog profila na vašem računalu, a starije kopije u zen-sessions-backup. Kopirajte jednu na ovaj telefon, zajedno s containers.json za nazive spremnika, pa ih odaberite ovdje.</string>
     <string name="dejavu_backup_zen_choice">Dodajte Zenove radne prostore uz svoje ili zamijenite svoje njima. Kartice koje su sada otvorene ostaju otvorene.</string>
     <string name="dejavu_backup_zen_unpinned">Otvori i neprikvačene kartice</string>
     <string name="dejavu_backup_zen_unpinned_count">Neprikvačene kartice: %1$d. Otvaraju se bez učitavanja.</string>
-    <string name="dejavu_backup_zen_left_out">Neke kartice koriste spremnike koje ove datoteke ne navode, pa se otvaraju bez spremnika. Odaberite i containers.json iz istog Zenova profila da biste ih zadržali.</string>
     <string name="dejavu_backup_zen_add">Dodaj</string>
     <string name="dejavu_backup_zen_replace">Zamijeni</string>
     <string name="dejavu_backup_saved">Sigurnosna kopija je spremljena</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Ova sigurnosna kopija potječe iz novije verzije Dejavua. Ažurirajte Dejavu da biste je obnovili.</string>
     <string name="dejavu_backup_zen_restored">Obnovljeno iz Zena</string>
     <string name="dejavu_backup_zen_failed">Nije moguće obnoviti iz Zena. Pokušajte ponovo.</string>
-    <string name="dejavu_backup_zen_bad_file">Odaberite zen-sessions.jsonlz4 ili jednu od kopija iz zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Pošalji zahtjev</string>
     <string name="dejavu_custom_action_kind_share">Dijeli s aplikacijom</string>
     <string name="dejavu_share_action_app">Aplikacija</string>

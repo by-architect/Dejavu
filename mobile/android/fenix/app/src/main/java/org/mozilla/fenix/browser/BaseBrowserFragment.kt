@@ -2412,7 +2412,7 @@ abstract class BaseBrowserFragment :
         val topToolbarHeight = topToolbarHeightAbovePage()
         val bottomToolbarHeight =
             getBottomToolbarHeight(
-                includeTabStripIfAvailable = customTabSessionId == null,
+                includeTabStripIfAvailable = customTabSessionId == null && !isDejavuBarHiddenByKeyboard(),
                 includeNavBarIfEnabled = customTabSessionId == null && !isDejavuBarHiddenByKeyboard(),
                 includeTabGroupsStrip = customTabSessionId == null,
             )
@@ -2442,7 +2442,8 @@ abstract class BaseBrowserFragment :
 
     /**
      * Whether Dejavu's bar below pages is hidden for the keyboard, as the navigation bar it is part of hides while the
-     * keyboard shows: the page then reaches down to the keyboard instead of keeping room for a bar that is gone.
+     * keyboard shows, and with it a tab strip below pages: the page then reaches down to the keyboard instead of
+     * keeping room for bars that are gone.
      */
     private fun isDejavuBarHiddenByKeyboard(): Boolean {
         val view = view ?: return false
@@ -2738,7 +2739,7 @@ abstract class BaseBrowserFragment :
         val topToolbarHeight = topToolbarHeightAbovePage()
         val bottomToolbarHeight =
             getBottomToolbarHeight(
-                includeTabStripIfAvailable = customTabSessionId == null,
+                includeTabStripIfAvailable = customTabSessionId == null && !isDejavuBarHiddenByKeyboard(),
                 includeNavBarIfEnabled = customTabSessionId == null && !isDejavuBarHiddenByKeyboard(),
                 includeTabGroupsStrip = customTabSessionId == null,
             )
