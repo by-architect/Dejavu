@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Gendan</string>
     <string name="dejavu_backup_sync_note">Dine arbejdsområder synkroniseres med Zen, så det, du gendanner, går også til Zen, og synkronisering kan ændre det igen.</string>
     <string name="dejavu_backup_zen_restore">Gendan fra Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen gemmer dine arbejdsområder i zen-sessions.jsonlz4 i sin profilmappe på din computer, med ældre kopier i zen-sessions-backup. Kopiér en til denne telefon sammen med containers.json for dine beholdernavne, og vælg dem her.</string>
     <string name="dejavu_backup_zen_choice">Føj Zens arbejdsområder til dine, eller erstat dine med dem. Faneblade, der er åbne nu, forbliver åbne.</string>
     <string name="dejavu_backup_zen_unpinned">Åbn også ikke-fastgjorte faneblade</string>
     <string name="dejavu_backup_zen_unpinned_count">Ikke-fastgjorte faneblade: %1$d. De åbnes uden at indlæse.</string>
-    <string name="dejavu_backup_zen_left_out">Nogle faneblade bruger beholdere, som disse filer ikke nævner, så de åbnes uden en. Vælg også containers.json fra den samme Zen-profil for at beholde dem.</string>
     <string name="dejavu_backup_zen_add">Tilføj</string>
     <string name="dejavu_backup_zen_replace">Erstat</string>
     <string name="dejavu_backup_saved">Sikkerhedskopi gemt</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Denne sikkerhedskopi er fra en nyere Dejavu. Opdater Dejavu for at gendanne den.</string>
     <string name="dejavu_backup_zen_restored">Gendannet fra Zen</string>
     <string name="dejavu_backup_zen_failed">Kunne ikke gendanne fra Zen. Prøv igen.</string>
-    <string name="dejavu_backup_zen_bad_file">Vælg zen-sessions.jsonlz4 eller en af dens kopier fra zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Send en anmodning</string>
     <string name="dejavu_custom_action_kind_share">Del til en app</string>
     <string name="dejavu_share_action_app">App</string>

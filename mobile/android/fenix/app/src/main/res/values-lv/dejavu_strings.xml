@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Atjaunot</string>
     <string name="dejavu_backup_sync_note">Jūsu darbvietas tiek sinhronizētas ar Zen, tāpēc atjaunotais nonāk arī Zen, un sinhronizācija to var mainīt vēlreiz.</string>
     <string name="dejavu_backup_zen_restore">Atjaunot no Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen glabā jūsu darbvietas datnē zen-sessions.jsonlz4 sava profila mapē jūsu datorā, bet vecākas kopijas mapē zen-sessions-backup. Nokopējiet vienu uz šo tālruni kopā ar containers.json jūsu konteineru nosaukumiem un izvēlieties tās šeit.</string>
     <string name="dejavu_backup_zen_choice">Pievienojiet Zen darbvietas blakus savējām vai aizstājiet savējās ar tām. Pašlaik atvērtās cilnes paliek atvērtas.</string>
     <string name="dejavu_backup_zen_unpinned">Atvērt arī nepiespraustās cilnes</string>
     <string name="dejavu_backup_zen_unpinned_count">Nepiespraustās cilnes: %1$d. Tās tiek atvērtas bez ielādes.</string>
-    <string name="dejavu_backup_zen_left_out">Dažas cilnes izmanto konteinerus, kuru nosaukumu šajās datnēs nav, tāpēc tās tiek atvērtas bez konteinera. Lai tos paturētu, izvēlieties arī containers.json no tā paša Zen profila.</string>
     <string name="dejavu_backup_zen_add">Pievienot</string>
     <string name="dejavu_backup_zen_replace">Aizstāt</string>
     <string name="dejavu_backup_saved">Rezerves kopija saglabāta</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Šī rezerves kopija ir no jaunākas Dejavu versijas. Atjauniniet Dejavu, lai to atjaunotu.</string>
     <string name="dejavu_backup_zen_restored">Atjaunots no Zen</string>
     <string name="dejavu_backup_zen_failed">Neizdevās atjaunot no Zen. Mēģiniet vēlreiz.</string>
-    <string name="dejavu_backup_zen_bad_file">Izvēlieties zen-sessions.jsonlz4 vai kādu tās kopiju no zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Sūtīt pieprasījumu</string>
     <string name="dejavu_custom_action_kind_share">Kopīgot lietotnei</string>
     <string name="dejavu_share_action_app">Lietotne</string>

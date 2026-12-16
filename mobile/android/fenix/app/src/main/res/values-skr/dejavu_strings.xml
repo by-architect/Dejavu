@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">بحال کرو</string>
     <string name="dejavu_backup_sync_note">تہاݙیاں ورک سپیساں Zen نال ہم وقت ہن، ایں کیتے جہڑا کجھ تساں بحال کرو اوہ Zen تے وی ویندا ہے، تے ہم وقت کرݨ ایکوں ولدا بدل سڳدا ہے۔</string>
     <string name="dejavu_backup_zen_restore">Zen کنوں بحال کرو</string>
-    <string name="dejavu_backup_zen_hint">Zen تہاݙیاں ورک سپیساں تہاݙے کمپیوٹر تے آپݨے پروفائل فولڈر وچ zen-sessions.jsonlz4 وچ رکھدا ہے، پرانیاں کاپیاں zen-sessions-backup وچ ہوندیاں ہن۔ ہک کاپی ایں فون تے نقل کرو، کنٹینراں دے ناں کیتے containers.json سمیت، تے اِتھاں چُݨو۔</string>
     <string name="dejavu_backup_zen_choice">Zen دیاں ورک سپیساں تہاݙیاں ورک سپیساں دے نال شامل کرو، یا تہاݙیاں ورک سپیساں انہاں نال بدل ݙیوو۔ ہݨ کھلیاں ٹیباں کھلیاں رہسن۔</string>
     <string name="dejavu_backup_zen_unpinned">اݨ پن ٹیباں وی کھولو</string>
     <string name="dejavu_backup_zen_unpinned_count">اݨ پن ٹیباں: %1$d۔ ایہ لوڈ تھیوݨ دے بغیر کھلدیاں ہن۔</string>
-    <string name="dejavu_backup_zen_left_out">کجھ ٹیباں ایجھے کنٹینر ورتیندیاں ہن جنہاں دا ناں انہاں فائلاں وچ کائنی، ایں کیتے اوہ بغیر کنٹینر دے کھلدیاں ہن۔ انہاں کوں رکھݨ کیتے اوہو Zen پروفائل کنوں containers.json وی چُݨو۔</string>
     <string name="dejavu_backup_zen_add">شامل کرو</string>
     <string name="dejavu_backup_zen_replace">بدلو</string>
     <string name="dejavu_backup_saved">بیک اپ محفوظ تھی ڳیا</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ایہ بیک اپ Dejavu دے نویں ورشن دا ہے۔ ایکوں بحال کرݨ کیتے Dejavu اپ ڈیٹ کرو۔</string>
     <string name="dejavu_backup_zen_restored">Zen کنوں بحال تھی ڳیا</string>
     <string name="dejavu_backup_zen_failed">Zen کنوں بحال کائنی تھی سڳا۔ ولدا کوشش کرو۔</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 یا zen-sessions-backup وچوں اوندی کہیں کاپی کوں چُݨو۔</string>
     <string name="dejavu_custom_action_kind_request">ارداس بھیڄو</string>
     <string name="dejavu_custom_action_kind_share">کہیں ایپ نال شیئر کرو</string>
     <string name="dejavu_share_action_app">ایپ</string>

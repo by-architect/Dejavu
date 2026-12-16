@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Riprìstina</string>
     <string name="dejavu_backup_sync_note">Is ispàtzios de traballu tuos si sincronizant cun Zen, duncas su chi riprìstinas andat fintzas a Zen, e sa sincronizatzione ddu podet torrare a cambiare.</string>
     <string name="dejavu_backup_zen_restore">Riprìstina dae Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen sarvat is ispàtzios de traballu tuos in zen-sessions.jsonlz4, in sa cartella de su profilu in su computer tuo, cun còpias prus betzas in zen-sessions-backup. Còpia un\'archìviu in custu telèfonu, cun containers.json pro is nòmines de is cuntenidores, e sèbera is archìvios inoghe.</string>
     <string name="dejavu_backup_zen_choice">Agiunghe is ispàtzios de traballu de Zen a costadu de is tuos, o sostitui is tuos cun issos. Is ischedas abertas como abarrant abertas.</string>
     <string name="dejavu_backup_zen_unpinned">Aberi fintzas is ischedas no fissadas</string>
     <string name="dejavu_backup_zen_unpinned_count">Ischedas no fissadas: %1$d. Si aberint chene carrigare.</string>
-    <string name="dejavu_backup_zen_left_out">Carchi ischedas impreant cuntenidores chi no sunt in custos archìvios, duncas si aberint chene cuntenidore. Pro mantènnere is cuntenidores, sèbera fintzas containers.json de su matessi profilu de Zen.</string>
     <string name="dejavu_backup_zen_add">Agiunghe</string>
     <string name="dejavu_backup_zen_replace">Sostitui</string>
     <string name="dejavu_backup_saved">Còpia de seguresa sarvada</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Custa còpia de seguresa benit dae una versione prus noa de Dejavu. Agiorna Dejavu pro ripristinare sa còpia.</string>
     <string name="dejavu_backup_zen_restored">Ripristinadu dae Zen</string>
     <string name="dejavu_backup_zen_failed">No est istadu possìbile ripristinare dae Zen. Torra a proare.</string>
-    <string name="dejavu_backup_zen_bad_file">Sèbera zen-sessions.jsonlz4, o una de is còpias suas in zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Imbia una dimanda</string>
     <string name="dejavu_custom_action_kind_share">Cumpartzi cun un\'aplicatzione</string>
     <string name="dejavu_share_action_app">Aplicatzione</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Аиҭашьақәыргылара</string>
     <string name="dejavu_backup_sync_note">Аҭыԥқәа Zen ала асинхронизациа мҩаԥысуеит, убри аҟынтә аиҭашьақәыргылара Zen ахьгьы ицоит, асинхронизациагьы уи еиҭах иԥсахыр алшоит.</string>
     <string name="dejavu_backup_zen_restore">Zen аҟынтә аиҭашьақәыргылара</string>
-    <string name="dejavu_backup_zen_hint">Zen шәыҭыԥқәа шәкомпьютер аҟны Zen апрофиль апапка аҟны, zen-sessions.jsonlz4 афаил аҟны иаанкылоуп; иажәытәу акопиақәа zen-sessions-backup аҟны иҟоуп. Урҭ ирыбжьоу акы ари ателефон ахь ақәҭыхтәуп, аконтейнерқәа рхьӡқәа рзы containers.json афаилгьы иадазкны, нас ари аҟны иалхтәуп.</string>
     <string name="dejavu_backup_zen_choice">Zen аҟынтәи аҭыԥқәа шәыҭыԥқәа рахь идалаӡатәуп ма шәыҭыԥқәа урҭ рыла иԥсахтәуп. Уажәы иаарту абларҭақәа иаарту иаанхоит.</string>
     <string name="dejavu_backup_zen_unpinned">Ификсациам абларҭақәагьы аартра</string>
     <string name="dejavu_backup_zen_unpinned_count">Ификсациам абларҭақәа: %1$d. Урҭ аҭагалара ада иаартуеит.</string>
-    <string name="dejavu_backup_zen_left_out">Абларҭақәак аконтейнерқәа рыхархәоит, ихьӡқәа ари афаилқәа рҟны змам, убри аҟынтә урҭ аконтейнер ада иаартуеит. Урҭ иаанхарц азы, иара убри Zen апрофиль аҟынтәи containers.json афаилгьы иалхтәуп.</string>
     <string name="dejavu_backup_zen_add">Адалаӡара</string>
     <string name="dejavu_backup_zen_replace">Аԥсахра</string>
     <string name="dejavu_backup_saved">Арезервтә копиа иеиқәырхоуп</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ари арезервтә копиа Dejavu аверсиа ҿыцтәи аҟны иҟаҵоуп. Уи аиҭашьақәыргылара азы Dejavu арҿыцтәуп.</string>
     <string name="dejavu_backup_zen_restored">Zen аҟынтә аиҭашьақәыргылара мҩаԥысит</string>
     <string name="dejavu_backup_zen_failed">Zen аҟынтә аиҭашьақәыргылара алымшеит. Даҽазнык шәҽазышәшәа.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 ма zen-sessions-backup аҟны иҟоу иакопиақәа ирыбжьоу акы иалхтәуп.</string>
     <string name="dejavu_custom_action_kind_request">Азҵаара ашьҭра</string>
     <string name="dejavu_custom_action_kind_share">Апрограмма ахь ашара</string>
     <string name="dejavu_share_action_app">Апрограмма</string>

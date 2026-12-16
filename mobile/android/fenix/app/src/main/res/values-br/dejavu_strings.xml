@@ -747,11 +747,9 @@
     <string name="dejavu_backup_restore_button">Assavañ</string>
     <string name="dejavu_backup_sync_note">Goubredet eo hoc’h egorioù labour gant Zen, setu ar pezh a assavit a ya da Zen ivez, ha goubredañ a c’hall e gemmañ en-dro.</string>
     <string name="dejavu_backup_zen_restore">Assavañ diwar Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen a zalc’h hoc’h egorioù labour e zen-sessions.jsonlz4, e teuliad e brofil war hoc’h urzhiataer, gant eilennoù kozh e zen-sessions-backup. Eilit unan war ar pellgomzer-mañ, gant containers.json evit anvioù ho kontenerioù, ha dibabit anezho amañ.</string>
     <string name="dejavu_backup_zen_choice">Ouzhpennit egorioù labour Zen e-kichen ho re, pe erlec’hiit ho re ganto. An ivinelloù digor bremañ a chom digor.</string>
     <string name="dejavu_backup_zen_unpinned">Digeriñ an ivinelloù dispilhennet ivez</string>
     <string name="dejavu_backup_zen_unpinned_count">Ivinelloù dispilhennet: %1$d. Digeriñ a reont hep bezañ karget.</string>
-    <string name="dejavu_backup_zen_left_out">Ivinelloù zo a implij kontenerioù n’int ket anvet er restroù-mañ, setu e tigoront hep kontener. Dibabit ivez containers.json eus ar memes profil Zen evit o mirout.</string>
     <string name="dejavu_backup_zen_add">Ouzhpennañ</string>
     <string name="dejavu_backup_zen_replace">Erlec’hiañ</string>
     <string name="dejavu_backup_saved">Eilenn gwarez enrollet</string>
@@ -762,7 +760,6 @@
     <string name="dejavu_backup_too_new">An eilenn gwarez-mañ a zeu eus ur stumm Dejavu nevesoc’h. Hizivait Dejavu evit he assavañ.</string>
     <string name="dejavu_backup_zen_restored">Assavet diwar Zen</string>
     <string name="dejavu_backup_zen_failed">N’haller ket assavañ diwar Zen. Klaskit en-dro.</string>
-    <string name="dejavu_backup_zen_bad_file">Dibabit zen-sessions.jsonlz4, pe unan eus e eilennoù e zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Kas ur goulenn</string>
     <string name="dejavu_custom_action_kind_share">Rannañ gant un arload</string>
     <string name="dejavu_share_action_app">Arload</string>

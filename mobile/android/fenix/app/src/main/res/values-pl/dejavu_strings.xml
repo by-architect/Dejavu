@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Przywróć</string>
     <string name="dejavu_backup_sync_note">Obszary robocze są synchronizowane z Zen, więc to, co przywrócisz, trafi też do Zen, a synchronizacja może to jeszcze zmienić.</string>
     <string name="dejavu_backup_zen_restore">Przywróć z Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen przechowuje obszary robocze w pliku zen-sessions.jsonlz4 w folderze profilu na komputerze, a starsze kopie w zen-sessions-backup. Skopiuj jeden z nich na ten telefon razem z containers.json z nazwami kontenerów i wybierz je tutaj.</string>
     <string name="dejavu_backup_zen_choice">Dodaj obszary robocze z Zen obok swoich albo zastąp nimi swoje. Karty otwarte teraz pozostaną otwarte.</string>
     <string name="dejavu_backup_zen_unpinned">Otwórz też nieprzypięte karty</string>
     <string name="dejavu_backup_zen_unpinned_count">Nieprzypięte karty: %1$d. Otworzą się bez wczytywania.</string>
-    <string name="dejavu_backup_zen_left_out">Niektóre karty używają kontenerów, których nie ma w tych plikach, więc otworzą się bez kontenera. Aby je zachować, wybierz też containers.json z tego samego profilu Zen.</string>
     <string name="dejavu_backup_zen_add">Dodaj</string>
     <string name="dejavu_backup_zen_replace">Zastąp</string>
     <string name="dejavu_backup_saved">Zapisano kopię zapasową</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Ta kopia zapasowa pochodzi z nowszej wersji Dejavu. Zaktualizuj Dejavu, aby ją przywrócić.</string>
     <string name="dejavu_backup_zen_restored">Przywrócono z Zen</string>
     <string name="dejavu_backup_zen_failed">Nie udało się przywrócić z Zen. Spróbuj ponownie.</string>
-    <string name="dejavu_backup_zen_bad_file">Wybierz zen-sessions.jsonlz4 lub jedną z jego kopii z zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Wyślij żądanie</string>
     <string name="dejavu_custom_action_kind_share">Udostępnij aplikacji</string>
     <string name="dejavu_share_action_app">Aplikacja</string>

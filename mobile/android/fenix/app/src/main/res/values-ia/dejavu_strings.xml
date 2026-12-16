@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Tu spatios de labor se synchronisa con Zen, dunque lo que tu restaura va etiam a Zen, e le synchronisation pote cambiar lo de novo.</string>
     <string name="dejavu_backup_zen_restore">Restaurar ab Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen tene tu spatios de labor in zen-sessions.jsonlz4 in le dossier de su profilo super tu computator, con copias plus vetule in zen-sessions-backup. Copia un de illos a iste telephono, con containers.json pro le nomines de tu recipientes, e selige los hic.</string>
     <string name="dejavu_backup_zen_choice">Adde le spatios de labor de Zen juxta le tues, o reimplacia le tues con illos. Le schedas actualmente aperte resta aperte.</string>
     <string name="dejavu_backup_zen_unpinned">Aperir etiam le schedas non fixate</string>
     <string name="dejavu_backup_zen_unpinned_count">Schedas non fixate: %1$d. Illos se aperi sin cargar.</string>
-    <string name="dejavu_backup_zen_left_out">Alcun schedas usa recipientes que iste files non nomina, dunque illos se aperi sin recipiente. Selige etiam containers.json del mesme profilo de Zen pro conservar los.</string>
     <string name="dejavu_backup_zen_add">Adder</string>
     <string name="dejavu_backup_zen_replace">Reimplaciar</string>
     <string name="dejavu_backup_saved">Copia de reserva salvate</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Iste copia de reserva proveni de un version plus nove de Dejavu. Actualisa Dejavu pro restaurar lo.</string>
     <string name="dejavu_backup_zen_restored">Restaurate ab Zen</string>
     <string name="dejavu_backup_zen_failed">Impossibile restaurar ab Zen. Retenta.</string>
-    <string name="dejavu_backup_zen_bad_file">Selige zen-sessions.jsonlz4, o un de su copias ab zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Inviar un requesta</string>
     <string name="dejavu_custom_action_kind_share">Compartir con un app</string>
     <string name="dejavu_share_action_app">App</string>

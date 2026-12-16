@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restablir</string>
     <string name="dejavu_backup_sync_note">Vòstres espacis de trabalh se sincronizan amb Zen, doncas çò que restablissètz va tanben cap a Zen, e la sincronizacion pòt tornar lo modificar.</string>
     <string name="dejavu_backup_zen_restore">Restablir dempuèi Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen garda vòstres espacis de trabalh dins zen-sessions.jsonlz4, dins lo dossièr de son perfil sus vòstre ordenador, amb de còpias mai ancianas dins zen-sessions-backup. Copiatz-ne una sus aqueste telefòn, amb containers.json per los noms de vòstres contenidors, e causissètz-los aicí.</string>
     <string name="dejavu_backup_zen_choice">Apondètz los espacis de trabalh de Zen al costat dels vòstres, o remplaçatz los vòstres per los de Zen. Los onglets dobèrts ara demòran dobèrts.</string>
     <string name="dejavu_backup_zen_unpinned">Dobrir tanben los onglets non fixats</string>
     <string name="dejavu_backup_zen_unpinned_count">Onglets non fixats : %1$d. Se dobrisson sens se cargar.</string>
-    <string name="dejavu_backup_zen_left_out">D’unes onglets utilizan de contenidors que aquestes fichièrs nomenan pas, doncas se dobrisson sens contenidor. Causissètz tanben containers.json del meteis perfil Zen per los gardar.</string>
     <string name="dejavu_backup_zen_add">Apondre</string>
     <string name="dejavu_backup_zen_replace">Remplaçar</string>
     <string name="dejavu_backup_saved">Salvagarda enregistrada</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Aquesta salvagarda ven d’una version mai recenta de Dejavu. Metètz Dejavu a jorn per la restablir.</string>
     <string name="dejavu_backup_zen_restored">Restablit dempuèi Zen</string>
     <string name="dejavu_backup_zen_failed">Impossible de restablir dempuèi Zen. Tornatz ensajar.</string>
-    <string name="dejavu_backup_zen_bad_file">Causissètz zen-sessions.jsonlz4, o una de sas còpias dins zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Mandar una demanda</string>
     <string name="dejavu_custom_action_kind_share">Partejar amb una aplicacion</string>
     <string name="dejavu_share_action_app">Aplicacion</string>

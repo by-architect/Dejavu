@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Վերականգնել</string>
     <string name="dejavu_backup_sync_note">Ձեր տարածքները համաժամացվում են Zen֊ի հետ, ուստի այն, ինչ վերականգնեք, կգնա նաև Zen֊ին, և համաժամացումը կարող է կրկին փոխել այն։</string>
     <string name="dejavu_backup_zen_restore">Վերականգնել Zen֊ից</string>
-    <string name="dejavu_backup_zen_hint">Zen֊ը ձեր տարածքները պահում է ձեր համակարգչի իր պրոֆիլի թղթապանակի zen-sessions.jsonlz4 ֆայլում, իսկ ավելի հին պատճենները՝ zen-sessions-backup թղթապանակում։ Պատճենեք դրանցից մեկն այս հեռախոս, ինչպես նաև containers.json ֆայլը՝ ձեր կոնտեյներների անունների համար, և ընտրեք դրանք այստեղ։</string>
     <string name="dejavu_backup_zen_choice">Ավելացրեք Zen֊ի տարածքները ձերինների կողքին, կամ փոխարինեք ձերինները դրանցով։ Հիմա բաց ներդիրները կմնան բաց։</string>
     <string name="dejavu_backup_zen_unpinned">Բացել նաև չամրացված ներդիրները</string>
     <string name="dejavu_backup_zen_unpinned_count">Չամրացված ներդիրներ՝ %1$d։ Դրանք բացվում են առանց բեռնվելու։</string>
-    <string name="dejavu_backup_zen_left_out">Որոշ ներդիրներ օգտագործում են կոնտեյներներ, որոնց անունները այս ֆայլերում չկան, ուստի դրանք բացվում են առանց կոնտեյների։ Դրանք պահելու համար ընտրեք նաև նույն Zen պրոֆիլի containers.json ֆայլը։</string>
     <string name="dejavu_backup_zen_add">Ավելացնել</string>
     <string name="dejavu_backup_zen_replace">Փոխարինել</string>
     <string name="dejavu_backup_saved">Պահուստը պահվեց</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Այս պահուստը Dejavu֊ի ավելի նոր տարբերակից է։ Թարմացրեք Dejavu֊ն՝ այն վերականգնելու համար։</string>
     <string name="dejavu_backup_zen_restored">Վերականգնվեց Zen֊ից</string>
     <string name="dejavu_backup_zen_failed">Չհաջողվեց վերականգնել Zen֊ից։ Փորձեք կրկին։</string>
-    <string name="dejavu_backup_zen_bad_file">Ընտրեք zen-sessions.jsonlz4 ֆայլը կամ դրա պատճեններից մեկը zen-sessions-backup թղթապանակից։</string>
     <string name="dejavu_custom_action_kind_request">Ուղարկել հարցում</string>
     <string name="dejavu_custom_action_kind_share">Տարածել հավելվածով</string>
     <string name="dejavu_share_action_app">Հավելված</string>

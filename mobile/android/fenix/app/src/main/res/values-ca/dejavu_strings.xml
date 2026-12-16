@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Restaura</string>
     <string name="dejavu_backup_sync_note">Els vostres espais de treball se sincronitzen amb el Zen, així que el que restaureu també va al Zen, i la sincronització pot tornar a canviar-ho.</string>
     <string name="dejavu_backup_zen_restore">Restaura des del Zen</string>
-    <string name="dejavu_backup_zen_hint">El Zen desa els vostres espais de treball a zen-sessions.jsonlz4, a la carpeta del seu perfil a l’ordinador, amb còpies més antigues a zen-sessions-backup. Copieu-ne un en aquest telèfon, juntament amb containers.json per als noms dels contenidors, i trieu-los aquí.</string>
     <string name="dejavu_backup_zen_choice">Afegiu els espais de treball del Zen al costat dels vostres, o substituïu els vostres per aquests. Les pestanyes obertes ara es queden obertes.</string>
     <string name="dejavu_backup_zen_unpinned">Obre també les pestanyes no fixades</string>
     <string name="dejavu_backup_zen_unpinned_count">Pestanyes no fixades: %1$d. S’obren sense carregar-se.</string>
-    <string name="dejavu_backup_zen_left_out">Algunes pestanyes utilitzen contenidors que aquests fitxers no anomenen, així que s’obren sense cap contenidor. Trieu també containers.json del mateix perfil del Zen per conservar-los.</string>
     <string name="dejavu_backup_zen_add">Afegeix</string>
     <string name="dejavu_backup_zen_replace">Substitueix</string>
     <string name="dejavu_backup_saved">S’ha desat la còpia de seguretat</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Aquesta còpia de seguretat és d’un Dejavu més nou. Actualitzeu el Dejavu per restaurar-la.</string>
     <string name="dejavu_backup_zen_restored">S’ha restaurat des del Zen</string>
     <string name="dejavu_backup_zen_failed">No s’ha pogut restaurar des del Zen. Torneu-ho a provar.</string>
-    <string name="dejavu_backup_zen_bad_file">Trieu zen-sessions.jsonlz4, o una de les seves còpies de zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Envia una sol·licitud</string>
     <string name="dejavu_custom_action_kind_share">Comparteix amb una aplicació</string>
     <string name="dejavu_share_action_app">Aplicació</string>

@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Aisig</string>
     <string name="dejavu_backup_sync_note">Thèid na h-àiteachan-obrach agad a shioncronachadh le Zen, mar sin thèid na dh’aisigeas tu a chur gu Zen cuideachd, agus dh’fhaodadh an sioncronachadh atharrachadh air a-rithist.</string>
     <string name="dejavu_backup_zen_restore">Aisig o Zen</string>
-    <string name="dejavu_backup_zen_hint">Bidh Zen a’ cumail nan àiteachan-obrach agad ann an zen-sessions.jsonlz4, ann am pasgan na pròifil aige air a’ choimpiutair agad, le lethbhric nas sine ann an zen-sessions-backup. Dèan lethbhreac de dh’aon dhiubh dhan fhòn seo, còmhla ri containers.json airson ainmean nan soithichean agad, agus tagh iad an-seo.</string>
     <string name="dejavu_backup_zen_choice">Cuir àiteachan-obrach Zen ris an fheadhainn agad, no cuir iad an àite na feadhna agad. Fanaidh na tabaichean a tha fosgailte an-dràsta fosgailte.</string>
     <string name="dejavu_backup_zen_unpinned">Fosgail tabaichean neo-phrìnichte cuideachd</string>
     <string name="dejavu_backup_zen_unpinned_count">Tabaichean neo-phrìnichte: %1$d. Fosglaidh iad gun luchdadh.</string>
-    <string name="dejavu_backup_zen_left_out">Tha cuid de thabaichean a’ cleachdadh soithichean nach eil ainmean aca sna faidhlichean seo, agus mar sin fosglaidh iad gun soitheach. Tagh containers.json bhon aon phròifil Zen cuideachd gus an cumail.</string>
     <string name="dejavu_backup_zen_add">Cuir ris</string>
     <string name="dejavu_backup_zen_replace">Cuir an àite</string>
     <string name="dejavu_backup_saved">Lethbhreac-glèidhidh air a shàbhaladh</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Tha an lethbhreac-glèidhidh seo o dhreach nas ùire de Dejavu. Ùraich Dejavu gus a aiseag.</string>
     <string name="dejavu_backup_zen_restored">Air aiseag o Zen</string>
     <string name="dejavu_backup_zen_failed">Cha b’ urrainn dhuinn aiseag o Zen. Feuch ris a-rithist.</string>
-    <string name="dejavu_backup_zen_bad_file">Tagh zen-sessions.jsonlz4, no fear dhe na lethbhric aige à zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Cuir iarrtas</string>
     <string name="dejavu_custom_action_kind_share">Co-roinn le aplacaid</string>
     <string name="dejavu_share_action_app">Aplacaid</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Ripristina</string>
     <string name="dejavu_backup_sync_note">I tuoi spazi si sincronizzano con Zen, quindi ciò che ripristini va anche su Zen, e la sincronizzazione potrebbe modificarlo di nuovo.</string>
     <string name="dejavu_backup_zen_restore">Ripristina da Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen conserva i tuoi spazi in zen-sessions.jsonlz4, nella cartella del suo profilo sul tuo computer, con copie più vecchie in zen-sessions-backup. Copiane una su questo telefono, insieme a containers.json per i nomi dei tuoi contenitori, e scegli i file qui.</string>
     <string name="dejavu_backup_zen_choice">Aggiungi gli spazi di Zen accanto ai tuoi, oppure sostituisci i tuoi con quelli di Zen. Le schede aperte ora restano aperte.</string>
     <string name="dejavu_backup_zen_unpinned">Apri anche le schede non bloccate</string>
     <string name="dejavu_backup_zen_unpinned_count">Schede non bloccate: %1$d. Si aprono senza caricarsi.</string>
-    <string name="dejavu_backup_zen_left_out">Alcune schede usano contenitori che questi file non nominano, quindi si aprono senza contenitore. Scegli anche containers.json dello stesso profilo Zen per mantenerli.</string>
     <string name="dejavu_backup_zen_add">Aggiungi</string>
     <string name="dejavu_backup_zen_replace">Sostituisci</string>
     <string name="dejavu_backup_saved">Backup salvato</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Questo backup proviene da una versione più recente di Dejavu. Aggiorna Dejavu per ripristinarlo.</string>
     <string name="dejavu_backup_zen_restored">Ripristinato da Zen</string>
     <string name="dejavu_backup_zen_failed">Impossibile ripristinare da Zen. Riprova.</string>
-    <string name="dejavu_backup_zen_bad_file">Scegli zen-sessions.jsonlz4, oppure una delle sue copie in zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Invia una richiesta</string>
     <string name="dejavu_custom_action_kind_share">Condividi con un’app</string>
     <string name="dejavu_share_action_app">App</string>

@@ -756,11 +756,9 @@
     <string name="dejavu_backup_restore_button">रीस्टोर करें</string>
     <string name="dejavu_backup_sync_note">आपके वर्कस्पेस Zen के साथ सिंक होते हैं, इसलिए आप जो रीस्टोर करेंगे वह Zen में भी पहुंचेगा, और सिंक उसे फिर बदल सकता है।</string>
     <string name="dejavu_backup_zen_restore">Zen से रीस्टोर करें</string>
-    <string name="dejavu_backup_zen_hint">Zen आपके कंप्यूटर पर अपने प्रोफ़ाइल फ़ोल्डर की zen-sessions.jsonlz4 फ़ाइल में आपके वर्कस्पेस रखता है, और पुरानी कॉपियां zen-sessions-backup में। इनमें से एक को इस फ़ोन पर कॉपी करें, कंटेनर के नामों के लिए containers.json के साथ, और उन्हें यहां चुनें।</string>
     <string name="dejavu_backup_zen_choice">Zen के वर्कस्पेस अपने वर्कस्पेस के साथ जोड़ें, या अपने वर्कस्पेस को उनसे बदल दें। अभी खुले टैब खुले रहेंगे।</string>
     <string name="dejavu_backup_zen_unpinned">बिना पिन वाले टैब भी खोलें</string>
     <string name="dejavu_backup_zen_unpinned_count">बिना पिन वाले टैब: %1$d। वे बिना लोड हुए खुलते हैं।</string>
-    <string name="dejavu_backup_zen_left_out">कुछ टैब ऐसे कंटेनर इस्तेमाल करते हैं जिनके नाम इन फ़ाइलों में नहीं हैं, इसलिए वे बिना कंटेनर के खुलते हैं। उन्हें बनाए रखने के लिए उसी Zen प्रोफ़ाइल की containers.json भी चुनें।</string>
     <string name="dejavu_backup_zen_add">जोड़ें</string>
     <string name="dejavu_backup_zen_replace">बदलें</string>
     <string name="dejavu_backup_saved">बैकअप सेव हो गया</string>
@@ -771,7 +769,6 @@
     <string name="dejavu_backup_too_new">यह बैकअप Dejavu के नए वर्शन का है। इसे रीस्टोर करने के लिए Dejavu अपडेट करें।</string>
     <string name="dejavu_backup_zen_restored">Zen से रीस्टोर हो गया</string>
     <string name="dejavu_backup_zen_failed">Zen से रीस्टोर नहीं हो सका। फिर से कोशिश करें।</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 चुनें, या zen-sessions-backup में से उसकी कोई कॉपी।</string>
     <string name="dejavu_custom_action_kind_request">रिक्वेस्ट भेजें</string>
     <string name="dejavu_custom_action_kind_share">किसी ऐप में शेयर करें</string>
     <string name="dejavu_share_action_app">ऐप</string>

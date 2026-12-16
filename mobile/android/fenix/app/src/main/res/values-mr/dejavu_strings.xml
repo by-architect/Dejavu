@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">पुनर्संचयित करा</string>
     <string name="dejavu_backup_sync_note">तुमची कार्यक्षेत्रे Zen सोबत सिंक होतात, म्हणून तुम्ही पुनर्संचयित केलेले Zen मध्येही जाते, आणि सिंक ते पुन्हा बदलू शकते.</string>
     <string name="dejavu_backup_zen_restore">Zen मधून पुनर्संचयित करा</string>
-    <string name="dejavu_backup_zen_hint">Zen तुमची कार्यक्षेत्रे तुमच्या संगणकावरील त्याच्या प्रोफाइल फोल्डरमधील zen-sessions.jsonlz4 मध्ये ठेवते, आणि जुन्या प्रती zen-sessions-backup मध्ये असतात. त्यापैकी एक या फोनवर कॉपी करा, कंटेनरच्या नावांसाठी containers.json सह, आणि त्या इथे निवडा.</string>
     <string name="dejavu_backup_zen_choice">Zen मधील कार्यक्षेत्रे तुमच्या कार्यक्षेत्रांच्या शेजारी जोडा, किंवा तुमची कार्यक्षेत्रे त्यांनी बदला. सध्या उघडे असलेले टॅब उघडेच राहतात.</string>
     <string name="dejavu_backup_zen_unpinned">पिन न केलेले टॅबही उघडा</string>
     <string name="dejavu_backup_zen_unpinned_count">पिन न केलेले टॅब: %1$d. ते लोड न करता उघडतात.</string>
-    <string name="dejavu_backup_zen_left_out">काही टॅब असे कंटेनर वापरतात ज्यांची नावे या फाइलमध्ये नाहीत, म्हणून ते कंटेनरशिवाय उघडतात. ते ठेवण्यासाठी त्याच Zen प्रोफाइलमधील containers.json देखील निवडा.</string>
     <string name="dejavu_backup_zen_add">जोडा</string>
     <string name="dejavu_backup_zen_replace">बदला</string>
     <string name="dejavu_backup_saved">बॅकअप जतन केला</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">हा बॅकअप Dejavu च्या नवीन आवृत्तीतील आहे. तो पुनर्संचयित करण्यासाठी Dejavu अपडेट करा.</string>
     <string name="dejavu_backup_zen_restored">Zen मधून पुनर्संचयित केले</string>
     <string name="dejavu_backup_zen_failed">Zen मधून पुनर्संचयित करता आले नाही. पुन्हा प्रयत्न करा.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 किंवा zen-sessions-backup मधील त्याची एखादी प्रत निवडा.</string>
     <string name="dejavu_custom_action_kind_request">विनंती पाठवा</string>
     <string name="dejavu_custom_action_kind_share">अ‍ॅपवर शेअर करा</string>
     <string name="dejavu_share_action_app">अ‍ॅप</string>

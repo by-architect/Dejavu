@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">ပြန်လည်ရယူရန်</string>
     <string name="dejavu_backup_sync_note">သင့်လုပ်ငန်းခွင်များသည် Zen နှင့် စင့်ခ်ချထားသဖြင့် သင်ပြန်လည်ရယူသည်များ Zen သို့လည်း သွားမည်ဖြစ်ပြီး စင့်ခ်ချခြင်းက ၎င်းတို့ကို ထပ်မံပြောင်းလဲနိုင်သည်။</string>
     <string name="dejavu_backup_zen_restore">Zen မှ ပြန်လည်ရယူရန်</string>
-    <string name="dejavu_backup_zen_hint">Zen သည် သင့်လုပ်ငန်းခွင်များကို သင့်ကွန်ပျူတာရှိ ၎င်း၏ ပရိုဖိုင်ဖိုင်တွဲထဲရှိ zen-sessions.jsonlz4 တွင် သိမ်းထားပြီး ပိုဟောင်းသော မိတ္တူများကို zen-sessions-backup တွင် သိမ်းထားသည်။ တစ်ခုကို ဤဖုန်းသို့ ကူးယူပါ၊ သင့်ကွန်တိန်နာအမည်များအတွက် containers.json ကိုပါ ကူးယူပြီး ဤနေရာတွင် ရွေးပါ။</string>
     <string name="dejavu_backup_zen_choice">Zen ၏ လုပ်ငန်းခွင်များကို သင့်လုပ်ငန်းခွင်များနှင့်အတူ ထည့်ပါ၊ သို့မဟုတ် သင့်လုပ်ငန်းခွင်များကို ၎င်းတို့ဖြင့် အစားထိုးပါ။ ယခု ပွင့်နေသော တက်ဗ်များ ဆက်ပွင့်နေမည်။</string>
     <string name="dejavu_backup_zen_unpinned">ပင်မထိုးထားသော တက်ဗ်များကိုပါ ဖွင့်ရန်</string>
     <string name="dejavu_backup_zen_unpinned_count">ပင်မထိုးထားသော တက်ဗ်များ- %1$d။ ၎င်းတို့သည် စာမျက်နှာကို မတင်ဘဲ ပွင့်မည်။</string>
-    <string name="dejavu_backup_zen_left_out">တက်ဗ်အချို့သည် ဤဖိုင်များတွင် အမည်မပါသော ကွန်တိန်နာများကို သုံးထားသဖြင့် ကွန်တိန်နာမပါဘဲ ပွင့်မည်။ ၎င်းတို့ကို ထိန်းထားရန် Zen ပရိုဖိုင်တူတူမှ containers.json ကိုပါ ရွေးပါ။</string>
     <string name="dejavu_backup_zen_add">ထည့်ရန်</string>
     <string name="dejavu_backup_zen_replace">အစားထိုးရန်</string>
     <string name="dejavu_backup_saved">ဘက်ခ်အပ် သိမ်းပြီး</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">ဤဘက်ခ်အပ်သည် Dejavu ၏ ပိုမိုအသစ်သော ဗားရှင်းမှ ဖြစ်သည်။ ပြန်လည်ရယူရန် Dejavu ကို အပ်ဒိတ်လုပ်ပါ။</string>
     <string name="dejavu_backup_zen_restored">Zen မှ ပြန်လည်ရယူပြီး</string>
     <string name="dejavu_backup_zen_failed">Zen မှ ပြန်လည်ရယူ၍မရပါ။ ထပ်မံကြိုးစားပါ။</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 သို့မဟုတ် zen-sessions-backup ထဲမှ ၎င်း၏ မိတ္တူတစ်ခုကို ရွေးပါ။</string>
     <string name="dejavu_custom_action_kind_request">တောင်းဆိုချက် ပို့ရန်</string>
     <string name="dejavu_custom_action_kind_share">အက်ပ်သို့ မျှဝေရန်</string>
     <string name="dejavu_share_action_app">အက်ပ်</string>

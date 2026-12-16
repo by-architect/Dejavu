@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">گەڕاندنەوە</string>
     <string name="dejavu_backup_sync_note">فەزاکانت لەگەڵ Zen هاوکات دەکرێن، بۆیە ئەوەی دەیگەڕێنیتەوە بۆ Zen یش دەچێت، و هاوکاتکردن لەوانەیە دووبارە بیگۆڕێت.</string>
     <string name="dejavu_backup_zen_restore">گەڕاندنەوە لە Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen فەزاکانت لە zen-sessions.jsonlz4 دا لە پۆشی پرۆفایلەکەی لەسەر کۆمپیوتەرەکەت هەڵدەگرێت، و کۆپییە کۆنەکان لە zen-sessions-backup دان. یەکێکیان بۆ ئەم مۆبایلە لەبەر بگرەوە، لەگەڵ containers.json بۆ ناوی کۆنتەینەرەکانت، و لێرەدا هەڵیانبژێرە.</string>
     <string name="dejavu_backup_zen_choice">فەزاکانی Zen لە تەنیشت فەزاکانت زیاد بکە، یان فەزاکانت بە ئەوان بگۆڕەوە. ئەو بازدەرانەی ئێستا کراونەتەوە دەمێننەوە.</string>
     <string name="dejavu_backup_zen_unpinned">بازدەرە ناچەسپاوەکانیش بکەرەوە</string>
     <string name="dejavu_backup_zen_unpinned_count">بازدەرە ناچەسپاوەکان: %1$d. بەبێ بارکردن دەکرێنەوە.</string>
-    <string name="dejavu_backup_zen_left_out">هەندێک بازدەر کۆنتەینەرێک بەکاردەهێنن کە ناویان لەم پەڕگانەدا نییە، بۆیە بەبێ کۆنتەینەر دەکرێنەوە. بۆ هێشتنەوەیان containers.json ی هەمان پرۆفایلی Zen یش هەڵبژێرە.</string>
     <string name="dejavu_backup_zen_add">زیادکردن</string>
     <string name="dejavu_backup_zen_replace">گۆڕینەوە</string>
     <string name="dejavu_backup_saved">کۆپی یەدەگ پاشەکەوت کرا</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ئەم کۆپی یەدەگە لەلایەن وەشانێکی نوێتری Dejavu دروست کراوە. Dejavu نوێ بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە.</string>
     <string name="dejavu_backup_zen_restored">لە Zen ەوە گەڕێندرایەوە</string>
     <string name="dejavu_backup_zen_failed">نەتوانرا لە Zen ەوە بگەڕێنرێتەوە. دووبارە هەوڵ بدەرەوە.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 هەڵبژێرە، یان یەکێک لە کۆپییەکانی لە zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">ناردنی داواکاری</string>
     <string name="dejavu_custom_action_kind_share">بڵاوکردنەوە بۆ بەرنامەیەک</string>
     <string name="dejavu_share_action_app">بەرنامە</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Os tuyos espacios de treballo se sincronizan con Zen, asinas que lo que restaures irá tamién ta Zen, y a sincronización puede tornar a cambiar-lo.</string>
     <string name="dejavu_backup_zen_restore">Restaurar dende Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen guarda os tuyos espacios de treballo en zen-sessions.jsonlz4, en a carpeta d\'o suyo perfil en o tuyo ordinador, con copias mas viellas en zen-sessions-backup. Copia una ta este telefono, con containers.json pa os nombres d\'os contenedors, y triga-los aquí.</string>
     <string name="dejavu_backup_zen_choice">Adhibe os espacios de treballo de Zen a os tuyos, u substituye os tuyos por os de Zen. As pestanyas que agora tiens ubiertas se quedan ubiertas.</string>
     <string name="dejavu_backup_zen_unpinned">Ubrir tamién as pestanyas no fixadas</string>
     <string name="dejavu_backup_zen_unpinned_count">Pestanyas no fixadas: %1$d. S\'ubren sin cargar.</string>
-    <string name="dejavu_backup_zen_left_out">Bellas pestanyas usan contenedors que estos ficheros no nombran, asinas que s\'ubren sin contenedor. Triga tamién containers.json d\'o mesmo perfil de Zen ta mantener-los.</string>
     <string name="dejavu_backup_zen_add">Adibir</string>
     <string name="dejavu_backup_zen_replace">Substituyir</string>
     <string name="dejavu_backup_saved">Copia de seguranza alzada</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ista copia de seguranza ye d\'una versión mas nueva de Dejavu. Actualiza Dejavu ta restaurar-la.</string>
     <string name="dejavu_backup_zen_restored">Restaurau dende Zen</string>
     <string name="dejavu_backup_zen_failed">No s\'ha puesto restaurar dende Zen. Torna a intentar-lo.</string>
-    <string name="dejavu_backup_zen_bad_file">Triga zen-sessions.jsonlz4, u una d\'as suyas copias de zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Ninviar una solicitut</string>
     <string name="dejavu_custom_action_kind_share">Compartir con una aplicación</string>
     <string name="dejavu_share_action_app">Aplicación</string>

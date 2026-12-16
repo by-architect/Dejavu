@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Wótnowiś</string>
     <string name="dejavu_backup_sync_note">Twóje źěłowe rumy se ze Zen synchronizěruju, togodla se to, což wótnowjaš, teke do Zen sćelo, a synchronizacija móžo to zasej změniś.</string>
     <string name="dejavu_backup_zen_restore">Ze Zen wótnowiś</string>
-    <string name="dejavu_backup_zen_hint">Zen składujo twóje źěłowe rumy w zen-sessions.jsonlz4 w swójom profilowem zarědniku na twójom licadle, ze starymi kopijami w zen-sessions-backup. Kopěruj jadnu na toś ten telefon, z containers.json za mjenja twójich kontejnerow, a wubjeŕ je how.</string>
     <string name="dejavu_backup_zen_choice">Pśidaj źěłowe rumy ze Zen k swójim abo wuměń swóje z nimi. Něnto wócynjone rejtariki wóstanu wócynjone.</string>
     <string name="dejavu_backup_zen_unpinned">Teke njepśipěte rejtariki wócyniś</string>
     <string name="dejavu_backup_zen_unpinned_count">Njepśipěte rejtariki: %1$d. Wócynjaju se bźez zacytanja.</string>
-    <string name="dejavu_backup_zen_left_out">Někotare rejtariki wužywaju kontejnery, kótarež toś te dataje njemjenuju, togodla se bźez kontejnera wócynjaju. Wubjeŕ teke containers.json z profila Zen, z kótaregož toś te dataje pochadaju, aby je wobchował.</string>
     <string name="dejavu_backup_zen_add">Pśidaś</string>
     <string name="dejavu_backup_zen_replace">Wuměniś</string>
     <string name="dejavu_backup_saved">Zawěsćeńska kopija jo skłaźona</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Toś ta zawěsćeńska kopija pochada z nowšeje wersije Dejavu. Aktualizěruj Dejavu, aby ju wótnowił.</string>
     <string name="dejavu_backup_zen_restored">Ze Zen wótnowjone</string>
     <string name="dejavu_backup_zen_failed">Njedajo se ze Zen wótnowiś. Wopytaj hyšći raz.</string>
-    <string name="dejavu_backup_zen_bad_file">Wubjeŕ zen-sessions.jsonlz4 abo jadnu z jeje kopijow ze zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Napšašowanje pósłaś</string>
     <string name="dejavu_custom_action_kind_share">Pśez nałoženje źěliś</string>
     <string name="dejavu_share_action_app">Nałoženje</string>

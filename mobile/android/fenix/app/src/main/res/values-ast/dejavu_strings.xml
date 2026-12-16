@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Los tos espacios de trabayu se sincronicen con Zen, polo que lo que restaures va tamién a Zen, y la sincronización pue volver camudalo.</string>
     <string name="dejavu_backup_zen_restore">Restaurar dende Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen caltién los tos espacios de trabayu en zen-sessions.jsonlz4, na so carpeta de perfil nel to ordenador, con copies más antigües en zen-sessions-backup. Copia una a esti teléfonu, con containers.json pa los nomes de los tos contenedores, y escueyi los ficheros equí.</string>
     <string name="dejavu_backup_zen_choice">Amiesta los espacios de trabayu de Zen xunto a los tos, o troca los tos poles de Zen. Les llingüetes abiertes agora siguen abiertes.</string>
     <string name="dejavu_backup_zen_unpinned">Abrir tamién les llingüetes non fixaes</string>
     <string name="dejavu_backup_zen_unpinned_count">Llingüetes non fixaes: %1$d. Ábrense ensin cargar.</string>
-    <string name="dejavu_backup_zen_left_out">Dalgunes llingüetes usen contenedores que estos ficheros nun nomen, polo que s\'abren ensin ún. Escueyi tamién containers.json del mesmu perfil de Zen pa caltener los contenedores.</string>
     <string name="dejavu_backup_zen_add">Amestar</string>
     <string name="dejavu_backup_zen_replace">Trocar</string>
     <string name="dejavu_backup_saved">Copia de seguranza guardada</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Esta copia de seguranza ye d\'una versión más nueva de Dejavu. Anova Dejavu pa restaurala.</string>
     <string name="dejavu_backup_zen_restored">Restauráronse de Zen</string>
     <string name="dejavu_backup_zen_failed">Nun se pudo restaurar dende Zen. Volvi tentalo.</string>
-    <string name="dejavu_backup_zen_bad_file">Escueyi zen-sessions.jsonlz4, o una de les sos copies de zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Unviar una solicitú</string>
     <string name="dejavu_custom_action_kind_share">Compartir con una aplicación</string>
     <string name="dejavu_share_action_app">Aplicación</string>

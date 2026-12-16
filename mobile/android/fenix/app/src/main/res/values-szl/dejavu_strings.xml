@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Przywrōć</string>
     <string name="dejavu_backup_sync_note">Twoje place sōm synchronizowane z Zen, tōż to, co przywrōcisz, idzie tyż do Zen, a synchronizacyjo może to zaś zmiynić.</string>
     <string name="dejavu_backup_zen_restore">Przywrōć ze Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen trzimie twoje place we zbiorze zen-sessions.jsonlz4 w swojim folderze profilu na twojim kōmputrze, a starsze kopije w zen-sessions-backup. Skopiuj jedyn z nich na tyn telefōn, razym ze containers.json dlo miana twojich kōntynerōw, i wybier je sam.</string>
     <string name="dejavu_backup_zen_choice">Dodej place z Zen kole swojich abo zastōmp swoje nimi. Karty, kere sōm teroz ôdewrzite, ôstowajōm ôdewrzite.</string>
     <string name="dejavu_backup_zen_unpinned">Ôdewrzij tyż nieprzipiynte karty</string>
     <string name="dejavu_backup_zen_unpinned_count">Nieprzipiynte karty: %1$d. Ôdwiyrajōm sie, ale sie niy ladujōm.</string>
-    <string name="dejavu_backup_zen_left_out">Niykere karty używajōm kōntynerōw, kerych te zbiory niy mianujōm, tōż ôdwiyrajōm sie bez kōntynera. Wybier tyż containers.json z tego samego profilu Zen, coby je zachować.</string>
     <string name="dejavu_backup_zen_add">Dodej</string>
     <string name="dejavu_backup_zen_replace">Zastōmp</string>
     <string name="dejavu_backup_saved">Kopijo zapasowo spamiyntano</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Ta kopijo zapasowo je ze nowszyj wersyje Dejavu. Zaktualizuj Dejavu, coby jōm przywrōcić.</string>
     <string name="dejavu_backup_zen_restored">Przywrōcōno ze Zen</string>
     <string name="dejavu_backup_zen_failed">Niy szło przywrōcić ze Zen. Sprōbuj zaś.</string>
-    <string name="dejavu_backup_zen_bad_file">Wybier zen-sessions.jsonlz4 abo jednōm z jego kopiji ze zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Poślij zapytanie</string>
     <string name="dejavu_custom_action_kind_share">Udostympnij do aplikacyje</string>
     <string name="dejavu_share_action_app">Aplikacyjo</string>

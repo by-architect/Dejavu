@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Торгызу</string>
     <string name="dejavu_backup_sync_note">Эш өлкәләрегез Zen белән синхронлаштырыла, шуңа күрә торгызганыгыз Zen-гә дә бара, һәм синхронлаштыру аны тагын үзгәртергә мөмкин.</string>
     <string name="dejavu_backup_zen_restore">Zen-нән торгызу</string>
-    <string name="dejavu_backup_zen_hint">Zen эш өлкәләрегезне компьютерыгыздагы профиль папкасындагы zen-sessions.jsonlz4 файлында саклый, иске күчермәләр zen-sessions-backup папкасында. Берсен, контейнер исемнәре өчен containers.json белән бергә, бу телефонга күчерегез һәм аларны монда сайлагыз.</string>
     <string name="dejavu_backup_zen_choice">Zen-нең эш өлкәләрен үзегезнекеләр янына өстәгез яки үзегезнекеләрне алар белән алыштырыгыз. Хәзер ачык таблар ачык кала.</string>
     <string name="dejavu_backup_zen_unpinned">Беркетелмәгән табларны да ачу</string>
     <string name="dejavu_backup_zen_unpinned_count">Беркетелмәгән таблар: %1$d. Алар йөкләнмичә ачыла.</string>
-    <string name="dejavu_backup_zen_left_out">Кайбер таблар бу файлларда исеме булмаган контейнерлар куллана, шуңа күрә алар контейнерсыз ачыла. Аларны саклап калу өчен шул ук Zen профилендәге containers.json файлын да сайлагыз.</string>
     <string name="dejavu_backup_zen_add">Өстәү</string>
     <string name="dejavu_backup_zen_replace">Алыштыру</string>
     <string name="dejavu_backup_saved">Резерв күчермәсе сакланды</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Бу резерв күчермәсе Dejavu-ның яңарак нөсхәсеннән. Аны торгызу өчен Dejavu-ны яңартыгыз.</string>
     <string name="dejavu_backup_zen_restored">Zen-нән торгызылды</string>
     <string name="dejavu_backup_zen_failed">Zen-нән торгызып булмады. Кабатлап карагыз.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 файлын яки zen-sessions-backup папкасындагы аның күчермәләреннән берсен сайлагыз.</string>
     <string name="dejavu_custom_action_kind_request">Сорау җибәрү</string>
     <string name="dejavu_custom_action_kind_share">Кушымтага уртаклашу</string>
     <string name="dejavu_share_action_app">Кушымта</string>

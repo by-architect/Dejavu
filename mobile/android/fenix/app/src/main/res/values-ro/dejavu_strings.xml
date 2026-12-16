@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Restaurează</string>
     <string name="dejavu_backup_sync_note">Spațiile tale de lucru se sincronizează cu Zen, așa că ce restaurezi ajunge și în Zen, iar sincronizarea îl poate schimba din nou.</string>
     <string name="dejavu_backup_zen_restore">Restaurează din Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen păstrează spațiile tale de lucru în zen-sessions.jsonlz4, în folderul său de profil de pe calculator, cu copii mai vechi în zen-sessions-backup. Copiază una pe acest telefon, împreună cu containers.json pentru numele containerelor tale, și alege-le aici.</string>
     <string name="dejavu_backup_zen_choice">Adaugă spațiile de lucru din Zen lângă ale tale sau înlocuiește-le pe ale tale cu ele. Filele deschise acum rămân deschise.</string>
     <string name="dejavu_backup_zen_unpinned">Deschide și filele nefixate</string>
     <string name="dejavu_backup_zen_unpinned_count">File nefixate: %1$d. Se deschid fără încărcare.</string>
-    <string name="dejavu_backup_zen_left_out">Unele file folosesc containere pe care aceste fișiere nu le numesc, așa că se deschid fără container. Alege și containers.json din același profil Zen ca să le păstrezi.</string>
     <string name="dejavu_backup_zen_add">Adaugă</string>
     <string name="dejavu_backup_zen_replace">Înlocuiește</string>
     <string name="dejavu_backup_saved">Copie de rezervă salvată</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Această copie de rezervă provine dintr-o versiune mai nouă de Dejavu. Actualizează Dejavu pentru a o restaura.</string>
     <string name="dejavu_backup_zen_restored">Restaurat din Zen</string>
     <string name="dejavu_backup_zen_failed">Nu s-a putut restaura din Zen. Încearcă din nou.</string>
-    <string name="dejavu_backup_zen_bad_file">Alege zen-sessions.jsonlz4 sau una dintre copiile sale din zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Trimite o cerere</string>
     <string name="dejavu_custom_action_kind_share">Partajează către o aplicație</string>
     <string name="dejavu_share_action_app">Aplicație</string>

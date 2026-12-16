@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">กู้คืน</string>
     <string name="dejavu_backup_sync_note">พื้นที่ทำงานของคุณซิงค์กับ Zen ดังนั้นสิ่งที่คุณกู้คืนจะไปที่ Zen ด้วย และการซิงค์อาจเปลี่ยนแปลงอีกครั้ง</string>
     <string name="dejavu_backup_zen_restore">กู้คืนจาก Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen เก็บพื้นที่ทำงานของคุณไว้ในไฟล์ zen-sessions.jsonlz4 ในโฟลเดอร์โปรไฟล์ของ Zen บนคอมพิวเตอร์ของคุณ และเก็บสำเนาเก่าไว้ใน zen-sessions-backup คัดลอกไฟล์ใดไฟล์หนึ่งมาไว้ในโทรศัพท์เครื่องนี้ พร้อมกับ containers.json สำหรับชื่อคอนเทนเนอร์ แล้วเลือกไฟล์เหล่านั้นที่นี่</string>
     <string name="dejavu_backup_zen_choice">เพิ่มพื้นที่ทำงานของ Zen ไว้ข้างพื้นที่ทำงานของคุณ หรือแทนที่พื้นที่ทำงานของคุณด้วยสิ่งเหล่านั้น แท็บที่เปิดอยู่ตอนนี้จะยังเปิดอยู่</string>
     <string name="dejavu_backup_zen_unpinned">เปิดแท็บที่ไม่ได้ปักหมุดด้วย</string>
     <string name="dejavu_backup_zen_unpinned_count">แท็บที่ไม่ได้ปักหมุด: %1$d แท็บเหล่านี้จะเปิดโดยไม่โหลดหน้า</string>
-    <string name="dejavu_backup_zen_left_out">บางแท็บใช้คอนเทนเนอร์ที่ไม่มีชื่ออยู่ในไฟล์เหล่านี้ จึงจะเปิดโดยไม่มีคอนเทนเนอร์ เลือก containers.json จากโปรไฟล์ Zen เดียวกันด้วยเพื่อคงคอนเทนเนอร์ไว้</string>
     <string name="dejavu_backup_zen_add">เพิ่ม</string>
     <string name="dejavu_backup_zen_replace">แทนที่</string>
     <string name="dejavu_backup_saved">บันทึกข้อมูลสำรองแล้ว</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">ข้อมูลสำรองนี้มาจาก Dejavu เวอร์ชันที่ใหม่กว่า โปรดอัปเดต Dejavu เพื่อกู้คืน</string>
     <string name="dejavu_backup_zen_restored">กู้คืนจาก Zen แล้ว</string>
     <string name="dejavu_backup_zen_failed">ไม่สามารถกู้คืนจาก Zen ได้ โปรดลองอีกครั้ง</string>
-    <string name="dejavu_backup_zen_bad_file">เลือก zen-sessions.jsonlz4 หรือสำเนาของไฟล์นี้จาก zen-sessions-backup</string>
     <string name="dejavu_custom_action_kind_request">ส่งคำขอ</string>
     <string name="dejavu_custom_action_kind_share">แบ่งปันไปยังแอป</string>
     <string name="dejavu_share_action_app">แอป</string>

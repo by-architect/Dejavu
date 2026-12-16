@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Återställ</string>
     <string name="dejavu_backup_sync_note">Dina arbetsytor synkroniseras med Zen, så det du återställer går även till Zen, och synkroniseringen kan ändra det igen.</string>
     <string name="dejavu_backup_zen_restore">Återställ från Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen sparar dina arbetsytor i zen-sessions.jsonlz4 i sin profilmapp på datorn, med äldre kopior i zen-sessions-backup. Kopiera en av dem till den här telefonen, tillsammans med containers.json för namnen på dina behållare, och välj dem här.</string>
     <string name="dejavu_backup_zen_choice">Lägg till Zens arbetsytor bredvid dina, eller ersätt dina med dem. Flikar som är öppna nu förblir öppna.</string>
     <string name="dejavu_backup_zen_unpinned">Öppna även ej fästa flikar</string>
     <string name="dejavu_backup_zen_unpinned_count">Ej fästa flikar: %1$d. De öppnas utan att laddas.</string>
-    <string name="dejavu_backup_zen_left_out">Vissa flikar använder behållare som de här filerna inte nämner, så de öppnas utan behållare. Välj även containers.json från samma Zen-profil för att behålla dem.</string>
     <string name="dejavu_backup_zen_add">Lägg till</string>
     <string name="dejavu_backup_zen_replace">Ersätt</string>
     <string name="dejavu_backup_saved">Säkerhetskopia sparad</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Den här säkerhetskopian kommer från en nyare version av Dejavu. Uppdatera Dejavu för att återställa den.</string>
     <string name="dejavu_backup_zen_restored">Återställt från Zen</string>
     <string name="dejavu_backup_zen_failed">Det gick inte att återställa från Zen. Försök igen.</string>
-    <string name="dejavu_backup_zen_bad_file">Välj zen-sessions.jsonlz4, eller en av dess kopior från zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Skicka en begäran</string>
     <string name="dejavu_custom_action_kind_share">Dela till en app</string>
     <string name="dejavu_share_action_app">App</string>

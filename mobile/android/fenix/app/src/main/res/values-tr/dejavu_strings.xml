@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Geri yükle</string>
     <string name="dejavu_backup_sync_note">Çalışma alanlarınız Zen ile eşitlendiği için geri yüklediğiniz veriler Zen’e de gider ve eşitleme bunları yeniden değiştirebilir.</string>
     <string name="dejavu_backup_zen_restore">Zen’den geri yükle</string>
-    <string name="dejavu_backup_zen_hint">Zen, çalışma alanlarınızı bilgisayarınızdaki profil klasöründe zen-sessions.jsonlz4 dosyasında, eski kopyaları ise zen-sessions-backup içinde tutar. Birini, kapsayıcı adlarınız için containers.json ile birlikte bu telefona kopyalayın ve buradan seçin.</string>
     <string name="dejavu_backup_zen_choice">Zen’in çalışma alanlarını sizinkilerin yanına ekleyin ya da sizinkileri onlarla değiştirin. Şu an açık olan sekmeler açık kalır.</string>
     <string name="dejavu_backup_zen_unpinned">Sabitlenmemiş sekmeleri de aç</string>
     <string name="dejavu_backup_zen_unpinned_count">Sabitlenmemiş sekmeler: %1$d. Yüklenmeden açılırlar.</string>
-    <string name="dejavu_backup_zen_left_out">Bazı sekmeler bu dosyalarda adı geçmeyen kapsayıcıları kullanıyor, bu yüzden kapsayıcısız açılır. Bunları korumak için aynı Zen profilindeki containers.json dosyasını da seçin.</string>
     <string name="dejavu_backup_zen_add">Ekle</string>
     <string name="dejavu_backup_zen_replace">Değiştir</string>
     <string name="dejavu_backup_saved">Yedek kaydedildi</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Bu yedek Dejavu’nun daha yeni bir sürümünden. Geri yüklemek için Dejavu’yu güncelleyin.</string>
     <string name="dejavu_backup_zen_restored">Zen’den geri yüklendi</string>
     <string name="dejavu_backup_zen_failed">Zen’den geri yüklenemedi. Yeniden deneyin.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 dosyasını ya da zen-sessions-backup içindeki kopyalarından birini seçin.</string>
     <string name="dejavu_custom_action_kind_request">İstek gönder</string>
     <string name="dejavu_custom_action_kind_share">Bir uygulamayla paylaş</string>
     <string name="dejavu_share_action_app">Uygulama</string>

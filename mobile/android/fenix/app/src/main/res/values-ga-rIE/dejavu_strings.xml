@@ -747,11 +747,9 @@
     <string name="dejavu_backup_restore_button">Athchóirigh</string>
     <string name="dejavu_backup_sync_note">Sioncronaítear do spásanna oibre le Zen, mar sin téann an méid a athchóiríonn tú chuig Zen freisin, agus d\'fhéadfadh an sioncrónú é a athrú arís.</string>
     <string name="dejavu_backup_zen_restore">Athchóirigh ó Zen</string>
-    <string name="dejavu_backup_zen_hint">Coinníonn Zen do spásanna oibre i zen-sessions.jsonlz4 i bhfillteán a phróifíle ar do ríomhaire, agus cóipeanna níos sine i zen-sessions-backup. Cóipeáil ceann acu chuig an bhfón seo, in éineacht le containers.json le haghaidh ainmneacha do choimeádán, agus roghnaigh anseo iad.</string>
     <string name="dejavu_backup_zen_choice">Cuir spásanna oibre Zen le do chuid féin, nó cuir in ionad do chuid féin iad. Fanann na cluaisíní atá oscailte anois oscailte.</string>
     <string name="dejavu_backup_zen_unpinned">Oscail cluaisíní neamhghreamaithe freisin</string>
     <string name="dejavu_backup_zen_unpinned_count">Cluaisíní neamhghreamaithe: %1$d. Osclaítear iad gan iad a lódáil.</string>
-    <string name="dejavu_backup_zen_left_out">Úsáideann roinnt cluaisíní coimeádáin nach n-ainmníonn na comhaid seo, mar sin osclaítear iad gan choimeádán. Roghnaigh containers.json ón bpróifíl Zen chéanna freisin chun iad a choinneáil.</string>
     <string name="dejavu_backup_zen_add">Cuir leis</string>
     <string name="dejavu_backup_zen_replace">Cuir in ionad</string>
     <string name="dejavu_backup_saved">Cúltaca sábháilte</string>
@@ -762,7 +760,6 @@
     <string name="dejavu_backup_too_new">Is ó leagan níos nuaí de Dejavu an cúltaca seo. Nuashonraigh Dejavu chun é a athchóiriú.</string>
     <string name="dejavu_backup_zen_restored">Athchóirithe ó Zen</string>
     <string name="dejavu_backup_zen_failed">Níorbh fhéidir athchóiriú ó Zen a dhéanamh. Bain triail eile as.</string>
-    <string name="dejavu_backup_zen_bad_file">Roghnaigh zen-sessions.jsonlz4, nó ceann dá chóipeanna ó zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Seol iarratas</string>
     <string name="dejavu_custom_action_kind_share">Comhroinn le haip</string>
     <string name="dejavu_share_action_app">Aip</string>

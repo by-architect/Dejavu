@@ -68,7 +68,11 @@ internal fun BaseBrowserFragment.getBottomToolbarHeight(
 
     val navBarHeight =
         if (includeNavBarIfEnabled && isNavBarEnabled) {
-            if (DejavuToolbar.enabled && !isToolbarAtBottom) dejavuBottomBarHeight() else pixelSizeFor(navBarDimen)
+            if (DejavuToolbar.enabled && !isToolbarAtBottom) {
+                dejavuBottomBarHeight(tabStripBelow = shouldShowTabStrip)
+            } else {
+                pixelSizeFor(navBarDimen)
+            }
         } else {
             0
         }
@@ -84,11 +88,12 @@ internal fun BaseBrowserFragment.getBottomToolbarHeight(
 
 /**
  * What Dejavu's bar below pages takes, the actions bar or the address bar, with the space below it and the navigation
- * bar, which pages keep above; nothing when the address bar is the only bar and sits above pages.
+ * bar, which pages keep above. With the address bar above pages and no other bar, only the navigation bar below the tab
+ * strip when [tabStripBelow] (#325), else nothing.
  */
-private fun BaseBrowserFragment.dejavuBottomBarHeight(): Int {
+private fun BaseBrowserFragment.dejavuBottomBarHeight(tabStripBelow: Boolean): Int {
     val bar = requireContext().barsLayout.bottomBarHeight.value
-    if (bar == 0f) return 0
+    if (bar == 0f && !tabStripBelow) return 0
     return (bar * resources.displayMetrics.density).roundToInt() + (view?.navigationBarHeight ?: 0)
 }
 

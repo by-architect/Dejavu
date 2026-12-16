@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Аднавіць</string>
     <string name="dejavu_backup_sync_note">Вашы прасторы сінхранізуюцца з Zen, таму тое, што вы аднавіце, трапіць і ў Zen, а сінхранізацыя можа зноў яго змяніць.</string>
     <string name="dejavu_backup_zen_restore">Аднавіць з Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen захоўвае вашы прасторы ў файле zen-sessions.jsonlz4 у сваёй папцы профілю на вашым камп’ютары, а старэйшыя копіі — у zen-sessions-backup. Скапіюйце адзін з іх на гэты тэлефон разам з containers.json, каб захаваць назвы кантэйнераў, і выберыце іх тут.</string>
     <string name="dejavu_backup_zen_choice">Дадайце прасторы Zen да вашых або замяніце вашы імі. Карткі, адкрытыя цяпер, застаюцца адкрытымі.</string>
     <string name="dejavu_backup_zen_unpinned">Таксама адкрыць незамацаваныя карткі</string>
     <string name="dejavu_backup_zen_unpinned_count">Незамацаваныя карткі: %1$d. Яны адкрываюцца без загрузкі.</string>
-    <string name="dejavu_backup_zen_left_out">Некаторыя карткі выкарыстоўваюць кантэйнеры, назваў якіх у гэтых файлах няма, таму яны адкрыюцца без кантэйнера. Выберыце таксама containers.json з таго ж профілю Zen, каб захаваць іх.</string>
     <string name="dejavu_backup_zen_add">Дадаць</string>
     <string name="dejavu_backup_zen_replace">Замяніць</string>
     <string name="dejavu_backup_saved">Рэзервовая копія захавана</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Гэтая рэзервовая копія створана ў навейшай версіі Dejavu. Абнавіце Dejavu, каб аднавіць яе.</string>
     <string name="dejavu_backup_zen_restored">Адноўлена з Zen</string>
     <string name="dejavu_backup_zen_failed">Не ўдалося аднавіць з Zen. Паспрабуйце зноў.</string>
-    <string name="dejavu_backup_zen_bad_file">Выберыце zen-sessions.jsonlz4 або адну з яго копій з zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Адправіць запыт</string>
     <string name="dejavu_custom_action_kind_share">Падзяліцца праз праграму</string>
     <string name="dejavu_share_action_app">Праграма</string>

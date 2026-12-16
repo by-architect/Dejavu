@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">აღდგენა</string>
     <string name="dejavu_backup_sync_note">თქვენი სივრცეები Zen-თან სინქრონდება, ამიტომ აღდგენილი მონაცემები Zen-შიც გადავა და სინქრონიზაციამ შეიძლება ისინი ისევ შეცვალოს.</string>
     <string name="dejavu_backup_zen_restore">აღდგენა Zen-იდან</string>
-    <string name="dejavu_backup_zen_hint">Zen თქვენს სივრცეებს ინახავს ფაილში zen-sessions.jsonlz4, თქვენს კომპიუტერზე მისი პროფილის საქაღალდეში, უფრო ძველი ასლებით zen-sessions-backup საქაღალდეში. გადაიტანეთ ერთ-ერთი მათგანი ამ ტელეფონზე, კონტეინერების სახელებისთვის containers.json ფაილთან ერთად, და აირჩიეთ ისინი აქ.</string>
     <string name="dejavu_backup_zen_choice">დაამატეთ Zen-ის სივრცეები თქვენსას გვერდით, ან თქვენი სივრცეები მათით ჩაანაცვლეთ. ახლა გახსნილი ჩანართები ღია დარჩება.</string>
     <string name="dejavu_backup_zen_unpinned">ასევე გაიხსნას მიუმაგრებელი ჩანართები</string>
     <string name="dejavu_backup_zen_unpinned_count">მიუმაგრებელი ჩანართები: %1$d. გაიხსნება ჩატვირთვის გარეშე.</string>
-    <string name="dejavu_backup_zen_left_out">ზოგი ჩანართი იყენებს კონტეინერებს, რომელთა სახელებიც ამ ფაილებში არ არის, ამიტომ ისინი კონტეინერის გარეშე გაიხსნება. მათ შესანარჩუნებლად აირჩიეთ containers.json Zen-ის იმავე პროფილიდან.</string>
     <string name="dejavu_backup_zen_add">დამატება</string>
     <string name="dejavu_backup_zen_replace">ჩანაცვლება</string>
     <string name="dejavu_backup_saved">სარეზერვო ასლი შენახულია</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ეს სარეზერვო ასლი Dejavu-ს უფრო ახალი ვერსიიდანაა. აღსადგენად განაახლეთ Dejavu.</string>
     <string name="dejavu_backup_zen_restored">აღდგენილია Zen-იდან</string>
     <string name="dejavu_backup_zen_failed">Zen-იდან აღდგენა ვერ მოხერხდა. სცადეთ ხელახლა.</string>
-    <string name="dejavu_backup_zen_bad_file">აირჩიეთ zen-sessions.jsonlz4 ან მისი ერთ-ერთი ასლი zen-sessions-backup საქაღალდიდან.</string>
     <string name="dejavu_custom_action_kind_request">მოთხოვნის გაგზავნა</string>
     <string name="dejavu_custom_action_kind_share">აპში გაზიარება</string>
     <string name="dejavu_share_action_app">აპი</string>

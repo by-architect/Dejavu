@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Err-d</string>
     <string name="dejavu_backup_sync_note">Imukan-ik n umahil ttwasdukklen akked Zen, ihi ayen i d-terreḍ ad iddu ula d ɣer Zen, u usdukel yezmer ad t-ibeddel tikkelt-nniḍen.</string>
     <string name="dejavu_backup_zen_restore">Err-d seg Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen yeḥrez imukan-ik n umahil g zen-sessions.jsonlz4 deg ukaram n umaɣnu-ines ɣef uselkim-ik, d tinɣalin tiqburin g zen-sessions-backup. Nɣel yiwet ɣer tiliɣri-agi, akked containers.json i yismawen n isenduqen-ik, syin fren-itent dagi.</string>
     <string name="dejavu_backup_zen_choice">Rnu imukan n umahil n Zen ɣer tama n wid-ik, neɣ semselsi wid-ik s wid n Zen. Iseksal yeldin tura ad qqimen d yeldin.</string>
     <string name="dejavu_backup_zen_unpinned">Rẓem daɣen iseksal ur nesrusi ara</string>
     <string name="dejavu_backup_zen_unpinned_count">Iseksal ur nesrusi ara: %1$d. Ttildin war asali.</string>
-    <string name="dejavu_backup_zen_left_out">Kra n yiseksal seqdacen isenduqen ur nesɛi ara isem g yifuyla-agi, ihi ttildin war asenduq. Fren daɣen containers.json seg umaɣnu-nni n Zen akken ad ten-teḥrez.</string>
     <string name="dejavu_backup_zen_add">Rnu</string>
     <string name="dejavu_backup_zen_replace">Semselsi</string>
     <string name="dejavu_backup_saved">Aḥraz yettwasekles</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Aḥraz-agi yekka-d seg lqem amaynu ugar n Dejavu. Leqqem Dejavu akken ad t-terreḍ-d.</string>
     <string name="dejavu_backup_zen_restored">Yettwarr-d seg Zen</string>
     <string name="dejavu_backup_zen_failed">Err-d seg Zen ur yeddi ara. Ɛreḍ tikkelt-nniḍen.</string>
-    <string name="dejavu_backup_zen_bad_file">Fren zen-sessions.jsonlz4, neɣ yiwet seg tnɣalin-is seg zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Azen assuter</string>
     <string name="dejavu_custom_action_kind_share">Bḍu akked tsensi</string>
     <string name="dejavu_share_action_app">Tasensi</string>

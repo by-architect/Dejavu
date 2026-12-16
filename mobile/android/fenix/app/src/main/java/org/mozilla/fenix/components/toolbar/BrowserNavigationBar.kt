@@ -12,6 +12,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -30,6 +37,7 @@ import mozilla.components.support.utils.keyboardAsState
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.DejavuBottomBar
 import org.mozilla.fenix.dejavu.browser.DejavuToolbar
+import org.mozilla.fenix.dejavu.browser.currentBarsLayout
 import org.mozilla.fenix.theme.FirefoxTheme
 import org.mozilla.fenix.utils.Settings
 
@@ -71,10 +79,22 @@ class BrowserNavigationBar(
                 FirefoxTheme {
                     // Dejavu's actions bar floats over the page, so the space around it is left clear.
                     val isDejavuBar = DejavuToolbar.enabled && customTabSessionId == null
+                    // Dejavu: the actions bar and the address bar below pages keep above the navigation bar; with
+                    // neither there, the tab strip does, unless the keyboard covers the navigation bar (#325).
+                    val stripRoom = if (isDejavuBar && shouldShowTabStrip && !currentBarsLayout().hasBarBelowPages) {
+                        Modifier.windowInsetsPadding(
+                            WindowInsets.navigationBars.only(WindowInsetsSides.Bottom).exclude(WindowInsets.ime),
+                        )
+                    } else {
+                        Modifier
+                    }
                     TopDividerColumn(
                         showDivider = hasBottomStrips && !isDejavuBar,
-                        modifier =
-                            if (isDejavuBar) Modifier else Modifier.background(MaterialTheme.colorScheme.surface),
+                        modifier = if (isDejavuBar) {
+                            stripRoom
+                        } else {
+                            Modifier.background(MaterialTheme.colorScheme.surface)
+                        },
                     ) {
                         if (shouldShowTabStrip) {
                             tabStripContent().invoke()

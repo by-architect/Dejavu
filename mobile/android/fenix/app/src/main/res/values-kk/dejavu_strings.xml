@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Қалпына келтіру</string>
     <string name="dejavu_backup_sync_note">Жұмыс кеңістіктеріңіз Zen-мен синхрондалады, сондықтан қалпына келтіргеніңіз Zen-ге де түседі, ал синхрондау оны қайта өзгертуі мүмкін.</string>
     <string name="dejavu_backup_zen_restore">Zen-нен қалпына келтіру</string>
-    <string name="dejavu_backup_zen_hint">Zen жұмыс кеңістіктеріңізді компьютеріңіздегі профиль қалтасындағы zen-sessions.jsonlz4 файлында сақтайды, ал ескі көшірмелері zen-sessions-backup ішінде болады. Біреуін осы телефонға көшіріңіз, контейнер атаулары үшін containers.json файлын да қосыңыз, содан кейін оларды осы жерден таңдаңыз.</string>
     <string name="dejavu_backup_zen_choice">Zen-нің жұмыс кеңістіктерін өз кеңістіктеріңіздің жанына қосыңыз немесе өз кеңістіктеріңізді олармен алмастырыңыз. Қазір ашық беттер ашық күйінде қалады.</string>
     <string name="dejavu_backup_zen_unpinned">Бекітілмеген беттерді де ашу</string>
     <string name="dejavu_backup_zen_unpinned_count">Бекітілмеген беттер: %1$d. Олар жүктелмей ашылады.</string>
-    <string name="dejavu_backup_zen_left_out">Кейбір беттер бұл файлдарда аты жоқ контейнерлерді пайдаланады, сондықтан олар контейнерсіз ашылады. Оларды сақтау үшін сол Zen профилінен containers.json файлын да таңдаңыз.</string>
     <string name="dejavu_backup_zen_add">Қосу</string>
     <string name="dejavu_backup_zen_replace">Алмастыру</string>
     <string name="dejavu_backup_saved">Сақтық көшірме сақталды</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Бұл сақтық көшірме Dejavu-дың жаңарақ нұсқасынан жасалған. Оны қалпына келтіру үшін Dejavu-ды жаңартыңыз.</string>
     <string name="dejavu_backup_zen_restored">Zen-нен қалпына келтірілді</string>
     <string name="dejavu_backup_zen_failed">Zen-нен қалпына келтіру мүмкін болмады. Қайталап көріңіз.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 файлын немесе оның zen-sessions-backup ішіндегі көшірмелерінің бірін таңдаңыз.</string>
     <string name="dejavu_custom_action_kind_request">Сұрау жіберу</string>
     <string name="dejavu_custom_action_kind_share">Қолданбамен бөлісу</string>
     <string name="dejavu_share_action_app">Қолданба</string>

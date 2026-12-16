@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">還原</string>
     <string name="dejavu_backup_sync_note">您的工作區會與 Zen 同步，因此您還原的內容也會傳到 Zen，而同步可能會再次變更這些內容。</string>
     <string name="dejavu_backup_zen_restore">從 Zen 還原</string>
-    <string name="dejavu_backup_zen_hint">Zen 會將您的工作區儲存在電腦上其設定檔資料夾中的 zen-sessions.jsonlz4，較舊的複本則放在 zen-sessions-backup。請將其中一個複製到這支手機，連同記錄容器名稱的 containers.json，然後在這裡選擇它們。</string>
     <string name="dejavu_backup_zen_choice">將 Zen 的工作區加到您的工作區旁邊，或用它們取代您的工作區。目前已開啟的分頁會維持開啟。</string>
     <string name="dejavu_backup_zen_unpinned">一併開啟未釘選的分頁</string>
     <string name="dejavu_backup_zen_unpinned_count">未釘選的分頁：%1$d。這些分頁開啟時不會載入內容。</string>
-    <string name="dejavu_backup_zen_left_out">有些分頁使用了這些檔案中沒有記載名稱的容器，因此會在沒有容器的情況下開啟。請一併選擇同一個 Zen 設定檔中的 containers.json，以保留這些容器。</string>
     <string name="dejavu_backup_zen_add">新增</string>
     <string name="dejavu_backup_zen_replace">取代</string>
     <string name="dejavu_backup_saved">已儲存備份</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">此備份來自較新版本的 Dejavu。請更新 Dejavu 以還原。</string>
     <string name="dejavu_backup_zen_restored">已從 Zen 還原</string>
     <string name="dejavu_backup_zen_failed">無法從 Zen 還原，請再試一次。</string>
-    <string name="dejavu_backup_zen_bad_file">請選擇 zen-sessions.jsonlz4，或 zen-sessions-backup 中的其中一個複本。</string>
     <string name="dejavu_custom_action_kind_request">傳送要求</string>
     <string name="dejavu_custom_action_kind_share">分享到應用程式</string>
     <string name="dejavu_share_action_app">應用程式</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">പുനഃസ്ഥാപിക്കുക</string>
     <string name="dejavu_backup_sync_note">നിങ്ങളുടെ പണിയിടങ്ങൾ Zen-മായി സിങ്ക് ചെയ്യുന്നതിനാൽ, നിങ്ങൾ പുനഃസ്ഥാപിക്കുന്നത് Zen-ലേക്കും പോകും, സിങ്ക് അത് വീണ്ടും മാറ്റിയേക്കാം.</string>
     <string name="dejavu_backup_zen_restore">Zen-ൽ നിന്ന് പുനഃസ്ഥാപിക്കുക</string>
-    <string name="dejavu_backup_zen_hint">Zen നിങ്ങളുടെ പണിയിടങ്ങൾ നിങ്ങളുടെ കമ്പ്യൂട്ടറിലെ അതിന്റെ പ്രൊഫൈൽ ഫോൾഡറിൽ zen-sessions.jsonlz4 ആയി സൂക്ഷിക്കുന്നു, പഴയ പകർപ്പുകൾ zen-sessions-backup-ൽ. അവയിൽ ഒന്ന്, നിങ്ങളുടെ കണ്ടെയ്നർ പേരുകൾക്കായി containers.json സഹിതം, ഈ ഫോണിലേക്ക് പകർത്തി ഇവിടെ തിരഞ്ഞെടുക്കുക.</string>
     <string name="dejavu_backup_zen_choice">Zen-ലെ പണിയിടങ്ങൾ നിങ്ങളുടേതിനൊപ്പം ചേർക്കുക, അല്ലെങ്കിൽ നിങ്ങളുടേതിന് പകരം അവ ഉപയോഗിക്കുക. ഇപ്പോൾ തുറന്നിരിക്കുന്ന ടാബുകൾ തുറന്നുതന്നെ ഇരിക്കും.</string>
     <string name="dejavu_backup_zen_unpinned">പിൻ ചെയ്യാത്ത ടാബുകളും തുറക്കുക</string>
     <string name="dejavu_backup_zen_unpinned_count">പിൻ ചെയ്യാത്ത ടാബുകൾ: %1$d. അവ ലോഡ് ചെയ്യാതെ തുറക്കും.</string>
-    <string name="dejavu_backup_zen_left_out">ചില ടാബുകൾ ഈ ഫയലുകളിൽ പേരില്ലാത്ത കണ്ടെയ്നറുകൾ ഉപയോഗിക്കുന്നു, അതിനാൽ അവ കണ്ടെയ്നർ ഇല്ലാതെ തുറക്കും. അവ നിലനിർത്താൻ അതേ Zen പ്രൊഫൈലിലെ containers.json കൂടി തിരഞ്ഞെടുക്കുക.</string>
     <string name="dejavu_backup_zen_add">ചേർക്കുക</string>
     <string name="dejavu_backup_zen_replace">മാറ്റിസ്ഥാപിക്കുക</string>
     <string name="dejavu_backup_saved">ബാക്കപ്പ് സേവ് ചെയ്തു</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">ഈ ബാക്കപ്പ് Dejavu-യുടെ പുതിയ പതിപ്പിൽ നിന്നുള്ളതാണ്. ഇത് പുനഃസ്ഥാപിക്കാൻ Dejavu അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="dejavu_backup_zen_restored">Zen-ൽ നിന്ന് പുനഃസ്ഥാപിച്ചു</string>
     <string name="dejavu_backup_zen_failed">Zen-ൽ നിന്ന് പുനഃസ്ഥാപിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ zen-sessions-backup-ൽ നിന്ന് അതിന്റെ ഒരു പകർപ്പ് തിരഞ്ഞെടുക്കുക.</string>
     <string name="dejavu_custom_action_kind_request">അഭ്യർത്ഥന അയയ്ക്കുക</string>
     <string name="dejavu_custom_action_kind_share">ഒരു ആപ്പിലേക്ക് പങ്കിടുക</string>
     <string name="dejavu_share_action_app">ആപ്പ്</string>

@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">恢复</string>
     <string name="dejavu_backup_sync_note">您的工作区会与 Zen 同步，因此恢复的内容也会进入 Zen，同步可能会再次更改它。</string>
     <string name="dejavu_backup_zen_restore">从 Zen 恢复</string>
-    <string name="dejavu_backup_zen_hint">Zen 将您的工作区保存在电脑上其配置文件夹的 zen-sessions.jsonlz4 中，较旧的副本保存在 zen-sessions-backup 中。请将其中一个复制到此手机上，同时复制包含容器名称的 containers.json，然后在此处选择它们。</string>
     <string name="dejavu_backup_zen_choice">将 Zen 的工作区添加到您现有的工作区旁，或用它们替换您的工作区。当前已打开的标签页会保持打开。</string>
     <string name="dejavu_backup_zen_unpinned">同时打开未固定的标签页</string>
     <string name="dejavu_backup_zen_unpinned_count">未固定的标签页：%1$d。它们会在不加载页面的情况下打开。</string>
-    <string name="dejavu_backup_zen_left_out">部分标签页使用了这些文件中没有名称的容器，因此会在没有容器的情况下打开。请同时选择同一个 Zen 配置中的 containers.json，以保留这些容器。</string>
     <string name="dejavu_backup_zen_add">添加</string>
     <string name="dejavu_backup_zen_replace">替换</string>
     <string name="dejavu_backup_saved">备份已保存</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">此备份来自更新版本的 Dejavu。请更新 Dejavu 以恢复。</string>
     <string name="dejavu_backup_zen_restored">已从 Zen 恢复</string>
     <string name="dejavu_backup_zen_failed">无法从 Zen 恢复，请重试。</string>
-    <string name="dejavu_backup_zen_bad_file">请选择 zen-sessions.jsonlz4，或 zen-sessions-backup 中它的某个副本。</string>
     <string name="dejavu_custom_action_kind_request">发送请求</string>
     <string name="dejavu_custom_action_kind_share">分享到应用</string>
     <string name="dejavu_share_action_app">应用</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">بحال کبو</string>
     <string name="dejavu_backup_sync_note">نی نا ورک سپیساک Zen گدا سنک ہن، اندا خاطر نی بحال کنا چیزاک Zen ٹی بی چل ہن، او سنک اوفتے ولدا بدل کننگ سکن۔</string>
     <string name="dejavu_backup_zen_restore">Zen آن بحال کبو</string>
-    <string name="dejavu_backup_zen_hint">Zen نی نا ورک سپیساک اے نا پروفائل فولڈر اٹ، نی نا کمپیوٹر پار، zen-sessions.jsonlz4 اٹ راکھ کن، او پرانا کاپیاک zen-sessions-backup اٹ ہن۔ اوفتا آن اسہ دا فون پار کاپی کبو، کنٹینر ناں کن containers.json گدا، او ادا اوفتے چُن۔</string>
     <string name="dejavu_backup_zen_choice">Zen نا ورک سپیساک نی نا ورک سپیساک نا پاسی ٹی شامل کبو، یا نی نا ورک سپیساک اوفتا گدا بدل کبو۔ اے وخت ملوکا ٹیباک ملوکا رہ ہن۔</string>
     <string name="dejavu_backup_zen_unpinned">غیر پن ٹیباک بی مل کبو</string>
     <string name="dejavu_backup_zen_unpinned_count">غیر پن ٹیباک: %1$d۔ اے لوڈ کننگ بغیر مل ہن۔</string>
-    <string name="dejavu_backup_zen_left_out">چندی ٹیباک اوڑان کنٹینراک استعمال کن ہرافتا ناں دا فائلاک اٹ اف، اندا خاطر اے کنٹینر بغیر مل ہن۔ اوفتے راکھننگ کن اندے Zen پروفائل آن containers.json بی چُن۔</string>
     <string name="dejavu_backup_zen_add">شامل کبو</string>
     <string name="dejavu_backup_zen_replace">بدل کبو</string>
     <string name="dejavu_backup_saved">بیک اپ محفوظ مس</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">دا بیک اپ Dejavu نا پوسکنو ورژن آن ہس۔ اے بحال کننا نا واسطے Dejavu اپڈیٹ کبو۔</string>
     <string name="dejavu_backup_zen_restored">Zen آن بحال مس</string>
     <string name="dejavu_backup_zen_failed">Zen آن بحال نی ہتین۔ دوبارہ کوشش کبو۔</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 چُن، یا zen-sessions-backup اٹ اے نا کاپیاک آن اسہ چُن۔</string>
     <string name="dejavu_custom_action_kind_request">درخواست راہی کبو</string>
     <string name="dejavu_custom_action_kind_share">ایپ غا بشخبو</string>
     <string name="dejavu_share_action_app">ایپ</string>

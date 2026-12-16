@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">o kama sin</string>
     <string name="dejavu_backup_sync_note">kulupu poki sina li sama kepeken Zen. tan ni la, ijo sina kama sin li tawa Zen kin, li ken ante sin tan nasin sama.</string>
     <string name="dejavu_backup_zen_restore">o kama sin tan Zen</string>
-    <string name="dejavu_backup_zen_hint">ilo Zen li awen e kulupu poki sina lon lipu zen-sessions.jsonlz4 lon tomo poki pi ilo sona sina, li awen e lipu pini lon zen-sessions-backup. o pali sama e wan lon ilo kalama ni. o pali sama e lipu containers.json kin tawa nimi leko sina. o wile e ona lon ni.</string>
     <string name="dejavu_backup_zen_choice">o pana e kulupu poki pi ilo Zen lon poka pi kulupu sina, anu o ante e kulupu sina kepeken ona. poki open lon tenpo ni li awen open.</string>
     <string name="dejavu_backup_zen_unpinned">o open kin e poki awen ala</string>
     <string name="dejavu_backup_zen_unpinned_count">poki awen ala: %1$d. ona li open li kama ala e lipu.</string>
-    <string name="dejavu_backup_zen_left_out">poki mute li kepeken leko pi nimi ala lon lipu ni, la ona li open lon leko ala. o wile kin e containers.json tan ilo Zen sama, tawa awen e leko.</string>
     <string name="dejavu_backup_zen_add">o pana</string>
     <string name="dejavu_backup_zen_replace">o ante e ale</string>
     <string name="dejavu_backup_saved">awen li pona</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">awen ni li tan ilo Dejavu sin. o pana e nasin sin tawa Dejavu tawa kama sin e ona.</string>
     <string name="dejavu_backup_zen_restored">ijo li kama sin tan Zen</string>
     <string name="dejavu_backup_zen_failed">pakala la mi ken ala kama sin tan Zen. o sin.</string>
-    <string name="dejavu_backup_zen_bad_file">o wile e zen-sessions.jsonlz4, anu wan pi lipu sama ona lon zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">o pana e toki wile</string>
     <string name="dejavu_custom_action_kind_share">o pana tawa ilo</string>
     <string name="dejavu_share_action_app">ilo</string>

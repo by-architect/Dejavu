@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">بحال کریں</string>
     <string name="dejavu_backup_sync_note">آپ کی ورک اسپیسز Zen کے ساتھ ہم وقت ہوتی ہیں، اس لیے جو آپ بحال کریں گے وہ Zen میں بھی جائے گا، اور ہم وقت سازی اسے دوبارہ تبدیل کر سکتی ہے۔</string>
     <string name="dejavu_backup_zen_restore">Zen سے بحال کریں</string>
-    <string name="dejavu_backup_zen_hint">Zen آپ کی ورک اسپیسز آپ کے کمپیوٹر پر اپنے پروفائل فولڈر میں zen-sessions.jsonlz4 میں رکھتا ہے، اور پرانی کاپیاں zen-sessions-backup میں۔ ایک کاپی اس فون پر لائیں، کنٹینرز کے ناموں کے لیے containers.json کے ساتھ، اور انہیں یہاں منتخب کریں۔</string>
     <string name="dejavu_backup_zen_choice">Zen کی ورک اسپیسز کو اپنی ورک اسپیسز کے ساتھ شامل کریں، یا اپنی ورک اسپیسز کو ان سے بدل دیں۔ اس وقت کھلے ٹیبز کھلے رہتے ہیں۔</string>
     <string name="dejavu_backup_zen_unpinned">ان پن شدہ ٹیبز بھی کھولیں</string>
     <string name="dejavu_backup_zen_unpinned_count">ان پن شدہ ٹیبز: %1$d۔ وہ لوڈ کیے بغیر کھلتے ہیں۔</string>
-    <string name="dejavu_backup_zen_left_out">کچھ ٹیبز ایسے کنٹینرز استعمال کرتے ہیں جن کا نام ان فائلوں میں نہیں ہے، اس لیے وہ کنٹینر کے بغیر کھلتے ہیں۔ انہیں رکھنے کے لیے Zen کے اسی پروفائل سے containers.json بھی منتخب کریں۔</string>
     <string name="dejavu_backup_zen_add">شامل کریں</string>
     <string name="dejavu_backup_zen_replace">بدلیں</string>
     <string name="dejavu_backup_saved">بیک اپ محفوظ ہو گیا</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">یہ بیک اپ Dejavu کے نئے ورژن سے ہے۔ اسے بحال کرنے کے لیے Dejavu کو اپ ڈیٹ کریں۔</string>
     <string name="dejavu_backup_zen_restored">Zen سے بحال ہو گیا</string>
     <string name="dejavu_backup_zen_failed">Zen سے بحال نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 منتخب کریں، یا zen-sessions-backup میں سے اس کی کوئی کاپی۔</string>
     <string name="dejavu_custom_action_kind_request">درخواست بھیجیں</string>
     <string name="dejavu_custom_action_kind_share">ایپ میں شیئر کریں</string>
     <string name="dejavu_share_action_app">ایپ</string>

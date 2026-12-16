@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Obnoviť</string>
     <string name="dejavu_backup_sync_note">Vaše pracovné priestory sa synchronizujú so Zenom, takže to, čo obnovíte, sa dostane aj do Zenu a synchronizácia to môže znova zmeniť.</string>
     <string name="dejavu_backup_zen_restore">Obnoviť zo Zenu</string>
-    <string name="dejavu_backup_zen_hint">Zen ukladá vaše pracovné priestory do súboru zen-sessions.jsonlz4 vo svojom priečinku profilu na vašom počítači, staršie kópie sú v zen-sessions-backup. Jednu skopírujte do tohto telefónu spolu so súborom containers.json s názvami vašich kontajnerov a vyberte ich tu.</string>
     <string name="dejavu_backup_zen_choice">Pridajte pracovné priestory zo Zenu k svojim, alebo svoje nahraďte nimi. Karty, ktoré sú teraz otvorené, zostanú otvorené.</string>
     <string name="dejavu_backup_zen_unpinned">Otvoriť aj nepripnuté karty</string>
     <string name="dejavu_backup_zen_unpinned_count">Nepripnuté karty: %1$d. Otvoria sa bez načítania.</string>
-    <string name="dejavu_backup_zen_left_out">Niektoré karty používajú kontajnery, ktoré tieto súbory nepomenúvajú, preto sa otvoria bez kontajnera. Ak ich chcete zachovať, vyberte aj containers.json z rovnakého profilu Zenu.</string>
     <string name="dejavu_backup_zen_add">Pridať</string>
     <string name="dejavu_backup_zen_replace">Nahradiť</string>
     <string name="dejavu_backup_saved">Záloha bola uložená</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Táto záloha pochádza z novšieho Dejavu. Aktualizujte Dejavu, aby ste ju mohli obnoviť.</string>
     <string name="dejavu_backup_zen_restored">Obnovené zo Zenu</string>
     <string name="dejavu_backup_zen_failed">Zo Zenu sa nepodarilo obnoviť. Skúste to znova.</string>
-    <string name="dejavu_backup_zen_bad_file">Vyberte zen-sessions.jsonlz4 alebo jednu z jeho kópií zo zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Odoslať požiadavku</string>
     <string name="dejavu_custom_action_kind_share">Zdieľať do aplikácie</string>
     <string name="dejavu_share_action_app">Aplikácia</string>

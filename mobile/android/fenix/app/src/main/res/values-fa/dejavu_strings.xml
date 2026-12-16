@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">بازیابی</string>
     <string name="dejavu_backup_sync_note">فضاهای کاری شما با Zen همگام‌سازی می‌شوند، پس آنچه بازیابی کنید به Zen هم می‌رود و همگام‌سازی ممکن است دوباره آن را تغییر دهد.</string>
     <string name="dejavu_backup_zen_restore">بازیابی از Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen فضاهای کاری شما را در zen-sessions.jsonlz4 در پوشهٔ نمایهٔ خود روی رایانه‌تان نگه می‌دارد و نسخه‌های قدیمی‌تر در zen-sessions-backup هستند. یکی از آن‌ها را روی همین گوشی کپی کنید، همراه با containers.json برای نام محفظه‌هایتان، و اینجا انتخابشان کنید.</string>
     <string name="dejavu_backup_zen_choice">فضاهای کاری Zen را کنار فضاهای کاری خودتان اضافه کنید، یا فضاهای کاری خودتان را با آن‌ها جایگزین کنید. زبانه‌هایی که اکنون باز هستند، باز می‌مانند.</string>
     <string name="dejavu_backup_zen_unpinned">باز کردن زبانه‌های سنجاق‌نشده هم</string>
     <string name="dejavu_backup_zen_unpinned_count">زبانه‌های سنجاق‌نشده: %1$d. بدون بارگذاری باز می‌شوند.</string>
-    <string name="dejavu_backup_zen_left_out">بعضی زبانه‌ها از محفظه‌هایی استفاده می‌کنند که نامشان در این پرونده‌ها نیست، پس بدون محفظه باز می‌شوند. برای حفظ آن‌ها، containers.json را هم از همان نمایهٔ Zen انتخاب کنید.</string>
     <string name="dejavu_backup_zen_add">افزودن</string>
     <string name="dejavu_backup_zen_replace">جایگزینی</string>
     <string name="dejavu_backup_saved">پشتیبان ذخیره شد</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">این پشتیبان از نسخهٔ جدیدتری از Dejavu است. برای بازیابی آن، Dejavu را به‌روزرسانی کنید.</string>
     <string name="dejavu_backup_zen_restored">از Zen بازیابی شد</string>
     <string name="dejavu_backup_zen_failed">بازیابی از Zen انجام نشد. دوباره امتحان کنید.</string>
-    <string name="dejavu_backup_zen_bad_file">پروندهٔ zen-sessions.jsonlz4 یا یکی از نسخه‌های آن را از zen-sessions-backup انتخاب کنید.</string>
     <string name="dejavu_custom_action_kind_request">ارسال درخواست</string>
     <string name="dejavu_custom_action_kind_share">اشتراک‌گذاری با یک برنامه</string>
     <string name="dejavu_share_action_app">برنامه</string>

@@ -755,11 +755,9 @@
     <string name="dejavu_backup_restore_button">Daskavos</string>
     <string name="dejavu_backup_sync_note">Dha dyleryow-ober a vydh kesunys gans Zen, ytho an pyth a vydh daskevys a ay dhe Zen ynwedh, ha kesunyans a yll aga chanjya arta.</string>
     <string name="dejavu_backup_zen_restore">Daskavos a Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen a wra gwitha dha dyleryow-ober yn zen-sessions.jsonlz4 yn y blegell profil war dha jynn-amontya, gans kopiow koth yn zen-sessions-backup. Kopia onan anedha dhe\'n pellgowser ma, gans containers.json rag hanow dha gontaynerow, ha\'ga dewis omma.</string>
     <string name="dejavu_backup_zen_choice">Keworra tyleryow-ober Zen ryb dha re honan, po chanjya dha re honan gansans. An tabow igor lemmyn a drig igor.</string>
     <string name="dejavu_backup_zen_unpinned">Igeri tabow anfastyes ynwedh</string>
     <string name="dejavu_backup_zen_unpinned_count">Tabow anfastyes: %1$d. I a iger heb karga.</string>
-    <string name="dejavu_backup_zen_left_out">Nebes tabow a dhevnydh kontaynerow nag yns y\'n restrennow ma, ytho i a iger heb kontayner. Dewis ynwedh containers.json a\'n keth profil Zen rag aga gwitha.</string>
     <string name="dejavu_backup_zen_add">Keworra</string>
     <string name="dejavu_backup_zen_replace">Chanjya</string>
     <string name="dejavu_backup_saved">Kopi gwitha gwithys</string>
@@ -770,7 +768,6 @@
     <string name="dejavu_backup_too_new">An kopi gwitha ma a dheu a versyon nowedhessa a Dejavu. Nowedhi Dejavu rag daskavos an kopi.</string>
     <string name="dejavu_backup_zen_restored">Daskevys a Zen</string>
     <string name="dejavu_backup_zen_failed">Ny yllys daskavos a Zen. Assaya arta.</string>
-    <string name="dejavu_backup_zen_bad_file">Dewis zen-sessions.jsonlz4, po onan a\'y gopiow yn zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Dannvon govyn</string>
     <string name="dejavu_custom_action_kind_share">Kesranna dhe app</string>
     <string name="dejavu_share_action_app">App</string>

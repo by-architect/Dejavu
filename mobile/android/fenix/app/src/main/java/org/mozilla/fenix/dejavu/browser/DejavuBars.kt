@@ -56,6 +56,10 @@ enum class BarsLayout(val key: String) {
     val menuFromTop: Boolean
         get() = this == TOP
 
+    /** Whether the actions bar or the address bar shows below pages, keeping above the navigation bar. */
+    val hasBarBelowPages: Boolean
+        get() = this != TOP
+
     /** The room the bar below pages takes above the navigation bar, with the space below it; none without one. */
     internal val bottomBarHeight: Dp
         get() = when (this) {

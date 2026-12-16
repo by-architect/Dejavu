@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Palauta</string>
     <string name="dejavu_backup_sync_note">Työtilasi synkronoituvat Zenin kanssa, joten palauttamasi tiedot siirtyvät myös Zeniin, ja synkronointi voi muuttaa niitä uudelleen.</string>
     <string name="dejavu_backup_zen_restore">Palauta Zenistä</string>
-    <string name="dejavu_backup_zen_hint">Zen säilyttää työtilasi tiedostossa zen-sessions.jsonlz4 profiilikansiossaan tietokoneellasi, ja vanhemmat kopiot kansiossa zen-sessions-backup. Kopioi yksi niistä tähän puhelimeen yhdessä säiliöidesi nimet sisältävän containers.json-tiedoston kanssa ja valitse ne tässä.</string>
     <string name="dejavu_backup_zen_choice">Lisää Zenin työtilat omiesi viereen tai korvaa omasi niillä. Nyt avoinna olevat välilehdet pysyvät auki.</string>
     <string name="dejavu_backup_zen_unpinned">Avaa myös kiinnittämättömät välilehdet</string>
     <string name="dejavu_backup_zen_unpinned_count">Kiinnittämättömiä välilehtiä: %1$d. Ne avautuvat lataamatta sivuja.</string>
-    <string name="dejavu_backup_zen_left_out">Jotkin välilehdet käyttävät säiliöitä, joita nämä tiedostot eivät nimeä, joten ne avautuvat ilman säiliötä. Valitse myös saman Zen-profiilin containers.json, jotta säiliöt säilyvät.</string>
     <string name="dejavu_backup_zen_add">Lisää</string>
     <string name="dejavu_backup_zen_replace">Korvaa</string>
     <string name="dejavu_backup_saved">Varmuuskopio tallennettu</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Tämä varmuuskopio on tehty Dejavun uudemmalla versiolla. Päivitä Dejavu palauttaaksesi sen.</string>
     <string name="dejavu_backup_zen_restored">Palautettu Zenistä</string>
     <string name="dejavu_backup_zen_failed">Palautus Zenistä epäonnistui. Yritä uudelleen.</string>
-    <string name="dejavu_backup_zen_bad_file">Valitse zen-sessions.jsonlz4 tai jokin sen kopioista kansiosta zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Lähetä pyyntö</string>
     <string name="dejavu_custom_action_kind_share">Jaa sovellukseen</string>
     <string name="dejavu_share_action_app">Sovellus</string>

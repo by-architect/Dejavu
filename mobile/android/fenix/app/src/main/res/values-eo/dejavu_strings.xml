@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaŭri</string>
     <string name="dejavu_backup_sync_note">Viaj laborspacoj sinkroniĝas kun Zen, do tio, kion vi restaŭras, iras ankaŭ al Zen, kaj sinkronigo povas ŝanĝi ĝin denove.</string>
     <string name="dejavu_backup_zen_restore">Restaŭri el Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen konservas viajn laborspacojn en zen-sessions.jsonlz4 en sia profila dosierujo sur via komputilo, kun pli malnovaj kopioj en zen-sessions-backup. Kopiu unu al ĉi tiu telefono, kun containers.json por la nomoj de viaj ujoj, kaj elektu ilin ĉi tie.</string>
     <string name="dejavu_backup_zen_choice">Aldonu la laborspacojn de Zen apud viaj, aŭ anstataŭigu viajn per ili. Langetoj malfermitaj nun restas malfermitaj.</string>
     <string name="dejavu_backup_zen_unpinned">Malfermi ankaŭ nepinglitajn langetojn</string>
     <string name="dejavu_backup_zen_unpinned_count">Nepinglitaj langetoj: %1$d. Ili malfermiĝas sen ŝargado.</string>
-    <string name="dejavu_backup_zen_left_out">Iuj langetoj uzas ujojn, kiujn ĉi tiuj dosieroj ne nomas, do ili malfermiĝas sen ujo. Elektu ankaŭ containers.json el la sama profilo de Zen por konservi ilin.</string>
     <string name="dejavu_backup_zen_add">Aldoni</string>
     <string name="dejavu_backup_zen_replace">Anstataŭigi</string>
     <string name="dejavu_backup_saved">Savkopio konservita</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ĉi tiu savkopio venas de pli nova Dejavu. Ĝisdatigu Dejavu por restaŭri ĝin.</string>
     <string name="dejavu_backup_zen_restored">Restaŭrite el Zen</string>
     <string name="dejavu_backup_zen_failed">Ne eblis restaŭri el Zen. Provu denove.</string>
-    <string name="dejavu_backup_zen_bad_file">Elektu zen-sessions.jsonlz4, aŭ unu el ĝiaj kopioj el zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Sendi peton</string>
     <string name="dejavu_custom_action_kind_share">Dividi al programo</string>
     <string name="dejavu_share_action_app">Programo</string>

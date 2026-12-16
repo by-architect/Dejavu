@@ -739,11 +739,9 @@
     <string name="dejavu_backup_restore_button">Wobnowić</string>
     <string name="dejavu_backup_sync_note">Twoje dźěłowe rumy so z Zen synchronizuja, tohodla tež do Zen dźe, štož wobnowiš, a synchronizacija móže to znowa změnić.</string>
     <string name="dejavu_backup_zen_restore">Z Zen wobnowić</string>
-    <string name="dejavu_backup_zen_hint">Zen składuje twoje dźěłowe rumy w zen-sessions.jsonlz4 we profilowym zarjadniku na twojim ličaku, ze staršimi kopijemi w zen-sessions-backup. Kopěruj jednu na tutón telefon, hromadźe z containers.json za mjena twojich kontejnerow, a wubjer je tu.</string>
     <string name="dejavu_backup_zen_choice">Přidaj dźěłowe rumy z Zen k swojim abo narunaj swoje z nimi. Nětko wočinjene rajtarki wostanu wočinjene.</string>
     <string name="dejavu_backup_zen_unpinned">Tež njepřipjate rajtarki wočinić</string>
     <string name="dejavu_backup_zen_unpinned_count">Njepřipjate rajtarki: %1$d. Wone so bjez začitanja wočinjeja.</string>
-    <string name="dejavu_backup_zen_left_out">Někotre rajtarki wužiwaja kontejnery, kotrež tute dataje njeměnuja, tohodla so bjez kontejnera wočinjeja. Wubjer tež containers.json z samsneho profila Zen, zo by kontejnery wobchował.</string>
     <string name="dejavu_backup_zen_add">Přidać</string>
     <string name="dejavu_backup_zen_replace">Narunać</string>
     <string name="dejavu_backup_saved">Zawěsćenska kopija składowana</string>
@@ -754,7 +752,6 @@
     <string name="dejavu_backup_too_new">Tuta zawěsćenska kopija pochadźa z nowšeje wersije Dejavu. Aktualizuj Dejavu, zo by ju wobnowił.</string>
     <string name="dejavu_backup_zen_restored">Z Zen wobnowjene</string>
     <string name="dejavu_backup_zen_failed">Njeda so z Zen wobnowić. Spytaj hišće raz.</string>
-    <string name="dejavu_backup_zen_bad_file">Wubjer zen-sessions.jsonlz4 abo jednu z jeje kopijow z zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Naprašowanje pósłać</string>
     <string name="dejavu_custom_action_kind_share">Z nałoženjom dźělić</string>
     <string name="dejavu_share_action_app">Nałoženje</string>

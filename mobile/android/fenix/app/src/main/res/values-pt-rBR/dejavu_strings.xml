@@ -731,11 +731,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Seus espaços de trabalho são sincronizados com o Zen, então o que você restaurar também vai para o Zen, e a sincronização pode alterá-lo de novo.</string>
     <string name="dejavu_backup_zen_restore">Restaurar do Zen</string>
-    <string name="dejavu_backup_zen_hint">O Zen guarda seus espaços de trabalho em zen-sessions.jsonlz4, na pasta do perfil dele no seu computador, com cópias mais antigas em zen-sessions-backup. Copie um deles para este celular, junto com containers.json para os nomes dos seus contêineres, e escolha-os aqui.</string>
     <string name="dejavu_backup_zen_choice">Adicione os espaços de trabalho do Zen ao lado dos seus, ou substitua os seus por eles. As abas abertas agora continuam abertas.</string>
     <string name="dejavu_backup_zen_unpinned">Abrir também as abas não fixadas</string>
     <string name="dejavu_backup_zen_unpinned_count">Abas não fixadas: %1$d. Elas abrem sem carregar.</string>
-    <string name="dejavu_backup_zen_left_out">Algumas abas usam contêineres que esses arquivos não citam, então abrem sem contêiner. Escolha também o containers.json do mesmo perfil do Zen para mantê-los.</string>
     <string name="dejavu_backup_zen_add">Adicionar</string>
     <string name="dejavu_backup_zen_replace">Substituir</string>
     <string name="dejavu_backup_saved">Backup salvo</string>
@@ -746,7 +744,6 @@
     <string name="dejavu_backup_too_new">Este backup é de uma versão mais recente do Dejavu. Atualize o Dejavu para restaurá-lo.</string>
     <string name="dejavu_backup_zen_restored">Restaurado do Zen</string>
     <string name="dejavu_backup_zen_failed">Não foi possível restaurar do Zen. Tente novamente.</string>
-    <string name="dejavu_backup_zen_bad_file">Escolha o zen-sessions.jsonlz4, ou uma das cópias dele em zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Enviar uma solicitação</string>
     <string name="dejavu_custom_action_kind_share">Compartilhar com um aplicativo</string>
     <string name="dejavu_share_action_app">Aplicativo</string>

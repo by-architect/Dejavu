@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Ripristina</string>
     <string name="dejavu_backup_sync_note">I spazzi di travagghiu tò si sincronizzanu cu Zen, pirciò chiddu ca ripristini va macari nta Zen, e a sincronizzazzioni u pò canciari arrè.</string>
     <string name="dejavu_backup_zen_restore">Ripristina di Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen teni i spazzi di travagghiu tò nta zen-sessions.jsonlz4, nta a cartedda dû prufilu so supra u computer tò, cu copi cchiù vecchi nta zen-sessions-backup. Copia unu nta stu tilèfunu, cu containers.json pi i nomi dî cuntinituri tò, e scegghi i prichi ccà.</string>
     <string name="dejavu_backup_zen_choice">Junci i spazzi di travagghiu di Zen vicinu a chiddi tò, o sustituisci chiddi tò cu iddi. I schedi aperti ora restanu aperti.</string>
     <string name="dejavu_backup_zen_unpinned">Grapi macari i schedi non ficcati</string>
     <string name="dejavu_backup_zen_unpinned_count">Schedi non ficcati: %1$d. Si grapunu senza carricari.</string>
-    <string name="dejavu_backup_zen_left_out">Certi schedi usanu cuntinituri ca i nomi nun sunnu nta sti prichi, pirciò si grapunu senza cuntinituri. Scegghi macari containers.json dû stissu prufilu di Zen pi tèniri i cuntinituri.</string>
     <string name="dejavu_backup_zen_add">Junci</string>
     <string name="dejavu_backup_zen_replace">Sustituisci</string>
     <string name="dejavu_backup_saved">Copia di sicurizza sarvata</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Sta copia di sicurizza veni di na virsioni cchiù nova di Dejavu. Agghiorna Dejavu pi ripristinarla.</string>
     <string name="dejavu_backup_zen_restored">Ripristinatu di Zen</string>
     <string name="dejavu_backup_zen_failed">Nun fu pussìbbili ripristinari di Zen. Prova arreri.</string>
-    <string name="dejavu_backup_zen_bad_file">Scegghi zen-sessions.jsonlz4, o una dî sò copi di zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Manna na richiesta</string>
     <string name="dejavu_custom_action_kind_share">Sparti cu n’app</string>
     <string name="dejavu_share_action_app">App</string>

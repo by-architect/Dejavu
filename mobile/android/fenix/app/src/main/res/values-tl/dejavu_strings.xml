@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">I-restore</string>
     <string name="dejavu_backup_sync_note">Sini-sync ang iyong mga workspace sa Zen, kaya mapupunta rin sa Zen ang ire-restore mo, at maaari itong baguhin ulit ng sync.</string>
     <string name="dejavu_backup_zen_restore">I-restore mula sa Zen</string>
-    <string name="dejavu_backup_zen_hint">Itinatago ng Zen ang iyong mga workspace sa zen-sessions.jsonlz4 sa profile folder nito sa iyong computer, at ang mas lumang kopya sa zen-sessions-backup. Kopyahin ang isa sa teleponong ito, kasama ang containers.json para sa mga pangalan ng container mo, at piliin ang mga ito rito.</string>
     <string name="dejavu_backup_zen_choice">Idagdag ang mga workspace ng Zen sa tabi ng iyong mga workspace, o palitan ang mga ito ng mga workspace ng Zen. Mananatiling bukas ang mga tab na bukas ngayon.</string>
     <string name="dejavu_backup_zen_unpinned">Buksan din ang mga hindi naka-pin na tab</string>
     <string name="dejavu_backup_zen_unpinned_count">Mga hindi naka-pin na tab: %1$d. Bubuksan ang mga ito nang hindi nilo-load.</string>
-    <string name="dejavu_backup_zen_left_out">May mga tab na gumagamit ng container na hindi pinangalanan ng mga file na ito, kaya bubukas ang mga ito nang walang container. Piliin din ang containers.json mula sa parehong Zen profile para mapanatili ang mga ito.</string>
     <string name="dejavu_backup_zen_add">Idagdag</string>
     <string name="dejavu_backup_zen_replace">Palitan</string>
     <string name="dejavu_backup_saved">Na-save ang backup</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Mula sa mas bagong Dejavu ang backup na ito. I-update ang Dejavu para ma-restore ito.</string>
     <string name="dejavu_backup_zen_restored">Na-restore mula sa Zen</string>
     <string name="dejavu_backup_zen_failed">Hindi ma-restore mula sa Zen. Subukan muli.</string>
-    <string name="dejavu_backup_zen_bad_file">Piliin ang zen-sessions.jsonlz4, o isa sa mga kopya nito mula sa zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Magpadala ng request</string>
     <string name="dejavu_custom_action_kind_share">Ibahagi sa app</string>
     <string name="dejavu_share_action_app">App</string>

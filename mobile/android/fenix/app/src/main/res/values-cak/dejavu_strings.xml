@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Titzolïx</string>
     <string name="dejavu_backup_sync_note">Ri taq asamajib\'äl yejunamirisäx rik\'in Zen, ruma ri\' ri natzolij yeb\'e chuqa\' pa Zen, chuqa\' ri junamirisanik nitikïr nujäl chik.</string>
     <string name="dejavu_backup_zen_restore">Titzolïx pe pa Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen nuyak ri taq asamajib\'äl pa zen-sessions.jsonlz4 pa ri karpeta richin perfil pa ri kematz\'ib\', chuqa\' ri nab\'ey taq ruwachib\'äl pa zen-sessions-backup. Tiwachib\'ëx jun pa re oyonib\'äl re\', rachib\'il containers.json richin ri taq rub\'i\' k\'olib\'äl, chuqa\' tacha\' wawe\'.</string>
     <string name="dejavu_backup_zen_choice">Titz\'aqatisäx ri taq samajib\'äl richin Zen chunaqaj ri taq asamajib\'äl, o tik\'exäx ri taq asamajib\'äl rik\'in ri richin Zen. Ri taq ruwi\' jaqel wakami yekanäj jaqel.</string>
     <string name="dejavu_backup_zen_unpinned">Tijaq chuqa\' ri man ximon ta taq ruwi\'</string>
     <string name="dejavu_backup_zen_unpinned_count">Man ximon ta taq ruwi\': %1$d. Yejaq, po man yesamajib\'ëx ta.</string>
-    <string name="dejavu_backup_zen_left_out">Jujun taq ruwi\' nikokisaj taq k\'olib\'äl ri man nikib\'ij ta re taq yakb\'äl re\', ruma ri\' yejaq majun k\'olib\'äl. Tacha\' chuqa\' ri containers.json richin ri junam perfil richin Zen richin yekanäj ri taq k\'olib\'äl.</string>
     <string name="dejavu_backup_zen_add">Titz\'aqatisäx</string>
     <string name="dejavu_backup_zen_replace">Tik\'exäx</string>
     <string name="dejavu_backup_saved">Xyak ri yakoj</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Re yakoj re\' richin jun k\'ak\'a\' ruwäch Dejavu. Tak\'ak\'a\'irisaj Dejavu richin natzolij.</string>
     <string name="dejavu_backup_zen_restored">Xtzolïx pe pa Zen</string>
     <string name="dejavu_backup_zen_failed">Man xtzolïx ta pe pa Zen. Tatojtob\'ej chik.</string>
-    <string name="dejavu_backup_zen_bad_file">Tacha\' zen-sessions.jsonlz4, o jun chike ri taq ruwachib\'äl pa zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Titaq jun k\'utuj</string>
     <string name="dejavu_custom_action_kind_share">Tikomonïx pa jun chokoy</string>
     <string name="dejavu_share_action_app">Chokoy</string>

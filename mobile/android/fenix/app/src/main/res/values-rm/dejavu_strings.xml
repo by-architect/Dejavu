@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaurar</string>
     <string name="dejavu_backup_sync_note">Tes spazis da lavur vegnan sincronisads cun Zen, uschia che quai che ti restauras va er a Zen, e la sincronisaziun po midar quai danovamain.</string>
     <string name="dejavu_backup_zen_restore">Restaurar da Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen memorisescha tes spazis da lavur en zen-sessions.jsonlz4, en il dossier dal profil sin tes computer, cun copias pli veglias en zen-sessions-backup. Copiescha ina datoteca sin quest telefon, cun containers.json per ils nums da tes containers, e tscherna las datotecas qua.</string>
     <string name="dejavu_backup_zen_choice">Agiunta ils spazis da lavur da Zen sper ils tes, u remplazza ils tes cun quels da Zen. Ils tabs averts uss restan averts.</string>
     <string name="dejavu_backup_zen_unpinned">Avrir er ils tabs betg fixads</string>
     <string name="dejavu_backup_zen_unpinned_count">Tabs betg fixads: %1$d. Els s’avrin senza chargiar.</string>
-    <string name="dejavu_backup_zen_left_out">Intgins tabs utiliseschan containers che questas datotecas na numnan betg, perquai s’avrin els senza container. Tscherna er containers.json dal medem profil da Zen per tegnair ils containers.</string>
     <string name="dejavu_backup_zen_add">Agiuntar</string>
     <string name="dejavu_backup_zen_replace">Remplazzar</string>
     <string name="dejavu_backup_saved">Copia da segirezza memorisada</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Questa copia da segirezza deriva d’ina versiun pli nova da Dejavu. Actualisescha Dejavu per la restaurar.</string>
     <string name="dejavu_backup_zen_restored">Restaurà da Zen</string>
     <string name="dejavu_backup_zen_failed">Impussibel da restaurar da Zen. Emprova anc ina giada.</string>
-    <string name="dejavu_backup_zen_bad_file">Tscherna zen-sessions.jsonlz4 u ina da ses copias en zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Mandar ina dumonda</string>
     <string name="dejavu_custom_action_kind_share">Cundivider cun ina app</string>
     <string name="dejavu_share_action_app">App</string>

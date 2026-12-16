@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Berreskuratu</string>
     <string name="dejavu_backup_sync_note">Zure laneremuak Zenekin sinkronizatzen dira, beraz berreskuratzen duzuna Zenera ere joango da, eta sinkronizazioak berriro alda dezake.</string>
     <string name="dejavu_backup_zen_restore">Berreskuratu Zenetik</string>
-    <string name="dejavu_backup_zen_hint">Zenek zure laneremuak zen-sessions.jsonlz4 fitxategian gordetzen ditu, zure ordenagailuko bere profil-karpetan, eta kopia zaharragoak zen-sessions-backup karpetan. Kopiatu bat telefono honetara, zure edukiontzien izenetarako containers.json fitxategiarekin batera, eta aukeratu hemen.</string>
     <string name="dejavu_backup_zen_choice">Gehitu Zeneko laneremuak zureen ondoan, edo ordeztu zureak haiekin. Orain irekita dauden fitxak irekita geratuko dira.</string>
     <string name="dejavu_backup_zen_unpinned">Ireki finkatu gabeko fitxak ere</string>
     <string name="dejavu_backup_zen_unpinned_count">Finkatu gabeko fitxak: %1$d. Kargatu gabe irekitzen dira.</string>
-    <string name="dejavu_backup_zen_left_out">Fitxa batzuek fitxategi hauek aipatzen ez dituzten edukiontziak erabiltzen dituzte, beraz edukiontzirik gabe irekitzen dira. Aukeratu Zeneko profil bereko containers.json ere, edukiontziak mantentzeko.</string>
     <string name="dejavu_backup_zen_add">Gehitu</string>
     <string name="dejavu_backup_zen_replace">Ordeztu</string>
     <string name="dejavu_backup_saved">Babeskopia gorde da</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Babeskopia hau Dejavuren bertsio berriago batekoa da. Eguneratu Dejavu berreskuratzeko.</string>
     <string name="dejavu_backup_zen_restored">Zenetik berreskuratu da</string>
     <string name="dejavu_backup_zen_failed">Ezin izan da Zenetik berreskuratu. Saiatu berriro.</string>
-    <string name="dejavu_backup_zen_bad_file">Aukeratu zen-sessions.jsonlz4, edo zen-sessions-backup karpetako haren kopia bat.</string>
     <string name="dejavu_custom_action_kind_request">Bidali eskaera bat</string>
     <string name="dejavu_custom_action_kind_share">Partekatu aplikazio batera</string>
     <string name="dejavu_share_action_app">Aplikazioa</string>

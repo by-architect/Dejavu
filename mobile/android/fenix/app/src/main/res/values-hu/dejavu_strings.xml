@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Visszaállítás</string>
     <string name="dejavu_backup_sync_note">A munkaterületei szinkronizálódnak a Zennel, ezért amit visszaállít, az a Zenre is átkerül, és a szinkronizálás újra módosíthatja.</string>
     <string name="dejavu_backup_zen_restore">Visszaállítás a Zenből</string>
-    <string name="dejavu_backup_zen_hint">A Zen a munkaterületeit a számítógépén lévő profilmappájában, a zen-sessions.jsonlz4 fájlban tárolja, a régebbi másolatokat pedig a zen-sessions-backup mappában. Másolja át valamelyiket erre a telefonra a konténerei neveit tartalmazó containers.json fájllal együtt, és válassza ki őket itt.</string>
     <string name="dejavu_backup_zen_choice">Adja hozzá a Zen munkaterületeit a sajátjaihoz, vagy cserélje le velük a sajátjait. A most nyitott lapok nyitva maradnak.</string>
     <string name="dejavu_backup_zen_unpinned">Nem kitűzött lapok megnyitása is</string>
     <string name="dejavu_backup_zen_unpinned_count">Nem kitűzött lapok: %1$d. Betöltés nélkül nyílnak meg.</string>
-    <string name="dejavu_backup_zen_left_out">Néhány lap olyan konténereket használ, amelyeket ezek a fájlok nem neveznek meg, ezért konténer nélkül nyílnak meg. A megtartásukhoz válassza ki ugyanannak a Zen-profilnak a containers.json fájlját is.</string>
     <string name="dejavu_backup_zen_add">Hozzáadás</string>
     <string name="dejavu_backup_zen_replace">Lecserélés</string>
     <string name="dejavu_backup_saved">Biztonsági mentés elmentve</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Ez a biztonsági mentés a Dejavu egy újabb verziójából származik. A visszaállításhoz frissítse a Dejavut.</string>
     <string name="dejavu_backup_zen_restored">Visszaállítva a Zenből</string>
     <string name="dejavu_backup_zen_failed">Nem sikerült a Zenből visszaállítani. Próbálja újra.</string>
-    <string name="dejavu_backup_zen_bad_file">Válassza ki a zen-sessions.jsonlz4 fájlt, vagy valamelyik másolatát a zen-sessions-backup mappából.</string>
     <string name="dejavu_custom_action_kind_request">Kérés küldése</string>
     <string name="dejavu_custom_action_kind_share">Megosztás alkalmazással</string>
     <string name="dejavu_share_action_app">Alkalmazás</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Werstelle</string>
     <string name="dejavu_backup_sync_note">Jo wurkromten wurde mei Zen syngronisearre, dus wat jo werstelle giet ek nei Zen, en de syngronisaasje kin it wer wizigje.</string>
     <string name="dejavu_backup_zen_restore">Werstelle út Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen bewarret jo wurkromten yn zen-sessions.jsonlz4 yn de profylmap op jo kompjûter, mei âldere kopyen yn zen-sessions-backup. Kopiearje ien nei dizze telefoan, tegearre mei containers.json foar de nammen fan jo konteners, en kies se hjir.</string>
     <string name="dejavu_backup_zen_choice">Foegje de wurkromten fan Zen ta neist jo eigen wurkromten, of ferfange jo eigen troch dy fan Zen. Ljepblêden dy\'t no iepen binne, bliuwe iepen.</string>
     <string name="dejavu_backup_zen_unpinned">Ek net-fêstsette ljepblêden iepenje</string>
     <string name="dejavu_backup_zen_unpinned_count">Net-fêstsette ljepblêden: %1$d. Se iepenje sûnder te laden.</string>
-    <string name="dejavu_backup_zen_left_out">Guon ljepblêden brûke konteners dy\'t dizze bestannen net neame, dus se iepenje sûnder kontener. Kies ek containers.json út itselde Zen-profyl om se te behâlden.</string>
     <string name="dejavu_backup_zen_add">Taheakje</string>
     <string name="dejavu_backup_zen_replace">Ferfange</string>
     <string name="dejavu_backup_saved">Reservekopy bewarre</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Dizze reservekopy komt fan in nijere ferzje fan Dejavu. Wurkje Dejavu by om de reservekopy te werstellen.</string>
     <string name="dejavu_backup_zen_restored">Werstelle út Zen</string>
     <string name="dejavu_backup_zen_failed">Kin net werstelle út Zen. Probearje it opnij.</string>
-    <string name="dejavu_backup_zen_bad_file">Kies zen-sessions.jsonlz4, of ien fan de kopyen dêrfan út zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">In fersyk stjoere</string>
     <string name="dejavu_custom_action_kind_share">Diele mei in app</string>
     <string name="dejavu_share_action_app">App</string>

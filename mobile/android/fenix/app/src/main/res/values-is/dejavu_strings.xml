@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Endurheimta</string>
     <string name="dejavu_backup_sync_note">Vinnusvæðin þín samstillast við Zen, svo það sem þú endurheimtir fer líka í Zen, og samstilling gæti breytt því aftur.</string>
     <string name="dejavu_backup_zen_restore">Endurheimta úr Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen geymir vinnusvæðin þín í zen-sessions.jsonlz4 í prófílmöppu sinni á tölvunni þinni, með eldri afritum í zen-sessions-backup. Afritaðu eitt yfir á þennan síma, ásamt containers.json fyrir heiti hólfanna þinna, og veldu þær hér.</string>
     <string name="dejavu_backup_zen_choice">Bættu vinnusvæðum Zen við hlið þinna, eða skiptu þínum út fyrir þau. Flipar sem eru opnir núna haldast opnir.</string>
     <string name="dejavu_backup_zen_unpinned">Opna líka ófesta flipa</string>
     <string name="dejavu_backup_zen_unpinned_count">Ófestir flipar: %1$d. Þeir opnast án þess að hlaðast.</string>
-    <string name="dejavu_backup_zen_left_out">Sumir flipar nota hólf sem þessar skrár nefna ekki, svo þeir opnast án hólfs. Veldu líka containers.json úr sama Zen prófíl til að halda þeim.</string>
     <string name="dejavu_backup_zen_add">Bæta við</string>
     <string name="dejavu_backup_zen_replace">Skipta út</string>
     <string name="dejavu_backup_saved">Öryggisafrit vistað</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Þetta öryggisafrit er úr nýrri útgáfu af Dejavu. Uppfærðu Dejavu til að endurheimta það.</string>
     <string name="dejavu_backup_zen_restored">Endurheimt úr Zen</string>
     <string name="dejavu_backup_zen_failed">Ekki tókst að endurheimta úr Zen. Reyndu aftur.</string>
-    <string name="dejavu_backup_zen_bad_file">Veldu skrána zen-sessions.jsonlz4 eða eitt af afritum hennar úr zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Senda beiðni</string>
     <string name="dejavu_custom_action_kind_share">Deila í forrit</string>
     <string name="dejavu_share_action_app">Forrit</string>

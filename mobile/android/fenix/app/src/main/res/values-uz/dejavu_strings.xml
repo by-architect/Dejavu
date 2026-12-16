@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Tiklash</string>
     <string name="dejavu_backup_sync_note">Ish maydonlaringiz Zen bilan sinxronlashtiriladi, shuning uchun tiklagan narsangiz Zen-ga ham o\'tadi va sinxronlash uni yana o\'zgartirishi mumkin.</string>
     <string name="dejavu_backup_zen_restore">Zen-dan tiklash</string>
-    <string name="dejavu_backup_zen_hint">Zen ish maydonlaringizni kompyuteringizdagi profil jildida zen-sessions.jsonlz4 faylida, eski nusxalarini esa zen-sessions-backup jildida saqlaydi. Ulardan birini konteyner nomlari uchun containers.json bilan birga shu telefonga nusxalang va bu yerda tanlang.</string>
     <string name="dejavu_backup_zen_choice">Zen ish maydonlarini mavjud ish maydonlaringiz yoniga qo\'shing yoki mavjudlarini Zen ish maydonlari bilan almashtiring. Hozir ochiq varaqlar ochiq qoladi.</string>
     <string name="dejavu_backup_zen_unpinned">Mahkamlanmagan varaqlarni ham ochish</string>
     <string name="dejavu_backup_zen_unpinned_count">Mahkamlanmagan varaqlar: %1$d. Ular yuklanmasdan ochiladi.</string>
-    <string name="dejavu_backup_zen_left_out">Ba\'zi varaqlar bu fayllarda nomi yo\'q konteynerlardan foydalanadi, shuning uchun konteynersiz ochiladi. Ularni saqlab qolish uchun o\'sha Zen profilidagi containers.json faylini ham tanlang.</string>
     <string name="dejavu_backup_zen_add">Qo\'shish</string>
     <string name="dejavu_backup_zen_replace">Almashtirish</string>
     <string name="dejavu_backup_saved">Zaxira nusxa saqlandi</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Bu zaxira nusxa Dejavu-ning yangiroq versiyasidan. Uni tiklash uchun Dejavu-ni yangilang.</string>
     <string name="dejavu_backup_zen_restored">Zen-dan tiklandi</string>
     <string name="dejavu_backup_zen_failed">Zen-dan tiklab bo\'lmadi. Qaytadan urinib ko\'ring.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 yoki uning zen-sessions-backup jildidagi nusxalaridan birini tanlang.</string>
     <string name="dejavu_custom_action_kind_request">So\'rov yuborish</string>
     <string name="dejavu_custom_action_kind_share">Ilovaga ulashish</string>
     <string name="dejavu_share_action_app">Ilova</string>

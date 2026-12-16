@@ -52,6 +52,18 @@ internal object BackupZip {
     fun isPlainName(name: String): Boolean = PLAIN_NAME.matches(name) && !name.contains("..")
 
     /**
+     * Whether the automatic backup named [name] is pinned: it stays in its folder, and the backups kept are counted
+     * without it. The mark is in the name, so it stays with the file in a folder that outlives Dejavu.
+     */
+    fun isPinnedName(name: String): Boolean = name.endsWith(PINNED_SUFFIX + ZIP_EXTENSION)
+
+    /** [name] with the mark of a pinned backup when [pinned], see [isPinnedName], or without it. */
+    fun pinnedName(name: String, pinned: Boolean): String {
+        val base = name.removeSuffix(ZIP_EXTENSION).removeSuffix(PINNED_SUFFIX)
+        return base + (if (pinned) PINNED_SUFFIX else "") + ZIP_EXTENSION
+    }
+
+    /**
      * Writes a backup of [json], the wallpaper pictures [pictures] and the search engines [searchEngines], by their
      * names, to [output].
      */
@@ -149,4 +161,6 @@ internal object BackupZip {
     }
 
     private const val PARTIAL_SUFFIX = ".part"
+    private const val PINNED_SUFFIX = "-pinned"
+    private const val ZIP_EXTENSION = ".zip"
 }

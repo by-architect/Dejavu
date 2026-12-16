@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">ප්‍රත්‍යර්පණය කරන්න</string>
     <string name="dejavu_backup_sync_note">ඔබේ අවකාශ Zen සමඟ සමමුහුර්ත වන බැවින්, ඔබ ප්‍රත්‍යර්පණය කරන දේ Zen වෙත ද යන අතර, සමමුහුර්ත කිරීමෙන් එය නැවත වෙනස් විය හැකිය.</string>
     <string name="dejavu_backup_zen_restore">Zen වෙතින් ප්‍රත්‍යර්පණය කරන්න</string>
-    <string name="dejavu_backup_zen_hint">Zen ඔබේ අවකාශ තබා ගන්නේ ඔබේ පරිගණකයේ එහි පැතිකඩ ෆෝල්ඩරයේ ඇති zen-sessions.jsonlz4 හි ය, පැරණි පිටපත් zen-sessions-backup හි ඇත. ඉන් එකක් මෙම දුරකථනයට පිටපත් කරන්න, ඔබේ බහාලුම් නම් සඳහා containers.json ද සමඟ, ඉන්පසු ඒවා මෙහි තෝරන්න.</string>
     <string name="dejavu_backup_zen_choice">Zen හි අවකාශ ඔබේ අවකාශ අසල එක් කරන්න, නැතහොත් ඔබේ අවකාශ ඒවායින් ප්‍රතිස්ථාපනය කරන්න. දැන් විවෘතව ඇති පටිති විවෘතවම පවතී.</string>
     <string name="dejavu_backup_zen_unpinned">නොඅමුණන ලද පටිති ද විවෘත කරන්න</string>
     <string name="dejavu_backup_zen_unpinned_count">නොඅමුණන ලද පටිති: %1$d. ඒවා පූරණය නොවී විවෘත වේ.</string>
-    <string name="dejavu_backup_zen_left_out">සමහර පටිති මෙම ගොනුවල නම් නොකළ බහාලුම් භාවිත කරයි, එබැවින් ඒවා බහාලුමකින් තොරව විවෘත වේ. ඒවා තබා ගැනීමට එම Zen පැතිකඩෙහිම containers.json ද තෝරන්න.</string>
     <string name="dejavu_backup_zen_add">එක් කරන්න</string>
     <string name="dejavu_backup_zen_replace">ප්‍රතිස්ථාපනය කරන්න</string>
     <string name="dejavu_backup_saved">උපස්ථය සුරැකුණා</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">මෙම උපස්ථය පැමිණෙන්නේ Dejavu හි නවතර සංස්කරණයකිනි. එය ප්‍රත්‍යර්පණය කිරීමට Dejavu යාවත්කාලීන කරන්න.</string>
     <string name="dejavu_backup_zen_restored">Zen වෙතින් ප්‍රත්‍යර්පණය කළා</string>
     <string name="dejavu_backup_zen_failed">Zen වෙතින් ප්‍රත්‍යර්පණය කළ නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 හෝ zen-sessions-backup හි ඇති එහි පිටපතක් තෝරන්න.</string>
     <string name="dejavu_custom_action_kind_request">ඉල්ලීමක් යවන්න</string>
     <string name="dejavu_custom_action_kind_share">යෙදුමකට බෙදාගන්න</string>
     <string name="dejavu_share_action_app">යෙදුම</string>

@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Επαναφορά</string>
     <string name="dejavu_backup_sync_note">Οι χώροι εργασίας σας συγχρονίζονται με το Zen, επομένως ό,τι επαναφέρετε πηγαίνει και στο Zen, και ο συγχρονισμός μπορεί να το αλλάξει ξανά.</string>
     <string name="dejavu_backup_zen_restore">Επαναφορά από το Zen</string>
-    <string name="dejavu_backup_zen_hint">Το Zen κρατά τους χώρους εργασίας σας στο zen-sessions.jsonlz4 μέσα στον φάκελο προφίλ του στον υπολογιστή σας, με παλαιότερα αντίγραφα στο zen-sessions-backup. Αντιγράψτε ένα σε αυτό το τηλέφωνο, μαζί με το containers.json για τα ονόματα των περιεκτών σας, και επιλέξτε τα εδώ.</string>
     <string name="dejavu_backup_zen_choice">Προσθέστε τους χώρους εργασίας του Zen δίπλα στους δικούς σας ή αντικαταστήστε τους δικούς σας με αυτούς. Οι καρτέλες που είναι τώρα ανοικτές παραμένουν ανοικτές.</string>
     <string name="dejavu_backup_zen_unpinned">Άνοιγμα και των μη καρφιτσωμένων καρτελών</string>
     <string name="dejavu_backup_zen_unpinned_count">Μη καρφιτσωμένες καρτέλες: %1$d. Ανοίγουν χωρίς φόρτωση.</string>
-    <string name="dejavu_backup_zen_left_out">Ορισμένες καρτέλες χρησιμοποιούν περιέκτες που δεν ονομάζονται σε αυτά τα αρχεία, για αυτό ανοίγουν χωρίς περιέκτη. Επιλέξτε και το containers.json από το ίδιο προφίλ του Zen για να τους διατηρήσετε.</string>
     <string name="dejavu_backup_zen_add">Προσθήκη</string>
     <string name="dejavu_backup_zen_replace">Αντικατάσταση</string>
     <string name="dejavu_backup_saved">Το αντίγραφο ασφαλείας αποθηκεύτηκε</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Αυτό το αντίγραφο ασφαλείας προέρχεται από νεότερο Dejavu. Ενημερώστε το Dejavu για να το επαναφέρετε.</string>
     <string name="dejavu_backup_zen_restored">Έγινε επαναφορά από το Zen</string>
     <string name="dejavu_backup_zen_failed">Δεν ήταν δυνατή η επαναφορά από το Zen. Δοκιμάστε ξανά.</string>
-    <string name="dejavu_backup_zen_bad_file">Επιλέξτε το zen-sessions.jsonlz4 ή ένα από τα αντίγραφά του στο zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Αποστολή αιτήματος</string>
     <string name="dejavu_custom_action_kind_share">Κοινή χρήση σε εφαρμογή</string>
     <string name="dejavu_share_action_app">Εφαρμογή</string>

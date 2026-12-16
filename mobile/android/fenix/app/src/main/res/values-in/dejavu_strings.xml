@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">Pulihkan</string>
     <string name="dejavu_backup_sync_note">Ruang kerja Anda disinkronkan dengan Zen, jadi yang Anda pulihkan akan masuk ke Zen juga, dan sinkronisasi dapat mengubahnya lagi.</string>
     <string name="dejavu_backup_zen_restore">Pulihkan dari Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen menyimpan ruang kerja Anda di zen-sessions.jsonlz4 di folder profilnya pada komputer Anda, dengan salinan yang lebih lama di zen-sessions-backup. Salin salah satunya ke ponsel ini, beserta containers.json untuk nama wadah Anda, lalu pilih di sini.</string>
     <string name="dejavu_backup_zen_choice">Tambahkan ruang kerja Zen di samping ruang kerja Anda, atau ganti ruang kerja Anda dengannya. Tab yang sedang terbuka tetap terbuka.</string>
     <string name="dejavu_backup_zen_unpinned">Buka juga tab yang tidak disemat</string>
     <string name="dejavu_backup_zen_unpinned_count">Tab yang tidak disemat: %1$d. Tab dibuka tanpa dimuat.</string>
-    <string name="dejavu_backup_zen_left_out">Beberapa tab menggunakan wadah yang namanya tidak ada di berkas ini, jadi tab dibuka tanpa wadah. Pilih juga containers.json dari profil Zen yang sama untuk mempertahankannya.</string>
     <string name="dejavu_backup_zen_add">Tambah</string>
     <string name="dejavu_backup_zen_replace">Ganti</string>
     <string name="dejavu_backup_saved">Cadangan disimpan</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">Cadangan ini berasal dari Dejavu versi yang lebih baru. Perbarui Dejavu untuk memulihkannya.</string>
     <string name="dejavu_backup_zen_restored">Dipulihkan dari Zen</string>
     <string name="dejavu_backup_zen_failed">Tidak dapat memulihkan dari Zen. Coba lagi.</string>
-    <string name="dejavu_backup_zen_bad_file">Pilih zen-sessions.jsonlz4, atau salah satu salinannya dari zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Kirim permintaan</string>
     <string name="dejavu_custom_action_kind_share">Bagikan ke aplikasi</string>
     <string name="dejavu_share_action_app">Aplikasi</string>

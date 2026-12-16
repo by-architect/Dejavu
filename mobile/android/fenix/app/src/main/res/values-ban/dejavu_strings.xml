@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">Pulihang</string>
     <string name="dejavu_backup_sync_note">Genah ragane kasinkron sareng Zen, nika mawinan sane kapulihang taler kakirim ka Zen, tur sinkron prasida ngewahin malih.</string>
     <string name="dejavu_backup_zen_restore">Pulihang saking Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen nyimpen genah ragane ring zen-sessions.jsonlz4 ring map profilnyane ring komputer ragane, sareng salinan sane langkung lawas ring zen-sessions-backup. Salinang asiki ka telepon puniki, sareng containers.json anggen wastan wadah ragane, raris pilih iriki.</string>
     <string name="dejavu_backup_zen_choice">Tambahang genah Zen ring sisin genah ragane, utawi gantiang genah ragane antuk genah punika. Tab sane mabukak mangkin kantun mabukak.</string>
     <string name="dejavu_backup_zen_unpinned">Bukak taler tab sane nenten kasemat</string>
     <string name="dejavu_backup_zen_unpinned_count">Tab sane nenten kasemat: %1$d. Mabukak tanpa kamuat.</string>
-    <string name="dejavu_backup_zen_left_out">Makudang-kudang tab nganggen wadah sane wastannyane nenten wenten ring file puniki, dadosnyane mabukak tanpa wadah. Pilih taler containers.json saking profil Zen sane pateh mangda wadah punika kasimpen.</string>
     <string name="dejavu_backup_zen_add">Tambah</string>
     <string name="dejavu_backup_zen_replace">Gantiang</string>
     <string name="dejavu_backup_saved">Cadangan kasimpen</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">Cadangan puniki saking Dejavu sane langkung anyar. Update Dejavu anggen mulihang cadangan puniki.</string>
     <string name="dejavu_backup_zen_restored">Kapulihang saking Zen</string>
     <string name="dejavu_backup_zen_failed">Nenten prasida mulihang saking Zen. Cobia malih.</string>
-    <string name="dejavu_backup_zen_bad_file">Pilih zen-sessions.jsonlz4, utawi salah sinunggil salinannyane saking zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Kirim pinunas</string>
     <string name="dejavu_custom_action_kind_share">Bagiang ka aplikasi</string>
     <string name="dejavu_share_action_app">Aplikasi</string>

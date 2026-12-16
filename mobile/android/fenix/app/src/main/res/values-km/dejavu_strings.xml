@@ -715,11 +715,9 @@
     <string name="dejavu_backup_restore_button">ស្ដារ</string>
     <string name="dejavu_backup_sync_note">ចន្លោះការងាររបស់អ្នកធ្វើសមកាលកម្មជាមួយ Zen ដូច្នេះអ្វីដែលអ្នកស្ដារក៏ទៅ Zen ដែរ ហើយសមកាលកម្មអាចផ្លាស់ប្ដូរវាម្ដងទៀត។</string>
     <string name="dejavu_backup_zen_restore">ស្ដារពី Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen រក្សាទុកចន្លោះការងាររបស់អ្នកក្នុង zen-sessions.jsonlz4 នៅក្នុងថតប្រវត្តិរូបរបស់វានៅលើកុំព្យូទ័ររបស់អ្នក ជាមួយច្បាប់ចម្លងចាស់ៗនៅក្នុង zen-sessions-backup។ ចម្លងមួយមកទូរស័ព្ទនេះ ជាមួយ containers.json សម្រាប់ឈ្មោះកុងតឺន័ររបស់អ្នក ហើយជ្រើសរើសពួកវានៅទីនេះ។</string>
     <string name="dejavu_backup_zen_choice">បន្ថែមចន្លោះការងាររបស់ Zen នៅជាប់ចន្លោះការងាររបស់អ្នក ឬជំនួសរបស់អ្នកដោយពួកវា។ ផ្ទាំងដែលកំពុងបើកឥឡូវនេះនៅតែបើក។</string>
     <string name="dejavu_backup_zen_unpinned">បើកផ្ទាំងមិនបានខ្ទាស់ផងដែរ</string>
     <string name="dejavu_backup_zen_unpinned_count">ផ្ទាំងមិនបានខ្ទាស់៖ %1$d។ ពួកវាបើកដោយមិនទាន់ផ្ទុក។</string>
-    <string name="dejavu_backup_zen_left_out">ផ្ទាំងមួយចំនួនប្រើកុងតឺន័រដែលឯកសារទាំងនេះមិនបានដាក់ឈ្មោះ ដូច្នេះពួកវាបើកដោយគ្មានកុងតឺន័រ។ ជ្រើសរើស containers.json ពីប្រវត្តិរូប Zen ដូចគ្នាផងដែរ ដើម្បីរក្សាពួកវា។</string>
     <string name="dejavu_backup_zen_add">បន្ថែម</string>
     <string name="dejavu_backup_zen_replace">ជំនួស</string>
     <string name="dejavu_backup_saved">បានរក្សាទុកការបម្រុងទុក</string>
@@ -730,7 +728,6 @@
     <string name="dejavu_backup_too_new">ការបម្រុងទុកនេះមកពី Dejavu ដែលថ្មីជាង។ ធ្វើបច្ចុប្បន្នភាព Dejavu ដើម្បីស្ដារវា។</string>
     <string name="dejavu_backup_zen_restored">បានស្ដារពី Zen</string>
     <string name="dejavu_backup_zen_failed">មិនអាចស្ដារពី Zen បានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
-    <string name="dejavu_backup_zen_bad_file">ជ្រើសរើស zen-sessions.jsonlz4 ឬច្បាប់ចម្លងមួយរបស់វាពី zen-sessions-backup។</string>
     <string name="dejavu_custom_action_kind_request">ផ្ញើសំណើ</string>
     <string name="dejavu_custom_action_kind_share">ចែករំលែកទៅកម្មវិធី</string>
     <string name="dejavu_share_action_app">កម្មវិធី</string>

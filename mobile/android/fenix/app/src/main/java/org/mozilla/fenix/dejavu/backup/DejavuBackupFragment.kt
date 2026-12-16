@@ -6,6 +6,7 @@ package org.mozilla.fenix.dejavu.backup
 
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.net.Uri
 import android.text.format.DateUtils
 import android.text.format.Formatter
 import android.widget.Toast
@@ -70,8 +71,8 @@ import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.ext.components
 
 /**
- * Backs Dejavu up, by itself after every change and to a file, restores it, and brings the workspaces of a Zen
- * profile in, see [AutoBackup], [DejavuBackups] and [ZenImporter]. Saving, restoring and bringing in carry on when the
+ * Backs Dejavu up, by itself after every change and to a file, restores it, and brings the workspaces of Zen's newest
+ * backup in, see [AutoBackup], [DejavuBackups] and [ZenImporter]. Saving, restoring and bringing in carry on when the
  * screen closes meanwhile; restoring ends with Dejavu starting again.
  */
 class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_backup) {
@@ -91,12 +92,22 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
         var importing by remember { mutableStateOf<PendingImport?>(null) }
         var saved by remember { mutableStateOf<List<BackupFile>?>(null) }
         var folderLabel by remember { mutableStateOf<String?>(null) }
+        var zenFolder by remember { mutableStateOf<Uri?>(null) }
+        var zenFolderLabel by remember { mutableStateOf<String?>(null) }
 
         LaunchedEffect(auto.lastAt, auto.folder, auto.keep) {
             withContext(Dispatchers.IO) { AutoBackup.refreshStatus(context) }
             saved = AutoBackup.list(context)
             folderLabel = withContext(Dispatchers.IO) {
                 (AutoBackup.folder(context) as? BackupFolder.Picked)?.label()
+            }
+        }
+        LaunchedEffect(Unit) {
+            zenFolder = withContext(Dispatchers.IO) { ZenBackupFolder.get(context) }
+        }
+        LaunchedEffect(zenFolder) {
+            zenFolderLabel = zenFolder?.let { folder ->
+                withContext(Dispatchers.IO) { BackupFolder.Picked(context, folder).label() }
             }
         }
 
@@ -123,21 +134,16 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
         val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
             if (uri != null) AutoBackup.setFolder(context, uri)
         }
-        val zenPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
-            if (uris.isNotEmpty()) {
-                busy = true
-                scope.launch {
-                    val importer = ZenImporter(context)
-                    val profile = importer.read(uris)
-                    val summary = profile?.let { importer.preview(it) }
-                    if (profile != null && summary != null && summary.workspaces > 0) {
-                        importing = PendingImport(profile, summary)
-                    } else {
-                        toast(context, R.string.dejavu_backup_zen_bad_file)
-                    }
-                    busy = false
-                }
+        val readZen: (Uri) -> Unit = { folder ->
+            busy = true
+            scope.launch {
+                importing = readZenFolder(context, folder)
+                zenFolder = withContext(Dispatchers.IO) { ZenBackupFolder.get(context) }
+                busy = false
             }
+        }
+        val zenPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+            if (uri != null) readZen(uri)
         }
         val backUp = { launchSafely { saver.launch(BackupZip.name(System.currentTimeMillis())) } }
 
@@ -198,24 +204,28 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
             saved?.takeIf { it.isNotEmpty() }?.let { files ->
                 SettingsHeader(stringResource(R.string.dejavu_backup_saved_list))
                 files.forEachIndexed { index, file ->
-                    TextListItem(
-                        label = DateUtils.formatDateTime(context, file.modifiedAtOrName(), DATE_FLAGS),
-                        description = listOfNotNull(
-                            stringResource(R.string.dejavu_backup_before_restore)
-                                .takeIf { file.kind == BackupKind.BEFORE_RESTORE },
-                            Formatter.formatShortFileSize(context, file.size),
-                        ).joinToString(" · "),
+                    SavedBackupRow(
+                        file = file,
                         enabled = !busy,
                         modifier = Modifier.settingsCard(index = index, count = files.size),
-                        onClick = {
+                        onRestore = {
                             busy = true
                             scope.launch {
                                 restoring = read(context, file.open)
                                 busy = false
                             }
                         },
+                        onPin = {
+                            scope.launch {
+                                if (!AutoBackup.setPinned(file, !file.pinned)) {
+                                    toast(context, R.string.dejavu_backup_pin_failed)
+                                }
+                                saved = AutoBackup.list(context)
+                            }
+                        },
                     )
                 }
+                SettingsHint(stringResource(R.string.dejavu_backup_pin_hint))
             }
 
             SettingsHeader(stringResource(R.string.dejavu_backup_file_header))
@@ -236,14 +246,16 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
             SettingsHint(stringResource(R.string.dejavu_backup_private_note))
 
             SettingsHeader(stringResource(R.string.dejavu_sync_source_zen))
-            IconListItem(
-                label = stringResource(R.string.dejavu_backup_zen_restore),
-                beforeIconPainter = iconPainter(iconsR.drawable.mozac_ic_import_data_24),
+            ZenSection(
+                folder = zenFolder,
+                folderLabel = zenFolderLabel,
                 enabled = !busy,
-                modifier = Modifier.settingsCard(index = 0, count = 1),
-                onClick = { launchSafely { zenPicker.launch(ZenFiles.OPEN_TYPES) } },
+                onRestore = {
+                    val folder = zenFolder
+                    if (folder != null) readZen(folder) else launchSafely { zenPicker.launch(null) }
+                },
+                onPickFolder = { launchSafely { zenPicker.launch(zenFolder) } },
             )
-            SettingsHint(stringResource(R.string.dejavu_backup_zen_hint))
             if (busy || auto.running) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
                     CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
@@ -289,6 +301,7 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
         importing?.let { pending ->
             ZenDialog(
                 summary = pending.summary,
+                createdAt = pending.createdAt,
                 syncsZen = syncStatus.syncsZen,
                 onImport = { includeUnpinned, replace ->
                     importing = null
@@ -307,8 +320,38 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
 /** A backup read from the file [open] opens, waiting for the user to restore it. */
 private class PendingRestore(val open: () -> InputStream, val backup: DejavuBackup)
 
-/** The files of a Zen profile and what they bring, waiting for the user to bring them in. */
-private class PendingImport(val profile: ZenProfile, val summary: ZenImport.Summary)
+/**
+ * The workspaces of Zen's newest backup, or of the files of a Zen profile, and what they bring, waiting for the user to
+ * bring them in. [createdAt] is when the backup was made, or `null` when it does not say.
+ */
+private class PendingImport(val profile: ZenProfile, val summary: ZenImport.Summary, val createdAt: Long?)
+
+/**
+ * Reads Zen's backup folder [folder] and what bringing it in would bring, see [ZenImporter.readFolder], and keeps the
+ * folder for next time when a backup of Zen was in it. Tells the user why there is nothing to bring in otherwise.
+ */
+private suspend fun readZenFolder(context: Context, folder: Uri): PendingImport? {
+    val importer = ZenImporter(context)
+    val read = importer.readFolder(folder)
+    if (read is ZenFolderRead.Found || read is ZenFolderRead.Encrypted) {
+        withContext(Dispatchers.IO) { ZenBackupFolder.set(context, folder) }
+    }
+    val message = when (read) {
+        is ZenFolderRead.Found -> {
+            val summary = importer.preview(read.profile)
+            if (summary.workspaces > 0) return PendingImport(read.profile, summary, read.createdAt)
+            R.string.dejavu_backup_zen_no_workspaces
+        }
+        ZenFolderRead.Encrypted -> R.string.dejavu_backup_zen_encrypted
+        ZenFolderRead.Empty -> R.string.dejavu_backup_zen_no_backup
+        ZenFolderRead.Gone -> {
+            withContext(Dispatchers.IO) { if (ZenBackupFolder.get(context) == folder) ZenBackupFolder.forget(context) }
+            R.string.dejavu_backup_zen_folder_gone
+        }
+    }
+    toast(context, message)
+    return null
+}
 
 /** Reads the backup [open] opens, or tells the user why it cannot be restored. */
 private suspend fun read(context: Context, open: () -> InputStream): PendingRestore? =
@@ -324,6 +367,35 @@ private fun lastBackupText(context: Context, status: AutoBackup.Status): String 
     status.failed -> stringResource(R.string.dejavu_backup_failed)
     status.lastAt == 0L -> stringResource(R.string.dejavu_backup_none_yet)
     else -> stringResource(R.string.dejavu_backup_last, DateUtils.formatDateTime(context, status.lastAt, DATE_FLAGS))
+}
+
+/** A backup Dejavu made by itself, which [onRestore] restores, with its pin at the end, which [onPin] turns over. */
+@Composable
+private fun SavedBackupRow(
+    file: BackupFile,
+    enabled: Boolean,
+    modifier: Modifier,
+    onRestore: () -> Unit,
+    onPin: () -> Unit,
+) {
+    val context = LocalContext.current
+    TextListItem(
+        label = DateUtils.formatDateTime(context, file.modifiedAtOrName(), DATE_FLAGS),
+        description = listOfNotNull(
+            stringResource(R.string.dejavu_backup_pinned).takeIf { file.pinned },
+            stringResource(R.string.dejavu_backup_before_restore).takeIf { file.kind == BackupKind.BEFORE_RESTORE },
+            Formatter.formatShortFileSize(context, file.size),
+        ).joinToString(" · "),
+        enabled = enabled,
+        modifier = modifier,
+        onClick = onRestore,
+        iconPainter = iconPainter(
+            if (file.pinned) iconsR.drawable.mozac_ic_pin_fill_24 else iconsR.drawable.mozac_ic_pin_24,
+        ),
+        iconDescription = stringResource(if (file.pinned) R.string.dejavu_backup_unpin else R.string.dejavu_backup_pin),
+        iconTint = if (file.pinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+        onIconClick = onPin,
+    )
 }
 
 /** When the backup was made: the time in its name, or else when its file was written. */
@@ -423,16 +495,53 @@ private fun RestoreDialog(backup: DejavuBackup, syncsZen: Boolean, onRestore: ()
 }
 
 /**
+ * Restoring from Zen: from the newest backup in Zen's backup folder once the user picked it, see [ZenBackupFolder],
+ * with the folder below it to pick another one.
+ */
+@Composable
+private fun ZenSection(
+    folder: Uri?,
+    folderLabel: String?,
+    enabled: Boolean,
+    onRestore: () -> Unit,
+    onPickFolder: () -> Unit,
+) {
+    val rows = if (folder != null) 2 else 1
+    IconListItem(
+        label = stringResource(R.string.dejavu_backup_zen_restore),
+        description = folderLabel?.let { stringResource(R.string.dejavu_backup_zen_from_folder, it) },
+        maxDescriptionLines = Int.MAX_VALUE,
+        beforeIconPainter = iconPainter(iconsR.drawable.mozac_ic_import_data_24),
+        enabled = enabled,
+        modifier = Modifier.settingsCard(index = 0, count = rows),
+        onClick = onRestore,
+    )
+    if (folder != null) {
+        TextListItem(
+            label = stringResource(R.string.dejavu_backup_zen_folder),
+            description = folderLabel ?: folder.lastPathSegment.orEmpty(),
+            maxDescriptionLines = Int.MAX_VALUE,
+            enabled = enabled,
+            modifier = Modifier.settingsCard(index = 1, count = rows),
+            onClick = onPickFolder,
+        )
+    }
+    SettingsHint(stringResource(R.string.dejavu_backup_zen_folder_hint))
+}
+
+/**
  * What restoring from Zen brings, for the user to add it next to the workspaces here or to put it in their place, with
- * Zen's unpinned tabs or without them.
+ * Zen's unpinned tabs or without them. [createdAt] is when the backup was made, if it says.
  */
 @Composable
 private fun ZenDialog(
     summary: ZenImport.Summary,
+    createdAt: Long?,
     syncsZen: Boolean,
     onImport: (includeUnpinned: Boolean, replace: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val context = LocalContext.current
     var unpinned by remember { mutableStateOf(false) }
     DejavuDialog(
         title = stringResource(R.string.dejavu_backup_zen_restore),
@@ -451,6 +560,10 @@ private fun ZenDialog(
             )
         },
     ) {
+        createdAt?.let { time ->
+            val date = remember(time) { DateUtils.formatDateTime(context, time, DATE_FLAGS) }
+            Text(stringResource(R.string.dejavu_backup_from, date), modifier = Modifier.padding(bottom = 8.dp))
+        }
         CountRows(
             listOf(
                 R.string.dejavu_backup_workspaces to summary.workspaces,
@@ -464,7 +577,7 @@ private fun ZenDialog(
             UnpinnedSwitch(count = summary.unpinnedTabs, checked = unpinned, onChange = { unpinned = it })
         }
         Note(stringResource(R.string.dejavu_backup_zen_choice))
-        if (summary.leftOutContainers > 0) Note(stringResource(R.string.dejavu_backup_zen_left_out))
+        if (summary.leftOutContainers > 0) Note(stringResource(R.string.dejavu_backup_zen_containers_left_out))
         if (syncsZen) Note(stringResource(R.string.dejavu_backup_sync_note))
     }
 }

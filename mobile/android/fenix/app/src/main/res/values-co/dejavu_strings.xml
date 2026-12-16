@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Ripristinà</string>
     <string name="dejavu_backup_sync_note">I vostri spazii di travagliu si sincrunizeghjanu cù Zen, dunque ciò chì ripristinate và dinù à Zen, è a sincrunizazione pò cambiallu torna.</string>
     <string name="dejavu_backup_zen_restore">Ripristinà da Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen tene i vostri spazii di travagliu in zen-sessions.jsonlz4, in u cartulare di u prufilu nant\'à u vostru urdinatore, cù copie più vechje in zen-sessions-backup. Cupiate unu nant\'à stu telefonu, cù containers.json per i nomi di i vostri cuntenitori, è sceglite i schedarii quì.</string>
     <string name="dejavu_backup_zen_choice">Aghjunghjite i spazii di travagliu di Zen accantu à i vostri, o rimpiazzate i vostri cù elli. L\'unghjette aperte avà fermanu aperte.</string>
     <string name="dejavu_backup_zen_unpinned">Apre ancu l\'unghjette micca fissate</string>
     <string name="dejavu_backup_zen_unpinned_count">Unghjette micca fissate: %1$d. S\'aprenu senza esse caricate.</string>
-    <string name="dejavu_backup_zen_left_out">Certe unghjette adopranu cuntenitori chì ùn si trovanu micca in sti schedarii, dunque s\'aprenu senza cuntenitore. Per cunservà i cuntenitori, sceglite dinù containers.json di u listessu prufilu Zen.</string>
     <string name="dejavu_backup_zen_add">Aghjunghje</string>
     <string name="dejavu_backup_zen_replace">Rimpiazzà</string>
     <string name="dejavu_backup_saved">Copia di salvezza arregistrata</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Sta copia di salvezza vene da una versione più nova di Dejavu. Aghjurnate Dejavu per ripristinalla.</string>
     <string name="dejavu_backup_zen_restored">Ripristinatu da Zen</string>
     <string name="dejavu_backup_zen_failed">Impussibule di ripristinà da Zen. Pruvate torna.</string>
-    <string name="dejavu_backup_zen_bad_file">Sceglite zen-sessions.jsonlz4, o una di e so copie da zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Mandà una dumanda</string>
     <string name="dejavu_custom_action_kind_share">Sparte à un\'appiecazione</string>
     <string name="dejavu_share_action_app">Appiecazione</string>

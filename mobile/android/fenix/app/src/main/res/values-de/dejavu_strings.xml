@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Wiederherstellen</string>
     <string name="dejavu_backup_sync_note">Deine Arbeitsbereiche werden mit Zen synchronisiert, daher landet auch das Wiederhergestellte in Zen, und die Synchronisierung kann es erneut verändern.</string>
     <string name="dejavu_backup_zen_restore">Aus Zen wiederherstellen</string>
-    <string name="dejavu_backup_zen_hint">Zen speichert deine Arbeitsbereiche auf deinem Computer im Profilordner in der Datei zen-sessions.jsonlz4, ältere Kopien liegen in zen-sessions-backup. Kopiere eine davon auf dieses Telefon, zusammen mit containers.json für die Namen deiner Container, und wähle sie hier aus.</string>
     <string name="dejavu_backup_zen_choice">Füge die Arbeitsbereiche von Zen zu deinen hinzu oder ersetze deine durch sie. Aktuell geöffnete Tabs bleiben geöffnet.</string>
     <string name="dejavu_backup_zen_unpinned">Auch nicht angeheftete Tabs öffnen</string>
     <string name="dejavu_backup_zen_unpinned_count">Nicht angeheftete Tabs: %1$d. Sie öffnen sich, ohne zu laden.</string>
-    <string name="dejavu_backup_zen_left_out">Einige Tabs verwenden Container, die diese Dateien nicht benennen, und öffnen sich daher ohne Container. Wähle auch die Datei containers.json aus demselben Zen-Profil aus, um sie zu behalten.</string>
     <string name="dejavu_backup_zen_add">Hinzufügen</string>
     <string name="dejavu_backup_zen_replace">Ersetzen</string>
     <string name="dejavu_backup_saved">Sicherung gespeichert</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Diese Sicherung stammt von einer neueren Version von Dejavu. Aktualisiere Dejavu, um sie wiederherzustellen.</string>
     <string name="dejavu_backup_zen_restored">Aus Zen wiederhergestellt</string>
     <string name="dejavu_backup_zen_failed">Wiederherstellung aus Zen fehlgeschlagen. Versuche es erneut.</string>
-    <string name="dejavu_backup_zen_bad_file">Wähle zen-sessions.jsonlz4 oder eine ihrer Kopien aus zen-sessions-backup aus.</string>
     <string name="dejavu_custom_action_kind_request">Anfrage senden</string>
     <string name="dejavu_custom_action_kind_share">Mit App teilen</string>
     <string name="dejavu_share_action_app">App</string>

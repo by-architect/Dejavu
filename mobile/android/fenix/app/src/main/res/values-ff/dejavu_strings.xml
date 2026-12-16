@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">Restaurer</string>
     <string name="dejavu_backup_sync_note">Tes espaces de travail se synchronisent avec Zen : ce que tu restaures est donc envoyé aussi à Zen, et la synchronisation peut le modifier à nouveau.</string>
     <string name="dejavu_backup_zen_restore">Restaurer depuis Zen</string>
-    <string name="dejavu_backup_zen_hint">Zen garde tes espaces de travail dans zen-sessions.jsonlz4, dans le dossier de son profil sur ton ordinateur, avec des copies plus anciennes dans zen-sessions-backup. Copies-en une sur ce téléphone, avec containers.json pour les noms de tes conteneurs, et choisis-les ici.</string>
     <string name="dejavu_backup_zen_choice">Ajoute les espaces de travail de Zen à côté des tiens, ou remplace les tiens par eux. Les tabbe actuellement ouvertes restent ouvertes.</string>
     <string name="dejavu_backup_zen_unpinned">Ouvrir aussi les tabbe non épinglées</string>
     <string name="dejavu_backup_zen_unpinned_count">Tabbe non épinglées : %1$d. Elles s\'ouvrent sans se charger.</string>
-    <string name="dejavu_backup_zen_left_out">Certaines tabbe utilisent des conteneurs que ces fichiers ne nomment pas, elles s\'ouvrent donc sans conteneur. Choisis aussi containers.json du même profil Zen pour les garder.</string>
     <string name="dejavu_backup_zen_add">Ajouter</string>
     <string name="dejavu_backup_zen_replace">Remplacer</string>
     <string name="dejavu_backup_saved">Sauvegarde danndaama</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">Cette sauvegarde vient d\'une version plus récente de Dejavu. Mets à jour Dejavu pour la restaurer.</string>
     <string name="dejavu_backup_zen_restored">Artiraama diga Zen</string>
     <string name="dejavu_backup_zen_failed">Horiima artirde diga Zen. Eto kadi.</string>
-    <string name="dejavu_backup_zen_bad_file">Choisis zen-sessions.jsonlz4, ou l\'une de ses copies dans zen-sessions-backup.</string>
     <string name="dejavu_custom_action_kind_request">Envoyer une requête</string>
     <string name="dejavu_custom_action_kind_share">Lollin e jaaɓnirgal</string>
     <string name="dejavu_share_action_app">Jaaɓnirgal</string>

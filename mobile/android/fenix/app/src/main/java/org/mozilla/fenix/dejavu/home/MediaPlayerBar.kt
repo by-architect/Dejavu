@@ -45,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +56,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.util.Locale
+import kotlin.math.abs
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import mozilla.components.browser.state.selector.normalTabs
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.MediaSessionState
@@ -115,11 +119,11 @@ private val mutedTabs = mutableStateMapOf<String, Boolean>()
 /**
  * The player of the media [media] holds, at the bottom of the home screen like the media controls at the bottom of
  * Zen's sidebar (#119): the picture of the media, its title and artist, the tracks before and after when the page has
- * them, play and pause, how far it got with the time played and its length, where tapping or dragging seeks when the
- * page lets it, and mute. Tapping the title opens the tab with [onOpen]. Closing it pauses the media and hides the
- * player until the media plays again. While media plays, Firefox's media notification keeps Dejavu playing in the
- * background, see [org.mozilla.fenix.media.MediaSessionService]. [compact] leaves out the tracks before and after, for
- * the narrow tab sidebar.
+ * them, play and pause, how far it got with the time played and its length, where tapping or dragging seeks, and
+ * mute. Tapping the title opens the tab with [onOpen]. Closing it pauses the media and hides the player until the
+ * media plays again. While media plays, Firefox's media notification keeps Dejavu playing in the background, see
+ * [org.mozilla.fenix.media.MediaSessionService]. [compact] leaves out the tracks before and after, for the narrow tab
+ * sidebar.
  */
 @Composable
 internal fun MediaPlayerBar(
@@ -166,10 +170,9 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
     val title = state.metadata?.title?.takeIf { it.isNotBlank() } ?: media.pageTitle.ifBlank { host }
     val artist = state.metadata?.artist?.takeIf { it.isNotBlank() }?.let { if (host.isEmpty()) it else "$it · $host" }
         ?: host
-    val duration = state.positionState.duration.takeIf { it > 0 }
-        ?: state.elementMetadata?.duration?.takeIf { it > 0 }
+    val duration = state.positionState.duration.takeIf { it > 0 && it.isFinite() }
+        ?: state.elementMetadata?.duration?.takeIf { it > 0 && it.isFinite() }
     val position = rememberPosition(media.tabId, state, duration)
-    val canSeek = duration != null && state.features.contains(MediaSession.Feature.SEEK_TO)
 
     Column(
         modifier = Modifier
@@ -237,8 +240,10 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(32.dp)) {
+            // Pages rarely say they can seek, but Gecko seeks their media itself, so media with a length always can,
+            // as in Firefox's media notification.
             if (duration != null) {
-                SeekBar(position = position, duration = duration, enabled = canSeek) { seconds ->
+                SeekBar(position = position, duration = duration) { seconds ->
                     controller.seekTo(seconds, fast = false)
                 }
             } else {
@@ -259,35 +264,43 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
 }
 
 /**
- * The time played, a bar of how far it got, and the length of the media. Dragging the bar shows where it would go,
- * and lifting the finger asks the page to seek there with [onSeek], in seconds.
+ * The time played, a bar of how far it got, and the length of the media. Tapping the bar or dragging it shows where it
+ * would go, and lifting the finger asks the page to seek there with [onSeek], in seconds. The bar stays there until
+ * the page tells it got there.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.SeekBar(
     position: MutableDoubleState,
     duration: Double,
-    enabled: Boolean,
     onSeek: (Double) -> Unit,
 ) {
     var dragged by remember { mutableStateOf<Float?>(null) }
-    val fraction = dragged ?: (position.doubleValue / duration).toFloat().coerceIn(0f, 1f)
-    TimeText(dragged?.let { it * duration } ?: position.doubleValue)
+    var sought by remember { mutableStateOf<Float?>(null) }
+    LaunchedEffect(sought) {
+        val target = sought ?: return@LaunchedEffect
+        withTimeoutOrNull(SEEK_WAIT_MS) {
+            snapshotFlow { position.doubleValue }.first { abs(it - target * duration) < SEEK_REACHED_SECONDS }
+        }
+        sought = null
+    }
+    val shown = dragged ?: sought
+    val fraction = shown ?: (position.doubleValue / duration).toFloat().coerceIn(0f, 1f)
+    TimeText(shown?.let { it * duration } ?: position.doubleValue)
     Slider(
         value = fraction,
         onValueChange = { dragged = it },
         onValueChangeFinished = {
-            dragged?.let { onSeek(it * duration) }
+            dragged?.let { target ->
+                sought = target
+                onSeek(target * duration)
+            }
             dragged = null
         },
-        enabled = enabled,
         colors = SliderDefaults.colors(
             thumbColor = MaterialTheme.colorScheme.onSurface,
             activeTrackColor = MaterialTheme.colorScheme.onSurface,
             inactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = TRACK_ALPHA),
-            disabledThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            disabledActiveTrackColor = MaterialTheme.colorScheme.onSurfaceVariant,
-            disabledInactiveTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = TRACK_ALPHA),
         ),
         thumb = {
             Box(
@@ -401,6 +414,8 @@ private val PlayerShape = RoundedCornerShape(20.dp)
 private val ArtworkSize = 40.dp
 private val ArtworkShape = RoundedCornerShape(10.dp)
 private const val TRACK_ALPHA = 0.25f
+private const val SEEK_WAIT_MS = 2_000L
+private const val SEEK_REACHED_SECONDS = 1.5
 private const val ARTWORK_BACKGROUND_ALPHA = 0.08f
 private const val SECONDS_PER_MINUTE = 60L
 private const val SECONDS_PER_HOUR = 3600L

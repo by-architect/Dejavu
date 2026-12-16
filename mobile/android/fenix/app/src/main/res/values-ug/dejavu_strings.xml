@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">ئەسلىگە كەلتۈر</string>
     <string name="dejavu_backup_sync_note">خىزمەت دائىرىلىرىڭىز Zen بىلەن قەدەمداشلىنىدۇ، شۇڭا ئەسلىگە كەلتۈرگىنىڭىز Zen دىكى مەزمۇنلارنىمۇ ئۆزگەرتىدۇ، قەدەمداشلاش بولسا ئۇنى يەنە ئۆزگەرتىشى مۇمكىن.</string>
     <string name="dejavu_backup_zen_restore">Zen دىن ئەسلىگە كەلتۈر</string>
-    <string name="dejavu_backup_zen_hint">Zen خىزمەت دائىرىلىرىڭىزنى كومپيۇتېرىڭىزدىكى ئۆز پروفىل قىسقۇچىدىكى zen-sessions.jsonlz4 ھۆججىتىدە ساقلايدۇ، تېخىمۇ كونا نۇسخىلىرىنى بولسا zen-sessions-backup قىسقۇچىدا. ئۇلارنىڭ بىرىنى، قاچىلىرىڭىزنىڭ ناملىرى ئۈچۈن containers.json بىلەن بىللە، بۇ تېلېفونغا كۆچۈرۈڭ ۋە بۇ يەردە تاللاڭ.</string>
     <string name="dejavu_backup_zen_choice">Zen نىڭ خىزمەت دائىرىلىرىنى ئۆزىڭىزنىڭكىگە قوشۇڭ ياكى ئۆزىڭىزنىڭكىنى ئۇلار بىلەن ئالماشتۇرۇڭ. ھازىر ئوچۇق تۇرغان بەتكۈچلەر ئوچۇق قالىدۇ.</string>
     <string name="dejavu_backup_zen_unpinned">مىخلانمىغان بەتكۈچلەرنىمۇ ئاچ</string>
     <string name="dejavu_backup_zen_unpinned_count">مىخلانمىغان بەتكۈچلەر: %1$d. ئۇلار يۈكلەنمەي ئېچىلىدۇ.</string>
-    <string name="dejavu_backup_zen_left_out">بەزى بەتكۈچلەر بۇ ھۆججەتلەردە نامى يوق قاچىلارنى ئىشلىتىدۇ، شۇڭا ئۇلار قاچىسىز ئېچىلىدۇ. ئۇلارنى ساقلاپ قېلىش ئۈچۈن شۇ Zen پروفىلىدىكى containers.json نىمۇ تاللاڭ.</string>
     <string name="dejavu_backup_zen_add">قوش</string>
     <string name="dejavu_backup_zen_replace">ئالماشتۇر</string>
     <string name="dejavu_backup_saved">زاپاس ساقلاندى</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">بۇ زاپاس Dejavu نىڭ تېخىمۇ يېڭى نەشرىدىن. ئۇنى ئەسلىگە كەلتۈرۈش ئۈچۈن Dejavu نى يېڭىلاڭ.</string>
     <string name="dejavu_backup_zen_restored">Zen دىن ئەسلىگە كەلتۈرۈلدى</string>
     <string name="dejavu_backup_zen_failed">Zen دىن ئەسلىگە كەلتۈرگىلى بولمىدى. قايتا سىناڭ.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 نى ياكى zen-sessions-backup قىسقۇچىدىكى نۇسخىلىرىدىن بىرىنى تاللاڭ.</string>
     <string name="dejavu_custom_action_kind_request">ئىلتىماس ئەۋەت</string>
     <string name="dejavu_custom_action_kind_share">ئەپكە ھەمبەھىرلە</string>
     <string name="dejavu_share_action_app">ئەپ</string>

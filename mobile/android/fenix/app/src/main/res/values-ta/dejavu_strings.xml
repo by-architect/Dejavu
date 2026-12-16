@@ -723,11 +723,9 @@
     <string name="dejavu_backup_restore_button">மீட்டெடு</string>
     <string name="dejavu_backup_sync_note">உங்கள் பணியிடங்கள் Zen-உடன் ஒத்திசைக்கப்படுகின்றன, எனவே நீங்கள் மீட்டெடுப்பது Zen-க்கும் செல்லும், ஒத்திசைவு அதை மீண்டும் மாற்றக்கூடும்.</string>
     <string name="dejavu_backup_zen_restore">Zen-இலிருந்து மீட்டெடு</string>
-    <string name="dejavu_backup_zen_hint">Zen உங்கள் பணியிடங்களை உங்கள் கணினியில் உள்ள அதன் சுயவிவரக் கோப்புறையில் zen-sessions.jsonlz4 கோப்பில் சேமிக்கிறது, பழைய நகல்கள் zen-sessions-backup கோப்புறையில் இருக்கும். ஒன்றை, உங்கள் கொள்கலன் பெயர்களுக்கான containers.json உடன் சேர்த்து, இந்தக் கைப்பேசிக்கு நகலெடுத்து, அவற்றை இங்கே தேர்ந்தெடுக்கவும்.</string>
     <string name="dejavu_backup_zen_choice">Zen-இன் பணியிடங்களை உங்களுடையவற்றுக்கு அருகில் சேர்க்கவும், அல்லது உங்களுடையவற்றை அவற்றால் மாற்றவும். இப்போது திறந்திருக்கும் கீற்றுகள் திறந்தபடியே இருக்கும்.</string>
     <string name="dejavu_backup_zen_unpinned">பொருத்தப்படாத கீற்றுகளையும் திற</string>
     <string name="dejavu_backup_zen_unpinned_count">பொருத்தப்படாத கீற்றுகள்: %1$d. அவை ஏற்றப்படாமல் திறக்கும்.</string>
-    <string name="dejavu_backup_zen_left_out">சில கீற்றுகள் இந்தக் கோப்புகளில் பெயர் இல்லாத கொள்கலன்களைப் பயன்படுத்துகின்றன, எனவே அவை கொள்கலன் இல்லாமல் திறக்கும். அவற்றை வைத்திருக்க, அதே Zen சுயவிவரத்தில் உள்ள containers.json கோப்பையும் தேர்ந்தெடுக்கவும்.</string>
     <string name="dejavu_backup_zen_add">சேர்</string>
     <string name="dejavu_backup_zen_replace">மாற்று</string>
     <string name="dejavu_backup_saved">காப்புப்பிரதி சேமிக்கப்பட்டது</string>
@@ -738,7 +736,6 @@
     <string name="dejavu_backup_too_new">இந்தக் காப்புப்பிரதி Dejavu-வின் புதிய பதிப்பிலிருந்து வந்தது. இதை மீட்டெடுக்க Dejavu-ஐப் புதுப்பிக்கவும்.</string>
     <string name="dejavu_backup_zen_restored">Zen-இலிருந்து மீட்டெடுக்கப்பட்டது</string>
     <string name="dejavu_backup_zen_failed">Zen-இலிருந்து மீட்டெடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
-    <string name="dejavu_backup_zen_bad_file">zen-sessions.jsonlz4 கோப்பையோ, zen-sessions-backup கோப்புறையில் உள்ள அதன் நகல்களில் ஒன்றையோ தேர்ந்தெடுக்கவும்.</string>
     <string name="dejavu_custom_action_kind_request">கோரிக்கையை அனுப்பு</string>
     <string name="dejavu_custom_action_kind_share">செயலிக்குப் பகிர்</string>
     <string name="dejavu_share_action_app">செயலி</string>
