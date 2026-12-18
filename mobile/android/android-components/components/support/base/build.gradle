@@ -19,6 +19,7 @@ android {
         // This uses the version catalog entry, which could differ from the version
         // Gradle actually resolves if a range or `+` were used in the catalog.
         buildConfigField("String", "GLEAN_SDK_VERSION", "\"" + libs.versions.glean.get() + "\"")
+        buildConfigField("boolean", "MOZ_INCLUDE_SOURCE_INFO", gradle.mozconfig.substs.MOZ_INCLUDE_SOURCE_INFO ? "true" : "false")
         if (gradle.mozconfig.substs.MOZ_INCLUDE_SOURCE_INFO) {
             buildConfigField("String", "VCS_HASH", "\"" + gradle.mozconfig.source_repo.MOZ_SOURCE_STAMP + "\"")
         } else {

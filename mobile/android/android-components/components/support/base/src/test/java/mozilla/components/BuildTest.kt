@@ -5,7 +5,9 @@
 package mozilla.components
 
 import kotlin.test.assertNotNull
+import mozilla.components.support.base.BuildConfig
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 class BuildTest {
@@ -17,6 +19,15 @@ class BuildTest {
 
         assertTrue(Build.VERSION.isNotBlank())
         assertTrue(Build.APPLICATION_SERVICES_VERSION.isNotBlank())
+    }
+
+    @Test
+    fun `GIVEN a build that includes its source information THEN Build has its git hash`() {
+        assumeTrue(
+            "Only builds that include their source information know their commit.",
+            BuildConfig.MOZ_INCLUDE_SOURCE_INFO,
+        )
+
         assertTrue(Build.GIT_HASH.isNotBlank())
     }
 }
