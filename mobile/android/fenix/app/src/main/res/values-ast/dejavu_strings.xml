@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Escoyer una persona</string>
     <string name="dejavu_settings_high_refresh_rate">Frecuencia d\'anovamientu alta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Les páxines desplacen a la frecuencia más rápida de la pantalla, como 120 Hz. Gasta un poco más de batería.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Hai otra aplicación que s\'amuesa enriba de %1$s, polo que s\'inoró esti toque pa protexete. Desactiva los filtros de pantalla, los midores de velocidá o les burbuyes flotantes y volvi tentalo.</string>
 </resources>

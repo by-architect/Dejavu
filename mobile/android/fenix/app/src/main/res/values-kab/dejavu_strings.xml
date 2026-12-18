@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Fren amdan</string>
     <string name="dejavu_settings_high_refresh_rate">Asmiren arurad n ugdil</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Isebtar ttmussun s tazzla taɣezfant n ugdil-ik, am 120 Hz. Yesseqdac cwiṭ n tbaṭrit nniḍen.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Asnas-nniḍen yettwaskan sennig n %1$s, ihi asiti-agi yettwanef i tɣellist-ik. Sens imsizedgen n ugdil, imeskasen n tazzla neɣ tiɣratin yettεummen, syin ɛreḍ tikkelt-nniḍen.</string>
 </resources>

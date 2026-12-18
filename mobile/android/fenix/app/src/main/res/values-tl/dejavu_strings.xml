@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Pumili ng tao</string>
     <string name="dejavu_settings_high_refresh_rate">Mataas na refresh rate</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Nag-i-scroll ang mga page sa pinakamabilis na rate ng iyong screen, gaya ng 120 Hz. Gumagamit ng kaunti pang baterya.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">May ibang app na nakapatong sa %1$s, kaya hindi pinansin ang tap na ito para sa iyong kaligtasan. I-off ang mga screen filter, speed meter o lumulutang na bubble, pagkatapos ay subukang muli.</string>
 </resources>

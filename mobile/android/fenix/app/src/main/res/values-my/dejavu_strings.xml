@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">လူတစ်ဦး ရွေးပါ</string>
     <string name="dejavu_settings_high_refresh_rate">မြင့်မားသော ပြန်လည်ဆန်းသစ်နှုန်း</string>
     <string name="dejavu_settings_high_refresh_rate_summary">စာမျက်နှာများကို သင့်မျက်နှာပြင်၏ အမြန်ဆုံးနှုန်း (ဥပမာ 120 Hz) ဖြင့် ရွှေ့ကြည့်နိုင်သည်။ ဘက်ထရီ အနည်းငယ် ပိုကုန်သည်။</string>
+    <string name="mozac_support_base_obscured_touch_ignored">အခြားအက်ပ်တစ်ခုသည် %1$s ၏အပေါ်တွင် ပြသနေသောကြောင့် သင့်လုံခြုံရေးအတွက် ဤတို့ထိမှုကို လျစ်လျူရှုလိုက်သည်။ မျက်နှာပြင် စစ်ထုတ်မှုများ၊ အမြန်နှုန်းတိုင်းကိရိယာများ သို့မဟုတ် ပေါ်နေသော ပူဖောင်းများကို ပိတ်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Elekti personon</string>
     <string name="dejavu_settings_high_refresh_rate">Alta refreŝiga rapido</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Paĝoj rulumiĝas je la plej rapida ritmo de via ekrano, ekzemple 120 Hz. Uzas iom pli da baterio.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Alia aplikaĵo montriĝas super %1$s, do ĉi tiu tuŝeto estis ignorita por via sekureco. Malŝaltu ekranajn filtrilojn, rapidomezurilojn aŭ ŝvebantajn vezikojn, kaj reprovu.</string>
 </resources>

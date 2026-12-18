@@ -794,4 +794,5 @@
     <string name="dejavu_share_pick_person">Wósobu wubraś</string>
     <string name="dejavu_settings_high_refresh_rate">Wusoka frekwenca aktualizěrowanja</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Boki se z nejwušeju frekwencu wašeje wobrazowki pśesuwaju, na pśikład 120 Hz. Trjeba trochu wěcej baterije.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Druga aplikacija se nad %1$s pokazujo, togodla jo se toś to dotyknjenje za wašu wěstotu ignorěrowało. Wótšaltujśo filtry wobrazowki, měritki malsnosći abo płuwajuce pšuchełki a wopytajśo hyšći raz.</string>
 </resources>

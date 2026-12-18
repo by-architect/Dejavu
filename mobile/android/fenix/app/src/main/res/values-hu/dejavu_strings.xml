@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Személy kiválasztása</string>
     <string name="dejavu_settings_high_refresh_rate">Magas frissítési gyakoriság</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Az oldalak a képernyő leggyorsabb frissítési gyakoriságával görögnek, például 120 Hz-cel. Kicsit több akkumulátort használ.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Egy másik alkalmazás jelenik meg a(z) %1$s fölött, ezért az Ön biztonsága érdekében ez a koppintás figyelmen kívül maradt. Kapcsolja ki a képernyőszűrőket, a sebességmérőket vagy a lebegő buborékokat, majd próbálja újra.</string>
 </resources>

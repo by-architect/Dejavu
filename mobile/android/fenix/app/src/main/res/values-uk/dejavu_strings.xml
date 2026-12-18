@@ -794,4 +794,5 @@
     <string name="dejavu_share_pick_person">Вибрати людину</string>
     <string name="dejavu_settings_high_refresh_rate">Висока частота оновлення</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Сторінки прокручуються з найвищою частотою вашого екрана, наприклад 120 Гц. Трохи більше витрачає заряд.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Поверх %1$s показується інша програма, тому цей дотик проігноровано задля вашої безпеки. Вимкніть фільтри екрана, вимірювачі швидкості або плаваючі бульбашки й спробуйте знову.</string>
 </resources>

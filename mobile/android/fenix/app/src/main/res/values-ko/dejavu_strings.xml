@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">사람 선택</string>
     <string name="dejavu_settings_high_refresh_rate">높은 화면 주사율</string>
     <string name="dejavu_settings_high_refresh_rate_summary">페이지가 화면의 가장 빠른 주사율(예: 120Hz)로 스크롤됩니다. 배터리를 조금 더 사용합니다.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">다른 앱이 %1$s 위에 표시되고 있어 안전을 위해 이 탭을 무시했습니다. 화면 필터, 속도 측정기 또는 플로팅 버블을 끈 다음 다시 시도하세요.</string>
 </resources>

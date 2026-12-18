@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Kişi seç</string>
     <string name="dejavu_settings_high_refresh_rate">Yüksek yenileme hızı</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Sayfalar ekranınızın en yüksek hızında kayar, örneğin 120 Hz. Biraz daha fazla pil kullanır.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Başka bir uygulama %1$s uygulamasının üstünde gösteriliyor, bu yüzden güvenliğiniz için bu dokunuş yok sayıldı. Ekran filtrelerini, hız göstergelerini veya yüzen baloncukları kapatıp yeniden deneyin.</string>
 </resources>

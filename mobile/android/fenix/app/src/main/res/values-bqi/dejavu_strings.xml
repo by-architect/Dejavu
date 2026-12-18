@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">یه نفر پسند کو</string>
     <string name="dejavu_settings_high_refresh_rate">نرخ تازه‌سازی بالا</string>
     <string name="dejavu_settings_high_refresh_rate_summary">بلگه‌یا وا تندترین نرخ صفحه نمایش شما جم می‌خورن، چی 120 هرتز. یه کمی باتری بیشتر خرج می‌کنه.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">یه برنومه دیه روی %1$s نشون دئه می‌وابو، سی همی سی امنیت شما ای لمس نادیده گرته وابی. فیلترهای صفحه، سرعت‌سنج‌ها یا حباب‌های شناور ن خاموش کنین، بعد دوباره امتحان کنین.</string>
 </resources>

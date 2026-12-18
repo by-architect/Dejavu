@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">Sielzi na persona</string>
     <string name="dejavu_settings_high_refresh_rate">Frequensa de axornamento alta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Łe pàxine łe score a ła frequensa pì vełose del to schermo, come 120 Hz. Dòpara un fià de pì ła bataria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">N’altra app ła vien mostrà sora de %1$s, cusì sto tocco el xe stà ignorà par ła to sicuresa. Dezativa i filtri del schermo, i misuradori de vełocità o łe bołe che gałeja, e po riprova.</string>
 </resources>

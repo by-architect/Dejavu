@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">ជ្រើសរើសមនុស្ស</string>
     <string name="dejavu_settings_high_refresh_rate">អត្រាធ្វើឱ្យស្រស់ខ្ពស់</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ទំព័ររំកិលក្នុងអត្រាលឿនបំផុតនៃអេក្រង់របស់អ្នក ដូចជា 120 Hz។ ប្រើថ្មច្រើនជាងបន្តិច។</string>
+    <string name="mozac_support_base_obscured_touch_ignored">កម្មវិធីផ្សេងទៀតកំពុងបង្ហាញនៅពីលើ %1$s ដូច្នេះការប៉ះនេះត្រូវបានមិនអើពើ ដើម្បីសុវត្ថិភាពរបស់អ្នក។ បិទតម្រងអេក្រង់ ឧបករណ៍វាស់ល្បឿន ឬពពុះអណ្ដែត រួចព្យាយាមម្ដងទៀត។</string>
 </resources>

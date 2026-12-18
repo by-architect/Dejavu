@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">เลือกคน</string>
     <string name="dejavu_settings_high_refresh_rate">อัตรารีเฟรชสูง</string>
     <string name="dejavu_settings_high_refresh_rate_summary">หน้าเว็บจะเลื่อนด้วยอัตราที่เร็วที่สุดของหน้าจอ เช่น 120 Hz ใช้แบตเตอรี่มากขึ้นเล็กน้อย</string>
+    <string name="mozac_support_base_obscured_touch_ignored">มีแอปอื่นแสดงอยู่เหนือ %1$s จึงไม่สนใจการแตะนี้เพื่อความปลอดภัยของคุณ ปิดตัวกรองหน้าจอ ตัววัดความเร็ว หรือบับเบิลลอย แล้วลองอีกครั้ง</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Valitse henkilö</string>
     <string name="dejavu_settings_high_refresh_rate">Korkea virkistystaajuus</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Sivut vierivät näytön nopeimmalla taajuudella, esimerkiksi 120 Hz. Kuluttaa hieman enemmän akkua.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Toinen sovellus näkyy sovelluksen %1$s päällä, joten tämä napautus ohitettiin turvallisuutesi vuoksi. Poista näytön suodattimet, nopeusmittarit tai kelluvat kuplat käytöstä ja yritä uudelleen.</string>
 </resources>

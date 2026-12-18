@@ -794,4 +794,5 @@
     <string name="dejavu_share_pick_person">Vybrat osobu</string>
     <string name="dejavu_settings_high_refresh_rate">Vysoká obnovovací frekvence</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Stránky se posouvají nejvyšší frekvencí vaší obrazovky, například 120 Hz. Spotřebuje o trochu víc baterie.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Přes aplikaci %1$s se zobrazuje jiná aplikace, a proto bylo toto klepnutí kvůli vaší bezpečnosti ignorováno. Vypněte filtry obrazovky, měřiče rychlosti nebo plovoucí bubliny a zkuste to znovu.</string>
 </resources>

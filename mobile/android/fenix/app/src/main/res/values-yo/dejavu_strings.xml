@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">Yan ènìyàn kan</string>
     <string name="dejavu_settings_high_refresh_rate">Ìwọ̀n ìsọdọ̀tun gíga</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Àwọn ojú-ewé máa ń yí lọ ní ìwọ̀n tó yára jù lọ ti ojú-ìbojú rẹ, bíi 120 Hz. Ó ń lo bátíìrì díẹ̀ sí i.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Ohun èlò mìíràn ń hàn lórí %1$s, nítorí náà a kọ ìfọwọ́kàn yìí sílẹ̀ fún ààbò rẹ. Pa àwọn àlẹ̀mọ́ ojú-ìbojú, àwọn mítà ìyára tàbí àwọn àfọ́ tó ń léfòó, lẹ́yìn náà gbìyànjú lẹ́ẹ̀kan sí i.</string>
 </resources>

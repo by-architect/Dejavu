@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Scegghi na pirsuna</string>
     <string name="dejavu_settings_high_refresh_rate">Frequenza d’attualizzazzioni àuta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Li pàggini scurrinu â frequenza cchiù viloci dû to schermu, comu 120 Hz. Usa nanticchia cchiù di battirìa.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">N’àutra app veni ammustrata supra a %1$s, accussì stu tuccu fu ignuratu pâ to sicurizza. Astuta li filtri dû schermu, li misuratura di vilucità o li bolli ca natanu, poi prova arrè.</string>
 </resources>

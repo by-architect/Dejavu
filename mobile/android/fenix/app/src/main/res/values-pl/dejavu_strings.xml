@@ -794,4 +794,5 @@
     <string name="dejavu_share_pick_person">Wybierz osobę</string>
     <string name="dejavu_settings_high_refresh_rate">Wysoka częstotliwość odświeżania</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Strony przewijają się z najwyższą częstotliwością ekranu, np. 120 Hz. Zużywa trochę więcej baterii.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Nad aplikacją %1$s wyświetlana jest inna aplikacja, dlatego dla Twojego bezpieczeństwa to stuknięcie zostało zignorowane. Wyłącz filtry ekranu, mierniki prędkości lub pływające dymki i spróbuj ponownie.</string>
 </resources>

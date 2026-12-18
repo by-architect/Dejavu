@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Επιλογή ατόμου</string>
     <string name="dejavu_settings_high_refresh_rate">Υψηλός ρυθμός ανανέωσης</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Οι σελίδες κυλούν με τον ταχύτερο ρυθμό της οθόνης σας, π.χ. 120 Hz. Καταναλώνει λίγη περισσότερη μπαταρία.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Μια άλλη εφαρμογή εμφανίζεται πάνω από το %1$s, οπότε αυτό το πάτημα αγνοήθηκε για την ασφάλειά σας. Απενεργοποιήστε φίλτρα οθόνης, μετρητές ταχύτητας ή αιωρούμενες φούσκες και δοκιμάστε ξανά.</string>
 </resources>

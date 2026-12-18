@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Tscherner ina persuna</string>
     <string name="dejavu_settings_high_refresh_rate">Frequenza d\'actualisaziun auta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Las paginas sa movan cun la frequenza la pli spert da tes visur, sco 120 Hz. Dovra in pau dapli battaria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Ina autra app vegn mussada sur %1$s, perquai è quest tutg vegnì ignorà per tia segirezza. Deactivescha filters dal visur, mesiraders da sveltezza u bulas flottantas ed emprova danovamain.</string>
 </resources>

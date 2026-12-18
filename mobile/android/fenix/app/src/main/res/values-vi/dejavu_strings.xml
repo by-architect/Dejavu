@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">Chọn một người</string>
     <string name="dejavu_settings_high_refresh_rate">Tốc độ làm mới cao</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Trang cuộn ở tốc độ làm mới cao nhất của màn hình, như 120 Hz. Tốn pin hơn một chút.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Một ứng dụng khác đang hiển thị phía trên %1$s, vì vậy lần chạm này đã bị bỏ qua để giữ an toàn cho bạn. Hãy tắt bộ lọc màn hình, đồng hồ đo tốc độ hoặc bong bóng nổi, rồi thử lại.</string>
 </resources>

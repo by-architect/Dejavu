@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">Alege o persoană</string>
     <string name="dejavu_settings_high_refresh_rate">Rată de reîmprospătare ridicată</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Paginile derulează la cea mai mare rată a ecranului, cum ar fi 120 Hz. Consumă puțin mai multă baterie.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">O altă aplicație este afișată peste %1$s, așa că această atingere a fost ignorată pentru siguranța ta. Dezactivează filtrele de ecran, indicatoarele de viteză sau bulele plutitoare, apoi încearcă din nou.</string>
 </resources>

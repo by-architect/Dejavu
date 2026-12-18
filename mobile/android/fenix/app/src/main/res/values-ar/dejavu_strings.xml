@@ -810,4 +810,5 @@
     <string name="dejavu_share_pick_person">اختر شخصًا</string>
     <string name="dejavu_settings_high_refresh_rate">معدل تحديث عالٍ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">تُمرَّر الصفحات بأعلى معدل تحديث لشاشتك، مثل 120 هرتز. يستهلك البطارية أكثر قليلًا.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">يظهر تطبيق آخر فوق %1$s، لذا تم تجاهل هذه اللمسة حفاظًا على أمانك. أوقف مرشحات الشاشة أو عدّادات السرعة أو الفقاعات العائمة، ثم حاول مرة أخرى.</string>
 </resources>

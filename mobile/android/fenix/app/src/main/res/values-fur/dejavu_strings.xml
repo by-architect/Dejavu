@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Sielç une persone</string>
     <string name="dejavu_settings_high_refresh_rate">Frecuence di inzornament alte</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Lis pagjinis a scorin ae frecuence plui svelte dal to schermi, come 120 Hz. Al dopre un pôc di plui la batarie.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Une altre aplicazion e ven mostrade sore di %1$s, duncje chest tocj al è stât ignorât pe tô sigurece. Disative i filtris dal schermi, i misuradôrs di velocitât o lis bufulis che a flutuin, po dopo torne prove.</string>
 </resources>

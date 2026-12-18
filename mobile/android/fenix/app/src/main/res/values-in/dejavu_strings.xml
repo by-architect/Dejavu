@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">Pilih orang</string>
     <string name="dejavu_settings_high_refresh_rate">Kecepatan refresh tinggi</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Halaman bergulir dengan kecepatan tercepat layar Anda, seperti 120 Hz. Menggunakan sedikit lebih banyak baterai.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Aplikasi lain sedang tampil di atas %1$s, jadi ketukan ini diabaikan demi keamanan Anda. Matikan filter layar, pengukur kecepatan, atau gelembung mengambang, lalu coba lagi.</string>
 </resources>

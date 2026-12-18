@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ሰው ይምረጡ</string>
     <string name="dejavu_settings_high_refresh_rate">ከፍተኛ የማደሻ ፍጥነት</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ገጾች በማያ ገጽዎ ፈጣኑ ፍጥነት ይሸበለላሉ፣ ለምሳሌ 120 Hz። ትንሽ ተጨማሪ ባትሪ ይጠቀማል።</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ሌላ መተግበሪያ በ%1$s ላይ እየታየ ነው፣ ስለዚህ ለደህንነትዎ ይህ መንካት ችላ ተብሏል። የማያ ገጽ ማጣሪያዎችን፣ የፍጥነት መለኪያዎችን ወይም ተንሳፋፊ አረፋዎችን ያጥፉ፣ ከዚያ እንደገና ይሞክሩ።</string>
 </resources>

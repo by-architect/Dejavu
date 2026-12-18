@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Интихоби шахс</string>
     <string name="dejavu_settings_high_refresh_rate">Басомади баланди навсозӣ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Саҳифаҳо бо басомади баландтарини экрани шумо ҳаракат мекунанд, масалан 120 Гс. Каме бештар батарея сарф мекунад.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Барномаи дигар дар болои %1$s нишон дода мешавад, барои ҳамин ин ламс барои амнияти шумо нодида гирифта шуд. Филтрҳои экран, суръатсанҷҳо ё ҳубобчаҳои шинокунандаро хомӯш кунед, баъд дубора кӯшиш кунед.</string>
 </resources>

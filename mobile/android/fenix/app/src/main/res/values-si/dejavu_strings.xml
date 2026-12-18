@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">පුද්ගලයෙකු තෝරන්න</string>
     <string name="dejavu_settings_high_refresh_rate">ඉහළ නැවුම් කිරීමේ අනුපාතය</string>
     <string name="dejavu_settings_high_refresh_rate_summary">පිටු ඔබගේ තිරයේ වේගවත්ම අනුපාතයෙන් අනුචලනය වේ, උදා. 120 Hz. මඳක් වැඩිපුර බැටරිය භාවිත කරයි.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">වෙනත් යෙදුමක් %1$s මත පෙන්වමින් පවතී, එබැවින් ඔබගේ ආරක්ෂාව සඳහා මෙම තට්ටු කිරීම නොසලකා හරින ලදී. තිර පෙරහන්, වේග මීටර හෝ පාවෙන බුබුළු ක්‍රියාවිරහිත කර, නැවත උත්සාහ කරන්න.</string>
 </resources>

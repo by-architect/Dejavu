@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">یو کس ټاکل</string>
     <string name="dejavu_settings_high_refresh_rate">د تازه کولو لوړه کچه</string>
     <string name="dejavu_settings_high_refresh_rate_summary">پاڼې ستاسو د پردې په ترټولو چټکه کچه سکرول کېږي، لکه 120 Hz. لږ نوره بیټري لګوي.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">بل اپ د %1$s پر سر ښودل کېږي، نو ستاسو د خوندیتوب لپاره دا ټک له پامه وغورځول شو. د پردې فلټرونه، د سرعت میټرونه یا لامبو وهونکې بلبلې بند کړئ، بیا بیا هڅه وکړئ.</string>
 </resources>

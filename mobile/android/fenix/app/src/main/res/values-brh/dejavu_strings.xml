@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">اسہ بندغ چُن</string>
     <string name="dejavu_settings_high_refresh_rate">تیز ریفریش ریٹ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">صفحہ اسکرین نا تیزوکا ریٹ آ حرکت کیرہ، داسہ 120 Hz۔ ہلکس گیشتر بیٹری خرچ کیک۔</string>
+    <string name="mozac_support_base_obscured_touch_ignored">پین ایپ اسے %1$s نا مونا تون پاش مریک، اوڑان نُمے حفاظت کن دا ٹچ اِلا کننگا۔ اسکرین فلٹر، رفتار میٹر یا تیرنگوکا ببلاتے بند کبو، گڑا پدا کوشش کبو۔</string>
 </resources>

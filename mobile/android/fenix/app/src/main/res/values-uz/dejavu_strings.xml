@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Kishini tanlash</string>
     <string name="dejavu_settings_high_refresh_rate">Yuqori yangilanish chastotasi</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Sahifalar ekraningizning eng tez chastotasida aylanadi, masalan 120 Hz. Batareyani biroz koʻproq sarflaydi.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">%1$s ustida boshqa ilova koʻrsatilmoqda, shuning uchun xavfsizligingiz uchun bu bosish eʼtiborsiz qoldirildi. Ekran filtrlari, tezlik oʻlchagichlari yoki suzuvchi pufakchalarni oʻchirib, qaytadan urinib koʻring.</string>
 </resources>

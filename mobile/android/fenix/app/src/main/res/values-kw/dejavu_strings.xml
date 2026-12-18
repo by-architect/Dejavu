@@ -810,4 +810,5 @@
     <string name="dejavu_share_pick_person">Dewis den</string>
     <string name="dejavu_settings_high_refresh_rate">Kevradh nowedhi ughel</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Folennow a rol orth kevradh an skrin an moyha uskis, kepar ha 120 Hz. Ow tevnydhya nebes moy a vatri.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Yma app aral ow tiskwedhes a-ugh %1$s, ytho an tava ma a veu skonys rag dha dhiogeledh. Dhiwoleu sidhlow skrin, musuryow toth po hwythennow ow neuvya, ha assay arta.</string>
 </resources>

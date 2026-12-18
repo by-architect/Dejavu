@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">کەسێک هەڵبژێرە</string>
     <string name="dejavu_settings_high_refresh_rate">ڕێژەی نوێکردنەوەی بەرز</string>
     <string name="dejavu_settings_high_refresh_rate_summary">پەڕەکان بە خێراترین ڕێژەی شاشەکەت دەجوڵێن، وەک 120 هێرتز. کەمێک باتری زیاتر بەکاردەهێنێت.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ئەپێکی تر لەسەر %1$s پیشان دەدرێت، بۆیە بۆ پاراستنی سەلامەتیت ئەم دەستلێدانە پشتگوێ خرا. فلتەرەکانی شاشە، پێوەرەکانی خێرایی یان بڵقە سەرئاوکەوتووەکان بکوژێنەوە، پاشان دووبارە هەوڵ بدەوە.</string>
 </resources>

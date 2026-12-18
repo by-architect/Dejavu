@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Ticha\' jun winäq</string>
     <string name="dejavu_settings_high_refresh_rate">Anin titzolïx ri ruwäch</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Ri taq ruxaq yeb\'iyin rik\'in ri anin rub\'eyal ri ruwäch, achi\'el 120 Hz. Nrokisaj ch\'aqa\' chik ruchuq\'a\' ri batería.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Jun chik chokoy niwachin pa ruwi\' ri %1$s, ruma ri\' xtz\'apïx ri ichinik re\' richin nachajij awi\'. Tachupu\' ri taq ruchayub\'al ruwäch, ri taq retab\'al anin o ri taq wolwoxïk yeb\'eyin, k\'a ri\' tatojtob\'ej chik.</string>
 </resources>

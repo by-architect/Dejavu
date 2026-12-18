@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Persoan kieze</string>
     <string name="dejavu_settings_high_refresh_rate">Hege ferfarskingsfrekwinsje</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Siden skowe mei de rapste frekwinsje fan jo skerm, lykas 120 Hz. Brûkt wat mear batterij.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">In oare app wurdt boppe op %1$s werjûn, dus dizze tik is foar jo feilichheid negearre. Skeakelje skermfilters, snelheidsmeters of driuwende bubbels út en probearje it opnij.</string>
 </resources>

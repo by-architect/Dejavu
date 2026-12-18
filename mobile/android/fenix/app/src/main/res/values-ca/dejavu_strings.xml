@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">Tria una persona</string>
     <string name="dejavu_settings_high_refresh_rate">Freqüència d’actualització alta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Les pàgines es desplacen a la freqüència més ràpida de la pantalla, com ara 120 Hz. Consumeix una mica més de bateria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Una altra aplicació es mostra per sobre de %1$s, així que s\'ha ignorat aquest toc per protegir-vos. Desactiveu els filtres de pantalla, els mesuradors de velocitat o les bombolles flotants i torneu-ho a provar.</string>
 </resources>

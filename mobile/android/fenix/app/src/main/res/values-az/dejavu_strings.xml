@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Şəxs seçin</string>
     <string name="dejavu_settings_high_refresh_rate">Yüksək yenilənmə tezliyi</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Səhifələr ekranınızın ən sürətli tezliyində sürüşür, məsələn 120 Hz. Bir az daha çox batareya istifadə edir.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Başqa bir tətbiq %1$s üzərində göstərilir, ona görə də təhlükəsizliyiniz üçün bu toxunuş nəzərə alınmadı. Ekran filtrlərini, sürət sayğaclarını və ya üzən balonları söndürün, sonra yenidən cəhd edin.</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Kesekî hilbijêre</string>
     <string name="dejavu_settings_high_refresh_rate">Rêjeya nûkirinê ya bilind</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Rûpel bi rêjeya herî bilez a ekrana te digerin, wek 120 Hz. Hinekî zêdetir bateryayê bi kar tîne.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Sepaneke din li ser %1$s tê nîşandan, ji ber vê yekê ji bo ewlehiya te ev pêlêkirin hate paşguhkirin. Parzûnên ekranê, pîvanên lezê an jî balonên ku diherikin vemirîne, paşê dîsa biceribîne.</string>
 </resources>

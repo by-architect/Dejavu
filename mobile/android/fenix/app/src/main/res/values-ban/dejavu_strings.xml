@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">Pilih anak</string>
     <string name="dejavu_settings_high_refresh_rate">Refresh rate tegeh</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Kaca makisid manut kecepatan layar sane pinih becik, sakadi 120 Hz. Nganggen baterai akidik malih.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Wenten aplikasi lianan sane ngenah ring duur %1$s, nika awinan sentuhan puniki kaabaiang mangda rahajeng. Ngamatiang filter layar, pangukur kecepatan, utawi gelembung sane ngambang, raris cobin malih.</string>
 </resources>

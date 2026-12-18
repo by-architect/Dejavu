@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">相手を選択</string>
     <string name="dejavu_settings_high_refresh_rate">高リフレッシュレート</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ページを画面の最大リフレッシュレート（120Hz など）でスクロールします。バッテリーの消費が少し増えます。</string>
+    <string name="mozac_support_base_obscured_touch_ignored">別のアプリが %1$s の上に表示されているため、安全のためこのタップは無視されました。画面フィルター、速度メーター、フローティングバブルをオフにしてから、もう一度お試しください。</string>
 </resources>

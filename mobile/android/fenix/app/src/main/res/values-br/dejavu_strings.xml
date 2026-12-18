@@ -802,4 +802,5 @@
     <string name="dejavu_share_pick_person">Dibab un den</string>
     <string name="dejavu_settings_high_refresh_rate">Feur azbevaat uhel</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Ar pajennoù a ruilh gant feur buanañ ho skramm, evel 120 Hz. Implijout a ra un tammig muioc\'h a dredan.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Un arload all a vez diskouezet a-us da %1$s, setu eo bet dilezet ar stokadenn-mañ evit ho surentez. Lazhit siloù ar skramm, ar muzulierioù tizh pe ar burbuennoù war neuñv, ha klaskit en-dro.</string>
 </resources>

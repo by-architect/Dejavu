@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">Izvēlēties cilvēku</string>
     <string name="dejavu_settings_high_refresh_rate">Augsta atsvaidzes intensitāte</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Lapas ritina ar ekrāna lielāko atsvaidzes intensitāti, piemēram, 120 Hz. Patērē nedaudz vairāk akumulatora.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Virs %1$s tiek rādīta cita lietotne, tāpēc jūsu drošībai šis pieskāriens tika ignorēts. Izslēdziet ekrāna filtrus, ātruma mērītājus vai peldošos burbuļus un mēģiniet vēlreiz.</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Eiporavo peteĩ tapicha</string>
     <string name="dejavu_settings_high_refresh_rate">Mbohekopyahu pya\'e</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Kuatiarogue oñemongu\'e ne mba\'erechaha pya\'eveháicha, 120 Hz-icha. Oipuru michĩmi ve batería.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Ambue aplicación ojehechauka %1$s ári, upévare ko jepokoha ojehejarei nde rekorosãrã. Embogue umi mba\'erechaha filtro, pya\'ekue ha\'ãha térã burbuja oveveva, ha upéi eha\'ã jey.</string>
 </resources>

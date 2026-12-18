@@ -802,4 +802,5 @@
     <string name="dejavu_share_pick_person">Roghnaigh duine</string>
     <string name="dejavu_settings_high_refresh_rate">Ráta athnuachana ard</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Scrollann leathanaigh ag an ráta is tapúla ar do scáileán, mar shampla 120 Hz. Úsáideann sé beagán níos mó cadhnra.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Tá aip eile á taispeáint os cionn %1$s, mar sin rinneadh neamhaird den tapáil seo ar mhaithe le do shábháilteacht. Múch scagairí scáileáin, méadair luais nó boilgeoga snámha, agus bain triail eile as.</string>
 </resources>

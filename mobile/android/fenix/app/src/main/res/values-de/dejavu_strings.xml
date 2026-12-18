@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Person auswählen</string>
     <string name="dejavu_settings_high_refresh_rate">Hohe Bildwiederholrate</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Seiten scrollen mit der höchsten Bildwiederholrate des Bildschirms, z. B. 120 Hz. Verbraucht etwas mehr Akku.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Eine andere App wird über %1$s angezeigt, daher wurde dieses Tippen zu deiner Sicherheit ignoriert. Schalte Bildschirmfilter, Geschwindigkeitsanzeigen oder schwebende Blasen aus und versuche es erneut.</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ئادەم تاللاڭ</string>
     <string name="dejavu_settings_high_refresh_rate">يۇقىرى يېڭىلاش سۈرئىتى</string>
     <string name="dejavu_settings_high_refresh_rate_summary">بەتلەر ئېكرانىڭىزنىڭ ئەڭ تېز سۈرئىتىدە سىيرىلىدۇ، مەسىلەن 120 Hz. سەل كۆپرەك توك سەرپ قىلىدۇ.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">باشقا بىر ئەپ %1$s نىڭ ئۈستىدە كۆرسىتىلىۋاتىدۇ، شۇڭا بىخەتەرلىكىڭىز ئۈچۈن بۇ چېكىش نەزەردىن ساقىت قىلىندى. ئېكران سۈزگۈچلىرى، سۈرئەت ئۆلچىگۈچلىرى ياكى لەيلەپ يۈرىدىغان كۆپۈكچىلەرنى تاقاپ، قايتا سىناڭ.</string>
 </resources>

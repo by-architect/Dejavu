@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Fren amdan</string>
     <string name="dejavu_settings_high_refresh_rate">Tazzla n usmiren tameqqrant</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Tisniwin ttmussun s tazzla tameqqrant n ugdil-nnek, am 120 Hz. Tsseqdac drus n tbaṭrit nniḍen.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Illa usnas yaḍnin ittwaskan nnig n %1$s, ɣef mayad tusit-a ur tettwaḥseb i tḍlast-nnek. Sxsi imsizdgen n ugdil, imeskasen n tazzla niɣ tiẓmanin ittεummen, d tɛawdd tarmit.</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Aukeratu pertsona bat</string>
     <string name="dejavu_settings_high_refresh_rate">Freskatze-maiztasun altua</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Orriak pantailaren maiztasun azkarrenean korritzen dira, adibidez 120 Hz-tan. Bateria pixka bat gehiago erabiltzen du.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Beste aplikazio bat %1$s aplikazioaren gainean agertzen ari da; beraz, ukitu hau ez da kontuan hartu zure segurtasunerako. Desaktibatu pantaila-iragazkiak, abiadura-neurgailuak edo burbuila flotatzaileak, eta saiatu berriro.</string>
 </resources>

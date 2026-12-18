@@ -811,4 +811,5 @@
     <string name="dejavu_share_pick_person">व्यक्ति चुनें</string>
     <string name="dejavu_settings_high_refresh_rate">हाई रिफ़्रेश रेट</string>
     <string name="dejavu_settings_high_refresh_rate_summary">पेज आपकी स्क्रीन की सबसे तेज़ दर पर स्क्रॉल होते हैं, जैसे 120 Hz। थोड़ी ज़्यादा बैटरी लगती है।</string>
+    <string name="mozac_support_base_obscured_touch_ignored">कोई दूसरा ऐप %1$s के ऊपर दिख रहा है, इसलिए आपकी सुरक्षा के लिए इस टैप को अनदेखा किया गया। स्क्रीन फ़िल्टर, स्पीड मीटर या तैरते बबल बंद करें, फिर दोबारा कोशिश करें।</string>
 </resources>

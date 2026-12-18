@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ವ್ಯಕ್ತಿಯನ್ನು ಆರಿಸಿ</string>
     <string name="dejavu_settings_high_refresh_rate">ಹೆಚ್ಚಿನ ರಿಫ್ರೆಶ್ ದರ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ಪುಟಗಳು ನಿಮ್ಮ ಪರದೆಯ ಅತ್ಯಂತ ವೇಗದ ದರದಲ್ಲಿ ಸ್ಕ್ರಾಲ್ ಆಗುತ್ತವೆ, ಉದಾಹರಣೆಗೆ 120 Hz. ಸ್ವಲ್ಪ ಹೆಚ್ಚು ಬ್ಯಾಟರಿ ಬಳಸುತ್ತದೆ.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ಮತ್ತೊಂದು ಆ್ಯಪ್ %1$s ಮೇಲೆ ತೋರಿಸುತ್ತಿದೆ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಸುರಕ್ಷತೆಗಾಗಿ ಈ ಟ್ಯಾಪ್ ಅನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಾಗಿದೆ. ಸ್ಕ್ರೀನ್ ಫಿಲ್ಟರ್‌ಗಳು, ವೇಗ ಮೀಟರ್‌ಗಳು ಅಥವಾ ತೇಲುವ ಬಬಲ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

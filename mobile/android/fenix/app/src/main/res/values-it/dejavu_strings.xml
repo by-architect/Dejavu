@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Scegli una persona</string>
     <string name="dejavu_settings_high_refresh_rate">Frequenza di aggiornamento elevata</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Le pagine scorrono alla frequenza più alta dello schermo, come 120 Hz. Consuma un po’ più di batteria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Un’altra app viene mostrata sopra %1$s, quindi questo tocco è stato ignorato per la tua sicurezza. Disattiva i filtri dello schermo, gli indicatori di velocità o le bolle fluttuanti, poi riprova.</string>
 </resources>

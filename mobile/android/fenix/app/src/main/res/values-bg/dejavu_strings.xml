@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Избор на човек</string>
     <string name="dejavu_settings_high_refresh_rate">Висока честота на опресняване</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Страниците се превъртат с най-високата честота на екрана ви, например 120 Hz. Използва малко повече батерия.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Друго приложение се показва върху %1$s, затова това докосване беше пренебрегнато за ваша безопасност. Изключете филтрите за екрана, измервателите на скорост или плаващите балончета и опитайте отново.</string>
 </resources>

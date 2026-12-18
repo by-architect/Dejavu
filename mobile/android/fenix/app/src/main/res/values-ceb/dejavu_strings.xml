@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Pagpili og tawo</string>
     <string name="dejavu_settings_high_refresh_rate">Taas nga refresh rate</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Ang mga panid mo-scroll sa pinakapaspas nga rate sa imong screen, sama sa 120 Hz. Mogamit og gamay pang baterya.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Laing app ang nagpakita ibabaw sa %1$s, mao nga gibalewala kini nga tap alang sa imong kaluwasan. Palonga ang mga screen filter, speed meter o naglutaw nga mga bubble, unya sulayi pag-usab.</string>
 </resources>

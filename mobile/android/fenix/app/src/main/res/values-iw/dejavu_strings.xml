@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">בחירת אדם</string>
     <string name="dejavu_settings_high_refresh_rate">קצב רענון גבוה</string>
     <string name="dejavu_settings_high_refresh_rate_summary">הדפים נגללים בקצב המהיר ביותר של המסך שלך, כמו 120 הרץ. צורך מעט יותר סוללה.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">אפליקציה אחרת מוצגת מעל %1$s, ולכן הנגיעה הזו לא נקלטה כדי לשמור על הבטיחות שלך. יש לכבות מסנני מסך, מדי מהירות או בועות צפות ולנסות שוב.</string>
 </resources>

@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">Izaberi osobu</string>
     <string name="dejavu_settings_high_refresh_rate">Visoka brzina osvježavanja</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Stranice se pomiču najvećom brzinom vašeg ekrana, npr. 120 Hz. Troši malo više baterije.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Druga aplikacija se prikazuje preko aplikacije %1$s, pa je ovaj dodir zanemaren radi vaše sigurnosti. Isključite filtere ekrana, mjerače brzine ili plutajuće oblačiće, pa pokušajte ponovo.</string>
 </resources>

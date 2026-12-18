@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">Pilih jalma</string>
     <string name="dejavu_settings_high_refresh_rate">Laju refresh luhur</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Kaca ngagulung dina laju panggancangna layar anjeun, saperti 120 Hz. Ngagunakeun batré saeutik leuwih loba.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Aya aplikasi séjén anu némbongan di luhureun %1$s, jadi ketukan ieu teu diwaro demi kaamanan anjeun. Pareuman filter layar, pangukur laju, atawa gelembung ngambang, tuluy cobian deui.</string>
 </resources>

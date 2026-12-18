@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">o wile e jan</string>
     <string name="dejavu_settings_high_refresh_rate">sitelen lukin li sin mute</string>
     <string name="dejavu_settings_high_refresh_rate_summary">lipu li tawa kepeken sin pi wawa nanpa wan pi sitelen lukin sina, sama 120 Hz. ona li kepeken e wawa pi ilo wawa lili.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ilo ante li lon sewi pi ilo %1$s, la ilo li kute ala e luka ni tawa awen sina. o pini e ilo pi kule lukin, e ilo pi nanpa tawa anu sike tawa, o pali sin.</string>
 </resources>

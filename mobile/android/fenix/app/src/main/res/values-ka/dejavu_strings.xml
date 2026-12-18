@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ადამიანის არჩევა</string>
     <string name="dejavu_settings_high_refresh_rate">მაღალი განახლების სიხშირე</string>
     <string name="dejavu_settings_high_refresh_rate_summary">გვერდები ეკრანის უმაღლესი სიხშირით გადაიხვევა, მაგალითად 120 ჰც. ცოტა მეტ ბატარეას ხარჯავს.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">სხვა აპი ჩანს %1$s-ის ზემოთ, ამიტომ თქვენი უსაფრთხოებისთვის ეს შეხება უგულებელყოფილია. გამორთეთ ეკრანის ფილტრები, სიჩქარის მრიცხველები ან მცურავი ბუშტები და სცადეთ ხელახლა.</string>
 </resources>

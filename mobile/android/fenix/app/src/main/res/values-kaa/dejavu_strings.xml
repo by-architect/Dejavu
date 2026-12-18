@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Adamdı tańlaw</string>
     <string name="dejavu_settings_high_refresh_rate">Joqarı jańalanıw jiyiligi</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Betler ekranıńızdıń eń tez jiyiliginde aylanadı, mısalı 120 Hz. Batareyanı azǵana kóbirek sarıplaydı.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Basqa qosımsha %1$s ústinde kórsetilip tur, sonlıqtan qáwipsizligińiz ushın bul tiyiw esapqa alınbadı. Ekran filtrlerin, tezlik ólshegishlerin yamasa júziwshi kópikshelerdi óshirip, qaytadan urınıp kóriń.</string>
 </resources>

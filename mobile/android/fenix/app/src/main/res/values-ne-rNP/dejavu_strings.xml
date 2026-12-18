@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">व्यक्ति छान्नुहोस्</string>
     <string name="dejavu_settings_high_refresh_rate">उच्च रिफ्रेस दर</string>
     <string name="dejavu_settings_high_refresh_rate_summary">पृष्ठहरू तपाईंको स्क्रिनको सबैभन्दा छिटो दरमा स्क्रोल हुन्छन्, जस्तै 120 Hz। अलि बढी ब्याट्री खपत गर्छ।</string>
+    <string name="mozac_support_base_obscured_touch_ignored">अर्को एप %1$s माथि देखिइरहेको छ, त्यसैले तपाईंको सुरक्षाका लागि यो ट्याप बेवास्ता गरियो। स्क्रिन फिल्टर, स्पिड मिटर वा तैरिने बबलहरू बन्द गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
 </resources>

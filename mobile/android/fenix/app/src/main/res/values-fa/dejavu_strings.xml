@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">انتخاب یک نفر</string>
     <string name="dejavu_settings_high_refresh_rate">نرخ نوسازی بالا</string>
     <string name="dejavu_settings_high_refresh_rate_summary">صفحه‌ها با سریع‌ترین نرخ صفحه‌نمایش شما پیمایش می‌شوند، مثلاً ۱۲۰ هرتز. کمی باتری بیشتری مصرف می‌کند.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">برنامهٔ دیگری روی %1$s نمایش داده می‌شود، بنابراین برای امنیت شما این لمس نادیده گرفته شد. فیلترهای صفحه، سرعت‌سنج‌ها یا حباب‌های شناور را خاموش کنید و دوباره امتحان کنید.</string>
 </resources>

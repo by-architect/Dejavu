@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ஒருவரைத் தேர்ந்தெடு</string>
     <string name="dejavu_settings_high_refresh_rate">உயர் புதுப்பிப்பு வீதம்</string>
     <string name="dejavu_settings_high_refresh_rate_summary">பக்கங்கள் உங்கள் திரையின் அதிவேக வீதத்தில் உருளும், எ.கா. 120 Hz. சற்று அதிக மின்கலத்தைப் பயன்படுத்தும்.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">வேறொரு ஆப்ஸ் %1$s-இன் மேல் காட்டப்படுகிறது, எனவே உங்கள் பாதுகாப்பிற்காக இந்தத் தட்டல் புறக்கணிக்கப்பட்டது. திரை வடிப்பான்கள், வேக மீட்டர்கள் அல்லது மிதக்கும் குமிழ்களை முடக்கி, மீண்டும் முயலவும்.</string>
 </resources>

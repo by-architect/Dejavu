@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">بیر نفر سئچین</string>
     <string name="dejavu_settings_high_refresh_rate">یوکسک یئنیله‌مه تئزلیگی</string>
     <string name="dejavu_settings_high_refresh_rate_summary">صفحه‌لر اکرانینیزین ان سورعتلی تئزلیگینده سوروشور، مثلاً 120 هرتز. بیر آز داها چوخ باتری ایشله‌دیر.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">باشقا بیر اپلیکیشن %1$s اوستونده گؤستریلیر، بونا گؤره گووِنلیگینیز اوچون بو توخونوش نظره آلینمادی. اکران فیلترلرینی، سورعت اؤلچن‌لرینی یا اوزن بالونلاری سؤندورون، سونرا یئنیدن چالیشین.</string>
 </resources>

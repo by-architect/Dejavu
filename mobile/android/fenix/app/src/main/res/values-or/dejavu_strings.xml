@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ଜଣେ ବ୍ୟକ୍ତିଙ୍କୁ ବାଛନ୍ତୁ</string>
     <string name="dejavu_settings_high_refresh_rate">ଉଚ୍ଚ ରିଫ୍ରେସ ରେଟ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ପୃଷ୍ଠାଗୁଡ଼ିକ ଆପଣଙ୍କ ସ୍କ୍ରିନର ସବୁଠାରୁ ଦ୍ରୁତ ହାରରେ ସ୍କ୍ରୋଲ ହୁଏ, ଯେପରି 120 Hz। ଟିକିଏ ଅଧିକ ବ୍ୟାଟେରୀ ବ୍ୟବହାର କରେ।</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ଅନ୍ୟ ଏକ ଆପ୍ %1$s ଉପରେ ଦେଖାଯାଉଛି, ତେଣୁ ଆପଣଙ୍କ ସୁରକ୍ଷା ପାଇଁ ଏହି ଟ୍ୟାପ୍‌କୁ ଅଣଦେଖା କରାଗଲା। ସ୍କ୍ରିନ୍ ଫିଲ୍ଟର୍, ସ୍ପିଡ୍ ମିଟର୍ କିମ୍ବା ଭାସମାନ ବବଲ୍ ବନ୍ଦ କରନ୍ତୁ, ତା’ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
 </resources>

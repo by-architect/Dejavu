@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Sèbera una persone</string>
     <string name="dejavu_settings_high_refresh_rate">Frecuèntzia de atualizatzione arta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Is pàginas iscurrent a sa frecuèntzia prus lestra de s’ischermu tuo, comente 120 Hz. Impreat unu pagu de prus de bateria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Un’àtera aplicatzione est mustrada in subra de %1$s, duncas custu tocu est istadu ignoradu pro sa seguresa tua. Disativa is filtros de s’ischermu, is medidores de lestresa o is bullas chi galleggiant, e torra a proare.</string>
 </resources>

@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">選擇一個人</string>
     <string name="dejavu_settings_high_refresh_rate">高螢幕更新率</string>
     <string name="dejavu_settings_high_refresh_rate_summary">頁面以螢幕的最高更新率捲動，例如 120Hz。會稍微多耗一點電。</string>
+    <string name="mozac_support_base_obscured_touch_ignored">另一個應用程式正顯示在 %1$s 上方，為了保護你的安全，已忽略這次點按。請關閉螢幕濾鏡、網速懸浮窗或浮動泡泡，然後再試一次。</string>
 </resources>

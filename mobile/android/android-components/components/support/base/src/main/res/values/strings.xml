@@ -7,4 +7,6 @@
     <string name="mozac_support_base_permissions_needed_positive_button">Go to settings</string>
     <!-- Text for the negative action button to dismiss the dialog. -->
     <string name="mozac_support_base_permissions_needed_negative_button">Dismiss</string>
+    <!-- Message shown when a tap on a permission prompt or another dialog was ignored because another app, like a screen filter, draws over the screen. %1$s is the app name. -->
+    <string name="mozac_support_base_obscured_touch_ignored">Another app is showing on top of %1$s, so this tap was ignored to keep you safe. Turn off screen filters, speed meters or floating bubbles, then try again.</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Vælg en person</string>
     <string name="dejavu_settings_high_refresh_rate">Høj opdateringshastighed</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Sider ruller med skærmens hurtigste hastighed, fx 120 Hz. Bruger lidt mere strøm.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">En anden app vises oven på %1$s, så dette tryk blev ignoreret for din sikkerheds skyld. Slå skærmfiltre, hastighedsmålere eller flydende bobler fra, og prøv igen.</string>
 </resources>

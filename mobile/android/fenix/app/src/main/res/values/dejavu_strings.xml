@@ -1560,4 +1560,6 @@
     <string name="dejavu_share_add_person_text">You shared to one person in this app. Android doesn’t tell Dejavu who it was, so add an action and pick them once: it then shares straight to them in one tap.</string>
     <!-- Button of the dialogs that offer to add a share action: adds one for the app and opens its settings to pick the person it sends to. -->
     <string name="dejavu_share_pick_person">Pick a person</string>
+    <!-- Short message when a tap on a popup was ignored because another app draws over the screen, like a screen filter, a network speed meter or a chat bubble: Firefox's guard against apps that trick people into tapping. The popups are the ones that ask to add an extension, for a website's permission, or a web page's own questions and lists. %1$s is the app's name, Dejavu. It replaces the English text of Firefox's components, so its name doesn't start with dejavu_. -->
+    <string name="mozac_support_base_obscured_touch_ignored" tools:ignore="UnusedResources">Another app is showing on top of %1$s, so this tap was ignored to keep you safe. Turn off screen filters, speed meters or floating bubbles, then try again.</string>
 </resources>

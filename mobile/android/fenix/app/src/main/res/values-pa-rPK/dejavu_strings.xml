@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">بندہ چُنو</string>
     <string name="dejavu_settings_high_refresh_rate">اُچی ریفریش ریٹ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">صفحے تہاڈی سکرین دی سبھ توں تیز ریٹ تے سکرول ہوندے نیں، جیویں 120 Hz۔ تھوڑی ودھ بیٹری ورتدا اے۔</string>
+    <string name="mozac_support_base_obscured_touch_ignored">کوئی ہور ایپ %1$s دے اُتے وکھائی دے رہی اے، ایس لئی تہاڈی حفاظت لئی ایس ٹیپ نوں نظر انداز کیتا گیا۔ سکرین فلٹر، سپیڈ میٹر یا تیردے بلبلے بند کرو، فیر دوبارہ کوشش کرو۔</string>
 </resources>

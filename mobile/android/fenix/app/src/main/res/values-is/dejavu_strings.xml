@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Velja manneskju</string>
     <string name="dejavu_settings_high_refresh_rate">Há endurnýjunartíðni</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Síður skrunast á hraðasta tíðni skjásins, t.d. 120 Hz. Notar aðeins meiri rafhlöðu.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Annað forrit birtist ofan á %1$s, svo þessu ýti var sleppt til að gæta öryggis þíns. Slökktu á skjásíum, hraðamælum eða fljótandi blöðrum og reyndu svo aftur.</string>
 </resources>

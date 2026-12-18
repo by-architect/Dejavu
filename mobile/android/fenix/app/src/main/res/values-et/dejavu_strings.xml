@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Vali inimene</string>
     <string name="dejavu_settings_high_refresh_rate">Kõrge värskendussagedus</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Lehed kerivad ekraani suurima sagedusega, näiteks 120 Hz. Kulutab veidi rohkem akut.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Rakenduse %1$s peal kuvatakse teist rakendust, seega jäeti see puudutus sinu turvalisuse huvides tähelepanuta. Lülita välja ekraanifiltrid, kiirusemõõturid või hõljuvad mullid ja proovi uuesti.</string>
 </resources>

@@ -786,4 +786,5 @@
     <string name="dejavu_share_pick_person">Escolher uma pessoa</string>
     <string name="dejavu_settings_high_refresh_rate">Alta taxa de atualização</string>
     <string name="dejavu_settings_high_refresh_rate_summary">As páginas rolam na taxa mais rápida da sua tela, como 120 Hz. Usa um pouco mais de bateria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Outro app está aparecendo sobre o %1$s, então este toque foi ignorado para sua segurança. Desative filtros de tela, medidores de velocidade ou bolhas flutuantes e tente novamente.</string>
 </resources>

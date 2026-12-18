@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">选择一个人</string>
     <string name="dejavu_settings_high_refresh_rate">高刷新率</string>
     <string name="dejavu_settings_high_refresh_rate_summary">页面以屏幕的最高刷新率滚动，例如 120Hz。耗电量会略有增加。</string>
+    <string name="mozac_support_base_obscured_touch_ignored">另一个应用正显示在 %1$s 上方，为保护你的安全，此次点按已被忽略。请关闭屏幕滤镜、网速悬浮窗或悬浮气泡，然后重试。</string>
 </resources>

@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Çerni unna persoña</string>
     <string name="dejavu_settings_high_refresh_rate">Frequensa d\'agiornamento erta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">E pagine scorran a-a frequensa ciù rapida do teu schermo, comme 120 Hz. Adeuvia un pö ciù de bateria.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Un’atra app a l’é mostrâ de d’ato a %1$s, coscì sto tocco o l’é stæto ignorou pe-a teu seguessa. Dizattiva i filtri do schermo, i mezuatoî de velocitæ ò e bolle che xeuan, e poi preuva torna.</string>
 </resources>

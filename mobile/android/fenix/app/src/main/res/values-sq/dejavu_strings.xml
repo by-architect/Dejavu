@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Zgjidhni një person</string>
     <string name="dejavu_settings_high_refresh_rate">Shpejtësi e lartë rifreskimi</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Faqet rrëshqasin me shpejtësinë më të lartë të ekranit tuaj, si 120 Hz. Përdor pak më shumë bateri.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Një aplikacion tjetër po shfaqet sipër %1$s, prandaj kjo prekje u shpërfill për sigurinë tuaj. Çaktivizoni filtrat e ekranit, matësit e shpejtësisë ose flluskat pluskuese, pastaj riprovoni.</string>
 </resources>

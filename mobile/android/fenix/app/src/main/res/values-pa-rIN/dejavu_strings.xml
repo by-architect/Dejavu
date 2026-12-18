@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">ਵਿਅਕਤੀ ਚੁਣੋ</string>
     <string name="dejavu_settings_high_refresh_rate">ਉੱਚ ਰਿਫ੍ਰੈਸ਼ ਦਰ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ਪੰਨੇ ਤੁਹਾਡੀ ਸਕਰੀਨ ਦੀ ਸਭ ਤੋਂ ਤੇਜ਼ ਦਰ ’ਤੇ ਸਕ੍ਰੋਲ ਹੁੰਦੇ ਹਨ, ਜਿਵੇਂ 120 Hz। ਥੋੜ੍ਹੀ ਵੱਧ ਬੈਟਰੀ ਵਰਤਦਾ ਹੈ।</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ਕੋਈ ਹੋਰ ਐਪ %1$s ਦੇ ਉੱਤੇ ਦਿਖਾਈ ਦੇ ਰਹੀ ਹੈ, ਇਸ ਲਈ ਤੁਹਾਡੀ ਸੁਰੱਖਿਆ ਲਈ ਇਸ ਟੈਪ ਨੂੰ ਅਣਡਿੱਠਾ ਕੀਤਾ ਗਿਆ। ਸਕਰੀਨ ਫਿਲਟਰ, ਸਪੀਡ ਮੀਟਰ ਜਾਂ ਤੈਰਦੇ ਬੁਲਬੁਲੇ ਬੰਦ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
 </resources>

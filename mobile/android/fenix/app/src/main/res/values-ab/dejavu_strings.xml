@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Уаҩык алхтәуп</string>
     <string name="dejavu_settings_high_refresh_rate">Аекран ирласу арҿыцра</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Адаҟьақәа аекран зегь реиҳа ирласу арҿыцра ала ихынҳәуеит, 120 Гц еиԥш. Абатариа маҷк еиҳа ахархәара амоуп.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Даҽа апрограммак %1$s ахыхь иаарԥшуп, убри аҟнытә шәшәарҭадара азы ари акы иақәыӷәӷәара мап ацәкын. Аекран афильтрқәа, аласра ашәагақәа мамзаргьы ицо абуштәқәа ахышәҵәа, нас еиҭах шәҽазышәшәа.</string>
 </resources>

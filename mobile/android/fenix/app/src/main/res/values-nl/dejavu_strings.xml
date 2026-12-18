@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Persoon kiezen</string>
     <string name="dejavu_settings_high_refresh_rate">Hoge verversingssnelheid</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Pagina’s scrollen met de hoogste verversingssnelheid van het scherm, zoals 120 Hz. Gebruikt iets meer batterij.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Een andere app wordt over %1$s heen weergegeven, dus deze tik is voor je veiligheid genegeerd. Schakel schermfilters, snelheidsmeters of zwevende bubbels uit en probeer het opnieuw.</string>
 </resources>

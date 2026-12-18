@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Velg en person</string>
     <string name="dejavu_settings_high_refresh_rate">Høy oppdateringsfrekvens</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Sider ruller med skjermens høyeste frekvens, for eksempel 120 Hz. Bruker litt mer batteri.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">En annen app vises oppå %1$s, så dette trykket ble ignorert for din sikkerhet. Slå av skjermfiltre, hastighetsmålere eller flytende bobler, og prøv igjen.</string>
 </resources>

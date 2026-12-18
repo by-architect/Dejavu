@@ -770,4 +770,5 @@
     <string name="dejavu_share_pick_person">ເລືອກຄົນ</string>
     <string name="dejavu_settings_high_refresh_rate">ອັດຕາການຣີເຟຣຊສູງ</string>
     <string name="dejavu_settings_high_refresh_rate_summary">ໜ້າເວັບເລື່ອນດ້ວຍອັດຕາທີ່ໄວທີ່ສຸດຂອງໜ້າຈໍຂອງທ່ານ ເຊັ່ນ 120 Hz. ໃຊ້ແບດເຕີລີ່ຫຼາຍຂຶ້ນເລັກນ້ອຍ.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">ມີແອັບອື່ນກຳລັງສະແດງຢູ່ເທິງ %1$s ດັ່ງນັ້ນການແຕະນີ້ຈຶ່ງຖືກລະເລີຍເພື່ອຄວາມປອດໄພຂອງທ່ານ. ປິດຕົວກອງໜ້າຈໍ, ເຄື່ອງວັດຄວາມໄວ ຫຼື ຟອງລອຍ, ແລ້ວລອງໃໝ່ອີກຄັ້ງ.</string>
 </resources>

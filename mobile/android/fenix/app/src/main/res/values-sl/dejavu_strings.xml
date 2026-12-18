@@ -794,4 +794,5 @@
     <string name="dejavu_share_pick_person">Izberi osebo</string>
     <string name="dejavu_settings_high_refresh_rate">Visoka hitrost osveževanja</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Strani se pomikajo z najvišjo hitrostjo zaslona, npr. 120 Hz. Porabi nekoliko več baterije.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Nad aplikacijo %1$s je prikazana druga aplikacija, zato je bil ta dotik zaradi vaše varnosti prezrt. Izklopite zaslonske filtre, merilnike hitrosti ali plavajoče mehurčke in poskusite znova.</string>
 </resources>

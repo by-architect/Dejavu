@@ -3,4 +3,6 @@
    - You can obtain one at http://mozilla.org/MPL/2.0/.  -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- NoObscuredTouchesDialogFragment hides other apps' overlays while it shows (Android 12 and later). -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
 </manifest>

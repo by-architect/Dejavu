@@ -794,4 +794,5 @@
     <string name="dejavu_share_pick_person">Tagh neach</string>
     <string name="dejavu_settings_high_refresh_rate">Reat ath-nuadhachaidh àrd</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Bidh duilleagan a’ sgroladh aig an reat as luaithe aig an sgrìn agad, mar 120 Hz. Cleachdaidh e beagan a bharrachd dhen bhataraidh.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Tha aplacaid eile ga sealltainn os cionn %1$s, mar sin chaidh an gnogag seo a leigeil seachad airson do shàbhailteachd. Cuir dheth criathragan-sgrìn, meidheanan-luaiths no builgeanan air fleòdradh, agus feuch ris a-rithist.</string>
 </resources>

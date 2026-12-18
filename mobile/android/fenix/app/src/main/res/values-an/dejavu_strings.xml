@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Trigar una persona</string>
     <string name="dejavu_settings_high_refresh_rate">Freqüencia d\'actualización alta</string>
     <string name="dejavu_settings_high_refresh_rate_summary">As pachinas se desplazan a la freqüencia mas rapida d\'a tuya pantalla, como 120 Hz. Gasta bella cosa mas de batería.</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Unatra aplicación se veye por denzima de %1$s, asinas que s\'ha ignorau este toque pa protecher-te. Desactiva os filtros de pantalla, os medidors de velocidat u as burbujas flotants, y torna a intentar-lo.</string>
 </resources>

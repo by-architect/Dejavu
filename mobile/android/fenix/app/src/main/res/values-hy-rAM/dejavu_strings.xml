@@ -778,4 +778,5 @@
     <string name="dejavu_share_pick_person">Ընտրել անձ</string>
     <string name="dejavu_settings_high_refresh_rate">Թարմացման բարձր հաճախականություն</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Էջերը թերթվում են ձեր էկրանի ամենաարագ հաճախականությամբ, օրինակ՝ 120 Հց։ Մի փոքր ավելի շատ մարտկոց է ծախսում։</string>
+    <string name="mozac_support_base_obscured_touch_ignored">Մեկ այլ հավելված ցուցադրվում է %1$s հավելվածի վրա, ուստի ձեր անվտանգության համար այս հպումն անտեսվեց։ Անջատեք էկրանի ֆիլտրերը, արագաչափերը կամ լողացող պղպջակները, ապա նորից փորձեք։</string>
 </resources>
