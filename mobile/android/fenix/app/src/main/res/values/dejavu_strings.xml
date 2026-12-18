@@ -814,6 +814,7 @@
     <!-- Settings, at the top: opens the maker's page on Buy Me a Coffee, a site for small donations. -->
     <string name="dejavu_settings_coffee">Buy me a coffee</string>
     <string name="dejavu_settings_coffee_summary">Dejavu has no ads. If you enjoy it, a coffee helps it grow.</string>
+    <string name="dejavu_coffee_progress" translatable="false">%1$s · %2$s / %3$s</string>
     <!-- Settings, at the top: starts an email to Dejavu's developer, or copies the address on a phone without an email app. -->
     <string name="dejavu_settings_email">Email</string>
     <string name="dejavu_settings_email_summary">Ask a question, suggest a feature or report a bug</string>

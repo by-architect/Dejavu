@@ -1,0 +1,94 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+package org.mozilla.fenix.dejavu.settings
+
+import android.view.ContextThemeWrapper
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.ProgressBar
+import android.widget.TextView
+import java.io.IOException
+import java.time.YearMonth
+import mozilla.components.concept.fetch.Client
+import mozilla.components.concept.fetch.MutableHeaders
+import mozilla.components.concept.fetch.Request
+import mozilla.components.concept.fetch.Response
+import mozilla.components.support.test.robolectric.testContext
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mozilla.fenix.R
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "en-rUS")
+class CoffeeGoalViewTest {
+    private val month = YearMonth.of(2026, 12)
+
+    @Test
+    fun `the app asks the local service without cookies or redirects`() {
+        val client =
+            object : Client() {
+                override fun fetch(request: Request): Response {
+                    assertEquals("http://127.0.0.1:38157/coffee.json", request.url)
+                    assertEquals(Request.CookiePolicy.OMIT, request.cookiePolicy)
+                    assertEquals(Request.Redirect.MANUAL, request.redirect)
+                    assertFalse(request.useCaches)
+                    assertTrue(request.private)
+                    val json = """{"month":"2026-12","usdCents":2500}"""
+                    return Response(request.url, 200, MutableHeaders(), Response.Body(json.byteInputStream()))
+                }
+            }
+        assertEquals(2500, fetchCoffeeCents(client, month))
+        assertNull(fetchCoffeeCents(client, month.plusMonths(1)))
+    }
+
+    @Test
+    fun `unavailable and invalid totals are distinct from a month with no coffees`() {
+        fun fetch(json: String?, status: Int = 200): Int? {
+            val client =
+                object : Client() {
+                    override fun fetch(request: Request): Response {
+                        if (json == null) throw IOException("offline")
+                        return Response(request.url, status, MutableHeaders(), Response.Body(json.byteInputStream()))
+                    }
+                }
+            return fetchCoffeeCents(client, month)
+        }
+        val empty = """{"month":"2026-12","usdCents":0}"""
+        assertEquals(0, fetch(empty))
+        assertNull(fetch(null))
+        assertNull(fetch(empty, 503))
+        assertNull(fetch("unavailable"))
+        assertNull(fetch("""{"month":"2026-12"}"""))
+        assertNull(fetch("""{"month":"2026-12","usdCents":-1}"""))
+        assertNull(fetch("""{"month":"2026-12","usdCents":2.5}"""))
+    }
+
+    @Test
+    fun `the bar stops at fifty dollars and the amount keeps counting`() {
+        val context = ContextThemeWrapper(testContext, R.style.NormalTheme)
+        val row = LayoutInflater.from(context).inflate(R.layout.dejavu_preference_coffee, null)
+        val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
+        val amount = row.findViewById<TextView>(R.id.coffee_amount)
+        val goal = bar.parent as CoffeeGoalView
+        goal.show(month, 2500)
+        assertEquals("December · $25 / $50", amount.text.toString())
+        assertEquals(View.VISIBLE, bar.visibility)
+        assertEquals(5000, bar.max)
+        assertEquals(2500, bar.progress)
+
+        goal.show(month, 5525)
+        assertEquals("December · $55.25 / $50", amount.text.toString())
+        assertEquals(5000, bar.progress)
+        goal.show(month, null)
+        assertEquals(View.GONE, bar.visibility)
+        assertEquals(context.getString(R.string.dejavu_settings_coffee_summary), amount.text)
+    }
+}
