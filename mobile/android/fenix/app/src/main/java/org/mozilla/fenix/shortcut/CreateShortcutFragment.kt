@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.webkit.URLUtil
+import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
@@ -15,6 +17,7 @@ import kotlinx.coroutines.launch
 import mozilla.components.browser.state.selector.selectedTab
 import org.mozilla.fenix.R
 import org.mozilla.fenix.databinding.FragmentCreateShortcutBinding
+import org.mozilla.fenix.dejavu.home.displayTitle
 import org.mozilla.fenix.ext.loadIntoView
 import org.mozilla.fenix.ext.requireComponents
 
@@ -43,7 +46,7 @@ class CreateShortcutFragment : DialogFragment() {
 
         val tab = requireComponents.core.store.state.selectedTab
 
-        if (tab == null) {
+        if (tab == null || tab.content.private || !URLUtil.isNetworkUrl(tab.content.url)) {
             dismiss()
         } else {
             requireComponents.core.icons.loadIntoView(binding.faviconImage, tab.content.url)
@@ -51,8 +54,12 @@ class CreateShortcutFragment : DialogFragment() {
             binding.cancelButton.setOnClickListener { dismiss() }
             binding.addButton.setOnClickListener {
                 val text = binding.shortcutText.text.toString().trim()
+                val context = requireContext().applicationContext
+                val shortcuts = requireComponents.core.webAppShortcutManager
                 requireActivity().lifecycleScope.launch {
-                    requireComponents.useCases.webAppUseCases.addToHomescreen(text)
+                    // Keep the chosen page and name even when the site offers a web app with a different start URL.
+                    val shortcut = shortcuts.buildBasicShortcut(context, tab, text)
+                    ShortcutManagerCompat.requestPinShortcut(context, shortcut, null)
                 }
                 dismiss()
             }
@@ -61,7 +68,7 @@ class CreateShortcutFragment : DialogFragment() {
                 updateAddButtonEnabledState()
             }
 
-            binding.shortcutText.setText(tab.content.title)
+            binding.shortcutText.setText(tab.displayTitle)
         }
     }
 

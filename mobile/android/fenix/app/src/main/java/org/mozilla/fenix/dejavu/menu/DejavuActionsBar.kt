@@ -50,6 +50,7 @@ import mozilla.components.compose.browser.toolbar.store.BrowserToolbarInteractio
 import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.NavGraphDirections
 import org.mozilla.fenix.R
+import org.mozilla.fenix.browser.BrowserFragmentDirections
 import org.mozilla.fenix.components.appstate.AppAction.FindInPageAction
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.toolbar.DisplayActions
@@ -350,6 +351,11 @@ internal fun runActionsBarEntry(context: Context, navController: NavController, 
     if (commands.run(item, workspaces)) return
     when (item) {
         MoreMenuItem.NEW_TAB -> openNewTab(navController, tab)
+        MoreMenuItem.ADD_TO_HOME_SCREEN ->
+            navController.nav(
+                R.id.browserFragment,
+                BrowserFragmentDirections.actionBrowserFragmentToCreateShortcutFragment(),
+            )
         MoreMenuItem.EXTENSIONS -> navController.openDejavuMenu(fromBar = true, opening = DejavuMenu.Opening.EXTENSIONS)
         MoreMenuItem.FIND_IN_PAGE -> components.appStore.dispatch(FindInPageAction.FindInPageStarted)
         MoreMenuItem.DESKTOP_SITE ->

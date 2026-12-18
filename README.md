@@ -146,6 +146,8 @@ start a home automation.
   between them.
 - **Choose your actions bar:** Pick the buttons of the actions bar below every page, Home and Search included, so the
   buttons you use most are always one tap away.
+- **Website shortcuts:** In **More → Edit**, put **Add to Home screen** in the menu or on a bar. Tap it on a page,
+  choose a name and add the shortcut to your phone’s home screen.
 - **One list of actions:** Every action, your own included, is in one list. Put each one on pinned tabs, other tabs,
   folders, the bar for selected tabs, the menu or the actions bar, or run it by swiping a tab left or right on the
   home screen. An action on a folder reaches every tab inside it.

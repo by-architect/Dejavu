@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.WindowCompat
 import androidx.navigation.NavController
+import androidx.navigation.navOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.selector.normalTabs
@@ -50,6 +51,7 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.components.Components
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.menu.MenuAccessPoint
+import org.mozilla.fenix.components.menu.MenuDialogFragmentDirections
 import org.mozilla.fenix.components.menu.store.MenuAction
 import org.mozilla.fenix.components.menu.store.MenuStore
 import org.mozilla.fenix.components.menu.store.WebExtensionMenuItem
@@ -65,6 +67,7 @@ import org.mozilla.fenix.dejavu.workspaces.SplitOrientation
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceState
 import org.mozilla.fenix.ext.components as contextComponents
+import org.mozilla.fenix.ext.nav
 import org.mozilla.fenix.nimbus.FxNimbus
 
 /** How Dejavu's "More" menu takes the place of Fenix's main menu. */
@@ -532,6 +535,16 @@ private class MenuActions(
                 if (state.isLoading) MenuAction.Navigate.Stop else MenuAction.Navigate.Reload(bypassCache = false),
             )
             MoreMenuItem.SHARE -> dispatch(MenuAction.Navigate.Share)
+            MoreMenuItem.ADD_TO_HOME_SCREEN -> {
+                val open = {
+                    navController.nav(
+                        R.id.menuDialogFragment,
+                        MenuDialogFragmentDirections.actionMenuDialogFragmentToCreateShortcutFragment(),
+                        navOptions { popUpTo(R.id.browserFragment) },
+                    )
+                }
+                if (closer != null) closer.closeBy(open) else open()
+            }
             MoreMenuItem.FIND_IN_PAGE -> dispatch(MenuAction.FindInPage)
             MoreMenuItem.BOOKMARK_PAGE -> dispatch(
                 if (state.isBookmarked) MenuAction.Navigate.EditBookmark() else MenuAction.AddBookmark,

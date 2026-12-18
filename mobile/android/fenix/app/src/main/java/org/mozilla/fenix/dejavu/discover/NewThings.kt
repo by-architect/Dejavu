@@ -116,6 +116,7 @@ internal enum class NewThing(
 
     /** The switch for the screen's fastest refresh rate as pages scroll, among the animations in Customize. */
     HIGH_REFRESH_RATE("high_refresh_rate", "5.0"),
+    ADD_TO_HOME_SCREEN("add_to_home_screen", "5.0"),
 
     /**
      * The new chapters of What's new, on top of the settings, which show what has no dot of its own, see
@@ -126,23 +127,25 @@ internal enum class NewThing(
 
     companion object {
         /** The new things found in Customize. */
-        val CUSTOMIZE = setOf(
-            APP_ICON,
-            ACCENT_COLOR,
-            ICON_STYLE,
-            ANIMATIONS,
-            FULL_SCREEN,
-            SCREENSHOT,
-            KEYBOARD_SHORTCUTS,
-            TAB_SIDEBAR,
-            LOADING_COLORS,
-            MATCH_PAGE_COLOR,
-            SWIPE_ACTIONS,
-            HIGH_REFRESH_RATE,
-        )
+        val CUSTOMIZE =
+            setOf(
+                APP_ICON,
+                ACCENT_COLOR,
+                ICON_STYLE,
+                ANIMATIONS,
+                FULL_SCREEN,
+                SCREENSHOT,
+                KEYBOARD_SHORTCUTS,
+                TAB_SIDEBAR,
+                LOADING_COLORS,
+                MATCH_PAGE_COLOR,
+                SWIPE_ACTIONS,
+                HIGH_REFRESH_RATE,
+                ADD_TO_HOME_SCREEN,
+            )
 
         /** The new buttons for the menu and the bars, which wait in the menu's settings. */
-        val MENU_BUTTONS = setOf(FULL_SCREEN, SCREENSHOT)
+        val MENU_BUTTONS = setOf(FULL_SCREEN, SCREENSHOT, ADD_TO_HOME_SCREEN)
 
         /** The new things found in Customize's bars. */
         val BARS = setOf(TAB_SIDEBAR, MATCH_PAGE_COLOR)
@@ -238,15 +241,12 @@ internal fun rememberUnseenNewThings(): Set<NewThing> {
     return remember(seen, mode) { NewThings.unseen(context, seen, mode) }
 }
 
-/**
- * Whether this button of the menu or the bars has the orange dot, with the [unseen] new things not looked at: Full
- * screen and Screenshot while they are new, and Settings, which [leadsToSettings] where tapping it opens the settings,
- * while anything there is.
- */
+/** Whether this button is new or [leadsToSettings] while something there is new. */
 internal fun MoreMenuEntry.isNewAmong(unseen: Set<NewThing>, leadsToSettings: Boolean = true): Boolean =
     when ((this as? MoreMenuEntry.BuiltIn)?.item) {
         MoreMenuItem.FULL_SCREEN -> NewThing.FULL_SCREEN in unseen
         MoreMenuItem.SCREENSHOT -> NewThing.SCREENSHOT in unseen
+        MoreMenuItem.ADD_TO_HOME_SCREEN -> NewThing.ADD_TO_HOME_SCREEN in unseen
         MoreMenuItem.SETTINGS -> leadsToSettings && unseen.inSettings()
         else -> false
     }

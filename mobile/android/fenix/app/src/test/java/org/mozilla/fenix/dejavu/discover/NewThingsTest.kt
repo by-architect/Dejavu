@@ -38,6 +38,15 @@ class NewThingsTest {
     }
 
     @Test
+    fun `the menu editor points out Add to Home screen after an update`() {
+        val shortcut = MoreMenuEntry.BuiltIn(MoreMenuItem.ADD_TO_HOME_SCREEN)
+
+        assertTrue(shortcut.isNewAmong(NewThing.MENU_BUTTONS))
+        assertFalse(shortcut.isNewAmong(NewThing.MENU_BUTTONS - NewThing.ADD_TO_HOME_SCREEN))
+        assertTrue(NewThing.ADD_TO_HOME_SCREEN in NewThing.CUSTOMIZE)
+    }
+
+    @Test
     fun `Settings has the dot while anything in the settings is new, except in the menu's editor`() {
         val settings = MoreMenuEntry.BuiltIn(MoreMenuItem.SETTINGS)
 
@@ -72,7 +81,7 @@ class NewThingsTest {
         val from40 = NewThing.entries.filter { it.cameWithUpdate("4.0", largeScreen = true) }.toSet()
         val from30 = NewThing.entries.filter { it.cameWithUpdate("3.0", largeScreen = true) }.toSet()
 
-        assertEquals(setOf(NewThing.HIGH_REFRESH_RATE), from42)
+        assertEquals(setOf(NewThing.HIGH_REFRESH_RATE, NewThing.ADD_TO_HOME_SCREEN), from42)
         assertEquals(
             from42 + setOf(NewThing.LOADING_COLORS, NewThing.MATCH_PAGE_COLOR, NewThing.SWIPE_ACTIONS),
             from41,
