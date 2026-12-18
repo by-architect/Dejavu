@@ -46,6 +46,11 @@ enum class MoreMenuItem(
     TRANSLATE("translate", R.string.dejavu_menu_translate, iconsR.drawable.mozac_ic_translate_24),
     PIN_TAB("pin_tab", R.string.dejavu_menu_pin_tab, iconsR.drawable.mozac_ic_pin_24),
     ESSENTIAL_TAB("essential_tab", R.string.dejavu_menu_essential_tab, iconsR.drawable.mozac_ic_grid_add_24),
+    ADD_TO_HOME_SCREEN(
+        "add_to_home_screen",
+        R.string.browser_menu_add_to_homescreen,
+        iconsR.drawable.mozac_ic_add_to_homescreen_24,
+    ),
     SAVE_PAGE("save_page", R.string.dejavu_menu_save_page, R.drawable.dejavu_ic_save_page_24),
     SAVE_AS_PDF("save_as_pdf", R.string.dejavu_menu_save_as_pdf, iconsR.drawable.mozac_ic_save_file_24),
     SCREENSHOT("screenshot", R.string.dejavu_menu_screenshot, iconsR.drawable.mozac_ic_screenshot_24),

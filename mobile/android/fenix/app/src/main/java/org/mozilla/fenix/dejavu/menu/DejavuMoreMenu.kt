@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.rememberNestedScrollInteropConnection
 import androidx.compose.ui.res.stringResource
@@ -62,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
+import androidx.core.content.pm.ShortcutManagerCompat
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
@@ -122,6 +124,9 @@ internal data class EntryLook(
     val active: Boolean = false,
     val share: ShareTarget? = null,
 )
+
+internal fun MoreMenuState.canAddToHomeScreen(pinningSupported: Boolean): Boolean =
+    isWebPage && !isPrivate && pinningSupported
 
 @Composable
 internal fun MoreMenuEntry.look(state: MoreMenuState): EntryLook = when (this) {
@@ -196,6 +201,11 @@ private fun MoreMenuItem.look(state: MoreMenuState): EntryLook {
         MoreMenuItem.SPLIT_TOP_AND_BOTTOM, MoreMenuItem.SPLIT_SIDE_BY_SIDE -> default.copy(enabled = !state.isPrivate)
         MoreMenuItem.RESET_PINNED_URL, MoreMenuItem.REPLACE_PINNED_URL -> default.copy(enabled = state.isPinChanged)
         MoreMenuItem.OPEN_IN_APP -> default.copy(enabled = state.hasExternalApp)
+        MoreMenuItem.ADD_TO_HOME_SCREEN -> {
+            val context = LocalContext.current
+            val supported = remember(context) { ShortcutManagerCompat.isRequestPinShortcutSupported(context) }
+            default.copy(enabled = state.canAddToHomeScreen(supported))
+        }
         MoreMenuItem.RESTORE_CLOSED_TAB -> default.copy(enabled = state.canRestoreClosedTab)
         MoreMenuItem.TRANSLATE -> default.copy(enabled = state.canTranslate, active = state.isTranslated)
         MoreMenuItem.SHARE, MoreMenuItem.FIND_IN_PAGE, MoreMenuItem.SAVE_AS_PDF, MoreMenuItem.PRINT,
