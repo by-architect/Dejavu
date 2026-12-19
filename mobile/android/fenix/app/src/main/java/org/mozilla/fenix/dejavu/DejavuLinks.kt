@@ -11,7 +11,7 @@ object DejavuLinks {
     const val ISSUES = "$SOURCE_CODE/issues"
     const val PRIVACY_POLICY = "$SOURCE_CODE/blob/main/PRIVACY.md"
     const val BUY_ME_A_COFFEE = "https://buymeacoffee.com/ByArchitect"
-    const val COFFEE_GOAL = "http://127.0.0.1:38157/coffee.json"
+    const val COFFEE_GOAL = "https://raw.githubusercontent.com/by-architect/Dejavu/coffee-goal/coffee.json"
 
     /** Where questions, feature requests and bug reports are written to. */
     const val EMAIL = "byarchitect@disroot.org"

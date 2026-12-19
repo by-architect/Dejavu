@@ -1,6 +1,6 @@
 # Dejavu Privacy Policy
 
-Effective date: November 20, 2026
+Effective date: December 19, 2026
 
 Dejavu is a web browser for Android, built from Mozilla's open source Firefox code. It is an independent project,
 not made, endorsed or supported by Mozilla. This policy explains what happens to your data when you use it.
@@ -89,6 +89,13 @@ that measure search result pages.
 
 Dejavu gets a site's icon from the site itself, when you open it. Until then, like for synced tabs you have not opened
 on your phone, it shows the first letter of the site's name.
+
+### Buy me a coffee
+
+When the **Buy me a coffee** row is visible in **Settings**, Dejavu asks GitHub for the month and the total donated
+toward the $50 goal. It checks again every 15 minutes while the row stays on screen. GitHub receives the request
+without cookies, browsing history or an account identifier. The public file contains no supporter details.
+Tapping the row opens Buy Me a Coffee in the browser.
 
 ### Security updates of the browser engine
 

@@ -9,7 +9,6 @@ import android.util.AttributeSet
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
-import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -33,22 +32,25 @@ import mozilla.components.concept.fetch.Request
 import mozilla.components.concept.fetch.Response
 import org.json.JSONException
 import org.json.JSONObject
-import org.mozilla.fenix.Config
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.DejavuLinks
 import org.mozilla.fenix.ext.components
 
 private const val GOAL_CENTS = 5_000
-private const val REFRESH_MS = 60_000L
+private val REFRESH_MS = TimeUnit.MINUTES.toMillis(15)
 private const val TIMEOUT_SECONDS = 5L
 
 /** The current month's coffee donations, refreshed only while the row is on screen. */
 internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
     private var refresh: Job? = null
 
+    override fun onFinishInflate() {
+        super.onFinishInflate()
+        show(YearMonth.now(ZoneOffset.UTC), null, loading = true)
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (!Config.channel.isDebug) return
         val owner = findViewTreeLifecycleOwner() ?: return
         refresh =
             owner.lifecycleScope.launch {
@@ -69,14 +71,9 @@ internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLay
         super.onDetachedFromWindow()
     }
 
-    internal fun show(month: YearMonth, cents: Int?) {
+    internal fun show(month: YearMonth, cents: Int?, loading: Boolean = false) {
         val amount = findViewById<TextView>(R.id.coffee_amount)
         val bar = findViewById<ProgressBar>(R.id.coffee_progress)
-        bar.isVisible = cents != null
-        if (cents == null) {
-            amount.setText(R.string.dejavu_settings_coffee_summary)
-            return
-        }
         val locale = resources.configuration.locales[0]
         val dollars =
             NumberFormat.getCurrencyInstance(locale).apply {
@@ -84,15 +81,18 @@ internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLay
                 minimumFractionDigits = 0
                 maximumFractionDigits = 2
             }
+        val monthName = month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
+        val goal = dollars.format(BigDecimal.valueOf(GOAL_CENTS.toLong(), 2))
         amount.text =
-            resources.getString(
-                R.string.dejavu_coffee_progress,
-                month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale),
-                dollars.format(BigDecimal.valueOf(cents.toLong(), 2)),
-                dollars.format(BigDecimal.valueOf(GOAL_CENTS.toLong(), 2)),
-            )
+            if (cents == null) {
+                val target = resources.getString(R.string.dejavu_coffee_goal, monthName, goal)
+                if (loading) target else "$target\n${resources.getString(R.string.dejavu_coffee_total_unavailable)}"
+            } else {
+                val raised = dollars.format(BigDecimal.valueOf(cents.toLong(), 2))
+                resources.getString(R.string.dejavu_coffee_progress, monthName, raised, goal)
+            }
         bar.max = GOAL_CENTS
-        bar.progress = cents.coerceAtMost(GOAL_CENTS)
+        bar.progress = (cents ?: 0).coerceAtMost(GOAL_CENTS)
     }
 }
 

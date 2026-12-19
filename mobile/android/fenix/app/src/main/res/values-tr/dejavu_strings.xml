@@ -342,6 +342,8 @@
     <string name="dejavu_settings_whats_new_summary">Her sürümün getirdikleri ve bir Dejavu turu</string>
     <string name="dejavu_settings_coffee">Bana bir kahve ısmarlayın</string>
     <string name="dejavu_settings_coffee_summary">Dejavu\'da reklam yok. Beğendiyseniz bir kahve onun büyümesine yardımcı olur.</string>
+    <string name="dejavu_coffee_goal">%1$s hedefi · %2$s</string>
+    <string name="dejavu_coffee_total_unavailable">Bağış toplamı alınamadı</string>
     <string name="dejavu_settings_safe_browsing">Google Güvenli Tarama</string>
     <string name="dejavu_back">Geri</string>
     <string name="dejavu_sync_start_title">Birleştirilsin mi, sıfırdan mı başlansın?</string>

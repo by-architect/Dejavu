@@ -32,11 +32,14 @@ class CoffeeGoalViewTest {
     private val month = YearMonth.of(2026, 12)
 
     @Test
-    fun `the app asks the local service without cookies or redirects`() {
+    fun `the app asks GitHub for the public total without cookies or redirects`() {
         val client =
             object : Client() {
                 override fun fetch(request: Request): Response {
-                    assertEquals("http://127.0.0.1:38157/coffee.json", request.url)
+                    assertEquals(
+                        "https://raw.githubusercontent.com/by-architect/Dejavu/coffee-goal/coffee.json",
+                        request.url,
+                    )
                     assertEquals(Request.CookiePolicy.OMIT, request.cookiePolicy)
                     assertEquals(Request.Redirect.MANUAL, request.redirect)
                     assertFalse(request.useCaches)
@@ -64,11 +67,33 @@ class CoffeeGoalViewTest {
         val empty = """{"month":"2026-12","usdCents":0}"""
         assertEquals(0, fetch(empty))
         assertNull(fetch(null))
+        assertNull(fetch("404: Not Found", 404))
         assertNull(fetch(empty, 503))
         assertNull(fetch("unavailable"))
         assertNull(fetch("""{"month":"2026-12"}"""))
         assertNull(fetch("""{"month":"2026-12","usdCents":-1}"""))
         assertNull(fetch("""{"month":"2026-12","usdCents":2.5}"""))
+    }
+
+    @Test
+    fun `the goal is visible before the first response and distinguishes unavailable from zero`() {
+        val context = ContextThemeWrapper(testContext, R.style.NormalTheme)
+        val row = LayoutInflater.from(context).inflate(R.layout.dejavu_preference_coffee, null)
+        val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
+        val amount = row.findViewById<TextView>(R.id.coffee_amount)
+        assertEquals(View.VISIBLE, bar.visibility)
+        assertTrue(amount.text.endsWith("goal · $50"))
+        assertEquals(5000, bar.max)
+        assertEquals(0, bar.progress)
+
+        val goal = bar.parent as CoffeeGoalView
+        goal.show(month, null)
+        assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
+        assertEquals(View.VISIBLE, bar.visibility)
+
+        goal.show(month, 0)
+        assertEquals("December · $0 / $50", amount.text.toString())
+        assertEquals(0, bar.progress)
     }
 
     @Test
@@ -84,11 +109,16 @@ class CoffeeGoalViewTest {
         assertEquals(5000, bar.max)
         assertEquals(2500, bar.progress)
 
+        goal.show(month, 5000)
+        assertEquals("December · $50 / $50", amount.text.toString())
+        assertEquals(5000, bar.progress)
+
         goal.show(month, 5525)
         assertEquals("December · $55.25 / $50", amount.text.toString())
         assertEquals(5000, bar.progress)
         goal.show(month, null)
-        assertEquals(View.GONE, bar.visibility)
-        assertEquals(context.getString(R.string.dejavu_settings_coffee_summary), amount.text)
+        assertEquals(View.VISIBLE, bar.visibility)
+        assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
+        assertEquals(0, bar.progress)
     }
 }

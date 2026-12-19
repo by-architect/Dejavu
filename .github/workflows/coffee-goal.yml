@@ -1,0 +1,56 @@
+name: Coffee goal
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, v5.0.0]
+    paths:
+      - .github/workflows/coffee-goal.yml
+      - mobile/android/fenix/tools/coffee/coffee.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coffee-goal
+
+jobs:
+  update:
+    if: github.repository == 'by-architect/Dejavu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the monthly total
+        env:
+          BMC_TOKEN: ${{ secrets.BMC_TOKEN }}
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/mobile/android/fenix/tools/coffee/coffee.py" \
+            -o "$RUNNER_TEMP/coffee.py"
+          python3 "$RUNNER_TEMP/coffee.py" --snapshot <<< "$BMC_TOKEN" > "$RUNNER_TEMP/coffee.json"
+
+      - name: Publish only the month and total on the coffee-goal branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY/git"
+          ref="refs/heads/coffee-goal"
+          previous=$(gh api "$api/matching-refs/heads/coffee-goal" --jq '.[] | select(.ref == "refs/heads/coffee-goal") | .object.sha')
+          tree=$(gh api "$api/trees" -f 'tree[][path]=coffee.json' -f 'tree[][type]=blob' \
+            -f 'tree[][mode]=100644' -F "tree[][content]=@$RUNNER_TEMP/coffee.json" --jq .sha)
+          parents=()
+          if [ -n "$previous" ]; then
+            old_tree=$(gh api "$api/commits/$previous" --jq .tree.sha)
+            if [ "$tree" = "$old_tree" ]; then
+              echo "The monthly total is unchanged."
+              exit 0
+            fi
+            parents=(-f "parents[]=$previous")
+          fi
+          commit=$(gh api "$api/commits" -f message="Update the monthly coffee total" -f tree="$tree" "${parents[@]}" --jq .sha)
+          if [ -n "$previous" ]; then
+            gh api -X PATCH "$api/$ref" -f sha="$commit" --silent
+          else
+            gh api "$api/refs" -f ref="$ref" -f sha="$commit" --silent
+          fi

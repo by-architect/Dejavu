@@ -2,15 +2,16 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+import io
 import json
 import unittest
 from datetime import datetime, timezone
 from threading import Thread
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from coffee import CoffeeServer, monthly_goal
+from coffee import CoffeeServer, main, monthly_goal
 
 
 def coffee(identifier, **changes):
@@ -26,6 +27,34 @@ def coffee(identifier, **changes):
 
 
 class CoffeeTest(unittest.TestCase):
+    def test_snapshot_writes_only_the_month_and_total(self):
+        page = {
+            "current_page": 1,
+            "last_page": 1,
+            "data": [coffee(1, supporter_name="Private", support_note="Private")],
+        }
+        with (
+            patch("sys.argv", ["coffee.py", "--snapshot"]),
+            patch("sys.stdin", io.StringIO("test-key\n")),
+            patch("sys.stdout", new_callable=io.StringIO) as output,
+            patch("coffee.current_month", return_value="2026-12"),
+            patch("coffee.fetch_page", return_value=page) as fetch,
+        ):
+            main()
+            fetch.assert_called_once_with("test-key", 1)
+            self.assertEqual(json.loads(output.getvalue()), {"month": "2026-12", "usdCents": 500})
+
+    def test_failed_snapshot_writes_nothing(self):
+        with (
+            patch("sys.argv", ["coffee.py", "--snapshot"]),
+            patch("sys.stdin", io.StringIO("test-key\n")),
+            patch("sys.stdout", new_callable=io.StringIO) as output,
+            patch("coffee.fetch_page", side_effect=OSError("offline")),
+        ):
+            with self.assertRaises(SystemExit):
+                main()
+            self.assertEqual(output.getvalue(), "")
+
     def test_only_this_month_in_dollars_without_refunds_or_supporter_details(self):
         payments = [
             coffee(1, supporter_name="Private", payer_email="private@example.com"),

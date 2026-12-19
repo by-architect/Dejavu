@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-"""Serve ByArchitect's monthly total over the debug phone's USB connection."""
+"""Write ByArchitect's monthly coffee total for GitHub or serve it over USB."""
 
 import json
 import sys
@@ -28,6 +28,10 @@ def fetch_page(token, number):
     )
     with build_opener(NoRedirects).open(request, timeout=10) as response:
         return json.load(response)
+
+
+def current_month():
+    return datetime.now(timezone.utc).strftime("%Y-%m")
 
 
 def monthly_goal(month, fetch):
@@ -66,7 +70,7 @@ class CoffeeServer(HTTPServer):
         self.expires = 0
 
     def current_goal(self):
-        month = datetime.now(timezone.utc).strftime("%Y-%m")
+        month = current_month()
         if not self.goal or self.goal["month"] != month or time.monotonic() >= self.expires:
             self.goal = monthly_goal(month, self.fetch)
             self.expires = time.monotonic() + 60
@@ -93,12 +97,28 @@ class CoffeeHandler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-if __name__ == "__main__":
+def main():
     key = sys.stdin.readline().strip()
     if not key:
         sys.exit("A Buy Me a Coffee API key is required")
-    with CoffeeServer(ADDRESS, lambda number: fetch_page(key, number)) as server:
+
+    def fetch(number):
+        return fetch_page(key, number)
+
+    if sys.argv[1:] == ["--snapshot"]:
+        try:
+            goal = monthly_goal(current_month(), fetch)
+        except (OSError, ValueError, KeyError, TypeError, ArithmeticError):
+            sys.exit("Could not fetch the monthly coffee total")
+        print(json.dumps(goal))
+        return
+
+    with CoffeeServer(ADDRESS, fetch) as server:
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+if __name__ == "__main__":
+    main()
