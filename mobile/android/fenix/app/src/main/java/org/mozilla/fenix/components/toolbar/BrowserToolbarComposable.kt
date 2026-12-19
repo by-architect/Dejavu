@@ -61,14 +61,10 @@ import org.mozilla.fenix.components.toolbar.ToolbarPosition.BOTTOM
 import org.mozilla.fenix.components.toolbar.ToolbarPosition.TOP
 import org.mozilla.fenix.dejavu.browser.DejavuAddressBar
 import org.mozilla.fenix.dejavu.browser.DejavuFloatingSearch
-import org.mozilla.fenix.dejavu.browser.DejavuSearchAboveKeyboard
 import org.mozilla.fenix.dejavu.browser.DejavuSearchChips
 import org.mozilla.fenix.dejavu.browser.DejavuToolbar
-import org.mozilla.fenix.dejavu.browser.FloatingSearchScrim
 import org.mozilla.fenix.dejavu.browser.SearchPageBackdrop
 import org.mozilla.fenix.dejavu.browser.currentBarsLayout
-import org.mozilla.fenix.dejavu.browser.isFloatingSearch
-import org.mozilla.fenix.dejavu.browser.isSearchScreenSeeThrough
 import org.mozilla.fenix.dejavu.browser.statusBarRoomPadding
 import org.mozilla.fenix.theme.FirefoxTheme
 import org.mozilla.fenix.utils.Settings
@@ -146,10 +142,11 @@ class BrowserToolbarComposable(
                     onDispose { toolbarController.stop() }
                 }
 
-                BackInvokedHandler(isSearching) {
+                fun abandonSearch() {
                     appStore.dispatch(SearchEnded)
                     browserStore.dispatch(AwesomeBarAction.EngagementFinished(abandoned = true))
                 }
+                BackInvokedHandler(isSearching) { abandonSearch() }
 
                 FirefoxTheme {
                     val materialColors = MaterialTheme.colorScheme
@@ -179,14 +176,12 @@ class BrowserToolbarComposable(
                         val isDejavuBar = DejavuToolbar.enabled && customTabSession == null
                         // Dejavu's address bar can show below pages instead, where it takes the actions bar's place.
                         val isDejavuBarOnTop = isDejavuBar && !currentBarsLayout().addressBarAtBottom
-                        when (!shouldUseBottomToolbar) {
+                        when (!shouldUseBottomToolbar || (isDejavuBar && isSearching)) {
                             true ->
                                 // Pages run up behind Dejavu's address bar, which keeps below the status bar, also
                                 // while it is hidden; while searching the page shows blurred behind everything.
                                 Box {
-                                    if (isDejavuBar && isSearching && isFloatingSearch()) {
-                                        FloatingSearchScrim(modifier = Modifier.matchParentSize())
-                                    } else if (isDejavuBar) {
+                                    if (isDejavuBar) {
                                         SearchPageBackdrop(active = isSearching, modifier = Modifier.matchParentSize())
                                     }
                                     // Dejavu: above a tab strip, the room is the status bar as it shows, none while hidden.
@@ -196,8 +191,7 @@ class BrowserToolbarComposable(
                                         else -> Modifier.statusBarRoomPadding()
                                     }
                                     Box(modifier = barRoom) {
-                                        // Dejavu: on tablets the search floats in the middle of the screen instead.
-                                        if (isDejavuBar && isSearching && isFloatingSearch()) {
+                                        if (isDejavuBar && isSearching) {
                                             val query = toolbarStore
                                                 .observeAsComposableState { it.editState.query.current }.value
                                             DejavuFloatingSearch(
@@ -205,12 +199,7 @@ class BrowserToolbarComposable(
                                                 onQueryChange = {
                                                     toolbarStore.dispatch(SearchQueryUpdated(BrowserToolbarQuery(it)))
                                                 },
-                                                onDismiss = {
-                                                    appStore.dispatch(SearchEnded)
-                                                    browserStore.dispatch(
-                                                        AwesomeBarAction.EngagementFinished(abandoned = true),
-                                                    )
-                                                },
+                                                onDismiss = ::abandonSearch,
                                                 chips = { DejavuSearchChips(newTab = false) },
                                                 toolbar = {
                                                     BrowserToolbar(
@@ -223,33 +212,12 @@ class BrowserToolbarComposable(
                                                 },
                                                 suggestions = searchSuggestionsContent,
                                             )
-                                        } else DejavuSearchAboveKeyboard(
-                                            enabled = isDejavuBar,
-                                            isSearching = isSearching,
-                                            fromTop = isDejavuBarOnTop,
-                                            toolbar = {
-                                                if (!isSearching) {
-                                                    if (isDejavuBarOnTop) DejavuAddressBar(toolbarStore)
-                                                } else {
-                                                    Column {
-                                                        DejavuSearchChips(newTab = false)
-                                                        BrowserToolbar(
-                                                            store = toolbarStore,
-                                                            cfr = toolbarCFR,
-                                                            useMinimalBottomToolbarWhenEnteringText =
-                                                                settings.shouldUseMinimalBottomToolbarWhenEnteringText,
-                                                            seeThroughWhileEditing = isSearchScreenSeeThrough,
-                                                        )
-                                                    }
-                                                }
-                                            },
-                                            suggestions = searchSuggestionsContent,
-                                        ) {
+                                        } else {
                                             Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {
                                                 if (shouldShowTabStripAtTop) {
                                                     tabStripContent()
                                                 }
-                                                if (isDejavuBar && !isSearching) {
+                                                if (isDejavuBar) {
                                                     if (isDejavuBarOnTop) DejavuAddressBar(toolbarStore)
                                                 } else {
                                                     BrowserToolbar(
@@ -260,7 +228,7 @@ class BrowserToolbarComposable(
                                                     )
                                                 }
                                                 if (customTabSession == null) {
-                                                    searchSuggestionsContent(Modifier.weight(1f))
+                                                    searchSuggestionsContent(Modifier.weight(1f, fill = !isDejavuBar))
                                                 }
                                             }
                                         }
@@ -270,7 +238,7 @@ class BrowserToolbarComposable(
                             false ->
                                 Column(modifier = Modifier.fillMaxWidth().wrapContentHeight()) {
                                     if (customTabSession == null) {
-                                        searchSuggestionsContent(Modifier.weight(1f))
+                                        searchSuggestionsContent(Modifier.weight(1f, fill = !isDejavuBar))
                                     }
                                     TopDividerColumn(showDivider = hasBottomStrip, modifier = Modifier.fillMaxWidth()) {
                                         if (shouldShowTabStripAtBottom) {

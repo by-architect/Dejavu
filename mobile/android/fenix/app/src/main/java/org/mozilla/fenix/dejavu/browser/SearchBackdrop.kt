@@ -33,14 +33,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** How much the search screens blur what lies behind them, and the settings what they opened over. */
-internal val SEARCH_BLUR_RADIUS = 24.dp
-
-/** How much of the app's background color veils what lies behind the search screens and the settings. */
-internal const val SEARCH_SCRIM_ALPHA = 0.65f
+private val SEARCH_BLUR_RADIUS = 12.dp
+private const val SEARCH_SCRIM_ALPHA = 0.32f
 private const val BLUR_DURATION_MS = 280
 
-/** Whether Android can blur what lies behind the search screens; older versions keep their plain background. */
+/** Whether Android can blur what lies behind the search screens. */
 internal val canBlurBehindSearch: Boolean
     get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -56,13 +53,14 @@ internal object SearchBackdrop {
      * opens that search screen with [open] once the picture is taken, or soon after when it takes long. A search screen
      * asked for while a picture is being taken is not opened twice.
      */
-    fun capturePage(tabId: String, open: () -> Unit) {
-        if (!isSearchScreenSeeThrough) {
+    fun capturePage(tabId: String?, open: () -> Unit) {
+        if (tabId == null || !isSearchScreenSeeThrough) {
+            _page.value = null
             open()
             return
         }
         PagePictures.capture(tabId) { shot ->
-            if (shot != null) _page.value = shot
+            _page.value = shot
             open()
         }
     }
@@ -75,7 +73,7 @@ internal object SearchBackdrop {
 
 /**
  * What a search screen opened from the browser shows behind it while [active]: the page pictured when it opened,
- * blurring and dimming in, or the plain background when there is no picture of it. Once the search screen closes, the
+ * blurring and dimming in, or just dimming when there is no picture of it. Once the search screen closes, the
  * page comes back into focus as it fades away.
  */
 @Composable
@@ -110,7 +108,7 @@ internal fun SearchPageBackdrop(active: Boolean, modifier: Modifier = Modifier) 
 
     val surface = MaterialTheme.colorScheme.surface
     if (page == null) {
-        if (active) Canvas(modifier = modifier) { drawRect(surface) }
+        if (active) Canvas(modifier = modifier) { drawRect(surface, alpha = SEARCH_SCRIM_ALPHA) }
         return
     }
     var origin by remember { mutableStateOf(Offset.Zero) }
@@ -132,7 +130,6 @@ internal fun SearchPageBackdrop(active: Boolean, modifier: Modifier = Modifier) 
 /** Blurs and dims what this draws while a search screen is open over it ([active]), where Android can blur. */
 @Composable
 internal fun Modifier.blurBehindSearch(active: Boolean): Modifier {
-    if (!canBlurBehindSearch) return this
     val progress = remember { Animatable(0f) }
     LaunchedEffect(active) {
         if (active) {
@@ -148,7 +145,7 @@ internal fun Modifier.blurBehindSearch(active: Boolean): Modifier {
             drawContent()
             if (progress.value > 0f) drawRect(surface, alpha = SEARCH_SCRIM_ALPHA * progress.value)
         }
-        .graphicsLayer { blurBy(progress.value) }
+        .then(if (canBlurBehindSearch) Modifier.graphicsLayer { blurBy(progress.value) } else Modifier)
 }
 
 /** Whether the search screens are see-through, showing what lies behind them blurred. */

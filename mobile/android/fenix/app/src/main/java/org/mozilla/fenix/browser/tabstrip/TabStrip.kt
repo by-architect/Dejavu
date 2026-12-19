@@ -112,7 +112,6 @@ import org.mozilla.fenix.dejavu.browser.closeOnMiddleClick
 import org.mozilla.fenix.dejavu.browser.shownPopupTheme
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
-import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
@@ -614,7 +613,6 @@ private fun AddTabButton(
                             menu?.let {
                                 {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                    Tips.done(Tip.TAB_BAR_NEW_TAB)
                                     menuOpen = true
                                 }
                             },

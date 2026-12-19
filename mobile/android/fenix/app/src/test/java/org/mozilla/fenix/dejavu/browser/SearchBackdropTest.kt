@@ -94,6 +94,29 @@ class SearchBackdropTest {
     }
 
     @Test
+    fun `a missing picture never shows the previous page behind search`() {
+        SearchBackdrop.capturePage("first") {}
+        picture.captured(bitmap())
+
+        SearchBackdrop.capturePage("second") { opened++ }
+        picture.captured(null)
+
+        assertEquals(1, opened)
+        assertNull(SearchBackdrop.page.value)
+    }
+
+    @Test
+    fun `a search without a tab opens immediately without the previous picture`() {
+        SearchBackdrop.capturePage("first") {}
+        picture.captured(bitmap())
+
+        SearchBackdrop.capturePage(null) { opened++ }
+
+        assertEquals(1, opened)
+        assertNull(SearchBackdrop.page.value)
+    }
+
+    @Test
     fun `a search screen lets go only of the picture it showed`() {
         SearchBackdrop.capturePage("first") {}
         picture.captured(bitmap())

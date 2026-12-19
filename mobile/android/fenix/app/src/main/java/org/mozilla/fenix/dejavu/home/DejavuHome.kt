@@ -12,7 +12,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -126,7 +125,6 @@ import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.TipHost
 import org.mozilla.fenix.dejavu.discover.TipScreen
-import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.dejavu.discover.inSettings
 import org.mozilla.fenix.dejavu.discover.newDot
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
@@ -255,7 +253,7 @@ interface DejavuHomeInteractor : TabEditor {
  * the account and settings buttons, shows on top and the workspace bar at the bottom, or the other way round when
  * [searchAtBottom]; selecting keeps its bars where they are, the selection on top and its actions at the bottom.
  * [hasDataToClear] tells whether the data chosen for Clear data has anything to delete, which shows the Clear button.
- * Tips about gestures nothing shows point them out while [tipsAllowed], when nothing else needs the user's attention.
+ * Tips point out gestures while [tipsAllowed].
  * A locked workspace, see [WorkspaceLock], and the private tabs while [privateLocked], show blurred under a cover that
  * unlocks them, which asks by itself once they are turned to.
  * While a search screen is open over it ([searching]), the system bars' icons follow the theme, see
@@ -407,19 +405,11 @@ fun DejavuHome(
         }
     }
 
-    // Swiping to another workspace is what the tip about the workspaces tells, unlike being taken to one, as to a
-    // workspace just made.
-    var swiped by remember { mutableStateOf(false) }
-    LaunchedEffect(pagerState) {
-        pagerState.interactionSource.interactions.collect { if (it is DragInteraction.Start) swiped = true }
-    }
     LaunchedEffect(pagerState.settledPage, privateIndex) {
         keepsPrivatePage = privateIndex != null && pagerState.settledPage == privateIndex
     }
     LaunchedEffect(pagerState.settledPage) {
         state.workspaces.getOrNull(pagerState.settledPage)?.let { interactor.onWorkspaceSelected(it.id) }
-        if (swiped) Tips.done(Tip.WORKSPACES)
-        swiped = false
     }
 
     // Unlocking asks for the fingerprint, face or screen lock, then shows the page and does what was asked for on it.
@@ -565,7 +555,6 @@ fun DejavuHome(
             } else {
                 latestInteractor.onDrop(over, current.selection, target)
             }
-            tipsDoneBy(target, current.selection).forEach(Tips::done)
             selection = null
             dragStack.release(drop = true, fallback = fallback) { cards ->
                 withTimeoutOrNull(LANDING_WAIT_MS) { snapshotFlow { latestState }.first { it !== before } }
@@ -628,7 +617,6 @@ fun DejavuHome(
     BackHandler(enabled = selection != null) { selection = null }
 
     fun runAction(action: RowAction, targets: ActionTargets, workspaceId: String) {
-        (action as? RowAction.BuiltIn)?.action?.let(::tipOf)?.let(Tips::done)
         when (action) {
             is RowAction.Custom -> interactor.onCustomAction(action.action, targets)
             is RowAction.BuiltIn -> when (action.action) {
@@ -766,10 +754,7 @@ fun DejavuHome(
                             scope.launch { pagerState.animateScrollToPage(index) }
                         },
                         onPrivateClick = { privateIndex?.let { scope.launch { pagerState.animateScrollToPage(it) } } },
-                        onMove = { workspaceId, index ->
-                            Tips.done(Tip.WORKSPACES)
-                            interactor.onMoveWorkspace(workspaceId, index)
-                        },
+                        onMove = interactor::onMoveWorkspace,
                         downloads = downloads,
                         onDownloadsClick = interactor::onDownloadsClick,
                         onExtensionsClick = interactor::onExtensionsClick,
@@ -811,7 +796,6 @@ fun DejavuHome(
                         isDropTarget = essentialsDrop == EssentialsDrop.ACTIVE,
                         onClick = ::onPinClick,
                         onStartDrag = { pin ->
-                            Tips.done(Tip.ESSENTIAL_HOLD)
                             selection = (selection ?: Selection()) + Selection(pinIds = setOf(pin.id))
                         },
                         onMove = { pinId, index ->
@@ -942,12 +926,10 @@ fun DejavuHome(
                                     }
                                 },
                                 onNewFolder = {
-                                    Tips.done(Tip.FOLDER)
                                     dialog = HomeDialog.NewFolder(workspace.id, parentId = null)
                                 },
                                 onNewWorkspace = { dialog = HomeDialog.EditWorkspace(null) },
                                 onEditWorkspace = {
-                                    Tips.done(Tip.WORKSPACE_NAME)
                                     dialog = HomeDialog.EditWorkspace(workspace.id)
                                 },
                                 onDeleteWorkspace = { dialog = HomeDialog.DeleteWorkspace(workspace.id) },
@@ -1043,12 +1025,10 @@ fun DejavuHome(
                 }
             }
             DataPourOverlay(pour, Modifier.fillMaxSize())
-            // Tips point at their places from above everything, once the screen is still and nothing else is going on.
             TipHost(
                 screen = TipScreen.HOME,
                 allowed = tipsAllowed && selection == null && dialog == null && drag == null &&
-                    !pagerState.isScrollInProgress && !onPrivatePage && currentWorkspace.device == null &&
-                    !currentHidden,
+                    !onPrivatePage && currentWorkspace.device == null && !currentHidden,
                 modifier = Modifier.fillMaxSize(),
                 drawsTargets = true,
             )
@@ -1555,25 +1535,6 @@ private fun WorkspaceDot(
             }
         }
     }
-}
-
-/** The tips that tell of what a drop of [selection] on [target] did. */
-private fun tipsDoneBy(target: DropTarget, selection: Selection): List<Tip> = when (target) {
-    DropTarget.Essentials -> listOf(Tip.ESSENTIAL_ADD)
-    is DropTarget.SplitWith -> listOf(Tip.SPLIT)
-    is DropTarget.IntoFolder -> listOf(Tip.FOLDER, Tip.PIN)
-    is DropTarget.NextToPin, is DropTarget.PinnedEdge -> listOf(Tip.PIN)
-    is DropTarget.NextToTab, DropTarget.UnpinnedStart -> listOfNotNull(Tip.PIN.takeIf { selection.pinIds.isNotEmpty() })
-}
-
-/** The tip that tells of a gesture doing what [action] does, if any. */
-private fun tipOf(action: TabAction): Tip? = when (action) {
-    TabAction.PIN, TabAction.UNPIN -> Tip.PIN
-    TabAction.NEW_FOLDER, TabAction.MOVE_TO_FOLDER -> Tip.FOLDER
-    TabAction.ADD_TO_ESSENTIALS -> Tip.ESSENTIAL_ADD
-    TabAction.REMOVE_FROM_ESSENTIALS -> Tip.ESSENTIAL_HOLD
-    TabAction.SPLIT_VIEW, TabAction.SPLIT_TOP_AND_BOTTOM, TabAction.SPLIT_SIDE_BY_SIDE -> Tip.SPLIT
-    else -> null
 }
 
 /** Fades a horizontally scrolling row out on the sides it can still scroll to. */
