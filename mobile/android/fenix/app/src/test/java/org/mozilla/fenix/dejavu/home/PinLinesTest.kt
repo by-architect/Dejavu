@@ -49,15 +49,14 @@ class PinLinesTest {
         return pinLines(state, "workspace", collapsed)
     }
 
-    private fun divider(
-        pins: Int = 0,
-        collapsed: Boolean = false,
+    private fun clearRow(
+        visiblePins: Boolean = false,
         tabs: Boolean = false,
         data: Boolean = false,
         clearingTabs: Boolean = false,
         clearingData: Boolean = false,
         selecting: Boolean = false,
-    ) = SectionDividerState(pins, collapsed, tabs, data, clearingTabs, clearingData, selecting)
+    ) = ClearRowState(visiblePins, tabs, data, clearingTabs, clearingData, selecting)
 
     @Test
     fun `the header is the parent of top level pins and folders and split rows keep their folder depth`() {
@@ -72,32 +71,31 @@ class PinLinesTest {
     }
 
     @Test
-    fun `the divider only shows with pinned tabs in an expanded section`() {
-        assertFalse(divider().showDivider)
-        assertFalse(divider(pins = 1, collapsed = true).showDivider)
-        assertTrue(divider(pins = 1).showDivider)
-        assertFalse(divider(pins = 1).showClear)
+    fun `Clear rounds off the pinned section only when both it and the pins are visible`() {
+        assertTrue(clearRow(visiblePins = true, tabs = true).inPinnedSection)
+        assertTrue(clearRow(visiblePins = true, data = true).inPinnedSection)
+        assertFalse(clearRow(visiblePins = true).inPinnedSection)
+        assertFalse(clearRow(visiblePins = true, tabs = true, selecting = true).inPinnedSection)
+        assertFalse(clearRow(tabs = true).inPinnedSection)
     }
 
     @Test
-    fun `Clear still targets unpinned tabs before data without a divider`() {
-        val tabs = divider(pins = 1, collapsed = true, tabs = true, data = true)
-        assertFalse(tabs.showDivider)
+    fun `Clear still targets unpinned tabs before data without visible pins`() {
+        val tabs = clearRow(tabs = true, data = true)
         assertTrue(tabs.showClear)
         assertTrue(tabs.clearTabs)
-        val data = divider(data = true)
-        assertFalse(data.showDivider)
+        val data = clearRow(data = true)
         assertTrue(data.showClear)
         assertFalse(data.clearTabs)
-        assertFalse(divider(tabs = true, selecting = true).showClear)
-        assertFalse(divider().showClear)
+        assertFalse(clearRow(tabs = true, selecting = true).showClear)
+        assertFalse(clearRow().showClear)
     }
 
     @Test
     fun `Clear keeps its target while tabs or data are being cleared`() {
-        val tabs = divider(clearingTabs = true, data = true)
-        assertTrue(tabs.clearing && tabs.showClear && tabs.clearTabs)
-        val data = divider(clearingData = true)
+        val tabs = clearRow(visiblePins = true, clearingTabs = true, data = true)
+        assertTrue(tabs.clearing && tabs.inPinnedSection && tabs.clearTabs)
+        val data = clearRow(clearingData = true)
         assertTrue(data.clearing && data.showClear)
         assertFalse(data.clearTabs)
     }

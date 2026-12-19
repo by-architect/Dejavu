@@ -34,12 +34,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,6 +60,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
@@ -118,7 +117,10 @@ import org.mozilla.fenix.dejavu.workspaces.PinnedItem
 import org.mozilla.fenix.dejavu.workspaces.Workspace
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceState
 
-private val RowShape = RoundedCornerShape(16.dp)
+private val RowRadius = 16.dp
+private val RowShape = RoundedCornerShape(RowRadius)
+private val PinnedTopShape = RoundedCornerShape(topStart = RowRadius, topEnd = RowRadius)
+private val PinnedBottomShape = RoundedCornerShape(bottomStart = RowRadius, bottomEnd = RowRadius)
 private val IndentPerLevel = 18.dp
 private val ListPadding = 8.dp
 private val RowPadding = 2.dp
@@ -148,7 +150,7 @@ private val PairIconStart = 10.dp
 private val FolderIconStart = 26.dp
 
 private const val KEY_HEADER = "header"
-private const val KEY_DIVIDER = "divider"
+private const val KEY_CLEAR = "clear"
 private const val KEY_NEW_TAB = "new_tab"
 private const val PIN_PREFIX = "pin:"
 private const val TAB_PREFIX = "tab:"
@@ -156,7 +158,7 @@ private const val PAIR_PREFIX = "pair:"
 private const val PIN_PAIR_PREFIX = "pin_pair:"
 private const val PAIR_SEPARATOR = "|"
 
-// Rows before the first unpinned tab, besides the pinned ones: the header, the divider and New Tab.
+// Rows before the first unpinned tab, besides the pinned ones: the header, Clear and New Tab.
 private const val FIRST_TAB_OFFSET = 3
 
 /** Callbacks of [WorkspacePage]. */
@@ -336,9 +338,8 @@ internal fun WorkspacePage(
     val flights = drag == null && !dragStack.landing
     SideEffect { motions.start(plan, flights) }
     val placement = motions.placementSpec(plan)
-    val divider = SectionDividerState(
-        pinnedTabCount = pinnedTabCount,
-        pinsCollapsed = pinsCollapsed,
+    val clearRow = ClearRowState(
+        hasVisiblePins = pinLines.isNotEmpty(),
         hasUnpinnedTabs = otherTabs.isNotEmpty(),
         hasDataToClear = hasDataToClear,
         clearingTabs = plan.clear || motions.isClearing,
@@ -446,7 +447,7 @@ internal fun WorkspacePage(
     }
     val lineColor = MaterialTheme.colorScheme.primary
     val insideColor = MaterialTheme.colorScheme.primaryContainer
-    val pinnedBackground = Modifier.background(MaterialTheme.colorScheme.onSurface.copy(alpha = PINNED_SECTION_ALPHA))
+    val pinnedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = PINNED_SECTION_ALPHA)
 
     // A middle-click on a row does what its Close button does, but not while rows are being picked or dragged.
     fun middleClick(targets: ActionTargets, isPinned: Boolean): (() -> Unit)? =
@@ -523,17 +524,25 @@ internal fun WorkspacePage(
                             count = pinnedTabCount,
                             enabled = !isDragging && (selection == null || pinsCollapsed),
                             onClick = { onPinsCollapsed(!pinsCollapsed) },
-                            modifier = pinnedBackground,
+                            modifier = Modifier.background(
+                                pinnedColor,
+                                if (pinLines.isEmpty()) RowShape else PinnedTopShape,
+                            ),
                         )
                     }
                 }
             }
 
-            items(pinLines, key = { it.key }) { line ->
+            itemsIndexed(pinLines, key = { _, line -> line.key }) { index, line ->
                 val key = line.key
+                val shape = if (index == pinLines.lastIndex && !clearRow.inPinnedSection) {
+                    PinnedBottomShape
+                } else {
+                    RectangleShape
+                }
                 val rowModifier = Modifier
                     .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
-                    .then(pinnedBackground)
+                    .background(pinnedColor, shape)
                     .motionRow(motions, key)
                     .dropLine(dropLines?.of(key), lineColor, insideColor)
                     .rowAlpha(key)
@@ -563,7 +572,7 @@ internal fun WorkspacePage(
                         isCurrent = line.entries.any { it.item.tabId != null && it.item.tabId == selectedTabId },
                         modifier = rowModifier,
                     )
-                    return@items
+                    return@itemsIndexed
                 }
                 if (item.isFolder) {
                     val targets = ActionTargets.of(state, tabs, Selection(folderIds = setOf(item.id)))
@@ -606,12 +615,12 @@ internal fun WorkspacePage(
                 }
             }
 
-            item(key = KEY_DIVIDER) {
-                SectionDivider(
-                    state = divider,
+            item(key = KEY_CLEAR) {
+                ClearRow(
+                    state = clearRow,
                     onClear = {
                         motions.clearTapped()
-                        if (divider.clearTabs) callbacks.onClearUnpinned() else callbacks.onClearData(false)
+                        if (clearRow.clearTabs) callbacks.onClearUnpinned() else callbacks.onClearData(false)
                     },
                     onClearData = {
                         Tips.done(Tip.CLEAR)
@@ -621,9 +630,9 @@ internal fun WorkspacePage(
                     clearButton = Modifier.motionButton(motions, MotionButton.CLEAR).dataPourTarget(dataPour),
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
-                        .then(if (divider.showDivider) pinnedBackground else Modifier)
+                        .background(if (clearRow.inPinnedSection) pinnedColor else Color.Transparent, PinnedBottomShape)
                         .heightIn(min = if (isDragging) MinTouchSize else 0.dp)
-                        .dropLine(dropLines?.of(KEY_DIVIDER), lineColor, insideColor),
+                        .dropLine(dropLines?.of(KEY_CLEAR), lineColor, insideColor),
                 )
             }
 
@@ -703,11 +712,6 @@ internal fun WorkspacePage(
                             TipGesture.Drag(dy = PIN_DRAG),
                             enabled = index == 0 && !isDevice,
                             at = ROW_TOUCH,
-                            text = if (divider.showDivider) {
-                                R.string.dejavu_tip_pin
-                            } else {
-                                R.string.dejavu_tip_pin_new_tab
-                            },
                         )
                         .tipTarget(Tip.ESSENTIAL_ADD, TipGesture.Drag(toTop = true), index == 0, ROW_TOUCH)
                         .tipTarget(
@@ -893,7 +897,7 @@ private fun pageDrop(listState: LazyListState, y: Float, drag: SelectionDrag, co
     if (content.workspace.device == null) return PageDrop(targetAt(listState, y, drag.selection, content.state))
     if (drag.from == content.workspace.id || y < 0f) return PageDrop(null)
     val key = itemKeyAt(listState, y) ?: listState.layoutInfo.visibleItemsInfo.lastOrNull()?.key as? String
-    val onPinned = key == null || key == KEY_HEADER || key == KEY_DIVIDER ||
+    val onPinned = key == null || key == KEY_HEADER || key == KEY_CLEAR ||
         key.startsWith(PIN_PREFIX) || key.startsWith(PIN_PAIR_PREFIX)
     val onlyTabs = drag.selection.pinIds.isEmpty() && drag.selection.folderIds.isEmpty()
     return if (onPinned || !onlyTabs) PageDrop(null, blocked = true) else PageDrop(DropTarget.UnpinnedStart)
@@ -917,7 +921,7 @@ private fun targetAt(listState: LazyListState, y: Float, selection: Selection, s
 
     val target = when {
         key == KEY_HEADER -> DropTarget.PinnedEdge(atEnd = false)
-        key == KEY_DIVIDER -> DropTarget.PinnedEdge(atEnd = true)
+        key == KEY_CLEAR -> DropTarget.PinnedEdge(atEnd = true)
         key == KEY_NEW_TAB -> DropTarget.UnpinnedStart
         key.startsWith(PIN_PREFIX) -> {
             val id = key.removePrefix(PIN_PREFIX)
@@ -962,7 +966,7 @@ private fun dropLinesFor(target: DropTarget, lineKeys: Map<String, String>): Dro
         is DropTarget.NextToPin ->
             DropLines(rowOf(PIN_PREFIX + target.pinId), if (target.after) DropLine.BOTTOM else DropLine.TOP)
         is DropTarget.PinnedEdge ->
-            if (target.atEnd) DropLines(KEY_DIVIDER, DropLine.TOP) else DropLines(KEY_HEADER, DropLine.BOTTOM)
+            if (target.atEnd) DropLines(KEY_CLEAR, DropLine.TOP) else DropLines(KEY_HEADER, DropLine.BOTTOM)
         is DropTarget.NextToTab ->
             DropLines(rowOf(TAB_PREFIX + target.tabId), if (target.after) DropLine.BOTTOM else DropLine.TOP)
         is DropTarget.SplitWith -> DropLines(TAB_PREFIX + target.tabId, DropLine.INSIDE)
@@ -977,7 +981,7 @@ private fun Modifier.dropLine(line: DropLine?, lineColor: Color, insideColor: Co
     } else {
         drawWithContent {
             if (line == DropLine.INSIDE) {
-                drawRoundRect(insideColor, cornerRadius = CornerRadius(16.dp.toPx()))
+                drawRoundRect(insideColor, cornerRadius = CornerRadius(RowRadius.toPx()))
             }
             drawContent()
             val stroke = 3.dp.toPx()
@@ -1054,26 +1058,25 @@ private fun PinnedSectionHeader(
 }
 
 @Suppress("LongParameterList")
-internal class SectionDividerState(
-    pinnedTabCount: Int,
-    pinsCollapsed: Boolean,
+internal class ClearRowState(
+    hasVisiblePins: Boolean,
     hasUnpinnedTabs: Boolean,
     hasDataToClear: Boolean,
     clearingTabs: Boolean,
     clearingData: Boolean,
     selecting: Boolean,
 ) {
-    val showDivider = pinnedTabCount > 0 && !pinsCollapsed
     // The cleared tabs and data pour into the Clear button, which stays until they are in.
     val clearing = clearingTabs || clearingData
     val showClear = !selecting && (hasUnpinnedTabs || hasDataToClear || clearing)
+    val inPinnedSection = hasVisiblePins && showClear
     val clearTabs = hasUnpinnedTabs || clearingTabs
 }
 
-/** The divider follows visible pins. Clear stays available independently, and holding it runs [onClearData]. */
+/** Clear also serves as the drop target at the end of the pinned section while dragging. */
 @Composable
-private fun SectionDivider(
-    state: SectionDividerState,
+private fun ClearRow(
+    state: ClearRowState,
     onClear: () -> Unit,
     onClearData: () -> Unit,
     clearButton: Modifier,
@@ -1082,14 +1085,8 @@ private fun SectionDivider(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.End,
-        modifier = modifier.fillMaxWidth().padding(start = 12.dp),
+        modifier = modifier.fillMaxWidth(),
     ) {
-        if (state.showDivider) {
-            HorizontalDivider(
-                modifier = Modifier.weight(1f).padding(vertical = 12.dp),
-                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
-            )
-        }
         if (state.showClear) {
             val clearData = stringResource(R.string.dejavu_menu_clear_data)
             val action = if (state.clearTabs) {
@@ -1106,7 +1103,6 @@ private fun SectionDivider(
                         Tip.CLEAR,
                         TipGesture.Hold,
                         enabled = state.clearTabs && !state.clearing,
-                        text = if (state.showDivider) R.string.dejavu_tip_clear else R.string.dejavu_tip_clear_unpinned,
                     )
                     .defaultMinSize(minWidth = ButtonDefaults.MinWidth, minHeight = MinTouchSize)
                     .clip(CircleShape)
@@ -1134,8 +1130,6 @@ private fun SectionDivider(
                     color = color,
                 )
             }
-        } else if (state.showDivider) {
-            Spacer(Modifier.width(12.dp))
         }
     }
 }

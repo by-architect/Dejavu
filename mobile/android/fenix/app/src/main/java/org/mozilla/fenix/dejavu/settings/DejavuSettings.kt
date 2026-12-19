@@ -316,6 +316,12 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putBoolean(KEY_WELCOME_SEEN, seen) }
     }
 
+    internal fun consumeDnsNotice(): Boolean {
+        if (!prefs.getBoolean(KEY_DNS_NOTICE, false)) return false
+        prefs.edit { remove(KEY_DNS_NOTICE) }
+        return true
+    }
+
     /**
      * How much the tips about gestures nothing on the screen shows, and the orange dots on what updates brought, point
      * out, see [TipsMode].
@@ -760,6 +766,7 @@ class DejavuSettings private constructor(context: Context) {
 
         // Kept from before the rename to Dejavu, so saved data still loads.
         private const val PREFS_NAME = "kaizen_settings"
+        internal const val KEY_DNS_NOTICE = "dns_off_notice"
         private const val SECRETS_NAME = "dejavu_secrets"
         private const val KEY_PINNED_ROW_ACTIONS = "pinned_row_actions"
         private const val KEY_UNPINNED_ROW_ACTIONS = "unpinned_row_actions"

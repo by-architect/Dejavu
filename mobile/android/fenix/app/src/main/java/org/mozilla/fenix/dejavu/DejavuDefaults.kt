@@ -29,6 +29,7 @@ import mozilla.components.feature.search.ext.createSearchEngine
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.ADDITIONAL_BUNDLED_SEARCH_ENGINE_IDS
 import org.mozilla.fenix.dejavu.browser.ProtectionSettings
+import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.onboarding.FenixOnboarding
@@ -44,7 +45,6 @@ internal object DejavuDefaults {
     private const val KEY_VERSION = "defaults_version"
     private const val VERSION = 12
     private const val DNS_OFF_VERSION = 12
-    private const val KEY_DNS_NOTICE = "dns_off_notice"
     private const val POCKET_STORIES_WORK_TAG = "mozilla.components.service.pocket.recommendations.refresh.work.tag"
     private const val POCKET_SPONSORED_WORK_TAG = "mozilla.components.service.pocket.sponsored.content.refresh.work.tag"
     private const val KEY_SEARCH_VERSION = "search_defaults_version"
@@ -211,7 +211,7 @@ internal object DejavuDefaults {
         if (applied < 6) FenixOnboarding(context).finish()
         prefs.edit {
             putInt(KEY_VERSION, VERSION)
-            if (applied in 1 until DNS_OFF_VERSION) putBoolean(KEY_DNS_NOTICE, true)
+            if (applied in 1 until DNS_OFF_VERSION) putBoolean(DejavuSettings.KEY_DNS_NOTICE, true)
         }
         if (stopStoryDownloads) {
             // Downloads scheduled by an earlier version keep running until they are cancelled. The first use of
@@ -237,12 +237,9 @@ internal object DejavuDefaults {
             .forEach { it.edit { putBoolean(key, false) } }
     }
 
-    fun takeDnsNotice(context: Context): Boolean {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (!prefs.getBoolean(KEY_DNS_NOTICE, false)) return false
-        prefs.edit { remove(KEY_DNS_NOTICE) }
-        return context.components.settings.getDohSettingsMode() == Engine.DohSettingsMode.OFF
-    }
+    fun takeDnsNotice(context: Context): Boolean =
+        DejavuSettings.get(context).consumeDnsNotice() &&
+            context.components.settings.getDohSettingsMode() == Engine.DohSettingsMode.OFF
 
     /**
      * Enhanced Tracking Protection is Strict, as in IronFox: on top of Standard it blocks tracking content and
