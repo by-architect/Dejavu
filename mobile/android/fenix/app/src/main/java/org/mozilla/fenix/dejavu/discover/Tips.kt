@@ -87,9 +87,9 @@ internal enum class Tip(
 ) {
     WORKSPACE_NAME("workspace_name", R.string.dejavu_tip_workspace_name, "1.0"),
     NEW_TAB("new_tab", R.string.dejavu_tip_new_tab, "1.0"),
-    PIN("pin", R.string.dejavu_tip_pin, "1.0"),
+    PIN("pin", R.string.dejavu_tip_pin_new_tab, "1.0"),
     FOLDER("folder", R.string.dejavu_tip_folder, "1.0"),
-    CLEAR("clear", R.string.dejavu_tip_clear, "3.0"),
+    CLEAR("clear", R.string.dejavu_tip_clear_unpinned, "3.0"),
     ESSENTIAL_ADD("essential_add", R.string.dejavu_tip_essential_add, "1.0"),
     ESSENTIAL_HOLD("essential_hold", R.string.dejavu_tip_essential_hold, "1.0"),
     WORKSPACES("workspaces", R.string.dejavu_tip_workspaces, "1.0"),
