@@ -130,6 +130,7 @@ abstract class ThemeManager {
             // Dejavu: from Android 13 on the window runs edge to edge, and the navigation bar shows what each screen
             // draws behind it, as it does from Android 15 on, instead of a band in the app's color.
             if (SDK_INT >= VERSION_CODES.TIRAMISU) {
+                window.isNavigationBarContrastEnforced = false
                 window.setNavigationBarColorCompat(android.graphics.Color.TRANSPARENT)
                 return
             }
