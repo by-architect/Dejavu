@@ -5,7 +5,6 @@
 package org.mozilla.fenix.dejavu.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
@@ -128,7 +127,7 @@ internal fun EssentialsGrid(
             .fillMaxWidth()
             .padding(horizontal = 8.dp)
             .clip(shape)
-            .border(2.dp, if (isDropTarget) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
+            .background(if (isDropTarget) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             .padding(4.dp),
     ) {
         val columns = ((maxWidth + TileGap) / (MinTileWidth + TileGap)).toInt().coerceAtLeast(MIN_COLUMNS)
@@ -313,17 +312,11 @@ private fun EssentialTile(
         light -> colors.surfaceContainerHigh
         else -> colors.surfaceContainerHigh.copy(alpha = CLOSED_TILE_ALPHA)
     }
-    val outline = when {
-        highlighted || isAwake -> colors.primary
-        light -> colors.outline
-        else -> Color.Transparent
-    }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .clip(TileShape)
             .background(background)
-            .border(if (highlighted) 2.dp else 1.dp, outline, TileShape)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics {
                 contentDescription = title
