@@ -123,6 +123,7 @@ private val IndentPerLevel = 18.dp
 private val ListPadding = 8.dp
 private val RowPadding = 2.dp
 private const val DIMMED_ALPHA = 0.55f
+private const val PINNED_SECTION_ALPHA = 0.06f
 private const val RESET_SQUARE_ALPHA = 0.14f
 
 /** How much of its color the box behind the shown tab covers, so the workspace shows through it. */
@@ -445,6 +446,7 @@ internal fun WorkspacePage(
     }
     val lineColor = MaterialTheme.colorScheme.primary
     val insideColor = MaterialTheme.colorScheme.primaryContainer
+    val pinnedBackground = Modifier.background(MaterialTheme.colorScheme.onSurface.copy(alpha = PINNED_SECTION_ALPHA))
 
     // A middle-click on a row does what its Close button does, but not while rows are being picked or dragged.
     fun middleClick(targets: ActionTargets, isPinned: Boolean): (() -> Unit)? =
@@ -521,6 +523,7 @@ internal fun WorkspacePage(
                             count = pinnedTabCount,
                             enabled = !isDragging && (selection == null || pinsCollapsed),
                             onClick = { onPinsCollapsed(!pinsCollapsed) },
+                            modifier = pinnedBackground,
                         )
                     }
                 }
@@ -530,6 +533,7 @@ internal fun WorkspacePage(
                 val key = line.key
                 val rowModifier = Modifier
                     .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
+                    .then(pinnedBackground)
                     .motionRow(motions, key)
                     .dropLine(dropLines?.of(key), lineColor, insideColor)
                     .rowAlpha(key)
@@ -617,6 +621,7 @@ internal fun WorkspacePage(
                     clearButton = Modifier.motionButton(motions, MotionButton.CLEAR).dataPourTarget(dataPour),
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
+                        .then(if (divider.showDivider) pinnedBackground else Modifier)
                         .heightIn(min = if (isDragging) MinTouchSize else 0.dp)
                         .dropLine(dropLines?.of(KEY_DIVIDER), lineColor, insideColor),
                 )
@@ -990,12 +995,18 @@ private fun Modifier.dropLine(line: DropLine?, lineColor: Color, insideColor: Co
     }
 
 @Composable
-private fun PinnedSectionHeader(collapsed: Boolean, count: Int, enabled: Boolean, onClick: () -> Unit) {
+private fun PinnedSectionHeader(
+    collapsed: Boolean,
+    count: Int,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     val status = stringResource(if (collapsed) R.string.dejavu_collapsed else R.string.dejavu_expanded)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(min = MinTouchSize)
             .clip(RowShape)
@@ -1515,6 +1526,16 @@ private fun FolderRow(
     }
 }
 
+@Composable
+private fun currentTabBackground(pinned: Boolean): Color {
+    val colors = MaterialTheme.colorScheme
+    return if (pinned) {
+        colors.onSurface.copy(alpha = PINNED_SECTION_ALPHA)
+    } else {
+        colors.surfaceContainerHighest.copy(alpha = CURRENT_ALPHA)
+    }
+}
+
 /**
  * The row of an open tab. [isPrivate] is for a private tab, whose site icon is its own [icon] when it has one, or else
  * loaded as private browsing does.
@@ -1544,7 +1565,7 @@ internal fun TabRow(
     val iconSquare = (look.siteIconSize + ICON_SQUARE_MARGIN_DP).coerceAtMost(look.rowHeight - 4).dp
     val background = when {
         selection == true -> MaterialTheme.colorScheme.secondaryContainer
-        isCurrent && selection == null -> MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = CURRENT_ALPHA)
+        isCurrent && selection == null -> currentTabBackground(pinned = depth > 0)
         else -> Color.Transparent
     }
     Row(
@@ -1665,13 +1686,7 @@ private fun TabPairRow(
             .height(52.dp)
             .padding(vertical = 2.dp)
             .clip(RowShape)
-            .background(
-                if (isCurrent && !selecting) {
-                    MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = CURRENT_ALPHA)
-                } else {
-                    Color.Transparent
-                },
-            ),
+            .background(if (isCurrent && !selecting) currentTabBackground(pinned = depth > 0) else Color.Transparent),
     ) {
         halves.forEachIndexed { index, half ->
             if (index > 0) {
