@@ -70,7 +70,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
@@ -237,6 +240,9 @@ private fun tabLines(tabs: List<TabSessionState>, state: WorkspaceState): List<T
 
 /** A row of the pinned section: one pinned item, or the two pinned tabs of a split view side by side. */
 internal data class PinLine(val entries: List<PinnedEntry>) {
+    val displayDepth: Int
+        get() = entries.first().depth + 1
+
     val key: String
         get() = entries.singleOrNull()?.let { PIN_PREFIX + it.item.id }
             ?: PIN_PAIR_PREFIX + entries.joinToString(PAIR_SEPARATOR) { it.item.id }
@@ -302,6 +308,7 @@ internal fun WorkspacePage(
     // The workspace of a device on the account follows the device: its tabs are only opened and closed here.
     val isDevice = workspace.device != null
     val pins = remember(state.pins, workspace.id) { state.pins.filter { it.workspaceId == workspace.id } }
+    val pinnedTabCount = remember(pins) { pins.count { !it.isFolder } }
     val pinLines = remember(state, workspace.id, pinsCollapsed) {
         pinLines(state, workspace.id, pinsCollapsed)
     }
@@ -328,6 +335,15 @@ internal fun WorkspacePage(
     val flights = drag == null && !dragStack.landing
     SideEffect { motions.start(plan, flights) }
     val placement = motions.placementSpec(plan)
+    val divider = SectionDividerState(
+        pinnedTabCount = pinnedTabCount,
+        pinsCollapsed = pinsCollapsed,
+        hasUnpinnedTabs = otherTabs.isNotEmpty(),
+        hasDataToClear = hasDataToClear,
+        clearingTabs = plan.clear || motions.isClearing,
+        clearingData = dataPour?.isPouring == true,
+        selecting = selection != null,
+    )
 
     // Clear data asked for on a page, which closed to here, pours into Clear as holding it does.
     LaunchedEffect(askedClear) {
@@ -502,7 +518,7 @@ internal fun WorkspacePage(
                     if (pins.isNotEmpty()) {
                         PinnedSectionHeader(
                             collapsed = pinsCollapsed,
-                            count = pins.count { !it.isFolder },
+                            count = pinnedTabCount,
                             enabled = !isDragging && (selection == null || pinsCollapsed),
                             onClick = { onPinsCollapsed(!pinsCollapsed) },
                         )
@@ -539,7 +555,7 @@ internal fun WorkspacePage(
                                 },
                             )
                         },
-                        depth = entry.depth,
+                        depth = line.displayDepth,
                         isCurrent = line.entries.any { it.item.tabId != null && it.item.tabId == selectedTabId },
                         modifier = rowModifier,
                     )
@@ -549,7 +565,7 @@ internal fun WorkspacePage(
                     val targets = ActionTargets.of(state, tabs, Selection(folderIds = setOf(item.id)))
                     FolderRow(
                         folder = item,
-                        depth = entry.depth,
+                        depth = line.displayDepth,
                         childCount = state.pins.count { it.parentId == item.id },
                         openTabCount = if (item.collapsed) state.openTabsIn(item.id, awakeTabIds) else 0,
                         selection = selection?.let { item.id in it.folderIds },
@@ -566,7 +582,7 @@ internal fun WorkspacePage(
                     TabRow(
                         title = item.label(tab),
                         url = tab?.content?.url ?: item.pageUrl,
-                        depth = entry.depth,
+                        depth = line.displayDepth,
                         container = (tab?.contextId ?: item.containerId)?.let { containers[it] },
                         isAwake = tab?.isAwake == true,
                         isCurrent = tab != null && tab.id == selectedTabId,
@@ -587,13 +603,11 @@ internal fun WorkspacePage(
             }
 
             item(key = KEY_DIVIDER) {
-                // The cleared tabs and data pour into the Clear button, which stays until they are in.
-                val clearing = plan.clear || motions.isClearing || dataPour?.isPouring == true
                 SectionDivider(
-                    showClear = (otherTabs.isNotEmpty() || hasDataToClear || clearing) && selection == null,
+                    state = divider,
                     onClear = {
                         motions.clearTapped()
-                        if (otherTabs.isNotEmpty()) callbacks.onClearUnpinned() else callbacks.onClearData(false)
+                        if (divider.clearTabs) callbacks.onClearUnpinned() else callbacks.onClearData(false)
                     },
                     onClearData = {
                         Tips.done(Tip.CLEAR)
@@ -603,6 +617,7 @@ internal fun WorkspacePage(
                     clearButton = Modifier.motionButton(motions, MotionButton.CLEAR).dataPourTarget(dataPour),
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
+                        .heightIn(min = if (isDragging) MinTouchSize else 0.dp)
                         .dropLine(dropLines?.of(KEY_DIVIDER), lineColor, insideColor),
                 )
             }
@@ -678,7 +693,17 @@ internal fun WorkspacePage(
                     modifier = rowModifier
                         .tabZoomTarget(tab.id)
                         .closeOnMiddleClick(middleClick(targets, isPinned = false))
-                        .tipTarget(Tip.PIN, TipGesture.Drag(dy = PIN_DRAG), enabled = index == 0, at = ROW_TOUCH)
+                        .tipTarget(
+                            Tip.PIN,
+                            TipGesture.Drag(dy = PIN_DRAG),
+                            enabled = index == 0 && !isDevice,
+                            at = ROW_TOUCH,
+                            text = if (divider.showDivider) {
+                                R.string.dejavu_tip_pin
+                            } else {
+                                R.string.dejavu_tip_pin_new_tab
+                            },
+                        )
                         .tipTarget(Tip.ESSENTIAL_ADD, TipGesture.Drag(toTop = true), index == 0, ROW_TOUCH)
                         .tipTarget(
                             Tip.SPLIT,
@@ -789,7 +814,7 @@ private fun stackCard(key: String, rank: Int, content: PageContent): StackCard? 
 private fun pinStackCard(line: PinLine, rank: Int, content: PageContent): StackCard {
     val entry = line.entries.first()
     val pin = entry.item
-    val indent = IndentPerLevel * entry.depth
+    val indent = IndentPerLevel * line.displayDepth
     val tab = pin.tabId?.takeIf { !pin.isFolder }?.let { content.tabsById[it] }
     val containerId = (tab?.contextId ?: pin.containerId).takeIf { !pin.isFolder }
     return StackCard(
@@ -966,7 +991,8 @@ private fun Modifier.dropLine(line: DropLine?, lineColor: Color, insideColor: Co
 
 @Composable
 private fun PinnedSectionHeader(collapsed: Boolean, count: Int, enabled: Boolean, onClick: () -> Unit) {
-    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    val colors = MaterialTheme.colorScheme
+    val status = stringResource(if (collapsed) R.string.dejavu_collapsed else R.string.dejavu_expanded)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -981,35 +1007,62 @@ private fun PinnedSectionHeader(collapsed: Boolean, count: Int, enabled: Boolean
                 ),
                 onClick = onClick,
             )
-            .padding(horizontal = 10.dp),
+            .semantics {
+                heading()
+                stateDescription = status
+            }
+            .padding(start = 10.dp, end = 12.dp),
     ) {
         Icon(
             painter = iconPainter(
                 if (collapsed) iconsR.drawable.mozac_ic_chevron_right_16 else iconsR.drawable.mozac_ic_chevron_down_16,
             ),
             contentDescription = null,
-            tint = color,
+            tint = colors.onSurface,
+            modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = stringResource(R.string.dejavu_settings_pinned_tabs),
-            style = MaterialTheme.typography.labelLarge,
-            color = color,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.onSurface,
             modifier = Modifier.weight(1f),
         )
         if (collapsed && count > 0) {
-            Text(count.toString(), style = MaterialTheme.typography.labelLarge, color = color)
+            Text(
+                text = count.toString(),
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.onSurface,
+                modifier = Modifier
+                    .background(colors.surfaceContainerHighest, CircleShape)
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+            )
         }
     }
 }
 
-/**
- * The line between pinned and unpinned tabs, with Zen's "Clear" button for the unpinned ones, which [clearButton] is
- * given to. Holding it runs [onClearData] instead.
- */
+@Suppress("LongParameterList")
+internal class SectionDividerState(
+    pinnedTabCount: Int,
+    pinsCollapsed: Boolean,
+    hasUnpinnedTabs: Boolean,
+    hasDataToClear: Boolean,
+    clearingTabs: Boolean,
+    clearingData: Boolean,
+    selecting: Boolean,
+) {
+    val showDivider = pinnedTabCount > 0 && !pinsCollapsed
+    // The cleared tabs and data pour into the Clear button, which stays until they are in.
+    val clearing = clearingTabs || clearingData
+    val showClear = !selecting && (hasUnpinnedTabs || hasDataToClear || clearing)
+    val clearTabs = hasUnpinnedTabs || clearingTabs
+}
+
+/** The divider follows visible pins. Clear stays available independently, and holding it runs [onClearData]. */
 @Composable
 private fun SectionDivider(
-    showClear: Boolean,
+    state: SectionDividerState,
     onClear: () -> Unit,
     onClearData: () -> Unit,
     clearButton: Modifier,
@@ -1017,22 +1070,40 @@ private fun SectionDivider(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth().height(44.dp).padding(start = 12.dp),
+        horizontalArrangement = Arrangement.End,
+        modifier = modifier.fillMaxWidth().padding(start = 12.dp),
     ) {
-        // The line has the color of New Tab below it.
-        HorizontalDivider(modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (showClear) {
+        if (state.showDivider) {
+            HorizontalDivider(
+                modifier = Modifier.weight(1f).padding(vertical = 12.dp),
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.45f),
+            )
+        }
+        if (state.showClear) {
+            val clearData = stringResource(R.string.dejavu_menu_clear_data)
+            val action = if (state.clearTabs) {
+                stringResource(R.string.dejavu_preferences_close_unpinned_tabs)
+            } else {
+                clearData
+            }
             // A text button that can be held too.
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
                 modifier = clearButton
-                    .tipTarget(Tip.CLEAR, TipGesture.Hold)
-                    .defaultMinSize(minWidth = ButtonDefaults.MinWidth, minHeight = ButtonDefaults.MinHeight)
+                    .tipTarget(
+                        Tip.CLEAR,
+                        TipGesture.Hold,
+                        enabled = state.clearTabs && !state.clearing,
+                        text = if (state.showDivider) R.string.dejavu_tip_clear else R.string.dejavu_tip_clear_unpinned,
+                    )
+                    .defaultMinSize(minWidth = ButtonDefaults.MinWidth, minHeight = MinTouchSize)
                     .clip(CircleShape)
                     .combinedClickable(
+                        enabled = !state.clearing,
                         role = Role.Button,
-                        onLongClickLabel = stringResource(R.string.dejavu_menu_clear_data),
+                        onClickLabel = action,
+                        onLongClickLabel = clearData,
                         onLongClick = onClearData,
                         onClick = onClear,
                     )
@@ -1047,12 +1118,12 @@ private fun SectionDivider(
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(
-                    text = stringResource(R.string.dejavu_clear_unpinned),
+                    text = if (state.clearTabs) stringResource(R.string.dejavu_clear_unpinned) else clearData,
                     style = MaterialTheme.typography.labelLarge,
                     color = color,
                 )
             }
-        } else {
+        } else if (state.showDivider) {
             Spacer(Modifier.width(12.dp))
         }
     }
@@ -1222,7 +1293,7 @@ private fun WorkspaceHeader(
                     text = workspace.name,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = container?.color?.color ?: MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = container?.color?.color ?: MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -1364,6 +1435,7 @@ private fun FolderRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val status = stringResource(if (folder.collapsed) R.string.dejavu_collapsed else R.string.dejavu_expanded)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
@@ -1372,7 +1444,14 @@ private fun FolderRow(
             .padding(vertical = 2.dp)
             .clip(RowShape)
             .background(if (selection == true) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics {
+                if (selection == null) {
+                    stateDescription = status
+                } else {
+                    selected = selection
+                }
+            }
             .padding(start = 12.dp + IndentPerLevel * depth),
     ) {
         Icon(
@@ -1411,7 +1490,7 @@ private fun FolderRow(
             }
             Spacer(Modifier.width(8.dp))
         } else {
-            Spacer(Modifier.width(12.dp))
+            Spacer(Modifier.width(16.dp))
         }
         Text(
             text = folder.title,

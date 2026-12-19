@@ -171,6 +171,9 @@
     <string name="dejavu_essentials_show">Show essentials</string>
     <string name="pref_key_dejavu_essential_names" translatable="false">pref_key_dejavu_essential_names</string>
     <string name="dejavu_essential_names">Show names in Essentials tiles</string>
+    <string name="dejavu_essential_awake">Awake</string>
+    <string name="dejavu_essential_sleeping">Sleeping</string>
+    <string name="dejavu_essential_closed">Closed</string>
     <!-- Shown on the Essentials settings screen when there are none. -->
     <string name="dejavu_essentials_none">No essentials yet. Drag a tab to the top of the home screen to make it one.</string>
 
@@ -236,6 +239,8 @@
     <string name="dejavu_settings_action_place_full">No room left</string>
     <string name="dejavu_done">Done</string>
     <string name="dejavu_settings_pinned_tabs">Pinned tabs</string>
+    <string name="dejavu_collapsed">Collapsed</string>
+    <string name="dejavu_expanded">Expanded</string>
     <string name="dejavu_settings_unpinned_tabs">Unpinned tabs</string>
     <string name="dejavu_settings_all_actions">All actions</string>
     <string name="dejavu_settings_all_actions_summary">%1$d of %2$d shown when you select tabs</string>
@@ -1185,10 +1190,12 @@
     <string name="dejavu_tip_new_tab">Hold New Tab for a private tab, or a tab in a container.</string>
     <!-- Tip next to a tab on the home screen. "The line" is the line between the pinned tabs above it and the other tabs below it. -->
     <string name="dejavu_tip_pin">Hold a tab and drag it above the line to pin it, or below the line to unpin it.</string>
+    <string name="dejavu_tip_pin_new_tab">Hold a tab and drag it above New Tab to pin it. Drag it back below New Tab to unpin it.</string>
     <!-- Tip next to the button that makes a new folder on the home screen. -->
     <string name="dejavu_tip_folder">Tap here to make a folder for pinned tabs. Drop tabs onto a folder to put them inside.</string>
     <!-- Tip next to the "Clear" button on the home screen, which closes the tabs below the line; holding it deletes the browsing data chosen in the settings. -->
     <string name="dejavu_tip_clear">Tap Clear to close the tabs below the line, or hold it to delete the browsing data you chose.</string>
+    <string name="dejavu_tip_clear_unpinned">Tap Clear to close unpinned tabs, or hold it to delete the browsing data you chose.</string>
     <!-- Tip next to a tab on the home screen. Essentials are the site icons at the top of the home screen. -->
     <string name="dejavu_tip_essential_add">Hold a tab and drag it to the top to make it an essential, shown in every workspace.</string>
     <!-- Tip next to an essential, one of the site icons at the top of the home screen. -->

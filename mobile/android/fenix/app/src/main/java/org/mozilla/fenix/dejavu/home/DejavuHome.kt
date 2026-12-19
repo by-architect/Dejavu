@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -81,6 +82,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -1062,11 +1064,14 @@ fun DejavuHome(
     }
 }
 
+private const val SEARCH_BORDER_ALPHA = 0.65f
+
 @Composable
 private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) {
+    val border = MaterialTheme.colorScheme.onSurface.copy(alpha = SEARCH_BORDER_ALPHA)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
     ) {
         BarIconButton(
             icon = R.drawable.dejavu_ic_profile_24,
@@ -1079,9 +1084,9 @@ private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) 
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .weight(1f)
-                .height(46.dp)
-                .glass(glass, CircleShape)
-                .clickable(onClick = onSearchClick)
+                .heightIn(min = 48.dp)
+                .glass(glass.copy(border = border), CircleShape)
+                .clickable(role = Role.Button, onClick = onSearchClick)
                 .padding(horizontal = 16.dp),
         ) {
             Icon(

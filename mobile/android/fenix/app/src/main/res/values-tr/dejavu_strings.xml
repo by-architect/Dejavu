@@ -118,6 +118,8 @@
     <string name="dejavu_settings_action_place_full">Yer kalmadı</string>
     <string name="dejavu_done">Tamam</string>
     <string name="dejavu_settings_pinned_tabs">Sabitlenmiş sekmeler</string>
+    <string name="dejavu_collapsed">Daraltıldı</string>
+    <string name="dejavu_expanded">Genişletildi</string>
     <string name="dejavu_settings_unpinned_tabs">Sabitlenmemiş sekmeler</string>
     <string name="dejavu_settings_all_actions">Tüm eylemler</string>
     <string name="dejavu_settings_all_actions_summary">Sekme seçtiğinizde %2$d eylemden %1$d tanesi gösterilir</string>
@@ -535,8 +537,10 @@
     <string name="dejavu_tip_workspace_name">Adını, simgesini, renklerini ve duvar kağıdını değiştirmek için çalışma alanının adına dokunun.</string>
     <string name="dejavu_tip_new_tab">Gizli sekme veya kapsayıcıda bir sekme açmak için Yeni sekme\'ye basılı tutun.</string>
     <string name="dejavu_tip_pin">Bir sekmeyi basılı tutun ve sabitlemek için çizginin üstüne, sabitlemeyi kaldırmak için çizginin altına sürükleyin.</string>
+    <string name="dejavu_tip_pin_new_tab">Bir sekmeyi sabitlemek için basılı tutup “Yeni sekme” satırının üstüne sürükleyin. Sabitlemeyi kaldırmak için satırın altına sürükleyin.</string>
     <string name="dejavu_tip_folder">Sabitlenmiş sekmeler için klasör oluşturmak üzere buraya dokunun. Sekmeleri bir klasöre koymak için klasörün üzerine bırakın.</string>
     <string name="dejavu_tip_clear">Çizginin altındaki sekmeleri kapatmak için Temizle\'ye dokunun veya seçtiğiniz verileri silmek için basılı tutun.</string>
+    <string name="dejavu_tip_clear_unpinned">Sabitlenmemiş sekmeleri kapatmak için Temizle\'ye dokunun veya seçtiğiniz verileri silmek için basılı tutun.</string>
     <string name="dejavu_tip_essential_add">Bir sekmeyi basılı tutun ve en üste sürükleyerek her çalışma alanında görünen temel sekmelere ekleyin.</string>
     <string name="dejavu_tip_essential_hold">Bir temel sekmeyi başka bir yere taşımak veya temel sekmelerden kaldırmak için basılı tutun.</string>
     <string name="dejavu_tip_workspaces">Çalışma alanları arasında geçiş yapmak için yana kaydırın. Sıralarını değiştirmek için buradan birini basılı tutup sürükleyin.</string>
@@ -621,6 +625,9 @@
     <string name="dejavu_essentials_hint">Burada gizlediğiniz temel sekmeler Zen\'de ve diğer cihazlarınızda kalır, onları yeniden gösterdiğinizde geri gelir.</string>
     <string name="dejavu_essentials_show">Temel sekmeleri göster</string>
     <string name="dejavu_essential_names">Temel sekmelerin adlarını kutucuklarda göster</string>
+    <string name="dejavu_essential_awake">Uyanık</string>
+    <string name="dejavu_essential_sleeping">Uykuda</string>
+    <string name="dejavu_essential_closed">Kapalı</string>
     <string name="dejavu_essentials_none">Henüz temel sekme yok. Bir sekmeyi temel sekme yapmak için ana ekranın en üstüne sürükleyin.</string>
     <string name="dejavu_unlock_use_screen_lock">Ekran kilidini kullan</string>
     <string name="dejavu_private_hidden">Gizli sekmeler saklandı</string>

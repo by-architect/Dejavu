@@ -5,6 +5,8 @@
 package org.mozilla.fenix.dejavu.home
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mozilla.fenix.dejavu.workspaces.PinKind
 import org.mozilla.fenix.dejavu.workspaces.PinnedItem
@@ -28,12 +30,14 @@ class PinLinesTest {
             updatedAt = 1L,
         )
 
-    private fun rows(
+    private fun List<PinLine>.ids() = map { line -> line.entries.map { it.item.id } }
+
+    private fun lines(
         pins: List<PinnedItem>,
         vararg splits: Pair<String, String>,
         zenSplits: List<PinnedSplit> = emptyList(),
         collapsed: Boolean = false,
-    ): List<List<String>> {
+    ): List<PinLine> {
         val state = WorkspaceState(
             workspaces = listOf(Workspace(id = "workspace", name = "Workspace", createdAt = 1L, updatedAt = 1L)),
             pins = pins,
@@ -42,7 +46,60 @@ class PinLinesTest {
             splits = splits.mapIndexed { index, (first, second) -> SplitView("split$index", listOf(first, second)) },
             pinnedSplits = zenSplits,
         )
-        return pinLines(state, "workspace", collapsed).map { line -> line.entries.map { it.item.id } }
+        return pinLines(state, "workspace", collapsed)
+    }
+
+    private fun divider(
+        pins: Int = 0,
+        collapsed: Boolean = false,
+        tabs: Boolean = false,
+        data: Boolean = false,
+        clearingTabs: Boolean = false,
+        clearingData: Boolean = false,
+        selecting: Boolean = false,
+    ) = SectionDividerState(pins, collapsed, tabs, data, clearingTabs, clearingData, selecting)
+
+    @Test
+    fun `the header is the parent of top level pins and folders and split rows keep their folder depth`() {
+        val pins = listOf(
+            pin("top"),
+            pin("folder", kind = PinKind.FOLDER),
+            pin("a", parentId = "folder"),
+            pin("b", parentId = "folder"),
+        )
+
+        assertEquals(listOf(1, 1, 2), lines(pins, "tab-a" to "tab-b").map { it.displayDepth })
+    }
+
+    @Test
+    fun `the divider only shows with pinned tabs in an expanded section`() {
+        assertFalse(divider().showDivider)
+        assertFalse(divider(pins = 1, collapsed = true).showDivider)
+        assertTrue(divider(pins = 1).showDivider)
+        assertFalse(divider(pins = 1).showClear)
+    }
+
+    @Test
+    fun `Clear still targets unpinned tabs before data without a divider`() {
+        val tabs = divider(pins = 1, collapsed = true, tabs = true, data = true)
+        assertFalse(tabs.showDivider)
+        assertTrue(tabs.showClear)
+        assertTrue(tabs.clearTabs)
+        val data = divider(data = true)
+        assertFalse(data.showDivider)
+        assertTrue(data.showClear)
+        assertFalse(data.clearTabs)
+        assertFalse(divider(tabs = true, selecting = true).showClear)
+        assertFalse(divider().showClear)
+    }
+
+    @Test
+    fun `Clear keeps its target while tabs or data are being cleared`() {
+        val tabs = divider(clearingTabs = true, data = true)
+        assertTrue(tabs.clearing && tabs.showClear && tabs.clearTabs)
+        val data = divider(clearingData = true)
+        assertTrue(data.clearing && data.showClear)
+        assertFalse(data.clearTabs)
     }
 
     @Test
@@ -53,15 +110,15 @@ class PinLinesTest {
             pin("a"),
             pin("b"),
         )
-        assertEquals(emptyList<List<String>>(), rows(pins, "tab-a" to "tab-b", collapsed = true))
-        assertEquals(listOf(listOf("folder"), listOf("a", "b")), rows(pins, "tab-a" to "tab-b"))
+        assertTrue(lines(pins, "tab-a" to "tab-b", collapsed = true).isEmpty())
+        assertEquals(listOf(listOf("folder"), listOf("a", "b")), lines(pins, "tab-a" to "tab-b").ids())
     }
 
     @Test
     fun `two split pinned tabs share one row, where the first one is`() {
         val pins = listOf(pin("a"), pin("x"), pin("b"), pin("c"))
 
-        assertEquals(listOf(listOf("a", "b"), listOf("x"), listOf("c")), rows(pins, "tab-b" to "tab-a"))
+        assertEquals(listOf(listOf("a", "b"), listOf("x"), listOf("c")), lines(pins, "tab-b" to "tab-a").ids())
     }
 
     @Test
@@ -69,27 +126,27 @@ class PinLinesTest {
         val pins = listOf(pin("a", tabId = null), pin("x"), pin("b", tabId = null))
         val zen = PinnedSplit("zen", listOf("b", "a"), SplitOrientation.SIDE_BY_SIDE)
 
-        assertEquals(listOf(listOf("a", "b"), listOf("x")), rows(pins, zenSplits = listOf(zen)))
+        assertEquals(listOf(listOf("a", "b"), listOf("x")), lines(pins, zenSplits = listOf(zen)).ids())
     }
 
     @Test
     fun `split pinned tabs in different folders keep rows of their own`() {
         val pins = listOf(pin("folder", kind = PinKind.FOLDER), pin("a", parentId = "folder"), pin("b"))
 
-        assertEquals(listOf(listOf("folder"), listOf("a"), listOf("b")), rows(pins, "tab-a" to "tab-b"))
+        assertEquals(listOf(listOf("folder"), listOf("a"), listOf("b")), lines(pins, "tab-a" to "tab-b").ids())
     }
 
     @Test
     fun `split pinned tabs inside the same folder share a row there`() {
         val pins = listOf(pin("folder", kind = PinKind.FOLDER), pin("a", parentId = "folder"), pin("b", parentId = "folder"))
 
-        assertEquals(listOf(listOf("folder"), listOf("a", "b")), rows(pins, "tab-a" to "tab-b"))
+        assertEquals(listOf(listOf("folder"), listOf("a", "b")), lines(pins, "tab-a" to "tab-b").ids())
     }
 
     @Test
     fun `a pinned tab split with a tab that is not pinned keeps its own row`() {
         val pins = listOf(pin("a"), pin("b"), pin("closed", tabId = null))
 
-        assertEquals(listOf(listOf("a"), listOf("b"), listOf("closed")), rows(pins, "tab-a" to "unpinned"))
+        assertEquals(listOf(listOf("a"), listOf("b"), listOf("closed")), lines(pins, "tab-a" to "unpinned").ids())
     }
 }
