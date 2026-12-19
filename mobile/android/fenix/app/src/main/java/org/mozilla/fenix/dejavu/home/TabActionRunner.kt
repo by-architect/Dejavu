@@ -72,7 +72,10 @@ internal class TabActionRunner(
             } else {
                 closeTabs(targets.openTabs.map { it.id })
             }
-            TabAction.PIN -> repository.pinTabs(targets.tabs.map { it.toPinSource() })
+            TabAction.PIN -> {
+                repository.pinTabs(targets.tabs.map { it.toPinSource() })
+                settings.setPinsCollapsed(workspaceId, false)
+            }
             TabAction.UNPIN -> {
                 // Like dragging a pin out: unpinned tabs stay as tabs, the closed ones reopened without loading.
                 val pins = targets.allPins.filterNot { it.essential }
@@ -129,6 +132,7 @@ internal class TabActionRunner(
             itemIds = targets.itemIds,
             newPins = targets.tabs.map { it.toPinSource() },
         )
+        settings.setPinsCollapsed(workspaceId, false)
     }
 
     override fun onRenameFolder(folderId: String, name: String) = repository.renameFolder(folderId, name)
@@ -147,6 +151,7 @@ internal class TabActionRunner(
             newPins = targets.tabs.map { it.toPinSource() },
             placement = folderId?.let { PinPlacement.Into(it) } ?: PinPlacement.Edge(atEnd = true),
         )
+        settings.setPinsCollapsed(workspaceId, false)
     }
 
     override fun onDeleteItems(targets: ActionTargets) {

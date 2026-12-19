@@ -33,6 +33,27 @@ class DejavuSettingsTest {
             .newInstance(testContext)
 
     @Test
+    fun `essential names are optional and independent from hiding essentials`() {
+        val settings = newSettings()
+        assertFalse(settings.essentialNames.value)
+        settings.setEssentialNames(true)
+        settings.setEssentialsShown(false)
+        assertTrue(newSettings().essentialNames.value)
+        settings.setEssentialNames(false)
+        assertFalse(newSettings().essentialNames.value)
+    }
+
+    @Test
+    fun `folding the pinned section is remembered separately for each workspace`() {
+        val settings = newSettings()
+        assertTrue(settings.collapsedPins.value.isEmpty())
+        settings.setPinsCollapsed("home", true)
+        settings.setPinsCollapsed("work", true)
+        settings.setPinsCollapsed("home", false)
+        assertEquals(setOf("work"), newSettings().collapsedPins.value)
+    }
+
+    @Test
     fun `essentials per container follow sync until the user chooses`() {
         val settings = newSettings()
         assertFalse(settings.essentialsPerContainer.value)

@@ -40,9 +40,6 @@ internal object StarterWorkspaces {
     /** The icon of the Work workspace: a briefcase. */
     val WorkIcon: String = String(Character.toChars(0x1F4BC))
 
-    /** The colors of the Work workspace, those of the wallpaper it starts with. */
-    val WorkTheme = WorkspaceTheme(colors = listOf(0xFF11998E, 0xFF38EF7D).map { it.toInt() })
-
     /**
      * [state] with the examples, around its one workspace, [home]: Home's folder [folderName] and the essentials,
      * then the Work workspace named [workName], created at [now].
@@ -59,7 +56,6 @@ internal object StarterWorkspaces {
             name = workName,
             containerId = BuiltinContainer.WORK.guid,
             icon = WorkIcon,
-            theme = WorkTheme,
             createdAt = now,
             updatedAt = now,
         )
@@ -98,8 +94,8 @@ internal object StarterWorkspaces {
      */
     fun firstWallpapers(state: WorkspaceState, dark: Boolean): Map<String, WallpaperArt> {
         val art = if (dark) WallpaperArt.BLACK else WallpaperArt.WHITE
-        val home = state.workspaces.firstOrNull()?.takeIf { it.theme == WorkspaceTheme.Gold }
-        val works = state.workspaces.filter { it.id in state.starters && it.theme == WorkTheme }
+        val home = state.workspaces.firstOrNull()?.takeIf { it.theme == null }
+        val works = state.workspaces.filter { it.id in state.starters && it.theme == null }
         return (listOfNotNull(home) + works).associate { it.id to art }
     }
 

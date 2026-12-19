@@ -62,6 +62,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -278,7 +279,11 @@ internal class WelcomeLook(
  */
 @Composable
 private fun WelcomeBackdrop(theme: WorkspaceTheme?, wallpaper: WorkspaceWallpaper?) {
-    val surface = MaterialTheme.colorScheme.surface
+    val surface = if (theme == null && wallpaper == null) {
+        colorResource(R.color.fx_mobile_splashscreen_background)
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
     val text = MaterialTheme.colorScheme.onSurface
     val grain = rememberGrainBrush()
     AnimatedContent(

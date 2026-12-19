@@ -124,6 +124,12 @@
         android:layout="@layout/preference_spacer"
         android:selectable="false" />
 
+    <androidx.preference.SwitchPreferenceCompat
+        app:iconSpaceReserved="false"
+        android:key="@string/pref_key_dejavu_essential_names"
+        android:persistent="false"
+        android:title="@string/dejavu_essential_names" />
+
     <androidx.preference.Preference
         app:iconSpaceReserved="false"
         app:widgetLayout="@layout/dejavu_preference_badge"

@@ -82,7 +82,8 @@ class WelcomeTest {
         assertEquals(WallpaperArt.WHITE, WallpaperArt.of(workWallpaper))
         assertTrue(homeWallpaper!!.lightLook)
         assertTrue(workWallpaper!!.lightLook)
-        assertEquals(WorkspaceTheme.Gold, workspaces.first().theme)
+        assertNull(home.theme)
+        assertNull(workspaces.last().theme)
     }
 
     @Test
@@ -99,6 +100,8 @@ class WelcomeTest {
         assertEquals(WallpaperArt.BLACK, WallpaperArt.of(homeWallpaper))
         assertEquals(WallpaperArt.BLACK, WallpaperArt.of(waitForWallpaper(wallpapers, workspaces.last().id)))
         assertFalse(homeWallpaper!!.lightLook)
+        assertNull(home.theme)
+        assertNull(workspaces.last().theme)
     }
 
     @Test

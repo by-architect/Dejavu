@@ -3236,7 +3236,7 @@ class Settings(
     private var trrMode by
         intPreference(
             key = appContext.getPreferenceKey(R.string.pref_key_doh_settings_mode),
-            default = DOH_SETTINGS_DEFAULT,
+            default = DOH_SETTINGS_OFF,
         )
 
     /**

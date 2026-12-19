@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,13 +35,16 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.ui.icons.R as iconsR
@@ -61,6 +65,7 @@ private val MinTileWidth = 64.dp
 private val TileShape = RoundedCornerShape(14.dp)
 private const val MIN_COLUMNS = 3
 private const val DIMMED_ALPHA = 0.55f
+private const val LIGHT_DIMMED_ALPHA = 0.8f
 private const val CLOSED_TILE_ALPHA = 0.5f
 private const val OPEN_OUTLINE_ALPHA = 0.5f
 
@@ -92,6 +97,7 @@ private data class EssentialDrag(
 @Composable
 internal fun EssentialsGrid(
     essentials: List<PinnedItem>,
+    showNames: Boolean,
     tabsById: Map<String, TabSessionState>,
     selectedTabId: String?,
     containers: Map<String, ContainerRecord>,
@@ -110,6 +116,8 @@ internal fun EssentialsGrid(
     val touchSlop = LocalViewConfiguration.current.touchSlop
     val density = LocalDensity.current
     val shape = RoundedCornerShape(18.dp)
+    val nameHeight = MaterialTheme.typography.labelMedium.lineHeight
+    val tileHeight = if (showNames) TileHeight + with(density) { nameHeight.toDp() } else TileHeight
 
     BoxWithConstraints(
         modifier = modifier
@@ -122,7 +130,7 @@ internal fun EssentialsGrid(
         val columns = ((maxWidth + TileGap) / (MinTileWidth + TileGap)).toInt().coerceAtLeast(MIN_COLUMNS)
         val gridWidth = with(density) { maxWidth.toPx() }
         val gapPx = with(density) { TileGap.toPx() }
-        val cellHeight = with(density) { (TileHeight + TileGap).toPx() }
+        val cellHeight = with(density) { (tileHeight + TileGap).toPx() }
 
         // The first essential of the row at [position] and how many essentials the row holds.
         fun rowAt(position: Offset): Pair<Int, Int>? {
@@ -205,6 +213,7 @@ internal fun EssentialsGrid(
                         val tab = item.tabId?.let { tabsById[it] }
                         EssentialTile(
                             item = item,
+                            showName = showNames,
                             tab = tab,
                             container = (tab?.contextId ?: item.containerId)?.let { containers[it] },
                             isCurrent = tab != null && tab.id == selectedTabId,
@@ -213,6 +222,7 @@ internal fun EssentialsGrid(
                             onClick = { if (drag == null) onClick(item) },
                             modifier = Modifier
                                 .weight(1f)
+                                .height(tileHeight)
                                 .tabZoomTarget(tab?.id)
                                 // Essentials stay, so a middle-click does nothing, and does not open one either.
                                 .closeOnMiddleClick(null)
@@ -271,6 +281,7 @@ internal fun <T> List<T>.inRows(sizes: List<Int>): List<List<T>> {
 @Composable
 private fun EssentialTile(
     item: PinnedItem,
+    showName: Boolean,
     tab: TabSessionState?,
     container: ContainerRecord?,
     isCurrent: Boolean,
@@ -281,35 +292,55 @@ private fun EssentialTile(
 ) {
     val title = item.label(tab)
     val isAwake = tab?.isAwake == true
+    val colors = MaterialTheme.colorScheme
+    val light = colors.surface.luminance() > colors.onSurface.luminance()
     // Like tab rows, an open essential stands out: a solid tile with an outline, the shown one in the accent color.
     // A closed or sleeping one is faded.
     val background = when {
-        selection == true -> MaterialTheme.colorScheme.secondaryContainer
-        isAwake || isCurrent -> MaterialTheme.colorScheme.surfaceContainerHighest
-        else -> MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = CLOSED_TILE_ALPHA)
+        selection == true -> colors.secondaryContainer
+        isAwake || isCurrent -> colors.surfaceContainerHighest
+        light -> colors.surfaceContainerHigh
+        else -> colors.surfaceContainerHigh.copy(alpha = CLOSED_TILE_ALPHA)
     }
     val outline = when {
-        isDragged || (isCurrent && selection == null) -> MaterialTheme.colorScheme.primary
-        isAwake && selection == null -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = OPEN_OUTLINE_ALPHA)
+        isDragged || (isCurrent && selection == null) -> colors.primary
+        isAwake && selection == null -> {
+            if (light) colors.onSurfaceVariant else colors.onSurfaceVariant.copy(alpha = OPEN_OUTLINE_ALPHA)
+        }
+        light -> colors.outline
         else -> Color.Transparent
     }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
-            .height(TileHeight)
             .clip(TileShape)
             .background(background)
             .border(if (isDragged || isCurrent) 2.dp else 1.dp, outline, TileShape)
             .clickable(onClick = onClick)
             .semantics { contentDescription = title },
     ) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(30.dp)
-                .alpha(if (isAwake) 1f else DIMMED_ALPHA),
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 4.dp),
         ) {
-            SiteIcon(url = tab?.content?.url ?: item.pageUrl, size = 22.dp)
+            val iconAlpha = when {
+                isAwake || isCurrent -> 1f
+                light -> LIGHT_DIMMED_ALPHA
+                else -> DIMMED_ALPHA
+            }
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.size(30.dp).alpha(iconAlpha)) {
+                SiteIcon(url = tab?.content?.url ?: item.pageUrl, size = 22.dp)
+            }
+            if (showName) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selection == true) colors.onSecondaryContainer else colors.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
+            }
         }
         if (container != null) {
             Box(

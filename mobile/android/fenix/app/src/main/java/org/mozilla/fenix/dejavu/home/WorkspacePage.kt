@@ -17,6 +17,7 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -242,10 +243,12 @@ internal data class PinLine(val entries: List<PinnedEntry>) {
 }
 
 /**
- * [entries] as rows, the two pinned tabs of a split view in the same folder in one row, where the first one is: a split
- * view open here, or one synced from Zen, open or not.
+ * Visible pinned rows for this workspace. Split tabs in the same folder share the first tab's row, including
+ * splits synced from Zen that have not been opened here.
  */
-internal fun pinLines(entries: List<PinnedEntry>, state: WorkspaceState): List<PinLine> {
+internal fun pinLines(state: WorkspaceState, workspaceId: String, collapsed: Boolean): List<PinLine> {
+    if (collapsed) return emptyList()
+    val entries = state.pinnedTree(workspaceId)
     val tabPins = entries.filter { !it.item.isFolder }
     val byTabId = tabPins.filter { it.item.tabId != null }.associateBy { it.item.tabId }
     val byPinId = tabPins.associateBy { it.item.id }
@@ -269,6 +272,8 @@ internal fun WorkspacePage(
     look: SidebarLook,
     state: WorkspaceState,
     workspace: Workspace,
+    pinsCollapsed: Boolean,
+    onPinsCollapsed: (Boolean) -> Unit,
     tabs: List<TabSessionState>,
     selectedTabId: String?,
     containers: Map<String, ContainerRecord>,
@@ -296,7 +301,10 @@ internal fun WorkspacePage(
     val awakeTabIds = remember(tabs) { tabs.filter { it.isAwake }.map { it.id }.toSet() }
     // The workspace of a device on the account follows the device: its tabs are only opened and closed here.
     val isDevice = workspace.device != null
-    val pinLines = remember(state, workspace.id) { pinLines(state.pinnedTree(workspace.id), state) }
+    val pins = remember(state.pins, workspace.id) { state.pins.filter { it.workspaceId == workspace.id } }
+    val pinLines = remember(state, workspace.id, pinsCollapsed) {
+        pinLines(state, workspace.id, pinsCollapsed)
+    }
     val pinnedTabIds = remember(state.pins) { state.pins.mapNotNull { it.tabId }.toSet() }
     val otherTabs = remember(tabs, pinnedTabIds) { tabs.filterNot { it.id in pinnedTabIds } }
     val splitTabIds = remember(state.splits) { state.splits.flatMap { it.tabIds }.toSet() }
@@ -380,6 +388,7 @@ internal fun WorkspacePage(
         val pinIndex = pinLines.indexOfFirst { line -> line.entries.any { it.item.tabId == tabId } }
         val tabIndex = lines.indexOfFirst { line -> line.tabs.any { it.id == tabId } }
         return when {
+            pinsCollapsed && pins.any { it.tabId == tabId } -> 0
             pinIndex >= 0 -> 1 + pinIndex
             tabIndex >= 0 -> pinLines.size + FIRST_TAB_OFFSET + tabIndex
             else -> null
@@ -465,29 +474,40 @@ internal fun WorkspacePage(
                 .padding(horizontal = ListPadding),
         ) {
             item(key = KEY_HEADER) {
-                WorkspaceHeader(
-                    nameHidden = !look.showWorkspaceHeader,
-                    workspace = workspace,
-                    container = workspace.containerId?.let { containers[it] },
-                    isDevice = isDevice,
-                    canDelete = canDeleteWorkspace && !isDevice,
-                    canMoveLeft = canMoveLeft,
-                    canMoveRight = canMoveRight,
-                    tabButtonsEnabled = selection == null,
-                    canReopenClosedTab = hasClosedTab,
-                    canOpenClipboard = hasClipboardLink,
-                    onOpenClipboard = callbacks.onOpenClipboard,
-                    onReopenClosedTab = callbacks.onReopenClosedTab,
-                    onNewFolder = callbacks.onNewFolder,
-                    onNewWorkspace = callbacks.onNewWorkspace,
-                    onEdit = callbacks.onEditWorkspace,
-                    onDelete = callbacks.onDeleteWorkspace,
-                    onMove = callbacks.onMoveWorkspace,
-                    reopenButton = Modifier.motionButton(motions, MotionButton.REOPEN),
+                Column(
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
                         .dropLine(dropLines?.of(KEY_HEADER), lineColor, insideColor),
-                )
+                ) {
+                    WorkspaceHeader(
+                        nameHidden = !look.showWorkspaceHeader,
+                        workspace = workspace,
+                        container = workspace.containerId?.let { containers[it] },
+                        isDevice = isDevice,
+                        canDelete = canDeleteWorkspace && !isDevice,
+                        canMoveLeft = canMoveLeft,
+                        canMoveRight = canMoveRight,
+                        tabButtonsEnabled = selection == null,
+                        canReopenClosedTab = hasClosedTab,
+                        canOpenClipboard = hasClipboardLink,
+                        onOpenClipboard = callbacks.onOpenClipboard,
+                        onReopenClosedTab = callbacks.onReopenClosedTab,
+                        onNewFolder = callbacks.onNewFolder,
+                        onNewWorkspace = callbacks.onNewWorkspace,
+                        onEdit = callbacks.onEditWorkspace,
+                        onDelete = callbacks.onDeleteWorkspace,
+                        onMove = callbacks.onMoveWorkspace,
+                        reopenButton = Modifier.motionButton(motions, MotionButton.REOPEN),
+                    )
+                    if (pins.isNotEmpty()) {
+                        PinnedSectionHeader(
+                            collapsed = pinsCollapsed,
+                            count = pins.count { !it.isFolder },
+                            enabled = !isDragging && (selection == null || pinsCollapsed),
+                            onClick = { onPinsCollapsed(!pinsCollapsed) },
+                        )
+                    }
+                }
             }
 
             items(pinLines, key = { it.key }) { line ->
@@ -943,6 +963,45 @@ private fun Modifier.dropLine(line: DropLine?, lineColor: Color, insideColor: Co
             }
         }
     }
+
+@Composable
+private fun PinnedSectionHeader(collapsed: Boolean, count: Int, enabled: Boolean, onClick: () -> Unit) {
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = MinTouchSize)
+            .clip(RowShape)
+            .clickable(
+                enabled = enabled,
+                role = Role.Button,
+                onClickLabel = stringResource(
+                    if (collapsed) R.string.a11y_action_label_expand else R.string.a11y_action_label_collapse,
+                ),
+                onClick = onClick,
+            )
+            .padding(horizontal = 10.dp),
+    ) {
+        Icon(
+            painter = iconPainter(
+                if (collapsed) iconsR.drawable.mozac_ic_chevron_right_16 else iconsR.drawable.mozac_ic_chevron_down_16,
+            ),
+            contentDescription = null,
+            tint = color,
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = stringResource(R.string.dejavu_settings_pinned_tabs),
+            style = MaterialTheme.typography.labelLarge,
+            color = color,
+            modifier = Modifier.weight(1f),
+        )
+        if (collapsed && count > 0) {
+            Text(count.toString(), style = MaterialTheme.typography.labelLarge, color = color)
+        }
+    }
+}
 
 /**
  * The line between pinned and unpinned tabs, with Zen's "Clear" button for the unpinned ones, which [clearButton] is

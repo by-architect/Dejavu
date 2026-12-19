@@ -108,6 +108,8 @@ internal object BackupStores {
     // the encrypted preferences, which a backup holds on its own.
     private val DEJAVU_DEVICE_KEYS = setOf(
         "defaults_version",
+        "dns_off_notice",
+        "collapsed_pins",
         "search_defaults_version",
         "ublock_origin",
         "welcome_seen",

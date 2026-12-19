@@ -3,8 +3,11 @@
    - License, v. 2.0. If a copy of the MPL was not distributed with this
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 <resources>
-    <!-- The splash screens of the blue and the classic app icon, which Dejavu starts with from Android 13 on while
-       - that icon is picked in Customize, see DejavuAppIcon. The yellow one is SplashScreenThemeBase's. -->
+    <!-- On Android 13 and later, DejavuAppIcon overrides the default black splash for alternate icons. -->
+    <style name="DejavuSplashYellow" parent="SplashScreenThemeBase">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/dejavu_splash_logo</item>
+    </style>
+
     <style name="DejavuSplashBlue" parent="SplashScreenThemeBase">
         <item name="windowSplashScreenAnimatedIcon">@drawable/dejavu_splash_logo_blue</item>
     </style>

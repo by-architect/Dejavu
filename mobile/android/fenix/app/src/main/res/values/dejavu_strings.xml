@@ -169,6 +169,8 @@
     <string name="dejavu_essentials_hint">Essentials you hide here stay in Zen and on your other devices, and come back when you show them again.</string>
     <!-- Switch of the Essentials settings screen: whether the home screen shows the essentials at all. Below it, each essential has its own switch. -->
     <string name="dejavu_essentials_show">Show essentials</string>
+    <string name="pref_key_dejavu_essential_names" translatable="false">pref_key_dejavu_essential_names</string>
+    <string name="dejavu_essential_names">Show names in Essentials tiles</string>
     <!-- Shown on the Essentials settings screen when there are none. -->
     <string name="dejavu_essentials_none">No essentials yet. Drag a tab to the top of the home screen to make it one.</string>
 
@@ -672,6 +674,7 @@
     <string name="pref_key_dejavu_app_icon" translatable="false">pref_key_dejavu_app_icon</string>
     <!-- Heading over the app icons in Customize: the icon Dejavu has on the home screen and in the list of apps. -->
     <string name="dejavu_settings_app_icon">App icon</string>
+    <string name="dejavu_app_icon_black">Black</string>
     <!-- App icon: Dejavu's icon, a yellow letter D with a browser window in it. -->
     <string name="dejavu_app_icon_yellow">Yellow</string>
     <!-- App icon: the same icon in blue. -->
@@ -1057,6 +1060,8 @@
     <string name="dejavu_protection_https_only_private">Private tabs open pages only over secure connections. In other tabs, someone on your network could read or change pages that are not secure.</string>
     <!-- Text under HTTPS-Only Mode when it is off. -->
     <string name="dejavu_protection_https_only_off">Turn on so pages open only over secure connections, which no one on your network can read or change.</string>
+    <string name="dejavu_dns_off_title">DNS over HTTPS is off</string>
+    <string name="dejavu_dns_off_message">This update turns off DNS over HTTPS because it can prevent sites from loading in some regions. Dejavu now uses your device’s DNS settings. You can turn DNS over HTTPS back on in Settings under Tracking protection.</string>
     <!-- Text under DNS over HTTPS when it is on. %1$s is the name of the secure DNS provider, like Quad9, or its address. -->
     <string name="dejavu_protection_doh_on">Dejavu looks up sites through %1$s over an encrypted connection, so your network and internet provider cannot see which sites you visit.</string>
     <!-- Text under DNS over HTTPS when it is off. -->

@@ -20,6 +20,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -32,6 +33,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +41,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
@@ -73,6 +77,7 @@ import org.mozilla.fenix.components.accounts.FenixFxAEntryPoint
 import org.mozilla.fenix.components.appstate.AppAction.SearchAction.SearchStarted
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.menu.MenuAccessPoint
+import org.mozilla.fenix.dejavu.DejavuDefaults
 import org.mozilla.fenix.dejavu.NewTabContainerChoice
 import org.mozilla.fenix.dejavu.actions.ActionPlace
 import org.mozilla.fenix.dejavu.actions.CustomAction
@@ -98,6 +103,9 @@ import org.mozilla.fenix.dejavu.settings.resolveRowActions
 import org.mozilla.fenix.dejavu.settings.resolveSelectionActions
 import org.mozilla.fenix.dejavu.sync.DejavuSync
 import org.mozilla.fenix.dejavu.sync.SyncSourceDialog
+import org.mozilla.fenix.dejavu.ui.DejavuButtonStyle
+import org.mozilla.fenix.dejavu.ui.DejavuDialog
+import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.dejavu.ui.workspacePopupTheme
 import org.mozilla.fenix.dejavu.welcome.Welcome
@@ -197,6 +205,8 @@ fun DejavuHomeScreen(
     val hiddenSelectionKeys by settings.hiddenSelectionKeys.collectAsState()
     val essentialsPerContainer by settings.essentialsPerContainer.collectAsState()
     val essentialsShown by settings.essentialsShown.collectAsState()
+    val essentialNames by settings.essentialNames.collectAsState()
+    val collapsedPins by settings.collapsedPins.collectAsState()
     val hiddenEssentials by settings.hiddenEssentials.collectAsState()
     val searchAtBottom by settings.homeSearchAtBottom.collectAsState()
     val swipeRightKey by settings.swipeRightKey.collectAsState()
@@ -276,10 +286,21 @@ fun DejavuHomeScreen(
     val welcomeDue = Welcome.isDue(welcomeSeen, updated, settings.whatsNewSeen)
     // Once Dejavu found what the account syncs from Firefox and Zen, it asks which one workspaces follow.
     val syncStatus by DejavuSync.status.collectAsState()
+    var showDnsNotice by rememberSaveable { mutableStateOf(false) }
+    val canShowNotice = !isSidebar && !welcomeDue && !isSearchActive && !syncStatus.askSource
+    LaunchedEffect(canShowNotice) {
+        if (canShowNotice && DejavuDefaults.takeDnsNotice(context)) showDnsNotice = true
+    }
 
-    Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+    val surface = if (!updated && welcomeDue) {
+        colorResource(R.color.fx_mobile_splashscreen_background)
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
+    Box(modifier = Modifier.fillMaxSize().background(surface)) {
         DejavuHome(
             modifier = Modifier.blurBehindSearch(active = blurred),
+            surface = surface,
             state = workspaceState,
             tabs = tabs,
             privateTabs = allPrivateTabs,
@@ -307,10 +328,12 @@ fun DejavuHomeScreen(
             interactor = interactor,
             searchAtBottom = searchAtBottom,
             hasDataToClear = hasDataToClear,
-            tipsAllowed = !isSidebar && !welcomeDue && !syncStatus.askSource && !isSearchActive,
+            tipsAllowed = canShowNotice && !showDnsNotice,
             privateLocked = isPrivateLocked && allPrivateTabs.isNotEmpty(),
             searching = isSearchActive,
             essentialsShown = essentialsShown,
+            essentialNames = essentialNames,
+            collapsedPins = collapsedPins,
             hiddenEssentials = hiddenEssentials,
             isSidebar = isSidebar,
             dockedWidth = sidebarWidth?.minus(DockedGutter),
@@ -376,7 +399,23 @@ fun DejavuHomeScreen(
     }
 
     val popupTheme = workspacePopupTheme(workspaceState.activeWorkspaceId)
-    if (!isSidebar && syncStatus.askSource) {
+    if (showDnsNotice) {
+        CompositionLocalProvider(LocalPopupTheme provides popupTheme) {
+            DejavuDialog(
+                title = stringResource(R.string.dejavu_dns_off_title),
+                onDismissRequest = { showDnsNotice = false },
+                buttons = {
+                    DejavuDialogButton(
+                        text = stringResource(R.string.dejavu_tip_got_it),
+                        style = DejavuButtonStyle.Primary,
+                        onClick = { showDnsNotice = false },
+                    )
+                },
+            ) {
+                Text(stringResource(R.string.dejavu_dns_off_message))
+            }
+        }
+    } else if (!isSidebar && syncStatus.askSource) {
         CompositionLocalProvider(LocalPopupTheme provides popupTheme) {
             SyncSourceDialog(
                 status = syncStatus,
@@ -532,12 +571,18 @@ private class DefaultDejavuHomeInteractor(
 
     override fun onDeleteWorkspace(workspaceId: String) {
         repository.deleteWorkspace(workspaceId)
-        if (repository.state.value.workspaces.none { it.id == workspaceId }) wallpapers.set(workspaceId, null)
+        if (repository.state.value.workspaces.none { it.id == workspaceId }) {
+            wallpapers.set(workspaceId, null)
+            settings.setPinsCollapsed(workspaceId, false)
+        }
     }
 
     override fun onMoveWorkspace(workspaceId: String, index: Int) = repository.moveWorkspace(workspaceId, index)
 
     override fun onTabClick(tabId: String) = openTab(tabId)
+
+    override fun onPinsCollapsed(workspaceId: String, collapsed: Boolean) =
+        settings.setPinsCollapsed(workspaceId, collapsed)
 
     override fun onPinClick(pin: PinnedItem) {
         tabOf(pin, select = true) { showPin(pin, it) }?.let { showPin(pin, it) }
@@ -648,6 +693,7 @@ private class DefaultDejavuHomeInteractor(
         if (placement != null) {
             unsplitLeaving(state, (targets.tabs + targets.pinnedTabs).map { it.id }, targets.openTabs.map { it.id })
             repository.placePins(workspaceId, targets.itemIds, targets.tabs.map { it.toPinSource() }, placement)
+            settings.setPinsCollapsed(workspaceId, false)
             return
         }
         if (targets.folders.isNotEmpty()) return
