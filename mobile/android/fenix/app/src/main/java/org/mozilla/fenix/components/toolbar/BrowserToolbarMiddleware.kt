@@ -153,7 +153,6 @@ import org.mozilla.fenix.dejavu.browser.DejavuToolbarEvent
 import org.mozilla.fenix.dejavu.browser.NewTabSearch
 import org.mozilla.fenix.dejavu.browser.SearchBackdrop
 import org.mozilla.fenix.dejavu.browser.TabZoom
-import org.mozilla.fenix.dejavu.browser.isFloatingSearch
 import org.mozilla.fenix.ext.canGoBackInHistoryOrToStories
 import org.mozilla.fenix.ext.nav
 import org.mozilla.fenix.ext.navigateSafe
@@ -439,33 +438,15 @@ class BrowserToolbarMiddleware(
 
             is OriginClicked -> {
                 Events.searchBarTapped.record(Events.SearchBarTappedExtra("BROWSER"))
-                NewTabSearch.clear()
-
                 val selectedTab = browserStore.state.selectedTab ?: return
-                val searchTerms = selectedTab.content.searchTerms
-                // Dejavu: on tablets the search floats in the middle of the page, which stays in sight.
-                if (isFloatingSearch(navController.context)) {
-                    val shown = searchTerms.ifBlank { selectedTab.readerState.activeUrl ?: selectedTab.content.url }
-                    store.dispatch(SearchQueryUpdated(BrowserToolbarQuery(shown), true))
-                    appStore.dispatch(SearchStarted(selectedTab.id))
-                    return
+                val query = when {
+                    settings.showAddressBarInFocusMode -> null
+                    selectedTab.content.searchTerms.isNotBlank() -> selectedTab.content.searchTerms
+                    else -> URLStringUtils.toLosslessEditableUrl(
+                        selectedTab.readerState.activeUrl ?: selectedTab.content.url
+                    )
                 }
-                // Dejavu: the search screen shows the page blurred behind it, so the page is pictured first.
-                SearchBackdrop.capturePage(selectedTab.id) {
-                    if (searchTerms.isBlank()) {
-                        navController.navigate(
-                            BrowserFragmentDirections.actionGlobalHome(
-                                focusOnAddressBar = true,
-                                sessionToStartSearchFor = selectedTab.id,
-                            )
-                        )
-                    } else {
-                        if (!settings.showAddressBarInFocusMode) {
-                            store.dispatch(SearchQueryUpdated(BrowserToolbarQuery(searchTerms), true))
-                        }
-                        appStore.dispatch(SearchStarted(selectedTab.id))
-                    }
-                }
+                startSearch(store, selectedTab.id, query)
             }
             is CopyToClipboardClicked -> {
                 Events.copyUrlTapped.record(NoExtras())
@@ -490,8 +471,7 @@ class BrowserToolbarMiddleware(
                 }
             }
             is PasteFromClipboardClicked -> {
-                store.dispatch(SearchQueryUpdated(BrowserToolbarQuery(clipboard.text.orEmpty()), true))
-                appStore.dispatch(SearchStarted(browserStore.state.selectedTabId))
+                startSearch(store, browserStore.state.selectedTabId, clipboard.text.orEmpty())
             }
             is LoadFromClipboardClicked -> {
                 clipboard.extractURL()?.let {
@@ -782,6 +762,20 @@ class BrowserToolbarMiddleware(
                     }
                 }
             }
+        }
+    }
+
+    private fun startSearch(
+        store: Store<BrowserToolbarState, BrowserToolbarAction>,
+        tabId: String?,
+        query: String?,
+    ) {
+        NewTabSearch.clear()
+        SearchBackdrop.capturePage(tabId) {
+            if (query != null) {
+                store.dispatch(SearchQueryUpdated(BrowserToolbarQuery(query), isQueryPrefilled = true))
+            }
+            appStore.dispatch(SearchStarted(tabId))
         }
     }
 

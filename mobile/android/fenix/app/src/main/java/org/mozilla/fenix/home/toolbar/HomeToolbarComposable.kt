@@ -13,7 +13,6 @@ import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -25,7 +24,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
@@ -60,8 +58,6 @@ import org.mozilla.fenix.dejavu.browser.DejavuFloatingSearch
 import org.mozilla.fenix.dejavu.browser.DejavuSearchChips
 import org.mozilla.fenix.dejavu.browser.DejavuToolbar
 import org.mozilla.fenix.dejavu.browser.NewTabSearch
-import org.mozilla.fenix.dejavu.browser.isFloatingSearch
-import org.mozilla.fenix.dejavu.browser.isSearchScreenSeeThrough
 import org.mozilla.fenix.theme.FirefoxTheme
 import org.mozilla.fenix.utils.Settings
 import org.mozilla.fenix.wallpapers.WallpaperTheme
@@ -164,28 +160,12 @@ internal class HomeToolbarComposable(
 
     @Composable
     private fun ToolbarContent(wallpaperTextColor: Color?) {
-        // Dejavu shows this toolbar only while searching, with the address bar right above the keyboard.
-        val shouldUseBottomToolbar = remember { settings.shouldUseBottomToolbar || DejavuToolbar.enabled }
-        val shouldShowTabStrip = remember {
-            if (shouldUseBottomToolbar) {
-                settings.shouldShowTabStripAtBottom
-            } else {
-                settings.shouldShowTabStripAtTop
-            }
+        val toolbarModifier = Modifier.semantics {
+            testTagsAsResourceId = true
+            testTag = context.resources.getResourceName(R.id.composable_toolbar)
         }
-        val isSearchActive = appStore.observeAsComposableState { it.searchState.isSearchActive }.value
-        val isTabStripAtBottom =
-            remember { shouldUseBottomToolbar && settings.shouldShowTabStripAtBottom } && !isSearchActive
-
-        // Dejavu: on tablets the search floats in the middle of the screen instead.
-        if (isFloatingSearch()) {
-            Box(
-                modifier =
-                    Modifier.semantics {
-                        testTagsAsResourceId = true
-                        testTag = context.resources.getResourceName(R.id.composable_toolbar)
-                    }
-            ) {
+        if (DejavuToolbar.enabled) {
+            Box(modifier = toolbarModifier) {
                 val sourceTabId = appStore.state.searchState.sourceTabId
                 val query = toolbarStore.observeAsComposableState { it.editState.query.current }.value
                 DejavuFloatingSearch(
@@ -206,33 +186,21 @@ internal class HomeToolbarComposable(
             return
         }
 
-        Column(
-            modifier =
-                Modifier.semantics {
-                    testTagsAsResourceId = true
-                    testTag = context.resources.getResourceName(R.id.composable_toolbar)
-                }
-        ) {
-            if (shouldUseBottomToolbar && DejavuToolbar.enabled) {
-                // Dejavu: the space stays taken while there is nothing to suggest, like before typing a search of
-                // the tabs, bookmarks or history, so the address bar stays right above the keyboard. A tap there
-                // ends the search, as a tap beside the suggestions does, instead of reaching the workspace below.
-                Column(
-                    modifier =
-                        Modifier.weight(1f).fillMaxWidth().pointerInput(Unit) {
-                            detectTapGestures(onTap = { abandonSearch() })
-                        }
-                ) {
-                    searchSuggestionsContent(Modifier.weight(1f))
-                }
-            } else if (shouldUseBottomToolbar) {
-                searchSuggestionsContent(Modifier.weight(1f))
+        val shouldUseBottomToolbar = remember { settings.shouldUseBottomToolbar }
+        val shouldShowTabStrip = remember {
+            if (shouldUseBottomToolbar) {
+                settings.shouldShowTabStripAtBottom
+            } else {
+                settings.shouldShowTabStripAtTop
             }
+        }
+        val isSearchActive = appStore.observeAsComposableState { it.searchState.isSearchActive }.value
+        val isTabStripAtBottom =
+            remember { shouldUseBottomToolbar && settings.shouldShowTabStripAtBottom } && !isSearchActive
 
-            // Dejavu: where the new tab opens and which search engine it searches with, above the address bar.
-            if (DejavuToolbar.enabled) {
-                val sourceTabId = appStore.state.searchState.sourceTabId
-                DejavuSearchChips(newTab = sourceTabId == null || NewTabSearch.isFor(sourceTabId))
+        Column(modifier = toolbarModifier) {
+            if (shouldUseBottomToolbar) {
+                searchSuggestionsContent(Modifier.weight(1f))
             }
 
             TopDividerColumn(showDivider = isTabStripAtBottom, modifier = Modifier.fillMaxWidth()) {
@@ -243,7 +211,7 @@ internal class HomeToolbarComposable(
                 AddressBar(wallpaperTextColor = wallpaperTextColor)
 
                 if (shouldUseBottomToolbar) {
-                    if (!DejavuToolbar.enabled) navigationBarContent?.invoke()
+                    navigationBarContent?.invoke()
                 }
             }
 
@@ -288,8 +256,6 @@ internal class HomeToolbarComposable(
                 BrowserToolbar(
                     store = toolbarStore,
                     browserActionsColor = wallpaperTextColor,
-                    // Dejavu: the workspaces show blurred around the search field too.
-                    seeThroughWhileEditing = isSearchScreenSeeThrough,
                     showDivider = !hasBottomStrip,
                 )
             }
@@ -317,7 +283,7 @@ internal class HomeToolbarComposable(
     }
 
     private fun buildToolbarGravityConfig(): ToolbarGravity =
-        when (settings.shouldUseBottomToolbar || DejavuToolbar.enabled) {
+        when (settings.shouldUseBottomToolbar) {
             true -> Bottom
             false -> Top
         }

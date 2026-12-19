@@ -96,10 +96,7 @@ object DejavuToolbar {
         when (event) {
             ShieldRequested -> navController.openDejavuShield()
             is MenuEntryClicked -> runActionsBarEntry(context, navController, event.key)
-            SearchClicked -> {
-                DejavuSearchStart.fromBottom()
-                store.dispatch(PageOriginInteractions.OriginClicked)
-            }
+            SearchClicked -> store.dispatch(PageOriginInteractions.OriginClicked)
             MenuRequested -> navController.openDejavuMenu(fromBar = true)
             PageInfoRequested -> navController.openDejavuPageInfo()
         }

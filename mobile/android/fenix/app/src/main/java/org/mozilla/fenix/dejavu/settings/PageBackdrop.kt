@@ -40,8 +40,6 @@ import org.mozilla.fenix.addons.AddonInternalSettingsFragment
 import org.mozilla.fenix.addons.WebExtensionActionPopupFragment
 import org.mozilla.fenix.browser.BaseBrowserFragment
 import org.mozilla.fenix.dejavu.browser.PagePictures
-import org.mozilla.fenix.dejavu.browser.SEARCH_BLUR_RADIUS
-import org.mozilla.fenix.dejavu.browser.SEARCH_SCRIM_ALPHA
 import org.mozilla.fenix.dejavu.home.pictureWindow
 import org.mozilla.fenix.dejavu.welcome.DejavuWelcomeFragment
 import org.mozilla.fenix.home.HomeFragment
@@ -54,6 +52,8 @@ private const val FRESH_MS = 3_000L
 
 // The backdrop's picture is the window halved this many times, which blurs it cheaply.
 private const val HALVINGS = 3
+private const val PAGE_BLUR_RADIUS_DP = 24f
+private const val PAGE_SCRIM_ALPHA = 0.65f
 
 // The spread of the Gaussian Android blurs with for a radius, see RenderEffect.createBlurEffect.
 private const val SIGMA_PER_RADIUS = 0.57735f
@@ -191,7 +191,7 @@ internal object PageBackdrop {
         val picture = picture ?: return false
         if (shownIn?.get() === window && shownPicture === picture) return true
         val surface = MaterialColors.getColor(window.context, materialR.attr.colorSurface, 0)
-        val veil = ColorUtils.setAlphaComponent(surface, (SEARCH_SCRIM_ALPHA * MAX_ALPHA).roundToInt())
+        val veil = ColorUtils.setAlphaComponent(surface, (PAGE_SCRIM_ALPHA * MAX_ALPHA).roundToInt())
         window.setBackgroundDrawable(BackdropDrawable(picture, veil))
         shownIn = WeakReference(window)
         shownPicture = picture
@@ -302,7 +302,7 @@ private fun blurred(window: Window, draw: (Canvas) -> Unit): Bitmap? = runCatchi
         small.recycle()
         small = half
     }
-    val radiusPx = SEARCH_BLUR_RADIUS.value * decor.resources.displayMetrics.density
+    val radiusPx = PAGE_BLUR_RADIUS_DP * decor.resources.displayMetrics.density
     val sigma = (SIGMA_PER_RADIUS * radiusPx + SIGMA_OFFSET) / (1 shl HALVINGS)
     val pixels = IntArray(small.width * small.height)
     small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
