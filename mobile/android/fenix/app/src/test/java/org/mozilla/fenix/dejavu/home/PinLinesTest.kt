@@ -101,6 +101,29 @@ class PinLinesTest {
     }
 
     @Test
+    fun `folded pins count awake tabs even inside folded folders`() {
+        val pins = listOf(
+            pin("folder", kind = PinKind.FOLDER).copy(collapsed = true),
+            pin("inside", parentId = "folder"),
+            pin("outside"),
+            pin("sleeping"),
+            pin("closed", tabId = null),
+        )
+        val awake = setOf("tab-inside", "tab-outside", "unpinned")
+
+        assertEquals(2, pins.awakeTabCount(awake))
+        assertEquals(1, pins.awakeTabCount(awake, setOf("inside")))
+    }
+
+    @Test
+    fun `folded pins have no count when all pinned tabs are asleep or closed`() {
+        val pins = listOf(pin("sleeping"), pin("closed", tabId = null))
+
+        assertEquals(0, pins.awakeTabCount(emptySet()))
+        assertEquals(0, pins.awakeTabCount(setOf("unpinned")))
+    }
+
+    @Test
     fun `folding hides all rows and reopening preserves closed folders and split pins`() {
         val pins = listOf(
             pin("folder", kind = PinKind.FOLDER).copy(collapsed = true),

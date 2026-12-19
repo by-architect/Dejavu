@@ -138,7 +138,7 @@
     <string name="dejavu_folder_rename">Rename folder</string>
     <string name="dejavu_folder_unpack">Unpack folder</string>
     <string name="dejavu_folder_top_level">Pinned tabs, no folder</string>
-    <!-- Shown on a closed folder: how many of the tabs inside it, subfolders included, are open. -->
+    <!-- Number of awake tabs inside a folded folder or the folded pinned tabs section. -->
     <plurals name="dejavu_folder_open_tabs">
         <item quantity="one">%1$d open tab</item>
         <item quantity="other">%1$d open tabs</item>
@@ -271,7 +271,7 @@
         <item quantity="other">%1$d tabs closed</item>
     </plurals>
 
-    <!-- Home: the buttons next to a workspace's name -->
+    <!-- Home screen buttons beside the new private tab button -->
     <!-- Opens the link that was copied last in a new tab. -->
     <string name="dejavu_open_clipboard_link">Open link from clipboard</string>
     <!-- Reopens the tab closed last, in the workspace it was closed in. Pressed again, it reopens the one before. -->
@@ -1396,7 +1396,7 @@
     <string name="dejavu_sidebar_look_parts">What shows in the sidebar</string>
     <!-- Switch: shows the website icon on tab rows. -->
     <string name="dejavu_sidebar_look_site_icons">Site icons on tabs</string>
-    <!-- Switch: shows the row with the name of the workspace, with the new folder button. -->
+    <!-- Switch for the row with the workspace name and new workspace button. -->
     <string name="dejavu_sidebar_look_workspace_header">Workspace name row</string>
     <!-- Switch: shows the page buttons above the address field of the sidebar. -->
     <string name="dejavu_sidebar_look_page_controls">Page buttons</string>

@@ -17,6 +17,7 @@ import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -184,7 +185,7 @@ data class WorkspacePageCallbacks(
     val onNewTabClick: () -> Unit,
     val onNewTabInContainer: (ContainerPick) -> Unit,
     val onNewPrivateTab: () -> Unit,
-    /** Opens the search for a new private tab, from the button at the end of New Tab. */
+    /** Opens the search for a new private tab from the New Tab row. */
     val onNewPrivateTabSearch: () -> Unit,
     val onManageContainers: () -> Unit,
     val onClearUnpinned: () -> Unit,
@@ -317,7 +318,6 @@ internal fun WorkspacePage(
     // The workspace of a device on the account follows the device: its tabs are only opened and closed here.
     val isDevice = workspace.device != null
     val pins = remember(state.pins, workspace.id) { state.pins.filter { it.workspaceId == workspace.id } }
-    val pinnedTabCount = remember(pins) { pins.count { !it.isFolder } }
     val pinLines = remember(state, workspace.id, pinsCollapsed) {
         pinLines(state, workspace.id, pinsCollapsed)
     }
@@ -525,24 +525,16 @@ internal fun WorkspacePage(
                         canDelete = canDeleteWorkspace && !isDevice,
                         canMoveLeft = canMoveLeft,
                         canMoveRight = canMoveRight,
-                        tabButtonsEnabled = selection == null,
-                        canReopenClosedTab = hasClosedTab,
-                        canOpenClipboard = hasClipboardLink,
-                        onOpenClipboard = callbacks.onOpenClipboard,
-                        onReopenClosedTab = callbacks.onReopenClosedTab,
-                        onNewFolder = callbacks.onNewFolder,
-                        onNewWorkspace = callbacks.onNewWorkspace,
-                        onEdit = callbacks.onEditWorkspace,
-                        onDelete = callbacks.onDeleteWorkspace,
-                        onMove = callbacks.onMoveWorkspace,
-                        reopenButton = Modifier.motionButton(motions, MotionButton.REOPEN),
+                        hasPins = pins.isNotEmpty(),
+                        callbacks = callbacks,
                     )
                     if (pins.isNotEmpty()) {
                         PinnedSectionHeader(
                             collapsed = pinsCollapsed,
-                            count = pinnedTabCount,
+                            awakeCount = if (pinsCollapsed) pins.awakeTabCount(awakeTabIds) else 0,
                             enabled = !isDragging && (selection == null || pinsCollapsed),
                             onClick = { onPinsCollapsed(!pinsCollapsed) },
+                            onNewFolder = if (isDevice) null else callbacks.onNewFolder,
                             modifier = Modifier.background(
                                 pinnedColor,
                                 if (pinLines.isEmpty()) RowShape else PinnedTopShape,
@@ -599,7 +591,11 @@ internal fun WorkspacePage(
                         folder = item,
                         depth = line.displayDepth,
                         childCount = state.pins.count { it.parentId == item.id },
-                        openTabCount = if (item.collapsed) state.openTabsIn(item.id, awakeTabIds) else 0,
+                        openTabCount = if (item.collapsed) {
+                            pins.awakeTabCount(awakeTabIds, state.descendantIds(item.id))
+                        } else {
+                            0
+                        },
                         selection = selection?.let { item.id in it.folderIds },
                         actions = rowActions(folderRowActions, targets, isPinned = true),
                         onAction = { callbacks.onRowAction(it, targets) },
@@ -660,15 +656,13 @@ internal fun WorkspacePage(
                     enabled = selection == null,
                     containers = containers.values.toList(),
                     showContainers = !isDevice,
-                    onClick = callbacks.onNewTabClick,
-                    onNewTabInContainer = callbacks.onNewTabInContainer,
-                    onNewPrivateTab = callbacks.onNewPrivateTab,
-                    onNewPrivateTabSearch = callbacks.onNewPrivateTabSearch,
-                    onManageContainers = callbacks.onManageContainers,
+                    canReopenClosedTab = hasClosedTab,
+                    canOpenClipboard = hasClipboardLink,
+                    callbacks = callbacks,
+                    reopenButton = Modifier.motionButton(motions, MotionButton.REOPEN),
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
-                        .dropLine(dropLines?.of(KEY_NEW_TAB), lineColor, insideColor)
-                        .tipTarget(Tip.NEW_TAB, TipGesture.Hold, enabled = selection == null, at = ROW_TOUCH),
+                        .dropLine(dropLines?.of(KEY_NEW_TAB), lineColor, insideColor),
                 )
             }
 
@@ -1020,9 +1014,10 @@ private fun Modifier.dropLine(line: DropLine?, lineColor: Color, insideColor: Co
 @Composable
 private fun PinnedSectionHeader(
     collapsed: Boolean,
-    count: Int,
+    awakeCount: Int,
     enabled: Boolean,
     onClick: () -> Unit,
+    onNewFolder: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1045,7 +1040,7 @@ private fun PinnedSectionHeader(
                 heading()
                 stateDescription = status
             }
-            .padding(start = 10.dp, end = 12.dp),
+            .padding(start = 10.dp),
     ) {
         Icon(
             painter = iconPainter(
@@ -1063,14 +1058,25 @@ private fun PinnedSectionHeader(
             color = colors.onSurface,
             modifier = Modifier.weight(1f),
         )
-        if (collapsed && count > 0) {
+        if (collapsed && awakeCount > 0) {
+            val description = pluralStringResource(R.plurals.dejavu_folder_open_tabs, awakeCount, awakeCount)
             Text(
-                text = count.toString(),
+                text = awakeCount.toString(),
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.onSurface,
                 modifier = Modifier
+                    .padding(end = 12.dp)
+                    .semantics { contentDescription = description }
                     .background(colors.surfaceContainerHighest, CircleShape)
                     .padding(horizontal = 8.dp, vertical = 2.dp),
+            )
+        } else if (!collapsed && onNewFolder != null) {
+            SmallIconButton(
+                icon = R.drawable.dejavu_ic_create_folder_24,
+                description = R.string.dejavu_action_new_folder,
+                enabled = enabled,
+                modifier = Modifier.tipTarget(Tip.FOLDER, TipGesture.Tap, enabled = enabled),
+                onClick = onNewFolder,
             )
         }
     }
@@ -1155,7 +1161,7 @@ private fun ClearRow(
 
 /**
  * "New Tab" opens the search. Long-pressing it lists the containers to open the new tab in, and a shortcut to the
- * container settings. The private tab button at its end opens the search for a new private tab (#329).
+ * container settings. The private tab button opens the search for a new private tab (#329).
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -1163,50 +1169,80 @@ private fun NewTabRow(
     enabled: Boolean,
     containers: List<ContainerRecord>,
     showContainers: Boolean,
-    onClick: () -> Unit,
-    onNewTabInContainer: (ContainerPick) -> Unit,
-    onNewPrivateTab: () -> Unit,
-    onNewPrivateTabSearch: () -> Unit,
-    onManageContainers: () -> Unit,
+    canReopenClosedTab: Boolean,
+    canOpenClipboard: Boolean,
+    callbacks: WorkspacePageCallbacks,
+    reopenButton: Modifier,
     modifier: Modifier = Modifier,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     val taps = rememberIconTaps()
-    Box(modifier = modifier) {
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val compact = maxWidth < NewTabLabelMinWidth
+        val label = stringResource(R.string.dejavu_new_tab)
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = if (compact) Arrangement.Center else Arrangement.Start,
                 modifier = Modifier
                     .weight(1f)
+                    .heightIn(min = MinTouchSize)
+                    .tipTarget(Tip.NEW_TAB, TipGesture.Hold, enabled = enabled, at = ROW_TOUCH)
                     .clip(RowShape)
                     .combinedClickable(
                         enabled = enabled,
+                        role = Role.Button,
                         onClick = {
                             taps.tap()
-                            onClick()
+                            callbacks.onNewTabClick()
                         },
                         onLongClick = {
                             Tips.done(Tip.NEW_TAB)
                             menuOpen = true
                         },
                     )
-                    .padding(horizontal = 12.dp, vertical = 14.dp),
+                    .padding(horizontal = if (compact) 0.dp else 12.dp, vertical = 14.dp),
             ) {
                 TapIcon(
                     icon = R.drawable.dejavu_ic_new_tab_24,
                     taps = taps,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp).padding(start = 3.dp),
+                    modifier = Modifier.size(20.dp).padding(start = if (compact) 0.dp else 3.dp),
+                    contentDescription = if (compact) label else null,
                 )
-                Spacer(Modifier.width(19.dp))
-                Text(
-                    text = stringResource(R.string.dejavu_new_tab),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                if (!compact) {
+                    Spacer(Modifier.width(19.dp))
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
-            Spacer(Modifier.width(4.dp))
-            NewPrivateTabButton(enabled = enabled, onClick = onNewPrivateTabSearch)
+            val button = if (compact) Modifier.weight(1f) else Modifier
+            SmallIconButton(
+                icon = R.drawable.dejavu_ic_private_tab_24,
+                description = R.string.dejavu_new_private_tab,
+                enabled = enabled,
+                modifier = button,
+                onClick = callbacks.onNewPrivateTabSearch,
+            )
+            SmallIconButton(
+                icon = R.drawable.dejavu_ic_reopen_tab_24,
+                description = R.string.dejavu_reopen_closed_tab,
+                enabled = enabled && canReopenClosedTab,
+                modifier = button.then(reopenButton),
+                onClick = callbacks.onReopenClosedTab,
+            )
+            SmallIconButton(
+                icon = R.drawable.dejavu_ic_clipboard_24,
+                description = R.string.dejavu_open_clipboard_link,
+                enabled = enabled && canOpenClipboard,
+                modifier = button,
+                onClick = callbacks.onOpenClipboard,
+            )
         }
         DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             NewTabPlaceItems(
@@ -1214,54 +1250,25 @@ private fun NewTabRow(
                 showContainers = showContainers,
                 onPick = { choice ->
                     menuOpen = false
-                    onNewTabInContainer(choice)
+                    callbacks.onNewTabInContainer(choice)
                 },
                 onNewPrivateTab = {
                     menuOpen = false
-                    onNewPrivateTab()
+                    callbacks.onNewPrivateTab()
                 },
                 onManageContainers = {
                     menuOpen = false
-                    onManageContainers()
+                    callbacks.onManageContainers()
                 },
             )
         }
     }
 }
 
-/** The button at the end of "New Tab", which opens the search for a new private tab. */
-@Composable
-private fun NewPrivateTabButton(enabled: Boolean, onClick: () -> Unit) {
-    val taps = rememberIconTaps()
-    val label = stringResource(R.string.dejavu_new_private_tab)
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .padding(end = 4.dp)
-            .size(PRIVATE_TAB_BUTTON_SIZE)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(enabled = enabled, role = Role.Button) {
-                taps.tap()
-                onClick()
-            }
-            .semantics { contentDescription = label },
-    ) {
-        TapIcon(
-            icon = R.drawable.dejavu_ic_private_tab_24,
-            taps = taps,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(20.dp),
-        )
-    }
-}
-
-private val PRIVATE_TAB_BUTTON_SIZE = 40.dp
+private val NewTabLabelMinWidth = 280.dp
 
 /**
- * Workspace name with its default container and icon on the left; tapping the name edits the workspace. On the right,
- * opening the link in the clipboard while [canOpenClipboard] and reopening the tab closed last while
- * [canReopenClosedTab], which [tabButtonsEnabled] allows outside selection mode, then a new folder and the workspace menu.
- * [reopenButton] is given to the button that reopens closed tabs.
+ * Tapping the workspace name edits it. The plus button opens the new workspace dialog.
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -1273,17 +1280,8 @@ private fun WorkspaceHeader(
     canDelete: Boolean,
     canMoveLeft: Boolean,
     canMoveRight: Boolean,
-    tabButtonsEnabled: Boolean,
-    canReopenClosedTab: Boolean,
-    canOpenClipboard: Boolean,
-    onOpenClipboard: () -> Unit,
-    onReopenClosedTab: () -> Unit,
-    onNewFolder: () -> Unit,
-    onNewWorkspace: () -> Unit,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
-    onMove: (delta: Int) -> Unit,
-    reopenButton: Modifier,
+    hasPins: Boolean,
+    callbacks: WorkspacePageCallbacks,
     modifier: Modifier = Modifier,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -1297,7 +1295,7 @@ private fun WorkspaceHeader(
             modifier = Modifier
                 .weight(1f)
                 .clip(RoundedCornerShape(10.dp))
-                .clickable(onClick = onEdit)
+                .clickable(onClick = callbacks.onEditWorkspace)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
             // The tip about editing the workspace rings what shows of it, not the whole tappable room.
@@ -1325,26 +1323,9 @@ private fun WorkspaceHeader(
         }
         if (!nameHidden) {
             SmallIconButton(
-                icon = R.drawable.dejavu_ic_clipboard_24,
-                description = R.string.dejavu_open_clipboard_link,
-                enabled = tabButtonsEnabled && canOpenClipboard,
-                onClick = onOpenClipboard,
-            )
-            SmallIconButton(
-                icon = R.drawable.dejavu_ic_reopen_tab_24,
-                description = R.string.dejavu_reopen_closed_tab,
-                enabled = tabButtonsEnabled && canReopenClosedTab,
-                onClick = onReopenClosedTab,
-                modifier = reopenButton,
-            )
-        }
-        // The workspace of a device on the account cannot have folders of its own, nor be deleted: sync handles it.
-        if (!isDevice && !nameHidden) {
-            SmallIconButton(
-                icon = R.drawable.dejavu_ic_create_folder_24,
-                description = R.string.dejavu_action_new_folder,
-                modifier = Modifier.tipTarget(Tip.FOLDER, TipGesture.Tap),
-                onClick = onNewFolder,
+                icon = iconsR.drawable.mozac_ic_plus_24,
+                description = R.string.dejavu_add_workspace,
+                onClick = callbacks.onNewWorkspace,
             )
         }
         Box {
@@ -1362,14 +1343,23 @@ private fun WorkspaceHeader(
                     text = stringResource(R.string.dejavu_add_workspace),
                     onClick = {
                         menuOpen = false
-                        onNewWorkspace()
+                        callbacks.onNewWorkspace()
                     },
                 )
+                if (!hasPins && !isDevice) {
+                    DejavuMenuItem(
+                        text = stringResource(R.string.dejavu_action_new_folder),
+                        onClick = {
+                            menuOpen = false
+                            callbacks.onNewFolder()
+                        },
+                    )
+                }
                 DejavuMenuItem(
                     text = stringResource(R.string.dejavu_workspace_edit),
                     onClick = {
                         menuOpen = false
-                        onEdit()
+                        callbacks.onEditWorkspace()
                     },
                     isNew = privacyNew,
                 )
@@ -1378,7 +1368,7 @@ private fun WorkspaceHeader(
                     enabled = canMoveLeft,
                     onClick = {
                         menuOpen = false
-                        onMove(-1)
+                        callbacks.onMoveWorkspace(-1)
                     },
                 )
                 DejavuMenuItem(
@@ -1386,7 +1376,7 @@ private fun WorkspaceHeader(
                     enabled = canMoveRight,
                     onClick = {
                         menuOpen = false
-                        onMove(1)
+                        callbacks.onMoveWorkspace(1)
                     },
                 )
                 if (!isDevice) {
@@ -1395,7 +1385,7 @@ private fun WorkspaceHeader(
                         enabled = canDelete,
                         onClick = {
                             menuOpen = false
-                            onDelete()
+                            callbacks.onDeleteWorkspace()
                         },
                     )
                 }
@@ -1426,14 +1416,9 @@ private val GroupColors = mapOf(
 
 private const val HALF = 0.5f
 
-/**
- * How many pinned tabs inside folder [folderId], subfolders included, are open and awake, their tab among
- * [awakeTabIds]. Sleeping tabs are not counted, the same as closed ones.
- */
-private fun WorkspaceState.openTabsIn(folderId: String, awakeTabIds: Set<String>): Int {
-    val inside = descendantIds(folderId)
-    return pins.count { it.id in inside && it.tabId != null && it.tabId in awakeTabIds }
-}
+/** Counts awake tabs in the whole pinned section or among the descendants of a folded folder. */
+internal fun List<PinnedItem>.awakeTabCount(awakeTabIds: Set<String>, pinIds: Set<String>? = null): Int =
+    count { !it.isFolder && it.tabId != null && it.tabId in awakeTabIds && (pinIds == null || it.id in pinIds) }
 
 /** The icon of a folder: the outline of a folder, dashed when nothing is inside. */
 @DrawableRes
