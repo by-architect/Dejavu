@@ -25,7 +25,7 @@ import org.mozilla.fenix.utils.changeAppLauncherIcon
 import org.mozilla.gecko.search.SearchWidgetProvider
 
 /**
- * The icons Customize offers for Dejavu on the home screen and in the list of apps. Each is an activity alias of the
+ * The icons Dejavu supports on the home screen and in the list of apps. Each is an activity alias of the
  * manifest, of which one is enabled at a time. The black icon is the App alias that every install starts with.
  *
  * @property appIcon The alias, as Firefox's icon picker knows it.
@@ -67,6 +67,9 @@ internal enum class DejavuAppIcon(
     }
 
     companion object {
+        /** Keep recognizing Classic on existing installs so users can switch away from it. */
+        val choices = entries.filterNot { it == CLASSIC }
+
         /** The icon launchers show now. */
         fun current(context: Context): DejavuAppIcon {
             val shown = DefaultAppIconRepository(

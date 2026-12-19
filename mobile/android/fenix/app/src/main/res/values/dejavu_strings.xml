@@ -1281,7 +1281,14 @@
     <string name="dejavu_settings_tabs_import_export_summary">Import tabs from other browsers or move workspaces and tabs to and from Sidebery</string>
     <string name="dejavu_browser_import">Import from another browser</string>
     <string name="dejavu_browser_import_share">Import tabs to Dejavu</string>
-    <string name="dejavu_browser_import_hint" tools:ignore="BrandUsage">In Brave, Firefox, Chrome or another browser, select tabs and share them to “Import tabs to Dejavu”. You can also paste copied links or open an HTML bookmarks file or a text list of links.</string>
+    <string name="dejavu_browser_import_hint">Choose a browser to transfer tabs. You can also paste links or open an HTML bookmarks file or a text list of links.</string>
+    <string name="dejavu_browser_import_none">No other browsers found on this device.</string>
+    <string name="dejavu_browser_import_from">Import from %1$s</string>
+    <string name="dejavu_browser_import_open">Open %1$s</string>
+    <string name="dejavu_browser_import_chromium">Open the tab switcher, tap the menu and choose Select tabs. Select the tabs you want, tap Share and choose “%1$s”.</string>
+    <string name="dejavu_browser_import_firefox">Open the tabs tray and touch and hold a tab. Select any other tabs you want, tap Share and choose “%1$s”.</string>
+    <string name="dejavu_browser_import_other">Select the tabs you want and share them to “%1$s”. If your browser only shares one page at a time, you can share each page separately.</string>
+    <string name="dejavu_browser_import_unavailable">Couldn’t open this browser. Try pasting your links instead.</string>
     <string name="dejavu_browser_import_paste">Paste tab links</string>
     <string name="dejavu_browser_import_file">Choose a file</string>
     <string name="dejavu_browser_import_pins">Pinned tabs in %1$s</string>

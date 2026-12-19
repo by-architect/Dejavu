@@ -209,20 +209,20 @@ class AppIconPreference @JvmOverloads constructor(context: Context, attrs: Attri
         val activity = LocalActivity.current
         var shown by remember { mutableStateOf(DejavuAppIcon.current(context)) }
         var asked by remember { mutableStateOf<DejavuAppIcon?>(null) }
-        // The new icons have the orange dot until Customize is left; Classic is the icon Dejavu had before.
+        // The new icons have the orange dot until Customize is left.
         val iconsNew = NewThing.APP_ICON in rememberUnseenNewThings()
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            DejavuAppIcon.entries.forEach { icon ->
+            DejavuAppIcon.choices.forEach { icon ->
                 ChoiceCard(
                     label = stringResource(icon.label),
                     selected = icon == shown,
                     onClick = { if (icon != shown) asked = icon },
                     modifier = Modifier.weight(1f),
                 ) {
-                    AppIconPicture(icon, isNew = iconsNew && icon != DejavuAppIcon.CLASSIC)
+                    AppIconPicture(icon, isNew = iconsNew)
                 }
             }
         }

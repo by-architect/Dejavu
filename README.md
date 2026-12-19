@@ -163,7 +163,7 @@ last, or a private tab. Back takes you straight back to the app you came from.
   and you swipe between them. A private workspace keeps private tabs in one place.
 - **Pinned tabs, essentials and folders:** Pin the tabs you come back to, sort them into folders, and keep your
   favorite sites as essentials at the top of the home screen. Tap **Pinned tabs** to fold or unfold the list in each
-  workspace. In **Customize**, you can show names in Essentials tiles and choose a black, yellow, blue or classic app icon.
+  workspace. In **Customize**, you can show names in Essentials tiles and choose a black, yellow or blue app icon.
 - **Containers:** Tabs in a container keep their own cookies and site data, so you can stay signed in to two accounts
   at once. A workspace can open all its tabs in a container. Temporary containers delete their data after their last
   tab is closed. Hold the page count in the address bar to move a tab to another container.

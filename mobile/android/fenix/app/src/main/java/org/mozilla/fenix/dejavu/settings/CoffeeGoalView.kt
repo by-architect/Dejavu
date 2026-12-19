@@ -4,8 +4,17 @@
 
 package org.mozilla.fenix.dejavu.settings
 
+import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Matrix
+import android.graphics.Rect
+import android.graphics.Shader
+import android.graphics.drawable.PaintDrawable
+import android.os.SystemClock
 import android.util.AttributeSet
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -34,18 +43,24 @@ import org.json.JSONException
 import org.json.JSONObject
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.DejavuLinks
+import org.mozilla.fenix.dejavu.ui.DejavuMotion
 import org.mozilla.fenix.ext.components
 
 private const val GOAL_CENTS = 5_000
+private const val FILL_MS = 850L
+private const val SWEEP_MS = 4_000L
 private val REFRESH_MS = TimeUnit.MINUTES.toMillis(15)
 private const val TIMEOUT_SECONDS = 5L
 
 /** The current month's coffee donations, refreshed only while the row is on screen. */
 internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLayout(context, attrs) {
     private var refresh: Job? = null
+    private var fill: ValueAnimator? = null
+    private val bar by lazy { findViewById<ProgressBar>(R.id.coffee_progress) }
 
     override fun onFinishInflate() {
         super.onFinishInflate()
+        bar.max = GOAL_CENTS
         show(YearMonth.now(ZoneOffset.UTC), null, loading = true)
     }
 
@@ -68,12 +83,12 @@ internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLay
 
     override fun onDetachedFromWindow() {
         refresh?.cancel()
+        fill?.cancel()
         super.onDetachedFromWindow()
     }
 
     internal fun show(month: YearMonth, cents: Int?, loading: Boolean = false) {
         val amount = findViewById<TextView>(R.id.coffee_amount)
-        val bar = findViewById<ProgressBar>(R.id.coffee_progress)
         val locale = resources.configuration.locales[0]
         val dollars =
             NumberFormat.getCurrencyInstance(locale).apply {
@@ -91,8 +106,58 @@ internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLay
                 val raised = dollars.format(BigDecimal.valueOf(cents.toLong(), 2))
                 resources.getString(R.string.dejavu_coffee_progress, monthName, raised, goal)
             }
-        bar.max = GOAL_CENTS
-        bar.progress = (cents ?: 0).coerceAtMost(GOAL_CENTS)
+        val target = (cents ?: 0).coerceIn(0, GOAL_CENTS)
+        fill?.cancel()
+        if (target > bar.progress && bar.isShown && DejavuMotion.animates) {
+            fill = ValueAnimator.ofInt(bar.progress, target).apply {
+                duration = FILL_MS
+                addUpdateListener { setProgress(it.animatedValue as Int) }
+                start()
+            }
+        } else {
+            setProgress(target)
+        }
+    }
+
+    private fun setProgress(value: Int) {
+        bar.progress = value
+        if (value == GOAL_CENTS) {
+            if (bar.foreground == null) bar.foreground = CoffeeRainbow(bar)
+        } else {
+            bar.foreground = null
+        }
+    }
+}
+
+private class CoffeeRainbow(private val bar: ProgressBar) : PaintDrawable() {
+    private val matrix = Matrix()
+    private val colors = listOf(
+        R.color.dejavu_accent_yellow,
+        R.color.dejavu_accent_orange,
+        R.color.dejavu_accent_pink,
+        R.color.dejavu_accent_purple,
+        R.color.dejavu_accent_blue,
+        R.color.dejavu_accent_cyan,
+        R.color.dejavu_accent_green,
+        R.color.dejavu_accent_yellow,
+    ).map(bar.context::getColor).toIntArray()
+
+    override fun onBoundsChange(bounds: Rect) {
+        super.onBoundsChange(bounds)
+        if (bounds.isEmpty) return
+        setCornerRadius(bounds.height() / 2f)
+        paint.shader = LinearGradient(0f, 0f, bounds.width().toFloat(), 0f, colors, null, Shader.TileMode.REPEAT)
+    }
+
+    override fun draw(canvas: Canvas) {
+        val duration = (SWEEP_MS * DejavuMotion.scaleFactor).toLong()
+        if (duration > 0) {
+            val offset = (SystemClock.uptimeMillis() % duration) * bounds.width().toFloat() / duration
+            matrix.setTranslate(if (layoutDirection == View.LAYOUT_DIRECTION_RTL) -offset else offset, 0f)
+            paint.shader?.setLocalMatrix(matrix)
+            bar.postInvalidateOnAnimation()
+        }
+        super.draw(canvas)
     }
 }
 

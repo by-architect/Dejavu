@@ -138,7 +138,6 @@ import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.dejavu.ui.LockCover
 import org.mozilla.fenix.dejavu.ui.TapIcon
 import org.mozilla.fenix.dejavu.ui.awaitWindowFocus
-import org.mozilla.fenix.dejavu.ui.glass
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.ui.lockedContent
 import org.mozilla.fenix.dejavu.ui.mayAskToUnlock
@@ -1064,11 +1063,11 @@ fun DejavuHome(
     }
 }
 
-private const val SEARCH_BORDER_ALPHA = 0.65f
+private const val SEARCH_BACKGROUND_ALPHA = 0.10f
 
 @Composable
 private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) {
-    val border = MaterialTheme.colorScheme.onSurface.copy(alpha = SEARCH_BORDER_ALPHA)
+    val searchBackground = MaterialTheme.colorScheme.onSurface.copy(alpha = SEARCH_BACKGROUND_ALPHA)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
@@ -1085,7 +1084,8 @@ private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) 
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 48.dp)
-                .glass(glass.copy(border = border), CircleShape)
+                .clip(CircleShape)
+                .background(searchBackground)
                 .clickable(role = Role.Button, onClick = onSearchClick)
                 .padding(horizontal = 16.dp),
         ) {
