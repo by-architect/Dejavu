@@ -291,4 +291,6 @@ data class WorkspaceState(
 }
 
 /** Whether [a] and [b] are the same page, leaving out the part after "#" and a slash at the end. */
-fun isSamePage(a: String, b: String): Boolean = a.substringBefore('#').trimEnd('/') == b.substringBefore('#').trimEnd('/')
+fun isSamePage(a: String, b: String): Boolean = pageKey(a) == pageKey(b)
+
+internal fun pageKey(url: String): String = url.substringBefore('#').trimEnd('/')

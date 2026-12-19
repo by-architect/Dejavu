@@ -22,6 +22,8 @@ object SettingsSearch {
     /** Other words for settings, each with the keys of the settings it finds. */
     internal val SYNONYMS: List<Pair<List<String>, List<Int>>> = listOf(
         listOf("arc", "spaces", "space", "workspace") to listOf(R.string.pref_key_dejavu_tabs_workspaces),
+        listOf("brave", "chrome", "firefox", "edge", "safari", "sidebery", "import") to
+            listOf(R.string.pref_key_dejavu_tabs_import_export),
         listOf("freeze", "sleep", "suspend", "discard", "memory", "ram", "hibernate") to
             listOf(R.string.pref_key_dejavu_tab_sleep),
         listOf("container") to listOf(R.string.pref_key_dejavu_containers),

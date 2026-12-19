@@ -23,6 +23,9 @@ class SettingsSearchTest {
         assertTrue(finds("freeze", R.string.pref_key_dejavu_tab_sleep))
         assertTrue(finds("arc", R.string.pref_key_dejavu_tabs_workspaces))
         assertTrue(finds("oled", R.string.pref_key_light_theme))
+        assertTrue(finds("Brave", R.string.pref_key_dejavu_tabs_import_export))
+        assertTrue(finds("Chrome", R.string.pref_key_dejavu_tabs_import_export))
+        assertTrue(finds("Firefox", R.string.pref_key_dejavu_tabs_import_export))
     }
 
     @Test

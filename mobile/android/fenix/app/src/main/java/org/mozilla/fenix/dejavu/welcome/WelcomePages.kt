@@ -89,6 +89,7 @@ import org.mozilla.fenix.dejavu.home.ThemeColorDialog
 import org.mozilla.fenix.dejavu.home.ThemeColors
 import org.mozilla.fenix.dejavu.home.WallpaperTiles
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
+import org.mozilla.fenix.dejavu.tabimport.BrowserImportActions
 import org.mozilla.fenix.dejavu.ui.DejavuButtonStyle
 import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.WordFittedText
@@ -104,6 +105,20 @@ import org.mozilla.fenix.utils.Settings
 internal fun WelcomePageContent(page: WelcomePage, look: WelcomeLook?, onSignIn: () -> Unit) {
     when (page) {
         WelcomePage.INTRO -> IntroPage()
+        WelcomePage.IMPORT -> {
+            PageHeader(
+                icon = iconsR.drawable.mozac_ic_import_data_24,
+                title = R.string.dejavu_browser_import,
+                text = R.string.dejavu_browser_import_hint,
+            )
+            BrowserImportActions(Modifier.toPageEdges().rise(FIRST_CHOICE))
+            Text(
+                text = stringResource(R.string.dejavu_welcome_import_later),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 12.dp).rise(FIRST_CHOICE + 1),
+            )
+        }
         WelcomePage.SEARCH -> SearchPage()
         WelcomePage.LOOK -> if (look != null) LookPage(look)
         WelcomePage.BARS -> BarsPage()
@@ -333,7 +348,7 @@ private fun WallpaperChoices(look: WelcomeLook) {
  */
 @Composable
 private fun BarsPage() {
-    val settings = dejavuSettings()
+    val settings = rememberWelcomeSettings()
     val fenix = components
     val layout by settings.barsLayout.collectAsState()
     val searchAtBottom by settings.homeSearchAtBottom.collectAsState()
@@ -681,7 +696,7 @@ private fun applyTheme(activity: Activity, components: Components, choice: Theme
 }
 
 @Composable
-private fun dejavuSettings(): DejavuSettings {
+internal fun rememberWelcomeSettings(): DejavuSettings {
     val context = LocalContext.current
     val fenix = components
     return remember {

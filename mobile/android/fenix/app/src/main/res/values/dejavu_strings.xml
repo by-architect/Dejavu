@@ -948,6 +948,7 @@
     <string name="dejavu_welcome_title">Welcome to Dejavu</string>
     <!-- Text of the first welcome page. -->
     <string name="dejavu_welcome_text">A browser of workspaces, pinned tabs and gestures. Choose a few things now, and change them any time in Settings.</string>
+    <string name="dejavu_welcome_import_later">Choose which links to add to Essentials or pin in your workspace. You can also import later in Settings.</string>
     <!-- Title of the welcome page that picks the default search engine from a list. -->
     <string name="dejavu_welcome_search_title">Choose your search engine</string>
     <!-- Text of the search engine page. -->
@@ -1274,11 +1275,34 @@
     <string name="dejavu_tab_page_number">Page %1$d in this tab</string>
     <!-- Heading of the menu that tapping that number opens: the pages of the tab, newest first, to go back or forward to one. -->
     <string name="dejavu_tab_pages">Pages in this tab</string>
-    <!-- Entry of the Tabs, workspaces and containers settings, and title of the screen it opens, which moves tabs to and from Sidebery, a tab manager add-on for Firefox on computers. -->
+    <!-- Entry of the Tabs, workspaces and containers settings, and title of the screen it opens. -->
     <string name="dejavu_settings_tabs_import_export">Import and export tabs</string>
     <!-- Summary of that entry. "Sidebery" is the add-on's name and stays as it is. -->
-    <string name="dejavu_settings_tabs_import_export_summary">Move workspaces, folders and tabs to and from Sidebery</string>
-    <!-- Text at the top of that screen. "Panels" and "tab groups" are what Sidebery calls them. -->
+    <string name="dejavu_settings_tabs_import_export_summary">Import tabs from other browsers or move workspaces and tabs to and from Sidebery</string>
+    <string name="dejavu_browser_import">Import from another browser</string>
+    <string name="dejavu_browser_import_share">Import tabs to Dejavu</string>
+    <string name="dejavu_browser_import_hint" tools:ignore="BrandUsage">In Brave, Firefox, Chrome or another browser, select tabs and share them to “Import tabs to Dejavu”. You can also paste copied links or open an HTML bookmarks file or a text list of links.</string>
+    <string name="dejavu_browser_import_paste">Paste tab links</string>
+    <string name="dejavu_browser_import_file">Choose a file</string>
+    <string name="dejavu_browser_import_pins">Pinned tabs in %1$s</string>
+    <string name="dejavu_browser_import_hidden">Essentials are hidden on this phone. Turn on Show essentials in Settings to see them.</string>
+    <string name="dejavu_browser_import_replace">Importing removes the starter tabs and Essentials you haven’t changed. Your own tabs stay.</string>
+    <plurals name="dejavu_browser_import_overflow">
+        <item quantity="one">The first link goes to Essentials. The rest will be pinned in %2$s.</item>
+        <item quantity="other">The first %1$d links go to Essentials. The rest will be pinned in %2$s.</item>
+    </plurals>
+    <string name="dejavu_browser_import_clear">Deselect all</string>
+    <string name="dejavu_browser_import_empty">No web links found. Try copying tabs or choosing a bookmarks file.</string>
+    <string name="dejavu_browser_import_duplicate">These links are already in Essentials or pinned in this workspace.</string>
+    <string name="dejavu_browser_import_failed">Couldn’t read this file. Choose a bookmarks or text file up to 8 MB.</string>
+    <string name="dejavu_browser_import_no_picker">No file picker is available. Try pasting your links instead.</string>
+    <string name="dejavu_browser_import_workspace">Switch to an unlocked workspace on this phone to import tabs.</string>
+    <plurals name="dejavu_browser_import_done">
+        <item quantity="one">Imported %1$d tab</item>
+        <item quantity="other">Imported %1$d tabs</item>
+    </plurals>
+    <string name="dejavu_sidebery_heading" translatable="false">Sidebery</string>
+    <!-- "Panels" and "tab groups" are what Sidebery calls them. -->
     <string name="dejavu_sidebery_hint">Sidebery is a tab manager for Firefox on computers. Its panels are workspaces here, its tab groups are folders and its pinned tabs are essentials.</string>
     <!-- Button that saves the workspaces and tabs as a file Sidebery imports. -->
     <string name="dejavu_sidebery_export">Export to Sidebery</string>

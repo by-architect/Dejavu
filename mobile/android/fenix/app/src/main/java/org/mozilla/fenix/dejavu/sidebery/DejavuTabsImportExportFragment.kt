@@ -51,9 +51,11 @@ import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
 import org.mozilla.fenix.dejavu.settings.DejavuComposeFragment
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
+import org.mozilla.fenix.dejavu.settings.SettingsHeader
 import org.mozilla.fenix.dejavu.settings.SettingsHint
 import org.mozilla.fenix.dejavu.settings.settingsCard
 import org.mozilla.fenix.dejavu.sync.workspaceIconText
+import org.mozilla.fenix.dejavu.tabimport.BrowserImportActions
 import org.mozilla.fenix.dejavu.ui.DejavuButtonStyle
 import org.mozilla.fenix.dejavu.ui.DejavuDialog
 import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
@@ -63,7 +65,7 @@ import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceState
 import org.mozilla.fenix.ext.components
 
-/** Exports the workspaces and tabs to Sidebery, and imports Sidebery's, see [SideberyExport] and [SideberyImport]. */
+/** Imports tabs from other browsers and exchanges workspaces and tabs with Sidebery. */
 class DejavuTabsImportExportFragment : DejavuComposeFragment(R.string.dejavu_settings_tabs_import_export) {
     @Composable
     override fun DejavuScreen() {
@@ -97,6 +99,10 @@ class DejavuTabsImportExportFragment : DejavuComposeFragment(R.string.dejavu_set
         }
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            SettingsHeader(stringResource(R.string.dejavu_browser_import))
+            SettingsHint(stringResource(R.string.dejavu_browser_import_hint))
+            BrowserImportActions()
+            SettingsHeader(stringResource(R.string.dejavu_sidebery_heading))
             SettingsHint(stringResource(R.string.dejavu_sidebery_hint))
             IconListItem(
                 label = stringResource(R.string.dejavu_sidebery_export),

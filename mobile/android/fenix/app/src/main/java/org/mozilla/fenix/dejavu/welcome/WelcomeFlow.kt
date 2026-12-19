@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.components
+import org.mozilla.fenix.dejavu.features.wasUpdated
 import org.mozilla.fenix.dejavu.home.SystemBarIconsOver
 import org.mozilla.fenix.dejavu.home.WallpaperImage
 import org.mozilla.fenix.dejavu.home.WallpaperTheme
@@ -89,9 +90,6 @@ import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceTheme
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpaper
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpapers
-
-/** The welcome pages, in the order they show. */
-internal enum class WelcomePage { INTRO, SEARCH, LOOK, BARS, THEME, ADS, DEFAULT_BROWSER, SYNC }
 
 /**
  * The welcome pages, on [page]: the progress and Skip above, Back and Next below. Behind them is the look of the
@@ -128,7 +126,8 @@ internal fun WelcomeFlow(page: Int, onPage: (Int) -> Unit, onDone: (signIn: Bool
         DisposableEffect(look) { onDispose { look.save() } }
     }
 
-    val pages = WelcomePage.entries
+    val settings = rememberWelcomeSettings()
+    val pages = remember { WelcomePage.forSetup(settings.welcomeSeen.value, context.wasUpdated()) }
     val shown = page.coerceIn(pages.indices)
     val isLast = shown == pages.lastIndex
     val next = { if (isLast) onDone(false) else onPage(shown + 1) }
