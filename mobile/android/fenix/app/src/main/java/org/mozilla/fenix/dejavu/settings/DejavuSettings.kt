@@ -328,7 +328,7 @@ class DejavuSettings private constructor(context: Context) {
      */
     val tipsMode: StateFlow<TipsMode> = _tipsMode.asStateFlow()
 
-    /** Keys of the tips that were shown and closed, or whose gesture the user made. */
+    /** Keys of the tips the user acknowledged or hid. */
     val seenTips: StateFlow<Set<String>> = _seenTips.asStateFlow()
 
     /** Keys of the new things the user looked at, see [org.mozilla.fenix.dejavu.discover.NewThing]. */

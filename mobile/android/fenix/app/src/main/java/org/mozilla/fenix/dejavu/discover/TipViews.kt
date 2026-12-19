@@ -5,7 +5,6 @@
 package org.mozilla.fenix.dejavu.discover
 
 import android.os.StrictMode
-import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -31,13 +30,10 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,8 +83,6 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.collectLatest
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.features.dataStartVersion
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
@@ -132,10 +126,9 @@ internal fun Modifier.tipTarget(
 }
 
 /**
- * Shows the tips of [screen] while [allowed], once the screen has kept still for a moment: the bubble of the first tip
- * due whose place is in view, of the ones the chosen [TipsMode] shows, and when [drawsTargets], the ring and the finger
- * over its place, drawn across [modifier], which then covers the screen. Touches go through to the screen; one outside
- * the bubble closes it. A menu or a dialog over the screen takes the window's focus, and hides the tip until it closes.
+ * Shows one tip at a time on [screen] while [allowed]. Touches outside the bubble go through to the screen.
+ * Menus and dialogs temporarily hide the tip. When [drawsTargets], the host draws the ring and finger across
+ * [modifier], which covers the screen.
  */
 @Composable
 internal fun TipHost(
@@ -154,25 +147,20 @@ internal fun TipHost(
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val focused = LocalWindowInfo.current.isWindowFocused
     val active = allowed && mode != TipsMode.OFF && focused && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    val latestSeen by rememberUpdatedState(seen)
-    val latestMode by rememberUpdatedState(mode)
-    LaunchedEffect(screen, active) {
-        Tips.hide(screen)
-        if (!active) return@LaunchedEffect
-        delay(if (screen == TipScreen.PAGE) PAGE_SETTLE_MS else HOME_SETTLE_MS)
-        snapshotFlow { Tips.pick(screen, latestSeen) { it.showsIn(latestMode, startVersion) } }.collectLatest { tip ->
-            if (tip != null && Tips.shown != tip) delay(Tips.pauseLeft())
-            Tips.show(tip)
+    var current by remember(screen, mode) { mutableStateOf<TipTarget?>(null) }
+    fun pick(seenKeys: Set<String>) = Tips.pick(screen, seenKeys, current?.tip) { it.showsIn(mode, startVersion) }
+
+    val tip = if (active) pick(seen) else null
+    val target = tip?.let(Tips::targetOf)
+    DisposableEffect(screen, mode, target?.tip, target?.text) {
+        if (target != null) {
+            current = target
+            Tips.show(target.tip)
         }
-    }
-    // A tip left showing goes with its screen, and shows again next time.
-    DisposableEffect(screen) {
         onDispose { Tips.hide(screen) }
     }
 
-    val tip = Tips.shown?.takeIf { it.screen == screen }
-    val target = tip?.let(Tips::targetOf)
-    val placement = remember(tip) { BubblePlacement() }
+    val placement = remember(tip ?: current?.tip) { BubblePlacement() }
     if (drawsTargets) {
         val clock = tipClock(tip.takeIf { target != null })
         val ink = MaterialTheme.colorScheme.onSurface
@@ -191,15 +179,15 @@ internal fun TipHost(
                 },
         )
     }
-    if (tip != null && target != null) {
+    if (tip != null) {
         key(tip) {
             TipBubble(
-                text = stringResource(target.text),
-                place = target.bounds,
+                text = stringResource(target?.text ?: current?.text ?: tip.text),
+                place = target?.bounds,
                 placement = placement,
-                onGotIt = { Tips.done(tip) },
+                hasNext = pick(seen + tip.key) != null,
+                onNext = { settings.markTipSeen(tip.key) },
                 onHide = { Tips.hideAll(settings) },
-                onTouchedElsewhere = { readable -> if (readable) Tips.done(tip) else Tips.putOff(tip) },
             )
         }
     }
@@ -224,29 +212,25 @@ private fun tipClock(tip: Tip?): State<Long> = produceState(0L, tip) {
 }
 
 /**
- * The bubble of a tip saying [text], next to its [place] in the window: below it, or above it without room below, its
- * arrow pointing at it, as it tells [placement]. It grows out of its arrow. [onTouchedElsewhere] learns of a touch
- * outside it, which closes it, and whether the bubble showed long enough to be read.
+ * Shows [text] next to [place] with an arrow while the target is in view. [onNext] acknowledges just this tip.
  */
 @Composable
 private fun TipBubble(
     text: String,
-    place: Rect,
+    place: Rect?,
     placement: BubblePlacement,
-    onGotIt: () -> Unit,
+    hasNext: Boolean,
+    onNext: () -> Unit,
     onHide: () -> Unit,
-    onTouchedElsewhere: (readable: Boolean) -> Unit,
 ) {
     val density = LocalDensity.current
-    val shownAt = remember { SystemClock.uptimeMillis() }
     val top = WindowInsets.statusBars.getTop(density)
     val position = with(density) {
-        BubblePosition(place.roundToIntRect(), BUBBLE_MARGIN.roundToPx(), top, PLACE_GAP.roundToPx(), placement)
+        BubblePosition(place?.roundToIntRect(), BUBBLE_MARGIN.roundToPx(), top, PLACE_GAP.roundToPx(), placement)
     }
     Popup(
         popupPositionProvider = position,
-        onDismissRequest = { onTouchedElsewhere(SystemClock.uptimeMillis() - shownAt >= READ_MS) },
-        properties = PopupProperties(focusable = false, dismissOnBackPress = false, dismissOnClickOutside = true),
+        properties = PopupProperties(focusable = false, dismissOnBackPress = false, dismissOnClickOutside = false),
     ) {
         val appear = remember { Animatable(0f) }
         LaunchedEffect(Unit) {
@@ -267,7 +251,11 @@ private fun TipBubble(
                     scaleX = lerp(BUBBLE_START_SCALE, 1f, grown)
                     scaleY = scaleX
                     transformOrigin = TransformOrigin(
-                        pivotFractionX = if (size.width > 0f) (arrowX / size.width).coerceIn(0f, 1f) else CENTER,
+                        pivotFractionX = if (arrowX != null && size.width > 0f) {
+                            (arrowX / size.width).coerceIn(0f, 1f)
+                        } else {
+                            CENTER
+                        },
                         pivotFractionY = if (below) 0f else 1f,
                     )
                 }
@@ -295,10 +283,10 @@ private fun TipBubble(
                     Text(stringResource(R.string.dejavu_tip_hide))
                 }
                 TextButton(
-                    onClick = onGotIt,
+                    onClick = onNext,
                     colors = ButtonDefaults.textButtonColors(contentColor = colors.inversePrimary),
                 ) {
-                    Text(stringResource(R.string.dejavu_tip_got_it))
+                    Text(stringResource(if (hasNext) R.string.dejavu_features_next else R.string.dejavu_tip_got_it))
                 }
             }
         }
@@ -309,9 +297,9 @@ private fun TipBubble(
  * Where the bubble of a tip went: below its place or above it, with its arrow [arrowX] from its left edge, and its
  * [bounds] in the window.
  */
-private class BubblePlacement {
+internal class BubblePlacement {
     var below by mutableStateOf(true)
-    var arrowX by mutableFloatStateOf(0f)
+    var arrowX by mutableStateOf<Float?>(null)
     var bounds by mutableStateOf(IntRect.Zero)
 }
 
@@ -319,8 +307,8 @@ private class BubblePlacement {
  * Puts a tip's bubble [gap] below its [place], or above it when it does not fit below, between the window's sides
  * [margin] in, and below the status bar's [top]. It tells [placement] where it went.
  */
-private data class BubblePosition(
-    private val place: IntRect,
+internal data class BubblePosition(
+    private val place: IntRect?,
     private val margin: Int,
     private val top: Int,
     private val gap: Int,
@@ -333,12 +321,19 @@ private data class BubblePosition(
         popupContentSize: IntSize,
     ): IntOffset {
         val height = popupContentSize.height
-        val below = place.bottom + gap + height <= windowSize.height - margin || place.top - gap - height < top + margin
-        val x = (place.center.x - popupContentSize.width / 2)
+        val anchor = place?.takeIf { it.bottom > top && it.top < windowSize.height }
+        val bottom = (windowSize.height - margin - height).coerceAtLeast(top + margin)
+        val below = anchor == null || anchor.bottom + gap <= bottom || anchor.top - gap - height < top + margin
+        // Keep the bubble in place without an arrow while the toolbar is scrolled away.
+        val x = (anchor?.let { it.center.x - popupContentSize.width / 2 } ?: placement.bounds.left)
             .coerceIn(margin, (windowSize.width - margin - popupContentSize.width).coerceAtLeast(margin))
-        val y = if (below) place.bottom + gap else place.top - gap - height
+        val y = when {
+            anchor == null -> placement.bounds.top
+            below -> anchor.bottom + gap
+            else -> anchor.top - gap - height
+        }.coerceIn(top + margin, bottom)
         placement.below = below
-        placement.arrowX = (place.center.x - x).toFloat()
+        placement.arrowX = anchor?.let { (it.center.x - x).toFloat() }
         placement.bounds = IntRect(IntOffset(x, y), popupContentSize)
         return IntOffset(x, y)
     }
@@ -349,13 +344,14 @@ private data class BubblePosition(
  * from its left edge. The room for the arrow is kept above and below the bubble's rounded card.
  */
 private class BubbleShape(
-    private val arrowX: Float,
+    private val arrowX: Float?,
     private val below: Boolean,
     private val arrow: Float,
     private val corner: Float,
 ) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val card = Rect(0f, arrow, size.width, size.height - arrow)
+        if (arrowX == null) return Outline.Rounded(RoundRect(card, CornerRadius(corner)))
         val x = arrowX.coerceIn(corner + arrow, (size.width - corner - arrow).coerceAtLeast(corner + arrow))
         val path = Path().apply {
             addRoundRect(RoundRect(card, CornerRadius(corner)))
@@ -525,11 +521,6 @@ private fun DrawScope.ripple(center: Offset, spread: Float, ink: Color) {
 }
 
 private const val CENTER = 0.5f
-private const val HOME_SETTLE_MS = 1_200L
-private const val PAGE_SETTLE_MS = 2_000L
-
-// A bubble closed by a touch elsewhere this soon after it showed was not read, so it comes back later.
-private const val READ_MS = 2_500L
 
 private val BUBBLE_MAX_WIDTH = 300.dp
 private val BUBBLE_MARGIN = 16.dp
