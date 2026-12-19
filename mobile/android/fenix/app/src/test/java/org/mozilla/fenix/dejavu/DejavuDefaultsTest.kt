@@ -4,12 +4,15 @@
 
 package org.mozilla.fenix.dejavu
 
+import android.content.Context
 import android.graphics.Bitmap
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import io.mockk.every
 import mozilla.components.browser.state.search.SearchEngine
+import mozilla.components.concept.engine.Engine
 import mozilla.components.support.test.robolectric.testContext
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -28,6 +31,30 @@ class DejavuDefaultsTest {
     fun setup() {
         settings = Settings(testContext)
         every { testContext.components.settings } returns settings
+    }
+
+    @Test
+    fun `a new install starts with DNS over HTTPS off and no update notice`() {
+        assertEquals(Engine.DohSettingsMode.OFF, settings.getDohSettingsMode())
+        assertFalse(DejavuDefaults.takeDnsNotice(testContext))
+    }
+
+    @Test
+    fun `updating turns off every DNS mode once and keeps later choices`() {
+        val prefs = testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE)
+        Engine.DohSettingsMode.entries.forEach { previous ->
+            prefs.edit { putInt("defaults_version", 11) }
+            settings.setDohSettingsMode(previous)
+            DejavuDefaults.applyOnce(testContext)
+            assertEquals(Engine.DohSettingsMode.OFF, settings.getDohSettingsMode())
+            assertTrue(DejavuDefaults.takeDnsNotice(testContext))
+            assertFalse(DejavuDefaults.takeDnsNotice(testContext))
+
+            settings.setDohSettingsMode(Engine.DohSettingsMode.MAX)
+            DejavuDefaults.applyOnce(testContext)
+            assertEquals(Engine.DohSettingsMode.MAX, settings.getDohSettingsMode())
+            assertFalse(DejavuDefaults.takeDnsNotice(testContext))
+        }
     }
 
     @Test

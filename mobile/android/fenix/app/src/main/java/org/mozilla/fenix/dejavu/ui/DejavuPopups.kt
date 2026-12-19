@@ -345,6 +345,7 @@ fun DejavuDialogButton(
     onClick: () -> Unit,
     style: DejavuButtonStyle = DejavuButtonStyle.Tonal,
     enabled: Boolean = true,
+    modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
     val colors = when (style) {
@@ -364,6 +365,7 @@ fun DejavuDialogButton(
     }
     Button(
         onClick = onClick,
+        modifier = modifier,
         enabled = enabled,
         shape = CircleShape,
         colors = colors,

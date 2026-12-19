@@ -40,7 +40,6 @@ internal object WorkspaceSerializer {
                     id = newWorkspaceId(),
                     name = defaultName,
                     icon = Workspace.HomeIcon,
-                    theme = WorkspaceTheme.Gold,
                     createdAt = now,
                     updatedAt = now,
                 ),

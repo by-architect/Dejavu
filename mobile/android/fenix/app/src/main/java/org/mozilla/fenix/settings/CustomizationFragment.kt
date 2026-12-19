@@ -200,6 +200,14 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             // Dejavu: the colors that run through the address bar while a page loads.
             setupLoadingColorsCategory()
             setupAnimationSwitches()
+            val settings = dejavuSettings()
+            requirePreference<SwitchPreferenceCompat>(R.string.pref_key_dejavu_essential_names).apply {
+                isChecked = settings.essentialNames.value
+                onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, value ->
+                    settings.setEssentialNames(value == true)
+                    true
+                }
+            }
             setupMoreMenuEditButton()
             return
         }

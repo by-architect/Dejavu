@@ -162,7 +162,8 @@ last, or a private tab. Back takes you straight back to the app you came from.
 - **Workspaces:** Keep work, study and personal browsing apart. Each workspace has its own icon, color theme and tabs,
   and you swipe between them. A private workspace keeps private tabs in one place.
 - **Pinned tabs, essentials and folders:** Pin the tabs you come back to, sort them into folders, and keep your
-  favorite sites as essentials at the top of the home screen.
+  favorite sites as essentials at the top of the home screen. Tap **Pinned tabs** to fold or unfold the list in each
+  workspace. In **Customize**, you can show names in Essentials tiles and choose a black, yellow, blue or classic app icon.
 - **Containers:** Tabs in a container keep their own cookies and site data, so you can stay signed in to two accounts
   at once. A workspace can open all its tabs in a container. Temporary containers delete their data after their last
   tab is closed. Hold the page count in the address bar to move a tab to another container.
@@ -183,7 +184,8 @@ last, or a private tab. Back takes you straight back to the app you came from.
 - **HTML files:** Open HTML files from your file manager or other apps, each in a tab of its own, kept apart from your
   sites and their data.
 - **Private by default:** Telemetry, studies, search suggestions and sponsored content are off until you turn them
-  on, and there are no ads. Secure DNS is on, and moves on to Mullvad or Cloudflare when Quad9 can't be reached.
+  on, and there are no ads. DNS over HTTPS is off by default because it can prevent sites from loading on some networks.
+  You can turn it on in **Settings** under **Tracking protection**.
 - **Site shield:** Tap the shield in the address bar to see how a site is protected: its TLS version, cipher and
   certificate down to the RSA or ECDSA key and SHA signature, the trackers blocked, uBlock Origin on the site, and
   whether secure DNS looked it up. Turn tracking protection or secure DNS off for just that site from there.

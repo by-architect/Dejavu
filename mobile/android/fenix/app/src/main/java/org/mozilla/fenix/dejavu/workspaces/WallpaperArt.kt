@@ -39,12 +39,12 @@ enum class WallpaperArt(val key: String, val ground: Int, val glows: List<Glow>)
     /** A blurred white, which a fresh install starts with in the light theme. */
     WHITE(
         "white",
-        0xFFF7F7F9.toInt(),
+        0xFFF4F6FA.toInt(),
         listOf(
-            Glow(0xFFE2E5EC.toInt(), 0.08f, 0.1f, 0.6f, 0.85f),
-            Glow(0xFFFFFFFF.toInt(), 0.92f, 0.42f, 0.42f, 0.9f),
-            Glow(0xFFD9DCE4.toInt(), 0.22f, 0.95f, 0.62f, 0.75f),
-            Glow(0xFFEEEAE4.toInt(), 0.95f, 0.92f, 0.4f, 0.55f),
+            Glow(0xFFFFFFFF.toInt(), 0.08f, 0.1f, 0.55f, 1f),
+            Glow(0xFFFFFFFF.toInt(), 0.95f, 0.42f, 0.36f, 1f),
+            Glow(0xFFFFFFFF.toInt(), 0.28f, 0.97f, 0.6f, 1f),
+            Glow(0xFFFFFFFF.toInt(), 0.96f, 0.92f, 0.4f, 0.95f),
         ),
     ),
 
@@ -144,7 +144,7 @@ enum class WallpaperArt(val key: String, val ground: Int, val glows: List<Glow>)
         }
         val grain = Paint().apply {
             shader = BitmapShader(grainBitmap, Shader.TileMode.REPEAT, Shader.TileMode.REPEAT)
-            alpha = GRAIN_ALPHA
+            alpha = if (this@WallpaperArt == WHITE) WHITE_GRAIN_ALPHA else GRAIN_ALPHA
         }
         canvas.drawRect(0f, 0f, picture.width.toFloat(), picture.height.toFloat(), grain)
         return picture
@@ -163,6 +163,7 @@ enum class WallpaperArt(val key: String, val ground: Int, val glows: List<Glow>)
 private const val HALF = 0.5
 private const val OPAQUE = 255
 private const val GRAIN_ALPHA = 15
+private const val WHITE_GRAIN_ALPHA = 4
 
 // How a glow fades from its center to its edge: how much of its strength shows at each stop.
 private val STOPS = floatArrayOf(0f, 0.35f, 0.7f, 1f)

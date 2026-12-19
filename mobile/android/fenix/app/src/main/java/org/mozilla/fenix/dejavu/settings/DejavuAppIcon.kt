@@ -26,19 +26,20 @@ import org.mozilla.gecko.search.SearchWidgetProvider
 
 /**
  * The icons Customize offers for Dejavu on the home screen and in the list of apps. Each is an activity alias of the
- * manifest, of which one is enabled at a time: the yellow icon is the App alias that every install starts with.
+ * manifest, of which one is enabled at a time. The black icon is the App alias that every install starts with.
  *
  * @property appIcon The alias, as Firefox's icon picker knows it.
  * @property label What Customize calls the icon.
  * @property splash The theme of the splash screen Dejavu starts with while the icon is picked, from Android 13 on;
- * none for the manifest's, which shows the yellow logo.
+ * none for the manifest's, which shows the black logo.
  */
 internal enum class DejavuAppIcon(
     val appIcon: AppIcon,
     @param:StringRes val label: Int,
     @param:StyleRes val splash: Int,
 ) {
-    YELLOW(AppIcon.AppDefault, R.string.dejavu_app_icon_yellow, Resources.ID_NULL),
+    BLACK(AppIcon.AppDefault, R.string.dejavu_app_icon_black, Resources.ID_NULL),
+    YELLOW(AppIcon.AppDejavuYellow, R.string.dejavu_app_icon_yellow, R.style.DejavuSplashYellow),
     BLUE(AppIcon.AppDejavuBlue, R.string.dejavu_app_icon_blue, R.style.DejavuSplashBlue),
     CLASSIC(AppIcon.AppDejavuClassic, R.string.dejavu_app_icon_classic, R.style.DejavuSplashClassic),
     ;
@@ -72,7 +73,7 @@ internal enum class DejavuAppIcon(
                 packageManager = DefaultPackageManagerWrapper(context.packageManager),
                 packageName = context.packageName,
             ).selectedAppIcon
-            return entries.firstOrNull { it.appIcon == shown } ?: YELLOW
+            return entries.firstOrNull { it.appIcon == shown } ?: BLACK
         }
 
         /**

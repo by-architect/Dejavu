@@ -4,7 +4,7 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="SplashScreenThemeBase" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenAnimatedIcon">@drawable/dejavu_splash_logo</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/dejavu_splash_logo_black</item>
         <item name="windowSplashScreenBackground">@color/fx_mobile_splashscreen_background</item>
         <item name="postSplashScreenTheme">@style/NormalTheme</item>
         <item name="windowSplashScreenAnimationDuration">12000</item>
@@ -149,7 +149,7 @@
         <!-- Dejavu: its own logo and name in place of Firefox's. -->
         <item name="fenixLogo">@drawable/dejavu_logo_wordmark</item>
         <item name="fenixWordmarkText">@drawable/dejavu_wordmark</item>
-        <item name="fenixWordmarkLogo">@drawable/dejavu_logo</item>
+        <item name="fenixWordmarkLogo">@drawable/dejavu_logo_black</item>
         <item name="mozac_ic_private_mode_circle_fill_background_color">@android:color/transparent</item>
         <item name="mozac_ic_private_mode_circle_fill_icon_color">@color/fx_mobile_on_surface</item>
         <item name="mozac_ic_shield_slash_bg_fill_critical">?attr/colorOnSurface</item>
@@ -420,7 +420,7 @@
         <!-- Dejavu: its own logo and name in place of Firefox's. -->
         <item name="fenixLogo">@drawable/dejavu_logo_wordmark</item>
         <item name="fenixWordmarkText">@drawable/dejavu_wordmark</item>
-        <item name="fenixWordmarkLogo">@drawable/dejavu_logo</item>
+        <item name="fenixWordmarkLogo">@drawable/dejavu_logo_black</item>
         <item name="mozac_ic_private_mode_circle_fill_background_color">@color/novaWhite</item>
         <item name="mozac_ic_private_mode_circle_fill_icon_color">@color/fx_mobile_private_layer_color_2</item>
         <item name="mozac_ic_shield_slash_bg_fill_critical">?attr/colorOnSurface</item>
@@ -604,7 +604,6 @@
     </style>
 
     <style name="CreateCollectionDialogStyle" parent="DialogStyleBase"/>
-    <style name="CreateShortcutDialogStyle" parent="DialogStyleBase"/>
     <style name="ResearchSurfaceDialogStyle" parent="NormalThemeBase">
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowTranslucentNavigation">false</item>

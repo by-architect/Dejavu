@@ -148,7 +148,7 @@ private fun IntroPage() {
 private fun EchoLogo() {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) { progress.animateTo(1f, tween(ECHO_MS, easing = FastOutSlowInEasing)) }
-    val logo = iconPainter(R.drawable.dejavu_logo)
+    val logo = iconPainter(R.drawable.dejavu_logo_black)
     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(LOGO_SIZE * ECHO_ROOM)) {
         ECHOES.forEach { (scale, strength) ->
             Image(

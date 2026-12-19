@@ -4,5 +4,5 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 <resources>
     <!-- Dejavu: its logo in place of Firefox's, in every build type. -->
-    <drawable name="ic_firefox">@drawable/dejavu_logo</drawable>
+    <drawable name="ic_firefox">@drawable/dejavu_logo_black</drawable>
 </resources>

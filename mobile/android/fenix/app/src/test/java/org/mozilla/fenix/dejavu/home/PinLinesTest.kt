@@ -32,6 +32,7 @@ class PinLinesTest {
         pins: List<PinnedItem>,
         vararg splits: Pair<String, String>,
         zenSplits: List<PinnedSplit> = emptyList(),
+        collapsed: Boolean = false,
     ): List<List<String>> {
         val state = WorkspaceState(
             workspaces = listOf(Workspace(id = "workspace", name = "Workspace", createdAt = 1L, updatedAt = 1L)),
@@ -41,7 +42,19 @@ class PinLinesTest {
             splits = splits.mapIndexed { index, (first, second) -> SplitView("split$index", listOf(first, second)) },
             pinnedSplits = zenSplits,
         )
-        return pinLines(state.pinnedTree("workspace"), state).map { line -> line.entries.map { it.item.id } }
+        return pinLines(state, "workspace", collapsed).map { line -> line.entries.map { it.item.id } }
+    }
+
+    @Test
+    fun `folding hides all rows and reopening preserves closed folders and split pins`() {
+        val pins = listOf(
+            pin("folder", kind = PinKind.FOLDER).copy(collapsed = true),
+            pin("child", parentId = "folder"),
+            pin("a"),
+            pin("b"),
+        )
+        assertEquals(emptyList<List<String>>(), rows(pins, "tab-a" to "tab-b", collapsed = true))
+        assertEquals(listOf(listOf("folder"), listOf("a", "b")), rows(pins, "tab-a" to "tab-b"))
     }
 
     @Test
