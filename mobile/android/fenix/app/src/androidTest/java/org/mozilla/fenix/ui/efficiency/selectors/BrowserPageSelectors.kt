@@ -222,19 +222,19 @@ object BrowserPageSelectors : SelectorContainer {
             description = "Snackbar message '$text' (Compose)",
         )
 
-    val TRANSLATION_SHEET =
+    val TRANSLATION_DIALOG_CLOSE =
         Selector(
-            strategy = SelectorStrategy.UIAUTOMATOR2_BY_RES,
-            value = "design_bottom_sheet",
-            description = "Translation bottom sheet",
-            groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET),
+            strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,
+            value = getStringResource(R.string.translation_option_bottom_sheet_close_content_description),
+            description = "Close translation dialog",
+            groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET, Group.TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
     val TRANSLATION_SHEET_TITLE =
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translations_bottom_sheet_title_first_time, argument = shortAppName),
-            description = "Translation bottom sheet title",
+            description = "Translation dialog title",
             groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
@@ -242,7 +242,7 @@ object BrowserPageSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translations_bottom_sheet_translate_from),
-            description = "Translation bottom sheet translate from dropdown",
+            description = "Translation dialog translate from dropdown",
             groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
@@ -250,7 +250,7 @@ object BrowserPageSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translations_bottom_sheet_translate_to),
-            description = "Translation bottom sheet translate to dropdown",
+            description = "Translation dialog translate to dropdown",
             groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET, Group.TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
@@ -258,7 +258,7 @@ object BrowserPageSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translations_bottom_sheet_positive_button),
-            description = "Translation bottom sheet translate button",
+            description = "Translation dialog translate button",
             groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET, Group.TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
@@ -266,7 +266,7 @@ object BrowserPageSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translations_bottom_sheet_negative_button),
-            description = "Translation bottom sheet not now button",
+            description = "Translation dialog not now button",
             groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
@@ -274,7 +274,7 @@ object BrowserPageSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translations_bottom_sheet_negative_button_restore),
-            description = "Translated bottom sheet show original button",
+            description = "Translated dialog show original button",
             groups = setOf(Group.TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
@@ -288,23 +288,15 @@ object BrowserPageSelectors : SelectorContainer {
                     translatedFrom,
                     translatedTo,
                 ),
-            description = "Translated bottom sheet title translation completed",
+            description = "Translated dialog title translation completed",
         )
 
     val TRANSLATED_SHEET_TRANSLATION_OPTIONS_BUTTON =
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,
             value = getStringResource(R.string.translation_option_bottom_sheet_title_heading),
-            description = "Translated bottom sheet translation options button",
+            description = "Translated dialog translation options button",
             groups = setOf(Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET, Group.TRANSLATED_PAGE_TRANSLATION_SHEET),
-        )
-
-    val TRANSLATED_SHEET_HANDLE =
-        Selector(
-            strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,
-            value = getStringResource(R.string.translation_option_bottom_sheet_close_content_description),
-            description = "Translated bottom sheet handle",
-            groups = setOf(Group.TRANSLATED_PAGE_TRANSLATION_SHEET),
         )
 
     @Suppress("ktlint:standard:function-naming", "FunctionName")

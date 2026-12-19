@@ -13,6 +13,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -60,7 +61,10 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -194,7 +198,8 @@ fun DejavuDialog(
 
 /**
  * The card of a [DejavuDialog], for dialogs whose window is made elsewhere, like the dialog fragments of Firefox's
- * prompts. Its window should be see-through and as wide as the screen; the card keeps its own margins.
+ * prompts. Its window should be see-through and as wide as the screen. [titleAction] sits at the end of the title.
+ * In short windows the whole card scrolls so the title and buttons leave room for the content.
  */
 @Composable
 fun DejavuDialogCard(
@@ -203,61 +208,70 @@ fun DejavuDialogCard(
     modifier: Modifier = Modifier,
     @DrawableRes icon: Int? = null,
     iconImage: ImageBitmap? = null,
+    titleAction: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier = modifier
-            .padding(horizontal = DIALOG_MARGIN, vertical = DIALOG_MARGIN)
-            .widthIn(max = DIALOG_MAX_WIDTH)
-            .fillMaxWidth()
-            .shadow(DIALOG_SHADOW, DejavuPopup.DialogShape)
-            .clip(DejavuPopup.DialogShape)
-            .background(DejavuPopup.containerColor)
-            .popupGlow()
-            .border(1.dp, DejavuPopup.edgeColor, DejavuPopup.DialogShape)
-            .padding(DIALOG_PADDING),
+    BoxWithConstraints(
+        modifier = modifier.padding(DIALOG_MARGIN),
+        contentAlignment = Alignment.Center,
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (iconImage != null) {
-                Image(bitmap = iconImage, contentDescription = null, modifier = Modifier.size(40.dp))
-                Spacer(Modifier.width(14.dp))
-            } else if (icon != null) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer),
-                ) {
-                    Icon(
-                        painter = iconPainter(icon),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(22.dp),
-                    )
-                }
-                Spacer(Modifier.width(14.dp))
-            }
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-        }
+        val scrollAll = maxHeight < MIN_FIXED_ACTIONS_HEIGHT * LocalDensity.current.fontScale.coerceAtLeast(1f)
+        val scroll = Modifier.verticalScroll(rememberScrollState())
         Column(
             modifier = Modifier
-                .padding(top = 16.dp)
-                .weight(1f, fill = false)
-                .verticalScroll(rememberScrollState()),
+                .widthIn(max = DIALOG_MAX_WIDTH)
+                .fillMaxWidth()
+                .shadow(DIALOG_SHADOW, DejavuPopup.DialogShape)
+                .clip(DejavuPopup.DialogShape)
+                .background(DejavuPopup.containerColor)
+                .popupGlow()
+                .border(1.dp, DejavuPopup.edgeColor, DejavuPopup.DialogShape)
+                .then(if (scrollAll) scroll else Modifier)
+                .padding(DIALOG_PADDING),
         ) {
-            CompositionLocalProvider(
-                LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
-                LocalTextStyle provides MaterialTheme.typography.bodyMedium,
-            ) {
-                content()
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (iconImage != null) {
+                    Image(bitmap = iconImage, contentDescription = null, modifier = Modifier.size(40.dp))
+                    Spacer(Modifier.width(14.dp))
+                } else if (icon != null) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                    ) {
+                        Icon(
+                            painter = iconPainter(icon),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                    Spacer(Modifier.width(14.dp))
+                }
+                Text(
+                    text = title,
+                    modifier = Modifier.weight(1f).semantics { heading() },
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                titleAction?.invoke()
             }
+            Column(
+                modifier = Modifier
+                    .padding(top = 16.dp)
+                    .then(if (scrollAll) Modifier else Modifier.weight(1f, fill = false).then(scroll)),
+            ) {
+                CompositionLocalProvider(
+                    LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
+                    LocalTextStyle provides MaterialTheme.typography.bodyMedium,
+                ) {
+                    content()
+                }
+            }
+            DejavuButtonRow(modifier = Modifier.fillMaxWidth().padding(top = 24.dp), content = buttons)
         }
-        DejavuButtonRow(modifier = Modifier.fillMaxWidth().padding(top = 24.dp), content = buttons)
     }
 }
 
@@ -434,6 +448,7 @@ private val ToolbarMenuCard: @Composable (Modifier, @Composable () -> Unit) -> U
 fun DejavuMenuItem(
     text: String,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     leadingIcon: (@Composable () -> Unit)? = null,
     trailingIcon: (@Composable () -> Unit)? = null,
@@ -451,7 +466,7 @@ fun DejavuMenuItem(
             )
         },
         onClick = onClick,
-        modifier = Modifier.padding(horizontal = ITEM_INSET).clip(DejavuPopup.ItemShape),
+        modifier = modifier.padding(horizontal = ITEM_INSET).clip(DejavuPopup.ItemShape),
         leadingIcon = leadingIcon,
         trailingIcon = trailingIcon,
         enabled = enabled,
@@ -490,6 +505,7 @@ private const val TINT_STRENGTH = 0.8f
 private const val MAX_TINT = 0.45f
 private val DIALOG_MARGIN = 24.dp
 private val DIALOG_MAX_WIDTH = 560.dp
+private val MIN_FIXED_ACTIONS_HEIGHT = 260.dp
 private val DIALOG_PADDING = 24.dp
 private val DIALOG_SHADOW = 12.dp
 private val MENU_SHADOW = 8.dp

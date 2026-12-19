@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import org.mozilla.fenix.utils.DELAY_MS_TRANSLATIONS
 import org.mozilla.fenix.utils.DURATION_MS_TRANSLATIONS
 import org.mozilla.fenix.utils.contentGrowth
@@ -19,11 +20,12 @@ import org.mozilla.fenix.utils.exitSubmenu
 
 @Composable
 internal fun TranslationsAnimation(
-    showMainSheet: Boolean,
+    showMainPage: Boolean,
     content: @Composable AnimatedVisibilityScope.(Boolean) -> Unit,
 ) {
     AnimatedContent(
-        targetState = showMainSheet,
+        targetState = showMainPage,
+        contentAlignment = Alignment.Center,
         transitionSpec = {
             if (initialState && !targetState) {
                 // Entering the settings area from the main translation area
@@ -56,7 +58,7 @@ internal fun TranslationsAnimation(
             }
         },
         label = "TranslationsAnimation",
-    ) { showMainPage ->
-        content(showMainPage)
+    ) { mainPage ->
+        content(mainPage)
     }
 }

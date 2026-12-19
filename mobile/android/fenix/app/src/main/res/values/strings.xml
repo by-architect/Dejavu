@@ -3425,8 +3425,8 @@
     <string name="translation_option_bottom_sheet_translation_settings">Translation settings</string>
     <!-- Button text for the button that will take the user to a website to learn more about how translations works in the given app. %1$s is the name of the app (for example "Firefox"). -->
     <string name="translation_option_bottom_sheet_about_translations">About translations in %1$s</string>
-    <!-- Content description (not visible, for screen readers etc.) for closing the translations bottom sheet. -->
-    <string name="translation_option_bottom_sheet_close_content_description">Close Translations sheet</string>
+    <!-- Content description for closing the translation dialog. -->
+    <string name="translation_option_bottom_sheet_close_content_description">Close translations</string>
     <!-- The title of the warning card informs the user that an error has occurred at page settings. -->
     <string name="translation_option_bottom_sheet_error_warning_text">Some settings are temporarily unavailable.</string>
 
@@ -4185,7 +4185,7 @@
     <!-- Content description for the gallery picker button in the Lens camera screen -->
     <string name="content_description_gallery">Choose from gallery to send to Google Lens</string>
     <!-- Content description for the shutter button in the Lens camera screen -->
-    <string name="content_description_take_photo">Take photo and send to Google Lens</string>`
+    <string name="content_description_take_photo">Take photo and send to Google Lens</string>
     <!-- Image context menu entry that sends the long-pressed image to Google Lens -->
     <string name="context_menu_open_image_with_google_lens">Search with Google Lens</string>
     <!-- Toast shown when the user denies the camera permission requested by the Lens camera screen -->

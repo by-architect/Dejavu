@@ -67,7 +67,7 @@ class TranslationsTest {
             .clickTranslateButton {
                 verifyTranslationSheetIsDisplayed(isDisplayed = true)
             }
-            .swipeCloseTranslationsSheet {}
+            .closeTranslationsDialog {}
             .openThreeDotMenu {
                 clickTheMoreButton()
             }
@@ -146,7 +146,7 @@ class TranslationsTest {
                 clickTranslationsOptionsButton()
                 clickNeverTranslateLanguageOption(languageToTranslate = "French")
                 verifyTheNeverTranslateLanguageDescription()
-                verifyTheNeverTranslateLanguageOptionIsChecked(isChecked = true)
+                verifyTheNeverTranslateLanguageOptionIsChecked(language = "French", isChecked = true)
             }
             .clickTranslationSettingsButton {
                 clickAutomaticTranslationButton()
@@ -157,7 +157,7 @@ class TranslationsTest {
             .goBackToAutomaticTranslationSubMenu {}
             .goBackToTranslationSettingsSubMenu {}
             .goBackToTranslationOptionSheet {
-                closeTranslationsSheet()
+                closeTranslationsDialog()
             }
         browserScreen(composeTestRule) {}
             .openTabDrawer(composeTestRule) {}
@@ -256,7 +256,7 @@ class TranslationsTest {
         translationsRobot(composeTestRule) {
                 verifyTranslationSheetIsDisplayed(isDisplayed = true)
                 clickTranslationsOptionsButton()
-                verifyAlwaysTranslateOptionIsChecked(isChecked = false)
+                verifyAlwaysTranslateOptionIsChecked(language = "French", isChecked = false)
                 clickAlwaysTranslateLanguageOption("French")
                 verifyTheAlwaysTranslateLanguageDescription()
             }
@@ -269,7 +269,7 @@ class TranslationsTest {
             .goBackToAutomaticTranslationSubMenu {}
             .goBackToTranslationSettingsSubMenu {}
             .goBackToTranslationOptionSheet {
-                closeTranslationsSheet()
+                closeTranslationsDialog()
             }
         browserScreen(composeTestRule) {
             waitForPageToLoad(pageLoadWaitingTime = waitingTimeLong)
@@ -352,9 +352,9 @@ class TranslationsTest {
                 verifyAlwaysOfferToTranslateOptionIsChecked(isChecked = true)
                 clickAlwaysOfferToTranslateOption()
                 verifyAlwaysOfferToTranslateOptionIsChecked(isChecked = false)
-                clickGoBackTranslationSheetButton()
+                goBackToTranslationDialog()
             }
-            .swipeCloseTranslationsSheet {
+            .closeTranslationsDialog {
                 verifyPageContent(firstTestPage.content)
             }
 
@@ -374,7 +374,7 @@ class TranslationsTest {
         navigationToolbar(composeTestRule) {}.enterURLAndEnterToBrowser(firstTestPage.url) {}
         translationsRobot(composeTestRule) {
             verifyTranslationSheetIsDisplayed(isDisplayed = true)
-            closeTranslationsSheet()
+            closeTranslationsDialog()
         }
         browserScreen(composeTestRule) {}
             .openTabDrawer(composeTestRule) {}

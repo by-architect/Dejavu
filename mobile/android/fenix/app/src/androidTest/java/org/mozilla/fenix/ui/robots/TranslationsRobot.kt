@@ -9,26 +9,22 @@ import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.test.uiautomator.By
-import androidx.test.uiautomator.Direction
-import androidx.test.uiautomator.UiSelector
+import androidx.compose.ui.test.performScrollTo
 import org.mozilla.fenix.R
 import org.mozilla.fenix.helpers.Constants.RETRY_COUNT
 import org.mozilla.fenix.helpers.Constants.TAG
 import org.mozilla.fenix.helpers.DataGenerationHelper.getStringResource
-import org.mozilla.fenix.helpers.MatcherHelper.assertItemIsChecked
-import org.mozilla.fenix.helpers.MatcherHelper.assertUIObjectIsGone
-import org.mozilla.fenix.helpers.MatcherHelper.itemWithResId
 import org.mozilla.fenix.helpers.TestAssetHelper.waitingTime
 import org.mozilla.fenix.helpers.TestAssetHelper.waitingTimeLong
 import org.mozilla.fenix.helpers.TestHelper.mDevice
-import org.mozilla.fenix.helpers.TestHelper.packageName
 import org.mozilla.fenix.helpers.TestHelper.waitUntilSnackbarGone
 
 class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
@@ -64,10 +60,11 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
         Log.i(TAG, "verifyTranslationSheetIsDisplayed: Verified the Translations sheet is displayed $isDisplayed.")
     }
 
-    fun closeTranslationsSheet() {
-        Log.i(TAG, "closeTranslationsSheet: Trying to close the Translations sheet.")
-        itemWithResId("$packageName:id/touch_outside").click()
-        Log.i(TAG, "closeTranslationsSheet: Closed the Translations sheet.")
+    @OptIn(ExperimentalTestApi::class)
+    fun closeTranslationsDialog() {
+        val close = getStringResource(R.string.translation_option_bottom_sheet_close_content_description)
+        composeTestRule.onNodeWithContentDescription(close).performClick()
+        composeTestRule.waitUntilDoesNotExist(hasContentDescription(close), waitingTime)
         waitUntilSnackbarGone()
     }
 
@@ -86,6 +83,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
         )
         composeTestRule
             .onNodeWithText(getStringResource(R.string.translation_option_bottom_sheet_always_translate))
+            .performScrollTo()
             .performClick()
         Log.i(TAG, "clickAlwaysOfferToTranslateOption: Clicked the \"Always offer to translate\" options button.")
         composeTestRule.waitForIdle()
@@ -96,7 +94,12 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
             TAG,
             "clickAlwaysTranslateLanguageOption: Trying to click the \"Always translate $languageToTranslate\" option button.",
         )
-        composeTestRule.onNodeWithText("Always translate $languageToTranslate").performClick()
+        composeTestRule
+            .onNodeWithText(
+                getStringResource(R.string.translation_option_bottom_sheet_always_translate_in_language, languageToTranslate)
+            )
+            .performScrollTo()
+            .performClick()
         Log.i(
             TAG,
             "clickAlwaysTranslateLanguageOption: Clicked the \"Always translate $languageToTranslate\" options button.",
@@ -109,7 +112,12 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
             TAG,
             "clickNeverTranslateLanguageOption: Trying to click the \"Never translate $languageToTranslate\" option button.",
         )
-        composeTestRule.onNodeWithText("Never translate $languageToTranslate").performClick()
+        composeTestRule
+            .onNodeWithText(
+                getStringResource(R.string.translation_option_bottom_sheet_never_translate_in_language, languageToTranslate)
+            )
+            .performScrollTo()
+            .performClick()
         Log.i(
             TAG,
             "clickNeverTranslateLanguageOption: Clicked the \"Never translate $languageToTranslate\" options button.",
@@ -123,6 +131,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
         )
         composeTestRule
             .onNodeWithText(getStringResource(R.string.translation_option_bottom_sheet_never_translate_site))
+            .performScrollTo()
             .performClick()
         Log.i(TAG, "clickNeverTranslateThisSiteOption: Clicked the \"Never translate this site\" options button.")
     }
@@ -134,6 +143,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
         )
         composeTestRule
             .onNodeWithText(getStringResource(R.string.translation_option_bottom_sheet_switch_description))
+            .performScrollTo()
             .assertIsDisplayed()
         Log.i(
             TAG,
@@ -148,6 +158,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
         )
         composeTestRule
             .onNodeWithText(getStringResource(R.string.translation_option_bottom_sheet_switch_description))
+            .performScrollTo()
             .assertIsDisplayed()
         Log.i(
             TAG,
@@ -156,88 +167,37 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
     }
 
     fun verifyAlwaysOfferToTranslateOptionIsChecked(isChecked: Boolean) {
-        Log.i(TAG, "verifyAlwaysOfferToTranslateOptionIsChecked: Waiting for compose test rule to be idle")
-        composeTestRule.waitForIdle()
-        Log.i(TAG, "verifyAlwaysOfferToTranslateOptionIsChecked: Waited for compose test rule to be idle")
-        Log.i(
-            TAG,
-            "verifyAlwaysOfferToTranslateOptionIsChecked: Trying to verify the \"Always offer to translate\" option is checked.",
-        )
-        assertItemIsChecked(
-            mDevice.findObject(UiSelector().index(2).className("android.view.View")),
-            isChecked = isChecked,
-        )
-        Log.i(
-            TAG,
-            "verifyAlwaysOfferToTranslateOptionIsChecked: Verified the \"Always offer to translate\" option is checked.",
+        assertOptionSelected(getStringResource(R.string.translation_option_bottom_sheet_always_translate), isChecked)
+    }
+
+    fun verifyAlwaysTranslateOptionIsChecked(language: String, isChecked: Boolean) {
+        assertOptionSelected(
+            getStringResource(R.string.translation_option_bottom_sheet_always_translate_in_language, language),
+            isChecked,
         )
     }
 
-    fun verifyAlwaysTranslateOptionIsChecked(isChecked: Boolean) {
-        Log.i(TAG, "verifyAlwaysTranslateOptionIsChecked: Waiting for compose test rule to be idle")
-        composeTestRule.waitForIdle()
-        Log.i(TAG, "verifyAlwaysTranslateOptionIsChecked: Waited for compose test rule to be idle")
-        Log.i(
-            TAG,
-            "verifyAlwaysTranslateOptionIsChecked: Trying to verify the \"Always translate\" description is checked.",
-        )
-        assertItemIsChecked(
-            mDevice.findObject(UiSelector().index(4).className("android.view.View")),
-            isChecked = isChecked,
-        )
-        Log.i(TAG, "verifyAlwaysTranslateOptionIsChecked: Verified the \"Always translate\" description is checked.")
-    }
-
-    @OptIn(ExperimentalTestApi::class)
     fun verifyTheNeverTranslateThisSiteOptionIsChecked(isChecked: Boolean) {
-        Log.i(
-            TAG,
-            "verifyTheNeverTranslateThisSiteOptionIsChecked: Waiting for $waitingTime ms until the \"Never translate this site\" option exists",
-        )
-        composeTestRule.waitUntilExactlyOneExists(
-            hasText(getStringResource(R.string.translation_option_bottom_sheet_never_translate_site)),
-            waitingTime,
-        )
-        Log.i(
-            TAG,
-            "verifyTheNeverTranslateThisSiteOptionIsChecked: Waited for $waitingTime ms until the \"Never translate this site\" option exists",
-        )
-        Log.i(
-            TAG,
-            "verifyTheNeverTranslateThisSiteOptionIsChecked: Trying to verify the \"Never translate this site\" description is checked.",
-        )
-        assertItemIsChecked(
-            mDevice.findObject(UiSelector().index(5).className("android.view.View")),
-            isChecked = isChecked,
-        )
-        Log.i(
-            TAG,
-            "verifyTheNeverTranslateThisSiteOptionIsChecked: Verified the \"Never translate this site\" description is checked.",
+        assertOptionSelected(getStringResource(R.string.translation_option_bottom_sheet_never_translate_site), isChecked)
+    }
+
+    fun verifyTheNeverTranslateLanguageOptionIsChecked(language: String, isChecked: Boolean) {
+        assertOptionSelected(
+            getStringResource(R.string.translation_option_bottom_sheet_never_translate_in_language, language),
+            isChecked,
         )
     }
 
-    fun verifyTheNeverTranslateLanguageOptionIsChecked(isChecked: Boolean) {
-        Log.i(TAG, "verifyTheNeverTranslateLanguageOptionIsChecked: Waiting for compose test rule to be idle")
-        composeTestRule.waitForIdle()
-        Log.i(TAG, "verifyTheNeverTranslateLanguageOptionIsChecked: Waited for compose test rule to be idle")
-        Log.i(
-            TAG,
-            "verifyTheNeverTranslateLanguageOptionIsChecked: Trying to verify the \"Never translate\" description is checked.",
-        )
-        assertItemIsChecked(
-            mDevice.findObject(UiSelector().index(4).className("android.view.View")),
-            isChecked = isChecked,
-        )
-        Log.i(
-            TAG,
-            "verifyTheNeverTranslateLanguageOptionIsChecked: Verified the \"Never translate this site\" description is checked.",
-        )
+    private fun assertOptionSelected(label: String, selected: Boolean) {
+        val option = composeTestRule.onNodeWithText(label).performScrollTo()
+        if (selected) option.assertIsSelected() else option.assertIsNotSelected()
     }
 
     fun clickTranslateToDropdown() {
         Log.i(TAG, "clickTranslateToDropdown: Trying to click the \"Translate to\" dropdown.")
         composeTestRule
             .onNodeWithText(getStringResource(R.string.translations_bottom_sheet_translate_to))
+            .performScrollTo()
             .performClick()
         Log.i(TAG, "clickTranslateToDropdown: Clicked the \"Translate to\" dropdown.")
     }
@@ -247,14 +207,13 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
             TAG,
             "clickTranslateToLanguage: Trying to click the $translateToLanguage \"Translate to\" dropdown option.",
         )
-        composeTestRule.onNodeWithText(translateToLanguage).performClick()
+        composeTestRule.onNodeWithText(translateToLanguage).performScrollTo().performClick()
         Log.i(TAG, "clickTranslateToLanguage: Clicked the $translateToLanguage \"Translate to\" dropdown option.")
     }
 
-    fun clickGoBackTranslationSheetButton() {
-        Log.i(TAG, "clickGoBackTranslationSheetButton: Trying to click the \"Navigate back\" translation sheet button")
-        composeTestRule.onNodeWithContentDescription("Navigate back").performClick()
-        Log.i(TAG, "clickGoBackTranslationSheetButton: Clicked the \"Navigate back\" translation sheet button")
+    fun goBackToTranslationDialog() {
+        composeTestRule.onNodeWithText(getStringResource(R.string.dejavu_back)).performClick()
+        composeTestRule.onNodeWithText(getStringResource(R.string.translations_bottom_sheet_translate_to)).assertExists()
     }
 
     class Transition(private val composeTestRule: ComposeTestRule) {
@@ -308,7 +267,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
                             throw e
                         } else {
                             Log.i(TAG, "clickTranslateButton: Translate sheet is still displayed. Trying to close it.")
-                            TranslationsRobot(composeTestRule).closeTranslationsSheet()
+                            TranslationsRobot(composeTestRule).closeTranslationsDialog()
                             Log.i(TAG, "clickTranslateButton: Closed the Translations sheet.")
                         }
                     }
@@ -337,7 +296,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
                             throw e
                         } else {
                             Log.i(TAG, "clickTranslateButton: Translate sheet is still displayed. Trying to close it.")
-                            TranslationsRobot(composeTestRule).closeTranslationsSheet()
+                            TranslationsRobot(composeTestRule).closeTranslationsDialog()
                             Log.i(TAG, "clickTranslateButton: Closed the Translations sheet.")
                         }
                     }
@@ -370,27 +329,8 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
             return BrowserRobot.Transition(composeTestRule)
         }
 
-        fun swipeCloseTranslationsSheet(interact: BrowserRobot.() -> Unit): BrowserRobot.Transition {
-            var retries = 0
-            while (itemWithResId("$packageName:id/design_bottom_sheet").exists() && retries++ < 3) {
-                Log.i(TAG, "swipeCloseTranslationsSheet: Started try #$retries")
-                try {
-                    Log.i(TAG, "swipeCloseTranslationsSheet: Trying to swipe down the Translations sheet.")
-                    mDevice.findObject(By.res("$packageName:id/design_bottom_sheet")).swipe(Direction.DOWN, 1.0f)
-                    Log.i(TAG, "swipeCloseTranslationsSheet: Swiped down the Translations sheet.")
-                    composeTestRule.waitForIdle()
-                    mDevice.waitForIdle(waitingTimeLong)
-                    assertUIObjectIsGone(itemWithResId("$packageName:id/design_bottom_sheet"))
-
-                    break
-                } catch (e: AssertionError) {
-                    Log.i(TAG, "swipeCloseTranslationsSheet: AssertionError caught, executing fallback methods")
-                    if (retries == 3) {
-                        throw e
-                    }
-                }
-            }
-
+        fun closeTranslationsDialog(interact: BrowserRobot.() -> Unit): BrowserRobot.Transition {
+            TranslationsRobot(composeTestRule).closeTranslationsDialog()
             BrowserRobot(composeTestRule).interact()
             return BrowserRobot.Transition(composeTestRule)
         }
@@ -401,6 +341,7 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
             Log.i(TAG, "clickTranslationSettingsButton: Trying to click the \"Translation settings\" button.")
             composeTestRule
                 .onNodeWithText(getStringResource(R.string.translation_option_bottom_sheet_translation_settings))
+                .performScrollTo()
                 .performClick()
             Log.i(TAG, "clickTranslationSettingsButton: Clicked the \"Translation settings\" button.")
 
