@@ -122,14 +122,20 @@ private val RowShape = RoundedCornerShape(RowRadius)
 private val PinnedTopShape = RoundedCornerShape(topStart = RowRadius, topEnd = RowRadius)
 private val PinnedBottomShape = RoundedCornerShape(bottomStart = RowRadius, bottomEnd = RowRadius)
 private val IndentPerLevel = 18.dp
+private val WorkspaceMargin = 8.dp
 private val ListPadding = 8.dp
+private val WorkspaceShape = RoundedCornerShape(RowRadius + ListPadding)
 private val RowPadding = 2.dp
 private const val DIMMED_ALPHA = 0.55f
-private const val PINNED_SECTION_ALPHA = 0.06f
+private const val LIGHT_WORKSPACE_ALPHA = 0.05f
+private const val DARK_WORKSPACE_ALPHA = 0.09f
+private const val LIGHT_PINNED_ALPHA = 0.065f
+private const val DARK_PINNED_ALPHA = 0.30f
 private const val RESET_SQUARE_ALPHA = 0.14f
 
 /** How much of its color the box behind the shown tab covers, so the workspace shows through it. */
-private const val CURRENT_ALPHA = 0.45f
+private const val CURRENT_ALPHA = 0.06f
+private const val PRIVATE_CURRENT_ALPHA = 0.45f
 private val IconSquareSize = 36.dp
 private val MinTouchSize = 48.dp
 
@@ -369,7 +375,11 @@ internal fun WorkspacePage(
     // rows the drag stack lifts off and lands on are.
     val dragArea = remember(listState, density) {
         fun frame() = with(density) {
-            ListFrame(ListPadding.toPx(), listState.layoutInfo.viewportSize.width.toFloat(), RowPadding.toPx())
+            ListFrame(
+                (WorkspaceMargin + ListPadding).toPx(),
+                listState.layoutInfo.viewportSize.width.toFloat(),
+                RowPadding.toPx(),
+            )
         }
         object : PageDragArea {
             override fun start(offset: Offset, atEnd: Boolean): SelectionDrag? =
@@ -445,9 +455,12 @@ internal fun WorkspacePage(
             else -> 1f
         }
     }
-    val lineColor = MaterialTheme.colorScheme.primary
-    val insideColor = MaterialTheme.colorScheme.primaryContainer
-    val pinnedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = PINNED_SECTION_ALPHA)
+    val colors = MaterialTheme.colorScheme
+    val lineColor = colors.primary
+    val insideColor = colors.primaryContainer
+    val light = colors.surface.luminance() > colors.onSurface.luminance()
+    val workspaceColor = colors.onSurface.copy(alpha = if (light) LIGHT_WORKSPACE_ALPHA else DARK_WORKSPACE_ALPHA)
+    val pinnedColor = colors.scrim.copy(alpha = if (light) LIGHT_PINNED_ALPHA else DARK_PINNED_ALPHA)
 
     // A middle-click on a row does what its Close button does, but not while rows are being picked or dragged.
     fun middleClick(targets: ActionTargets, isPinned: Boolean): (() -> Unit)? =
@@ -484,7 +497,13 @@ internal fun WorkspacePage(
         )
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = WorkspaceMargin)
+            .clip(WorkspaceShape)
+            .background(workspaceColor),
+    ) {
         LazyColumn(
             state = listState,
             userScrollEnabled = !isDragging,
@@ -1521,12 +1540,12 @@ private fun FolderRow(
 }
 
 @Composable
-private fun currentTabBackground(pinned: Boolean): Color {
+private fun currentTabBackground(isPrivate: Boolean = false): Color {
     val colors = MaterialTheme.colorScheme
-    return if (pinned) {
-        colors.onSurface.copy(alpha = PINNED_SECTION_ALPHA)
+    return if (isPrivate) {
+        colors.surfaceContainerHighest.copy(alpha = PRIVATE_CURRENT_ALPHA)
     } else {
-        colors.surfaceContainerHighest.copy(alpha = CURRENT_ALPHA)
+        colors.onSurface.copy(alpha = CURRENT_ALPHA)
     }
 }
 
@@ -1559,7 +1578,7 @@ internal fun TabRow(
     val iconSquare = (look.siteIconSize + ICON_SQUARE_MARGIN_DP).coerceAtMost(look.rowHeight - 4).dp
     val background = when {
         selection == true -> MaterialTheme.colorScheme.secondaryContainer
-        isCurrent && selection == null -> currentTabBackground(pinned = depth > 0)
+        isCurrent && selection == null -> currentTabBackground(isPrivate)
         else -> Color.Transparent
     }
     Row(
@@ -1680,7 +1699,7 @@ private fun TabPairRow(
             .height(52.dp)
             .padding(vertical = 2.dp)
             .clip(RowShape)
-            .background(if (isCurrent && !selecting) currentTabBackground(pinned = depth > 0) else Color.Transparent),
+            .background(if (isCurrent && !selecting) currentTabBackground() else Color.Transparent),
     ) {
         halves.forEachIndexed { index, half ->
             if (index > 0) {
