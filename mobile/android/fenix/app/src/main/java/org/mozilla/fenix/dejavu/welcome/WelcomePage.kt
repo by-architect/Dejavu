@@ -6,11 +6,5 @@ package org.mozilla.fenix.dejavu.welcome
 
 /** The welcome pages, in the order they show. */
 internal enum class WelcomePage {
-    INTRO, SEARCH, LOOK, BARS, THEME, ADS, IMPORT, DEFAULT_BROWSER, SYNC,
-    ;
-
-    companion object {
-        fun forSetup(seen: Boolean, updated: Boolean): List<WelcomePage> =
-            if (!seen && !updated) entries else entries.filterNot { it == IMPORT }
-    }
+    INTRO, SEARCH, LOOK, BARS, THEME, ADS, DEFAULT_BROWSER, SYNC,
 }

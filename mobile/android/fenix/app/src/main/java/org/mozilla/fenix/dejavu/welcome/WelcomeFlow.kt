@@ -71,7 +71,6 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.components
-import org.mozilla.fenix.dejavu.features.wasUpdated
 import org.mozilla.fenix.dejavu.home.SystemBarIconsOver
 import org.mozilla.fenix.dejavu.home.WallpaperImage
 import org.mozilla.fenix.dejavu.home.WallpaperTheme
@@ -126,8 +125,7 @@ internal fun WelcomeFlow(page: Int, onPage: (Int) -> Unit, onDone: (signIn: Bool
         DisposableEffect(look) { onDispose { look.save() } }
     }
 
-    val settings = rememberWelcomeSettings()
-    val pages = remember { WelcomePage.forSetup(settings.welcomeSeen.value, context.wasUpdated()) }
+    val pages = WelcomePage.entries
     val shown = page.coerceIn(pages.indices)
     val isLast = shown == pages.lastIndex
     val next = { if (isLast) onDone(false) else onPage(shown + 1) }
