@@ -1791,8 +1791,8 @@ abstract class BaseBrowserFragment :
                 browserStore = requireComponents.core.store,
                 toolbarStore = toolbarStore,
                 navController = findNavController(),
-                showScrimWhenNoSuggestions = true,
-                suggestionsAtBottom = true.takeIf { DejavuToolbar.enabled },
+                showScrimWhenNoSuggestions = !DejavuToolbar.enabled,
+                suggestionsAtBottom = false.takeIf { DejavuToolbar.enabled },
             )
             .also {
                 awesomeBarComposable = it

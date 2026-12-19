@@ -89,7 +89,6 @@ import org.mozilla.fenix.dejavu.home.ThemeColorDialog
 import org.mozilla.fenix.dejavu.home.ThemeColors
 import org.mozilla.fenix.dejavu.home.WallpaperTiles
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
-import org.mozilla.fenix.dejavu.tabimport.BrowserImportActions
 import org.mozilla.fenix.dejavu.ui.DejavuButtonStyle
 import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.WordFittedText
@@ -110,20 +109,6 @@ internal fun WelcomePageContent(page: WelcomePage, look: WelcomeLook?, onSignIn:
         WelcomePage.BARS -> BarsPage()
         WelcomePage.THEME -> ThemePage()
         WelcomePage.ADS -> AdsPage()
-        WelcomePage.IMPORT -> {
-            PageHeader(
-                icon = iconsR.drawable.mozac_ic_import_data_24,
-                title = R.string.dejavu_browser_import,
-                text = R.string.dejavu_browser_import_hint,
-            )
-            BrowserImportActions(Modifier.toPageEdges().rise(FIRST_CHOICE))
-            Text(
-                text = stringResource(R.string.dejavu_welcome_import_later),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 12.dp).rise(FIRST_CHOICE + 1),
-            )
-        }
         WelcomePage.DEFAULT_BROWSER -> DefaultBrowserPage()
         WelcomePage.SYNC -> SyncPage(onSignIn)
     }
@@ -696,7 +681,7 @@ private fun applyTheme(activity: Activity, components: Components, choice: Theme
 }
 
 @Composable
-internal fun rememberWelcomeSettings(): DejavuSettings {
+private fun rememberWelcomeSettings(): DejavuSettings {
     val context = LocalContext.current
     val fenix = components
     return remember {

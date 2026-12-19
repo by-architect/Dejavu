@@ -86,8 +86,6 @@ import org.mozilla.fenix.dejavu.actions.SwipeActions
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.actions.swipeActionOf
 import org.mozilla.fenix.dejavu.browser.ClearData
-import org.mozilla.fenix.dejavu.browser.DejavuSearchOverlay
-import org.mozilla.fenix.dejavu.browser.DejavuSearchStart
 import org.mozilla.fenix.dejavu.browser.SearchBackdrop
 import org.mozilla.fenix.dejavu.browser.SearchPageBackdrop
 import org.mozilla.fenix.dejavu.browser.SplitSpace
@@ -374,11 +372,7 @@ fun DejavuHomeScreen(
 
         if (isSearchActive && !isSidebar) {
             Box(modifier = Modifier.systemBarsPadding().imePadding()) {
-                DejavuSearchOverlay(
-                    fromTop = !fenix.settings.shouldUseBottomToolbar ||
-                        fenix.appStore.state.searchState.sourceTabId == null,
-                    content = searchToolbar,
-                )
+                searchToolbar()
             }
         }
     }
@@ -767,9 +761,7 @@ private class DefaultDejavuHomeInteractor(
         startSearch()
     }
 
-    /** Opens the search screen, right where it is when the search bar is at the bottom of the home screen. */
     private fun startSearch() {
-        if (settings.homeSearchAtBottom.value) DejavuSearchStart.fromBottom()
         components.appStore.dispatch(SearchStarted())
     }
 

@@ -141,7 +141,7 @@ private fun PageAddressBar(store: BrowserToolbarStore) {
     var menuOpen by remember { mutableStateOf(false) }
     val theme = shownPopupTheme()
     val actions = barActions(store, sides.layout)
-    val search = { origin.startSearch(store, sides.layout) }
+    val search = { origin.startSearch(store) }
     // Without an actions bar, swiping this bar opens the menu, which a tip shows.
     val opensMenu = !sides.layout.hasActionsBar
     val fromTop = sides.layout.menuFromTop
@@ -229,7 +229,7 @@ private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit)
     val turnTo = stringResource(R.string.dejavu_split_focus)
     val stacked = split.orientation == SplitOrientation.TOP_AND_BOTTOM
     val shown = tabs
-    val search = { origin.startSearch(store, sides.layout) }
+    val search = { origin.startSearch(store) }
     val dispatch: (BrowserToolbarEvent) -> Unit = { store.dispatch(it) }
 
     @Composable
@@ -551,11 +551,8 @@ private fun Modifier.barSurface(shape: Shape, color: Color): Modifier = composed
     clip(shape).background(color).border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = BORDER_ALPHA), shape)
 }
 
-/** Starts a search from the address bar; one below pages keeps the search screen there, right above the keyboard. */
-private fun PageOrigin.startSearch(store: BrowserToolbarStore, layout: BarsLayout) {
-    val click = onClick ?: return
-    if (layout.addressBarAtBottom) DejavuSearchStart.fromBottom()
-    store.dispatch(click)
+private fun PageOrigin.startSearch(store: BrowserToolbarStore) {
+    onClick?.let { store.dispatch(it) }
 }
 
 /**

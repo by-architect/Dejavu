@@ -25,7 +25,6 @@ import org.mozilla.fenix.dejavu.actions.ActionContext
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.CustomActionRunner
 import org.mozilla.fenix.dejavu.actions.ShareActionRunner
-import org.mozilla.fenix.dejavu.browser.DejavuSearchStart
 import org.mozilla.fenix.dejavu.browser.NewTabSearch
 import org.mozilla.fenix.dejavu.browser.SavePage
 import org.mozilla.fenix.dejavu.browser.SearchBackdrop
@@ -164,7 +163,6 @@ internal fun openNewTab(
         return
     }
     NewTabSearch.start(tab.id)
-    if (DejavuSettings.get(navController.context).barsLayout.value.addressBarAtBottom) DejavuSearchStart.fromBottom()
     SearchBackdrop.capturePage(tab.id) {
         navController.navigate(
             NavGraphDirections.actionGlobalHome(focusOnAddressBar = true, sessionToStartSearchFor = tab.id),

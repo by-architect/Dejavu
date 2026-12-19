@@ -1455,7 +1455,7 @@ class HomeFragment : Fragment(), UserInteractionHandler, OnLongPressedListener {
                 navController = findNavController(),
                 tabId = bundleArgs.getString(SESSION_TO_START_SEARCH_FOR),
                 searchAccessPoint = args.searchAccessPoint,
-                suggestionsAtBottom = true.takeIf { DejavuToolbar.enabled },
+                suggestionsAtBottom = false.takeIf { DejavuToolbar.enabled },
             )
             .also {
                 awesomeBarComposable = it

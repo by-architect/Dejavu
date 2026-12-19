@@ -952,7 +952,6 @@
     <string name="dejavu_welcome_title">Welcome to Dejavu</string>
     <!-- Text of the first welcome page. -->
     <string name="dejavu_welcome_text">A browser of workspaces, pinned tabs and gestures. Choose a few things now, and change them any time in Settings.</string>
-    <string name="dejavu_welcome_import_later">Choose which links to add to Essentials or pin in your workspace. You can also import later in Settings.</string>
     <!-- Title of the welcome page that picks the default search engine from a list. -->
     <string name="dejavu_welcome_search_title">Choose your search engine</string>
     <!-- Text of the search engine page. -->

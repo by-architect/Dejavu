@@ -67,7 +67,6 @@ import mozilla.components.feature.media.R as mediaR
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.MediaClock
-import org.mozilla.fenix.dejavu.ui.glass
 import org.mozilla.fenix.dejavu.ui.iconPainter
 
 /**
@@ -178,7 +177,8 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 4.dp)
-            .glass(glass, PlayerShape)
+            .clip(PlayerShape)
+            .background(LocalHomeShades.current.control)
             .padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -199,7 +199,7 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
                     Text(
                         text = artist,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = LocalHomeShades.current.label,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -345,7 +345,7 @@ private fun TimeText(seconds: Double) {
     Text(
         text = formatMediaTime(seconds),
         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = LocalHomeShades.current.label,
         modifier = Modifier.widthIn(min = 32.dp),
         maxLines = 1,
     )
@@ -404,7 +404,7 @@ private fun PlayerButton(@DrawableRes icon: Int, description: String, onClick: (
         Icon(
             painter = iconPainter(icon),
             contentDescription = description,
-            tint = if (small) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+            tint = if (small) LocalHomeShades.current.label else MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.size(if (small) 18.dp else 22.dp),
         )
     }

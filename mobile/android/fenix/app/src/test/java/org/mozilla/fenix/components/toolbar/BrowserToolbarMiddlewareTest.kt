@@ -663,8 +663,9 @@ class BrowserToolbarMiddlewareTest {
     }
 
     @Test
-    fun `GIVEN no search terms for the current tab WHEN the page origin is clicked THEN start search in the home screen`() {
-        val currentTab = createTab("test.com")
+    fun `GIVEN a page without search terms WHEN the address bar is tapped THEN edit its URL over the page`() {
+        settings.showAddressBarInFocusMode = false
+        val currentTab = createTab("https://example.com/page")
         val browserStore =
             BrowserStore(
                 BrowserState(
@@ -677,14 +678,10 @@ class BrowserToolbarMiddlewareTest {
 
         toolbarStore.dispatch(toolbarStore.state.displayState.pageOrigin.onClick as BrowserToolbarAction)
 
-        verify {
-            navController.navigate(
-                BrowserFragmentDirections.actionGlobalHome(
-                    focusOnAddressBar = true,
-                    sessionToStartSearchFor = browserStore.state.selectedTabId,
-                )
-            )
-        }
+        verify(exactly = 0) { navController.navigate(any<NavDirections>()) }
+        verify { appStore.dispatch(SearchStarted(currentTab.id)) }
+        assertEquals(currentTab.content.url, toolbarStore.state.editState.query.current)
+        assertTrue(toolbarStore.state.editState.isQueryPrefilled)
     }
 
     @Test
