@@ -53,6 +53,9 @@ internal fun BrowserImportActions(modifier: Modifier = Modifier) {
         if (uri != null) read { context.contentResolver.openInputStream(uri)?.use(BrowserLinks::fromFile) }
     }
     Column(modifier) {
+        InstalledBrowserList(enabled = !reading) { result ->
+            read { result.pickedTabLinks(context.contentResolver::openInputStream) }
+        }
         IconListItem(
             label = stringResource(R.string.dejavu_browser_import_paste),
             maxLabelLines = Int.MAX_VALUE,

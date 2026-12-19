@@ -8,6 +8,8 @@ import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -51,5 +53,42 @@ class SharedTabTextTest {
         val intent = Intent(Intent.ACTION_VIEW).putExtra(Intent.EXTRA_TEXT, "https://one.org/")
 
         assertEquals("", intent.sharedTabText())
+    }
+
+    @Test
+    fun `a browser picker can return links in data text and clip items without duplicates`() {
+        val result = Intent().apply {
+            data = Uri.parse("https://one.org/")
+            putExtra(Intent.EXTRA_TEXT, "https://one.org/\nhttps://two.org/")
+            clipData = ClipData.newRawUri("Tabs", Uri.parse("https://three.org/")).apply {
+                addItem(ClipData.Item(Uri.parse("file:///local")))
+            }
+        }
+
+        val links = result.pickedTabLinks { error("Unexpected stream") }
+
+        assertEquals(listOf("https://one.org/", "https://two.org/", "https://three.org/"), links?.map { it.url })
+    }
+
+    @Test
+    fun `a browser can grant access to a list of links`() {
+        val list = Uri.parse("content://browser/links")
+        val result = Intent().setData(list).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
+        val links = result.pickedTabLinks { uri ->
+            assertEquals(list, uri)
+            "# Tabs\r\nhttps://one.org/\r\nhttps://two.org/".byteInputStream()
+        }
+
+        assertEquals(listOf("https://one.org/", "https://two.org/"), links?.map { it.url })
+    }
+
+    @Test
+    fun `a picker cannot request local files or content without a read grant`() {
+        val local = Intent().setData(Uri.parse("file:///local")).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        val ungranted = Intent().setData(Uri.parse("content://other/file"))
+
+        assertTrue(local.pickedTabLinks { error("Unexpected stream") }!!.isEmpty())
+        assertNull(ungranted.pickedTabLinks { error("Unexpected stream") })
     }
 }
