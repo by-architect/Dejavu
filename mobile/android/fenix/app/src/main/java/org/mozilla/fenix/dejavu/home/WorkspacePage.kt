@@ -127,10 +127,6 @@ private val ListPadding = 8.dp
 private val WorkspaceShape = RoundedCornerShape(RowRadius + ListPadding)
 private val RowPadding = 2.dp
 private const val DIMMED_ALPHA = 0.55f
-private const val LIGHT_WORKSPACE_ALPHA = 0.05f
-private const val DARK_WORKSPACE_ALPHA = 0.09f
-private const val LIGHT_PINNED_ALPHA = 0.065f
-private const val DARK_PINNED_ALPHA = 0.30f
 private const val RESET_SQUARE_ALPHA = 0.14f
 
 /** How much of its color the box behind the shown tab covers, so the workspace shows through it. */
@@ -458,9 +454,8 @@ internal fun WorkspacePage(
     val colors = MaterialTheme.colorScheme
     val lineColor = colors.primary
     val insideColor = colors.primaryContainer
-    val light = colors.surface.luminance() > colors.onSurface.luminance()
-    val workspaceColor = colors.onSurface.copy(alpha = if (light) LIGHT_WORKSPACE_ALPHA else DARK_WORKSPACE_ALPHA)
-    val pinnedColor = colors.scrim.copy(alpha = if (light) LIGHT_PINNED_ALPHA else DARK_PINNED_ALPHA)
+    val shades = LocalHomeShades.current
+    val pinnedColor = shades.pinned
 
     // A middle-click on a row does what its Close button does, but not while rows are being picked or dragged.
     fun middleClick(targets: ActionTargets, isPinned: Boolean): (() -> Unit)? =
@@ -502,7 +497,7 @@ internal fun WorkspacePage(
             .fillMaxSize()
             .padding(horizontal = WorkspaceMargin)
             .clip(WorkspaceShape)
-            .background(workspaceColor),
+            .background(shades.workspace),
     ) {
         LazyColumn(
             state = listState,
