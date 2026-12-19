@@ -5,6 +5,8 @@
 package org.mozilla.fenix.dejavu
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
@@ -19,6 +21,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.utils.Settings
 import org.robolectric.RobolectricTestRunner
@@ -37,6 +40,17 @@ class DejavuDefaultsTest {
     fun `a new install starts with DNS over HTTPS off and no update notice`() {
         assertEquals(Engine.DohSettingsMode.OFF, settings.getDohSettingsMode())
         assertFalse(DejavuDefaults.takeDnsNotice(testContext))
+    }
+
+    @Test
+    fun `checking the DNS notice on the home screen does not reopen preferences`() {
+        DejavuSettings.get(testContext)
+        val home = object : ContextWrapper(testContext) {
+            override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences =
+                error("The home screen already loaded its preferences")
+        }
+
+        assertFalse(DejavuDefaults.takeDnsNotice(home))
     }
 
     @Test
