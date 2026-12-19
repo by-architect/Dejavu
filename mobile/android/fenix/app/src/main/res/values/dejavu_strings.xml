@@ -265,6 +265,10 @@
 
     <!-- Home: sections and undo -->
     <string name="dejavu_clear_unpinned">Clear</string>
+    <string name="dejavu_sort_tabs">Sort tabs</string>
+    <string name="dejavu_sort_last_opened">Last opened</string>
+    <string name="dejavu_sort_last_used">Last used</string>
+    <string name="dejavu_sort_manual">Manual order</string>
     <string name="dejavu_undo">Undo</string>
     <plurals name="dejavu_tabs_closed">
         <item quantity="one">Tab closed</item>

@@ -514,6 +514,15 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putString(KEY_COLLAPSED_PINS, updated.joinToString(",")) }
     }
 
+    internal fun tabSort(workspaceId: String): TabSort {
+        val key = prefs.getString(KEY_TAB_SORT + workspaceId, null)
+        return TabSort.entries.firstOrNull { it.key == key } ?: TabSort.MANUAL
+    }
+
+    internal fun setTabSort(workspaceId: String, sort: TabSort) {
+        prefs.edit { putString(KEY_TAB_SORT + workspaceId, sort.key) }
+    }
+
     /** Hides the essential [pinId] on this phone, or shows it again. */
     fun setEssentialHidden(pinId: String, hidden: Boolean) {
         val ids = if (hidden) _hiddenEssentials.value + pinId else _hiddenEssentials.value - pinId
@@ -796,6 +805,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_ESSENTIALS_SHOWN = "essentials_shown"
         private const val KEY_ESSENTIAL_NAMES = "essential_names"
         private const val KEY_COLLAPSED_PINS = "collapsed_pins"
+        private const val KEY_TAB_SORT = "tab_sort_"
         private const val KEY_HIDDEN_ESSENTIALS = "hidden_essentials"
         private const val KEY_BARS_LAYOUT = "bars_layout"
         private const val KEY_HOME_SEARCH_AT_BOTTOM = "home_search_at_bottom"
@@ -856,6 +866,12 @@ fun resolveRowActions(keys: List<String>, place: ActionPlace, customActions: Lis
 /** The actions of the selection bar in display order, without the ones hidden with [hiddenKeys]. */
 fun resolveSelectionActions(hiddenKeys: Set<String>, customActions: List<CustomAction>): List<RowAction> =
     RowAction.available(ActionPlace.SELECTION, customActions).filter { it.key !in hiddenKeys }
+
+internal enum class TabSort(val key: String) {
+    LAST_OPENED("last_opened"),
+    LAST_USED("last_used"),
+    MANUAL("manual"),
+}
 
 /** A button of the home screen's bottom bar that the sidebar can leave out, see [SidebarLook.hiddenBarButtons]. */
 enum class BarButton(val key: String) {
