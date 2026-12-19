@@ -30,16 +30,17 @@ class DejavuAppIconTest {
         assertEquals(entries.size, entries.map { it.appIcon }.toSet().size)
         assertEquals(entries.size, entries.map { it.label }.toSet().size)
         assertEquals(entries.size, entries.map { it.splash }.toSet().size)
-        assertEquals(AppIcon.AppDefault, DejavuAppIcon.YELLOW.appIcon)
+        assertEquals(AppIcon.AppDefault, DejavuAppIcon.BLACK.appIcon)
+        assertEquals(AppIcon.AppDejavuYellow, DejavuAppIcon.YELLOW.appIcon)
     }
 
     @Test
-    fun `an install starts with the yellow icon, and the icon shown is the one whose alias is enabled`() {
+    fun `an install starts with the black icon, and the icon shown is the one whose alias is enabled`() {
         val packageManager = testContext.packageManager
-        assertEquals(DejavuAppIcon.YELLOW, DejavuAppIcon.current(testContext))
+        assertEquals(DejavuAppIcon.BLACK, DejavuAppIcon.current(testContext))
 
         packageManager.setComponentEnabledSetting(
-            DejavuAppIcon.YELLOW.component(testContext),
+            DejavuAppIcon.BLACK.component(testContext),
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
             PackageManager.DONT_KILL_APP,
         )

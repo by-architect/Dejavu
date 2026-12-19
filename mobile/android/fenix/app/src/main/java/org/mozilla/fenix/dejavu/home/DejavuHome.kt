@@ -194,6 +194,7 @@ interface DejavuHomeInteractor : TabEditor {
     fun onMoveWorkspace(workspaceId: String, index: Int)
     fun onTabClick(tabId: String)
     fun onPinClick(pin: PinnedItem)
+    fun onPinsCollapsed(workspaceId: String, collapsed: Boolean)
 
     /** Runs a built-in action that needs no further input from the user, from the page of [workspaceId]. */
     fun onTabAction(action: TabAction, targets: ActionTargets, workspaceId: String)
@@ -281,12 +282,15 @@ fun DejavuHome(
     downloads: State<DownloadsStatus>,
     interactor: DejavuHomeInteractor,
     modifier: Modifier = Modifier,
+    surface: Color = MaterialTheme.colorScheme.surface,
     searchAtBottom: Boolean = false,
     hasDataToClear: Boolean = false,
     tipsAllowed: Boolean = false,
     privateLocked: Boolean = false,
     searching: Boolean = false,
     essentialsShown: Boolean = true,
+    essentialNames: Boolean = false,
+    collapsedPins: Set<String> = emptySet(),
     hiddenEssentials: Set<String> = emptySet(),
     swipeActions: SwipeActions = SwipeActions(),
     isSidebar: Boolean = false,
@@ -381,7 +385,6 @@ fun DejavuHome(
 
     // Wallpapers show sharp under a veil of their own colors, which keeps the text over them easy to read, in the look
     // picked for them whatever the app's theme.
-    val surface = MaterialTheme.colorScheme.surface
     val appTheme = getThemeProvider().provideTheme()
     val veils = remember(wallpapers, appTheme) {
         wallpapers.mapValues { (_, wallpaper) -> veilOf(wallpaper, appTheme) }
@@ -795,6 +798,7 @@ fun DejavuHome(
                 if (essentials.isNotEmpty()) {
                     EssentialsGrid(
                         essentials = essentials,
+                        showNames = essentialNames,
                         tabsById = tabsById,
                         selectedTabId = selectedTabId,
                         containers = containers,
@@ -966,6 +970,8 @@ fun DejavuHome(
                                     look = look,
                                     state = state,
                                     workspace = workspace,
+                                    pinsCollapsed = workspace.id in collapsedPins,
+                                    onPinsCollapsed = { interactor.onPinsCollapsed(workspace.id, it) },
                                     tabs = pageTabs,
                                     selectedTabId = selectedTabId,
                                     containers = containers,

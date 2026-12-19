@@ -74,7 +74,6 @@ import org.mozilla.fenix.dejavu.browser.DejavuToolbar
 import org.mozilla.fenix.dejavu.browser.PagePictures
 import org.mozilla.fenix.dejavu.browser.PageTint
 import org.mozilla.fenix.dejavu.browser.TabZoom
-import org.mozilla.fenix.dejavu.browser.addNavigationBarCover
 import org.mozilla.fenix.dejavu.browser.hideSystemBarsOverPages
 import org.mozilla.fenix.dejavu.browser.installFullScreenView
 import org.mozilla.fenix.dejavu.browser.moreMenuSwipe
@@ -178,12 +177,9 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
         val components = context.components
         val settings = components.settings
 
-        // The browser runs from edge to edge, its pages between the status bar and the navigation bar, which show the
-        // colors at the page's edges behind them. The fragment's own view listens for the keyboard, so the padding goes
-        // on the layout inside it.
+        // Pages scroll behind the system bars. The fragment's own view listens for the keyboard.
         val window = requireActivity().window
         binding.browserWindow.padForSystemBarsAtSides(window, onBarsChanged = ::reinitializeEngineView)
-        binding.browserLayout.addNavigationBarCover(above = binding.tabReloadCover, window = window)
         // The status bar and the navigation bar hide over pages when the user chose so in Customize, and in full screen
         // view, which hides the bars the way an installed web app without them does, until its floating button shows
         // them again.
@@ -204,7 +200,6 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
             window = window,
             engineView = binding.engineView,
             behindPage = binding.browserWindow,
-            layout = binding.browserLayout,
             matchPageColor = dejavuSettings.matchPageColor,
             restoreTheme = { (activity as? HomeActivity)?.let { it.themeManager.applyStatusBarTheme(it) } },
         ).start(viewLifecycleOwner, components.core.store, components.appStore)

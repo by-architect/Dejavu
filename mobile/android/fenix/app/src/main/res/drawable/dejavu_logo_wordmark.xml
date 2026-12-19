@@ -8,7 +8,7 @@
         android:width="40dp"
         android:height="40dp"
         android:gravity="left|center_vertical"
-        android:drawable="@drawable/dejavu_logo" />
+        android:drawable="@drawable/dejavu_logo_black" />
     <!-- Moved down a little, so the letters, not the "j" below them, are level with the logo's middle. -->
     <item
         android:left="52dp"

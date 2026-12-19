@@ -72,7 +72,7 @@
         android:fullBackupContent="false"
         android:icon="${dejavuAppIcon}"
         android:label="${dejavuAppLabel}"
-        android:roundIcon="${dejavuAppRoundIcon}"
+        android:roundIcon="${dejavuAppIcon}"
         android:supportsRtl="true"
         android:theme="@style/NormalTheme"
         android:usesCleartextTraffic="true"
@@ -123,8 +123,23 @@
                 android:resource="${dejavuShortcuts}" />
         </activity-alias>
 
-        <!-- Dejavu: the blue and the classic icon, which Customize offers beside the yellow one of the App alias
-             above, see org.mozilla.fenix.dejavu.settings.DejavuAppIcon. -->
+        <!-- Alternate launcher icons offered by DejavuAppIcon in Customize. -->
+        <activity-alias
+            android:name="${applicationId}.AppDejavuYellow"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="${dejavuYellowIcon}"
+            android:roundIcon="${dejavuYellowRoundIcon}"
+            android:targetActivity="HomeActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="${dejavuShortcuts}" />
+        </activity-alias>
+
         <activity-alias
             android:name="${applicationId}.AppDejavuBlue"
             android:enabled="false"

@@ -4,30 +4,19 @@
 
 package org.mozilla.fenix.dejavu.browser
 
-import android.content.Context
-import android.util.TypedValue
-import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
-import androidx.coordinatorlayout.widget.CoordinatorLayout
-import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
-import org.mozilla.fenix.R
-
-private const val NAVIGATION_BAR_COVER_TAG = "dejavu_navigation_bar_cover"
 
 /**
  * Lets the browser run from edge to edge, keeping [this] browser layout clear only of system bars and display cutouts
- * at its sides. Dejavu's bars keep themselves clear of the status bar and the navigation bar while they show, and of
- * nothing while they are hidden over pages; pages keep clear of them too, see [pageRoomFromSystemBars]. [onBarsChanged]
- * runs once that room changes, also as the keyboard shows or hides over the navigation bar, as the place of the page
- * depends on it. A video shown full screen gets the whole screen.
+ * at its sides. [onBarsChanged] updates the page when the bars or keyboard appear or disappear.
+ * A video shown full screen gets the whole screen.
  */
 fun View.padForSystemBarsAtSides(window: Window, onBarsChanged: () -> Unit) {
     var bars: Triple<Int, Int, Boolean>? = null
@@ -54,10 +43,8 @@ fun View.padForSystemBarsAtSides(window: Window, onBarsChanged: () -> Unit) {
 }
 
 /**
- * The room a page keeps from the system bars over [this] view while they show, in pixels, above it and below it: the
- * [statusBarRoom] Dejavu's bars keep below the status bar, and the navigation bar's height unless the keyboard covers
- * it. Dejavu's bars scroll away over the page, but the page stays clear of the icons of the system bars (#325). None
- * while the system bars are hidden over pages or for a video shown full screen.
+ * Space for visible system bars in fixed layouts. With scrolling toolbars, only the navigation bar stays reserved
+ * for the page's fixed controls. The keyboard already covers it while typing.
  */
 internal fun View.pageRoomFromSystemBars(statusBarRoom: Int): Pair<Int, Int> {
     val insets = ViewCompat.getRootWindowInsets(this) ?: return 0 to 0
@@ -92,47 +79,6 @@ fun View.padForNavigationBar(contentHeight: Int? = null) {
         insets
     }
     ViewCompat.requestApplyInsets(this)
-}
-
-/**
- * Adds a cover over the part of the page behind the navigation bar to [this] browser layout, right above [above] and
- * below the bars. The page keeps above the navigation bar, see [pageRoomFromSystemBars], but while the address bar
- * shows above it, it pushes the page down that far behind the navigation bar. The cover is as tall as the navigation
- * bar while the page keeps clear of it, in the color of the window until [tintNavigationBarCover] gives it another.
- */
-fun CoordinatorLayout.addNavigationBarCover(above: View, window: Window) {
-    if (findViewWithTag<View>(NAVIGATION_BAR_COVER_TAG) != null) return
-    val cover = View(context).apply {
-        tag = NAVIGATION_BAR_COVER_TAG
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        setBackgroundColor(windowColor(context))
-    }
-    val layoutParams = CoordinatorLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0).apply {
-        gravity = Gravity.BOTTOM
-    }
-    addView(cover, indexOfChild(above) + 1, layoutParams)
-    ViewCompat.setOnApplyWindowInsetsListener(cover) { view, insets ->
-        val bar = if (window.isFullScreen || insets.isVisible(WindowInsetsCompat.Type.ime())) {
-            0
-        } else {
-            insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-        }
-        view.updateLayoutParams { height = bar }
-        insets
-    }
-}
-
-/** Turns the cover added by [addNavigationBarCover] to [color], or to the window's color again for `null`. */
-internal fun CoordinatorLayout.tintNavigationBarCover(color: Int?) {
-    findViewWithTag<View>(NAVIGATION_BAR_COVER_TAG)?.setBackgroundColor(color ?: windowColor(context))
-}
-
-/** The color of the window behind the browser, which shows around pages that do not tint it. */
-private fun windowColor(context: Context): Int {
-    val value = TypedValue()
-    val resolved = context.theme.resolveAttribute(android.R.attr.windowBackground, value, true)
-    val isColor = value.type in TypedValue.TYPE_FIRST_COLOR_INT..TypedValue.TYPE_LAST_COLOR_INT
-    return if (resolved && isColor) value.data else ContextCompat.getColor(context, R.color.fx_mobile_surface)
 }
 
 /**

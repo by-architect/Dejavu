@@ -42,7 +42,9 @@ internal object DejavuDefaults {
     // Kept from before the rename to Dejavu, so saved data still loads.
     private const val PREFS_NAME = "kaizen_settings"
     private const val KEY_VERSION = "defaults_version"
-    private const val VERSION = 11
+    private const val VERSION = 12
+    private const val DNS_OFF_VERSION = 12
+    private const val KEY_DNS_NOTICE = "dns_off_notice"
     private const val POCKET_STORIES_WORK_TAG = "mozilla.components.service.pocket.recommendations.refresh.work.tag"
     private const val POCKET_SPONSORED_WORK_TAG = "mozilla.components.service.pocket.sponsored.content.refresh.work.tag"
     private const val KEY_SEARCH_VERSION = "search_defaults_version"
@@ -183,10 +185,9 @@ internal object DejavuDefaults {
                 stopStoryDownloads = true
             }
             if (applied < 8) {
-                turnOnSecureDns()
+                FIREFOX_DOH_ADDRESSES[dohProviderUrl]?.let { dohProviderUrl = it }
             }
             if (applied < 9) {
-                useMaxSecureDns()
                 // The engine writes no crash dumps anymore; the ones older versions wrote can hold parts of pages.
                 File(context.filesDir, "minidumps").deleteRecursively()
             }
@@ -201,11 +202,17 @@ internal object DejavuDefaults {
                 // level.
                 ProtectionSettings(context, this).takeOverTrackingProtection()
             }
+            if (applied < DNS_OFF_VERSION) {
+                setDohSettingsMode(Engine.DohSettingsMode.OFF)
+            }
         }
         // Last, as it starts the browser engine (StrictMode's profiler marker does), which reads settings like secure
         // DNS once, as it starts.
         if (applied < 6) FenixOnboarding(context).finish()
-        prefs.edit { putInt(KEY_VERSION, VERSION) }
+        prefs.edit {
+            putInt(KEY_VERSION, VERSION)
+            if (applied in 1 until DNS_OFF_VERSION) putBoolean(KEY_DNS_NOTICE, true)
+        }
         if (stopStoryDownloads) {
             // Downloads scheduled by an earlier version keep running until they are cancelled. The first use of
             // WorkManager starts the browser engine, so this waits on the main thread until the app has started.
@@ -230,28 +237,11 @@ internal object DejavuDefaults {
             .forEach { it.edit { putBoolean(key, false) } }
     }
 
-    /**
-     * Secure DNS (DNS over HTTPS) is on, through Quad9 unless another provider was picked. Default Protection left it
-     * off in Dejavu and is gone, so it becomes Increased Protection, which falls back to the network's DNS when the
-     * provider cannot be reached.
-     */
-    private fun Settings.turnOnSecureDns() {
-        if (getDohSettingsMode() == Engine.DohSettingsMode.DEFAULT) {
-            setDohSettingsMode(Engine.DohSettingsMode.INCREASED)
-        }
-        FIREFOX_DOH_ADDRESSES[dohProviderUrl]?.let { dohProviderUrl = it }
-    }
-
-    /**
-     * Secure DNS is at Max Protection, so it never falls back to the network's DNS on its own: when the provider cannot
-     * be reached, [org.mozilla.fenix.dejavu.browser.SecureDnsFallback] moves on to another provider, and turns secure
-     * DNS off only when none answers, saying so. Increased Protection, Dejavu's default before, fell back without a
-     * word, which also lost Encrypted Client Hello. Off stays off.
-     */
-    private fun Settings.useMaxSecureDns() {
-        if (getDohSettingsMode() == Engine.DohSettingsMode.INCREASED) {
-            setDohSettingsMode(Engine.DohSettingsMode.MAX)
-        }
+    fun takeDnsNotice(context: Context): Boolean {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(KEY_DNS_NOTICE, false)) return false
+        prefs.edit { remove(KEY_DNS_NOTICE) }
+        return context.components.settings.getDohSettingsMode() == Engine.DohSettingsMode.OFF
     }
 
     /**

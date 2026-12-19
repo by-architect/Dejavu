@@ -135,6 +135,8 @@ class DejavuSettings private constructor(context: Context) {
     private val _seenTips = MutableStateFlow(readSet(KEY_SEEN_TIPS))
     private val _seenNewThings = MutableStateFlow(readSet(KEY_SEEN_NEW_THINGS))
     private val _essentialsShown = MutableStateFlow(prefs.getBoolean(KEY_ESSENTIALS_SHOWN, true))
+    private val _essentialNames = MutableStateFlow(prefs.getBoolean(KEY_ESSENTIAL_NAMES, false))
+    private val _collapsedPins = MutableStateFlow(readSet(KEY_COLLAPSED_PINS))
     private val _hiddenEssentials = MutableStateFlow(readSet(KEY_HIDDEN_ESSENTIALS))
     private val _workspaceLockTime =
         MutableStateFlow(WorkspaceLockTime.fromKey(prefs.getString(KEY_WORKSPACE_LOCK_TIME, null)))
@@ -156,6 +158,11 @@ class DejavuSettings private constructor(context: Context) {
 
     /** Whether the home screen shows the essentials on this phone (issue #278). Sync and other devices keep them. */
     val essentialsShown: StateFlow<Boolean> = _essentialsShown.asStateFlow()
+
+    val essentialNames: StateFlow<Boolean> = _essentialNames.asStateFlow()
+
+    /** Workspace ids whose pinned section is folded on this device. */
+    val collapsedPins: StateFlow<Set<String>> = _collapsedPins.asStateFlow()
 
     /** The ids of the essentials hidden on this phone, see [org.mozilla.fenix.dejavu.home.shownEssentials]. */
     val hiddenEssentials: StateFlow<Set<String>> = _hiddenEssentials.asStateFlow()
@@ -488,6 +495,19 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putBoolean(KEY_ESSENTIALS_SHOWN, shown) }
     }
 
+    fun setEssentialNames(shown: Boolean) {
+        _essentialNames.value = shown
+        prefs.edit { putBoolean(KEY_ESSENTIAL_NAMES, shown) }
+    }
+
+    fun setPinsCollapsed(workspaceId: String, collapsed: Boolean) {
+        val ids = _collapsedPins.value
+        val updated = if (collapsed) ids + workspaceId else ids - workspaceId
+        if (updated == ids) return
+        _collapsedPins.value = updated
+        prefs.edit { putString(KEY_COLLAPSED_PINS, updated.joinToString(",")) }
+    }
+
     /** Hides the essential [pinId] on this phone, or shows it again. */
     fun setEssentialHidden(pinId: String, hidden: Boolean) {
         val ids = if (hidden) _hiddenEssentials.value + pinId else _hiddenEssentials.value - pinId
@@ -767,6 +787,8 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_LOADING_COLORS = "loading_colors"
         private const val KEY_LOADING_CUSTOM_COLORS = "loading_custom_colors"
         private const val KEY_ESSENTIALS_SHOWN = "essentials_shown"
+        private const val KEY_ESSENTIAL_NAMES = "essential_names"
+        private const val KEY_COLLAPSED_PINS = "collapsed_pins"
         private const val KEY_HIDDEN_ESSENTIALS = "hidden_essentials"
         private const val KEY_BARS_LAYOUT = "bars_layout"
         private const val KEY_HOME_SEARCH_AT_BOTTOM = "home_search_at_bottom"

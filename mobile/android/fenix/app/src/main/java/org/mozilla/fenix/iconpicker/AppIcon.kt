@@ -153,8 +153,12 @@ enum class AppIcon(
         titleId = R.string.alternative_app_icon_option_cool,
     ),
 
-    // Dejavu: the blue and the classic icon, which Customize offers beside the yellow one of AppDefault, see
-    // org.mozilla.fenix.dejavu.settings.DejavuAppIcon. The search widget shows their logo.
+    // Dejavu: Customize and the search widget use the logo of the selected alias.
+    AppDejavuYellow(
+        aliasSuffix = "AppDejavuYellow",
+        iconForegroundId = R.drawable.dejavu_logo,
+        titleId = R.string.dejavu_app_icon_yellow,
+    ),
     AppDejavuBlue(
         aliasSuffix = "AppDejavuBlue",
         iconForegroundId = R.drawable.dejavu_logo_blue,

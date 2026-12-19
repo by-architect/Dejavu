@@ -410,6 +410,8 @@
     <string name="dejavu_protection_managed">Bunu about:config\'de değiştirdiniz, bu yüzden oradan yönetiliyor. Burada değiştirmek için about:config\'de sıfırlayın.</string>
     <string name="dejavu_protection_links_on">Sitelerin bağlantılara eklediği fbclid gibi takip kısımları, sayfa açılmadan önce kaldırılır. Her şey çalışmaya devam eder.</string>
     <string name="dejavu_protection_doh_off">Ağınızın ve internet sağlayıcınızın hangi siteleri ziyaret ettiğinizi görememesi için açın.</string>
+    <string name="dejavu_dns_off_title">HTTPS üzerinden DNS kapalı</string>
+    <string name="dejavu_dns_off_message">HTTPS üzerinden DNS bazı bölgelerde sitelerin yüklenmesini engelleyebildiği için bu güncellemeyle kapatıldı. Dejavu artık cihazınızın DNS ayarlarını kullanıyor. Ayarlar’daki İzlenme koruması bölümünden HTTPS üzerinden DNS’i tekrar açabilirsiniz.</string>
     <string name="dejavu_settings_tracking_protection_summary">Takip kodları, parmak izi toplama, güvenli bağlantılar ve daha fazlası</string>
     <string name="dejavu_protection_https_only_off">Sayfaların yalnızca güvenli bağlantılarla açılması için açın. Ağınızdaki hiç kimse bu bağlantıları okuyamaz veya değiştiremez.</string>
     <string name="dejavu_protection_fixes_off_summary">Sitelerin çalışması için gerekenler de dahil her takip kodu engellenir, bu yüzden bazı siteler bozulabilir.</string>
@@ -605,6 +607,7 @@
     <string name="dejavu_icons_firefox">Klasik</string>
     <string name="dejavu_icons_rounded">Yuvarlak</string>
     <string name="dejavu_settings_app_icon">Uygulama simgesi</string>
+    <string name="dejavu_app_icon_black">Siyah</string>
     <string name="dejavu_app_icon_yellow">Sarı</string>
     <string name="dejavu_app_icon_blue">Mavi</string>
     <string name="dejavu_app_icon_classic">Klasik</string>
@@ -617,6 +620,7 @@
     <string name="dejavu_settings_essentials_summary">Tümünü veya bazılarını bu telefonda gizle</string>
     <string name="dejavu_essentials_hint">Burada gizlediğiniz temel sekmeler Zen\'de ve diğer cihazlarınızda kalır, onları yeniden gösterdiğinizde geri gelir.</string>
     <string name="dejavu_essentials_show">Temel sekmeleri göster</string>
+    <string name="dejavu_essential_names">Temel sekmelerin adlarını kutucuklarda göster</string>
     <string name="dejavu_essentials_none">Henüz temel sekme yok. Bir sekmeyi temel sekme yapmak için ana ekranın en üstüne sürükleyin.</string>
     <string name="dejavu_unlock_use_screen_lock">Ekran kilidini kullan</string>
     <string name="dejavu_private_hidden">Gizli sekmeler saklandı</string>
