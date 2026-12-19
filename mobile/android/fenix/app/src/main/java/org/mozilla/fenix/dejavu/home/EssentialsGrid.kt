@@ -34,7 +34,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -59,6 +59,7 @@ import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.tipTarget
+import org.mozilla.fenix.dejavu.ui.DejavuAccent
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.workspaces.PinnedItem
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
@@ -68,9 +69,8 @@ private val TileGap = 8.dp
 private val MinTileWidth = 64.dp
 private val TileShape = RoundedCornerShape(14.dp)
 private const val MIN_COLUMNS = 3
-private const val DIMMED_ALPHA = 0.55f
-private const val LIGHT_DIMMED_ALPHA = 0.7f
-private const val CLOSED_TILE_ALPHA = 0.5f
+private const val DIMMED_ALPHA = 0.7f
+private const val ACCENT_ALPHA = 0.25f
 
 /**
  * An essential being reordered.
@@ -303,14 +303,14 @@ private fun EssentialTile(
         },
     )
     val colors = MaterialTheme.colorScheme
-    val light = colors.surface.luminance() > colors.onSurface.luminance()
+    val shades = LocalHomeShades.current
     val highlighted = isDragged || (isCurrent && selection == null)
     val background = when {
         selection == true -> colors.secondaryContainer
-        highlighted -> colors.primaryContainer
-        isAwake -> if (light) colors.surfaceContainerLowest else colors.surfaceContainerHighest
-        light -> colors.surfaceContainerHigh
-        else -> colors.surfaceContainerHigh.copy(alpha = CLOSED_TILE_ALPHA)
+        highlighted && DejavuAccent.tones != null ->
+            colors.primaryContainer.copy(alpha = ACCENT_ALPHA).compositeOver(shades.active)
+        highlighted -> shades.active
+        else -> shades.control
     }
     Box(
         contentAlignment = Alignment.Center,
@@ -328,11 +328,7 @@ private fun EssentialTile(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(horizontal = 4.dp),
         ) {
-            val iconAlpha = when {
-                isAwake -> 1f
-                light -> LIGHT_DIMMED_ALPHA
-                else -> DIMMED_ALPHA
-            }
+            val iconAlpha = if (isAwake) 1f else DIMMED_ALPHA
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(30.dp).alpha(iconAlpha)) {
                 SiteIcon(url = tab?.content?.url ?: item.pageUrl, size = 22.dp)
             }

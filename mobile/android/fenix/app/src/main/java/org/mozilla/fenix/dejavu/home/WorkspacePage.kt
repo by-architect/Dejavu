@@ -11,16 +11,13 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,7 +34,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -64,6 +60,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -97,7 +94,6 @@ import org.mozilla.fenix.dejavu.browser.tabZoomTarget
 import org.mozilla.fenix.dejavu.containers.ContainerIcon
 import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
-import org.mozilla.fenix.dejavu.containers.NewTabPlaceItems
 import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.Tip
@@ -105,7 +101,9 @@ import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.newDot
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.discover.tipTarget
+import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.settings.SidebarLook
+import org.mozilla.fenix.dejavu.settings.TabSort
 import org.mozilla.fenix.dejavu.sync.workspaceIconText
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
 import org.mozilla.fenix.dejavu.ui.DejavuMenuItem
@@ -126,10 +124,6 @@ private val ListPadding = 8.dp
 private val WorkspaceShape = RoundedCornerShape(RowRadius + ListPadding)
 private val RowPadding = 2.dp
 private const val DIMMED_ALPHA = 0.55f
-private const val LIGHT_WORKSPACE_ALPHA = 0.05f
-private const val DARK_WORKSPACE_ALPHA = 0.09f
-private const val LIGHT_PINNED_ALPHA = 0.065f
-private const val DARK_PINNED_ALPHA = 0.30f
 private const val RESET_SQUARE_ALPHA = 0.14f
 
 /** How much of its color the box behind the shown tab covers, so the workspace shows through it. */
@@ -155,7 +149,6 @@ private val PairIconStart = 10.dp
 private val FolderIconStart = 26.dp
 
 private const val KEY_HEADER = "header"
-private const val KEY_CLEAR = "clear"
 private const val KEY_NEW_TAB = "new_tab"
 private const val PIN_PREFIX = "pin:"
 private const val TAB_PREFIX = "tab:"
@@ -163,8 +156,8 @@ private const val PAIR_PREFIX = "pair:"
 private const val PIN_PAIR_PREFIX = "pin_pair:"
 private const val PAIR_SEPARATOR = "|"
 
-// Rows before the first unpinned tab, besides the pinned ones: the header, Clear and New Tab.
-private const val FIRST_TAB_OFFSET = 3
+// The header and the tab actions are the two non-pinned rows before the first unpinned tab.
+private const val FIRST_TAB_OFFSET = 2
 
 /** Callbacks of [WorkspacePage]. */
 data class WorkspacePageCallbacks(
@@ -183,7 +176,7 @@ data class WorkspacePageCallbacks(
     val onNewTabClick: () -> Unit,
     val onNewTabInContainer: (ContainerPick) -> Unit,
     val onNewPrivateTab: () -> Unit,
-    /** Opens the search for a new private tab, from the button at the end of New Tab. */
+    /** Opens the search for a new private tab from the New Tab row. */
     val onNewPrivateTabSearch: () -> Unit,
     val onManageContainers: () -> Unit,
     val onClearUnpinned: () -> Unit,
@@ -209,6 +202,7 @@ private data class PageContent(
     val state: WorkspaceState,
     val otherTabs: List<TabSessionState>,
     val workspace: Workspace,
+    val sort: TabSort,
     val pinLines: List<PinLine>,
     val lines: List<TabLine>,
     val lineKeys: Map<String, String>,
@@ -230,19 +224,24 @@ private class ListFrame(val left: Float, val width: Float, val rowPadding: Float
 }
 
 /** A row of tabs that are not pinned: one tab, or the two tabs of a split view side by side, like in Zen. */
-private data class TabLine(val tabs: List<TabSessionState>) {
+internal data class TabLine(val tabs: List<TabSessionState>) {
     val key: String
         get() = tabs.singleOrNull()?.let { TAB_PREFIX + it.id } ?: PAIR_PREFIX + tabs.joinToString(PAIR_SEPARATOR) { it.id }
 }
 
-/** [tabs] as rows, the two tabs of a split view that are both among them in one row, where the first one is. */
-private fun tabLines(tabs: List<TabSessionState>, state: WorkspaceState): List<TabLine> {
+/** Group split tabs before sorting so the more recent half determines the row's position without swapping sides. */
+internal fun tabLines(tabs: List<TabSessionState>, state: WorkspaceState, sort: TabSort): List<TabLine> {
     val byId = tabs.associateBy { it.id }
     val placed = mutableSetOf<String>()
-    return tabs.mapNotNull { tab ->
+    val lines = tabs.mapNotNull { tab ->
         if (!placed.add(tab.id)) return@mapNotNull null
         val partner = state.splitOf(tab.id)?.tabIds?.firstOrNull { it != tab.id }?.let(byId::get)
         TabLine(listOfNotNull(tab, partner?.takeIf { placed.add(it.id) }))
+    }
+    return when (sort) {
+        TabSort.MANUAL -> lines
+        TabSort.LAST_OPENED -> lines.sortedByDescending { line -> line.tabs.maxOf { it.createdAt } }
+        TabSort.LAST_USED -> lines.sortedByDescending { line -> line.tabs.maxOf { it.lastAccess } }
     }
 }
 
@@ -316,14 +315,15 @@ internal fun WorkspacePage(
     // The workspace of a device on the account follows the device: its tabs are only opened and closed here.
     val isDevice = workspace.device != null
     val pins = remember(state.pins, workspace.id) { state.pins.filter { it.workspaceId == workspace.id } }
-    val pinnedTabCount = remember(pins) { pins.count { !it.isFolder } }
     val pinLines = remember(state, workspace.id, pinsCollapsed) {
         pinLines(state, workspace.id, pinsCollapsed)
     }
     val pinnedTabIds = remember(state.pins) { state.pins.mapNotNull { it.tabId }.toSet() }
     val otherTabs = remember(tabs, pinnedTabIds) { tabs.filterNot { it.id in pinnedTabIds } }
     val splitTabIds = remember(state.splits) { state.splits.flatMap { it.tabIds }.toSet() }
-    val lines = remember(otherTabs, state) { tabLines(otherTabs, state) }
+    val settings = DejavuSettings.get(LocalContext.current)
+    var sort by remember(workspace.id) { mutableStateOf(settings.tabSort(workspace.id)) }
+    val lines = remember(otherTabs, state, sort) { tabLines(otherTabs, state, sort) }
     // The tip about split views points at the second tab, to drop onto the first one, while no tabs are split.
     val showsSplitTip = SplitSpace.supported(LocalConfiguration.current).isNotEmpty() && splitTabIds.isEmpty() &&
         lines.firstOrNull()?.tabs?.size == 1
@@ -343,8 +343,7 @@ internal fun WorkspacePage(
     val flights = drag == null && !dragStack.landing
     SideEffect { motions.start(plan, flights) }
     val placement = motions.placementSpec(plan)
-    val clearRow = ClearRowState(
-        hasVisiblePins = pinLines.isNotEmpty(),
+    val clear = ClearButtonState(
         hasUnpinnedTabs = otherTabs.isNotEmpty(),
         hasDataToClear = hasDataToClear,
         clearingTabs = plan.clear || motions.isClearing,
@@ -362,7 +361,7 @@ internal fun WorkspacePage(
     }
 
     val listState = rememberHomeListState(workspace.id)
-    val pageContent = PageContent(state, otherTabs, workspace, pinLines, lines, lineKeys, tabsById, containers)
+    val pageContent = PageContent(state, otherTabs, workspace, sort, pinLines, lines, lineKeys, tabsById, containers)
     val content by rememberUpdatedState(pageContent)
     val latestCallbacks by rememberUpdatedState(callbacks)
     val density = LocalDensity.current
@@ -457,9 +456,8 @@ internal fun WorkspacePage(
     val colors = MaterialTheme.colorScheme
     val lineColor = colors.primary
     val insideColor = colors.primaryContainer
-    val light = colors.surface.luminance() > colors.onSurface.luminance()
-    val workspaceColor = colors.onSurface.copy(alpha = if (light) LIGHT_WORKSPACE_ALPHA else DARK_WORKSPACE_ALPHA)
-    val pinnedColor = colors.scrim.copy(alpha = if (light) LIGHT_PINNED_ALPHA else DARK_PINNED_ALPHA)
+    val shades = LocalHomeShades.current
+    val pinnedColor = shades.pinned
 
     // A middle-click on a row does what its Close button does, but not while rows are being picked or dragged.
     fun middleClick(targets: ActionTargets, isPinned: Boolean): (() -> Unit)? =
@@ -501,7 +499,7 @@ internal fun WorkspacePage(
             .fillMaxSize()
             .padding(horizontal = WorkspaceMargin)
             .clip(WorkspaceShape)
-            .background(workspaceColor),
+            .background(shades.workspace),
     ) {
         LazyColumn(
             state = listState,
@@ -524,24 +522,16 @@ internal fun WorkspacePage(
                         canDelete = canDeleteWorkspace && !isDevice,
                         canMoveLeft = canMoveLeft,
                         canMoveRight = canMoveRight,
-                        tabButtonsEnabled = selection == null,
-                        canReopenClosedTab = hasClosedTab,
-                        canOpenClipboard = hasClipboardLink,
-                        onOpenClipboard = callbacks.onOpenClipboard,
-                        onReopenClosedTab = callbacks.onReopenClosedTab,
-                        onNewFolder = callbacks.onNewFolder,
-                        onNewWorkspace = callbacks.onNewWorkspace,
-                        onEdit = callbacks.onEditWorkspace,
-                        onDelete = callbacks.onDeleteWorkspace,
-                        onMove = callbacks.onMoveWorkspace,
-                        reopenButton = Modifier.motionButton(motions, MotionButton.REOPEN),
+                        hasPins = pins.isNotEmpty(),
+                        callbacks = callbacks,
                     )
                     if (pins.isNotEmpty()) {
                         PinnedSectionHeader(
                             collapsed = pinsCollapsed,
-                            count = pinnedTabCount,
+                            awakeCount = if (pinsCollapsed) pins.awakeTabCount(awakeTabIds) else 0,
                             enabled = !isDragging && (selection == null || pinsCollapsed),
                             onClick = { onPinsCollapsed(!pinsCollapsed) },
+                            onNewFolder = if (isDevice) null else callbacks.onNewFolder,
                             modifier = Modifier.background(
                                 pinnedColor,
                                 if (pinLines.isEmpty()) RowShape else PinnedTopShape,
@@ -553,7 +543,7 @@ internal fun WorkspacePage(
 
             itemsIndexed(pinLines, key = { _, line -> line.key }) { index, line ->
                 val key = line.key
-                val shape = if (index == pinLines.lastIndex && !clearRow.inPinnedSection) {
+                val shape = if (index == pinLines.lastIndex) {
                     PinnedBottomShape
                 } else {
                     RectangleShape
@@ -598,7 +588,11 @@ internal fun WorkspacePage(
                         folder = item,
                         depth = line.displayDepth,
                         childCount = state.pins.count { it.parentId == item.id },
-                        openTabCount = if (item.collapsed) state.openTabsIn(item.id, awakeTabIds) else 0,
+                        openTabCount = if (item.collapsed) {
+                            pins.awakeTabCount(awakeTabIds, state.descendantIds(item.id))
+                        } else {
+                            0
+                        },
                         selection = selection?.let { item.id in it.folderIds },
                         actions = rowActions(folderRowActions, targets, isPinned = true),
                         onAction = { callbacks.onRowAction(it, targets) },
@@ -633,40 +627,25 @@ internal fun WorkspacePage(
                 }
             }
 
-            item(key = KEY_CLEAR) {
-                ClearRow(
-                    state = clearRow,
-                    onClear = {
-                        motions.clearTapped()
-                        if (clearRow.clearTabs) callbacks.onClearUnpinned() else callbacks.onClearData(false)
-                    },
-                    onClearData = {
-                        motions.clearTapped()
-                        callbacks.onClearData(false)
-                    },
-                    clearButton = Modifier.motionButton(motions, MotionButton.CLEAR).dataPourTarget(dataPour),
-                    modifier = Modifier
-                        .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
-                        .background(if (clearRow.inPinnedSection) pinnedColor else Color.Transparent, PinnedBottomShape)
-                        .heightIn(min = if (isDragging) MinTouchSize else 0.dp)
-                        .dropLine(dropLines?.of(KEY_CLEAR), lineColor, insideColor),
-                )
-            }
-
             item(key = KEY_NEW_TAB) {
-                NewTabRow(
+                TabActionsRow(
                     enabled = selection == null,
                     containers = containers.values.toList(),
                     showContainers = !isDevice,
-                    onClick = callbacks.onNewTabClick,
-                    onNewTabInContainer = callbacks.onNewTabInContainer,
-                    onNewPrivateTab = callbacks.onNewPrivateTab,
-                    onNewPrivateTabSearch = callbacks.onNewPrivateTabSearch,
-                    onManageContainers = callbacks.onManageContainers,
+                    canReopenClosedTab = hasClosedTab,
+                    canOpenClipboard = hasClipboardLink,
+                    callbacks = callbacks,
+                    sort = sort,
+                    onSort = {
+                        sort = it
+                        settings.setTabSort(workspace.id, it)
+                    },
+                    clear = clear,
+                    motions = motions,
+                    dataPour = dataPour,
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
-                        .dropLine(dropLines?.of(KEY_NEW_TAB), lineColor, insideColor)
-                        .tipTarget(Tip.NEW_TAB, TipGesture.Hold, enabled = selection == null, at = ROW_TOUCH),
+                        .dropLine(dropLines?.of(KEY_NEW_TAB), lineColor, insideColor),
                 )
             }
 
@@ -911,12 +890,19 @@ private fun itemKeyAt(listState: LazyListState, y: Float): String? =
  * anything pinned or a folder anywhere.
  */
 private fun pageDrop(listState: LazyListState, y: Float, drag: SelectionDrag, content: PageContent): PageDrop {
-    if (content.workspace.device == null) return PageDrop(targetAt(listState, y, drag.selection, content.state))
+    val onlyTabs = drag.selection.pinIds.isEmpty() && drag.selection.folderIds.isEmpty()
+    if (content.workspace.device == null) {
+        val target = targetAt(listState, y, drag.selection, content.state)
+        val reordering = target is DropTarget.NextToTab || target == DropTarget.UnpinnedStart
+        if (content.sort != TabSort.MANUAL && onlyTabs && drag.from == content.workspace.id && reordering) {
+            return PageDrop(null, blocked = true)
+        }
+        return PageDrop(target)
+    }
     if (drag.from == content.workspace.id || y < 0f) return PageDrop(null)
     val key = itemKeyAt(listState, y) ?: listState.layoutInfo.visibleItemsInfo.lastOrNull()?.key as? String
-    val onPinned = key == null || key == KEY_HEADER || key == KEY_CLEAR ||
+    val onPinned = key == null || key == KEY_HEADER ||
         key.startsWith(PIN_PREFIX) || key.startsWith(PIN_PAIR_PREFIX)
-    val onlyTabs = drag.selection.pinIds.isEmpty() && drag.selection.folderIds.isEmpty()
     return if (onPinned || !onlyTabs) PageDrop(null, blocked = true) else PageDrop(DropTarget.UnpinnedStart)
 }
 
@@ -938,8 +924,7 @@ private fun targetAt(listState: LazyListState, y: Float, selection: Selection, s
 
     val target = when {
         key == KEY_HEADER -> DropTarget.PinnedEdge(atEnd = false)
-        key == KEY_CLEAR -> DropTarget.PinnedEdge(atEnd = true)
-        key == KEY_NEW_TAB -> DropTarget.UnpinnedStart
+        key == KEY_NEW_TAB -> if (fraction < HALF) DropTarget.PinnedEdge(atEnd = true) else DropTarget.UnpinnedStart
         key.startsWith(PIN_PREFIX) -> {
             val id = key.removePrefix(PIN_PREFIX)
             val item = state.pins.firstOrNull { it.id == id } ?: return null
@@ -983,7 +968,7 @@ private fun dropLinesFor(target: DropTarget, lineKeys: Map<String, String>): Dro
         is DropTarget.NextToPin ->
             DropLines(rowOf(PIN_PREFIX + target.pinId), if (target.after) DropLine.BOTTOM else DropLine.TOP)
         is DropTarget.PinnedEdge ->
-            if (target.atEnd) DropLines(KEY_CLEAR, DropLine.TOP) else DropLines(KEY_HEADER, DropLine.BOTTOM)
+            if (target.atEnd) DropLines(KEY_NEW_TAB, DropLine.TOP) else DropLines(KEY_HEADER, DropLine.BOTTOM)
         is DropTarget.NextToTab ->
             DropLines(rowOf(TAB_PREFIX + target.tabId), if (target.after) DropLine.BOTTOM else DropLine.TOP)
         is DropTarget.SplitWith -> DropLines(TAB_PREFIX + target.tabId, DropLine.INSIDE)
@@ -1018,9 +1003,10 @@ private fun Modifier.dropLine(line: DropLine?, lineColor: Color, insideColor: Co
 @Composable
 private fun PinnedSectionHeader(
     collapsed: Boolean,
-    count: Int,
+    awakeCount: Int,
     enabled: Boolean,
     onClick: () -> Unit,
+    onNewFolder: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1043,7 +1029,7 @@ private fun PinnedSectionHeader(
                 heading()
                 stateDescription = status
             }
-            .padding(start = 10.dp, end = 12.dp),
+            .padding(start = 10.dp),
     ) {
         Icon(
             painter = iconPainter(
@@ -1061,202 +1047,32 @@ private fun PinnedSectionHeader(
             color = colors.onSurface,
             modifier = Modifier.weight(1f),
         )
-        if (collapsed && count > 0) {
+        if (collapsed && awakeCount > 0) {
+            val description = pluralStringResource(R.plurals.dejavu_folder_open_tabs, awakeCount, awakeCount)
             Text(
-                text = count.toString(),
+                text = awakeCount.toString(),
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.onSurface,
                 modifier = Modifier
+                    .padding(end = 12.dp)
+                    .semantics { contentDescription = description }
                     .background(colors.surfaceContainerHighest, CircleShape)
                     .padding(horizontal = 8.dp, vertical = 2.dp),
             )
-        }
-    }
-}
-
-@Suppress("LongParameterList")
-internal class ClearRowState(
-    hasVisiblePins: Boolean,
-    hasUnpinnedTabs: Boolean,
-    hasDataToClear: Boolean,
-    clearingTabs: Boolean,
-    clearingData: Boolean,
-    selecting: Boolean,
-) {
-    // The cleared tabs and data pour into the Clear button, which stays until they are in.
-    val clearing = clearingTabs || clearingData
-    val showClear = !selecting && (hasUnpinnedTabs || hasDataToClear || clearing)
-    val inPinnedSection = hasVisiblePins && showClear
-    val clearTabs = hasUnpinnedTabs || clearingTabs
-}
-
-/** Clear also serves as the drop target at the end of the pinned section while dragging. */
-@Composable
-private fun ClearRow(
-    state: ClearRowState,
-    onClear: () -> Unit,
-    onClearData: () -> Unit,
-    clearButton: Modifier,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.End,
-        modifier = modifier.fillMaxWidth(),
-    ) {
-        if (state.showClear) {
-            val clearData = stringResource(R.string.dejavu_menu_clear_data)
-            val action = if (state.clearTabs) {
-                stringResource(R.string.dejavu_preferences_close_unpinned_tabs)
-            } else {
-                clearData
-            }
-            // A text button that can be held too.
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-                modifier = clearButton
-                    .tipTarget(
-                        Tip.CLEAR,
-                        TipGesture.Hold,
-                        enabled = state.clearTabs && !state.clearing,
-                    )
-                    .defaultMinSize(minWidth = ButtonDefaults.MinWidth, minHeight = MinTouchSize)
-                    .clip(CircleShape)
-                    .combinedClickable(
-                        enabled = !state.clearing,
-                        role = Role.Button,
-                        onClickLabel = action,
-                        onLongClickLabel = clearData,
-                        onLongClick = onClearData,
-                        onClick = onClear,
-                    )
-                    .padding(ButtonDefaults.TextButtonContentPadding),
-            ) {
-                val color = MaterialTheme.colorScheme.onSurfaceVariant
-                Icon(
-                    painter = iconPainter(iconsR.drawable.mozac_ic_chevron_down_16),
-                    contentDescription = null,
-                    tint = color,
-                    modifier = Modifier.size(14.dp),
-                )
-                Spacer(Modifier.width(4.dp))
-                Text(
-                    text = if (state.clearTabs) stringResource(R.string.dejavu_clear_unpinned) else clearData,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = color,
-                )
-            }
-        }
-    }
-}
-
-/**
- * "New Tab" opens the search. Long-pressing it lists the containers to open the new tab in, and a shortcut to the
- * container settings. The private tab button at its end opens the search for a new private tab (#329).
- */
-@Suppress("LongParameterList", "LongMethod")
-@Composable
-private fun NewTabRow(
-    enabled: Boolean,
-    containers: List<ContainerRecord>,
-    showContainers: Boolean,
-    onClick: () -> Unit,
-    onNewTabInContainer: (ContainerPick) -> Unit,
-    onNewPrivateTab: () -> Unit,
-    onNewPrivateTabSearch: () -> Unit,
-    onManageContainers: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var menuOpen by remember { mutableStateOf(false) }
-    val taps = rememberIconTaps()
-    Box(modifier = modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RowShape)
-                    .combinedClickable(
-                        enabled = enabled,
-                        onClick = {
-                            taps.tap()
-                            onClick()
-                        },
-                        onLongClick = { menuOpen = true },
-                    )
-                    .padding(horizontal = 12.dp, vertical = 14.dp),
-            ) {
-                TapIcon(
-                    icon = R.drawable.dejavu_ic_new_tab_24,
-                    taps = taps,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp).padding(start = 3.dp),
-                )
-                Spacer(Modifier.width(19.dp))
-                Text(
-                    text = stringResource(R.string.dejavu_new_tab),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            Spacer(Modifier.width(4.dp))
-            NewPrivateTabButton(enabled = enabled, onClick = onNewPrivateTabSearch)
-        }
-        DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-            NewTabPlaceItems(
-                containers = containers,
-                showContainers = showContainers,
-                onPick = { choice ->
-                    menuOpen = false
-                    onNewTabInContainer(choice)
-                },
-                onNewPrivateTab = {
-                    menuOpen = false
-                    onNewPrivateTab()
-                },
-                onManageContainers = {
-                    menuOpen = false
-                    onManageContainers()
-                },
+        } else if (!collapsed && onNewFolder != null) {
+            SmallIconButton(
+                icon = R.drawable.dejavu_ic_create_folder_24,
+                description = R.string.dejavu_action_new_folder,
+                enabled = enabled,
+                modifier = Modifier.tipTarget(Tip.FOLDER, TipGesture.Tap, enabled = enabled),
+                onClick = onNewFolder,
             )
         }
     }
 }
 
-/** The button at the end of "New Tab", which opens the search for a new private tab. */
-@Composable
-private fun NewPrivateTabButton(enabled: Boolean, onClick: () -> Unit) {
-    val taps = rememberIconTaps()
-    val label = stringResource(R.string.dejavu_new_private_tab)
-    Box(
-        contentAlignment = Alignment.Center,
-        modifier = Modifier
-            .padding(end = 4.dp)
-            .size(PRIVATE_TAB_BUTTON_SIZE)
-            .clip(RoundedCornerShape(12.dp))
-            .clickable(enabled = enabled, role = Role.Button) {
-                taps.tap()
-                onClick()
-            }
-            .semantics { contentDescription = label },
-    ) {
-        TapIcon(
-            icon = R.drawable.dejavu_ic_private_tab_24,
-            taps = taps,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(20.dp),
-        )
-    }
-}
-
-private val PRIVATE_TAB_BUTTON_SIZE = 40.dp
-
 /**
- * Workspace name with its default container and icon on the left; tapping the name edits the workspace. On the right,
- * opening the link in the clipboard while [canOpenClipboard] and reopening the tab closed last while
- * [canReopenClosedTab], which [tabButtonsEnabled] allows outside selection mode, then a new folder and the workspace menu.
- * [reopenButton] is given to the button that reopens closed tabs.
+ * Tapping the workspace name edits it. The plus button opens the new workspace dialog.
  */
 @Suppress("LongParameterList", "LongMethod")
 @Composable
@@ -1268,17 +1084,8 @@ private fun WorkspaceHeader(
     canDelete: Boolean,
     canMoveLeft: Boolean,
     canMoveRight: Boolean,
-    tabButtonsEnabled: Boolean,
-    canReopenClosedTab: Boolean,
-    canOpenClipboard: Boolean,
-    onOpenClipboard: () -> Unit,
-    onReopenClosedTab: () -> Unit,
-    onNewFolder: () -> Unit,
-    onNewWorkspace: () -> Unit,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
-    onMove: (delta: Int) -> Unit,
-    reopenButton: Modifier,
+    hasPins: Boolean,
+    callbacks: WorkspacePageCallbacks,
     modifier: Modifier = Modifier,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -1292,7 +1099,7 @@ private fun WorkspaceHeader(
             modifier = Modifier
                 .weight(1f)
                 .clip(RoundedCornerShape(10.dp))
-                .clickable(onClick = onEdit)
+                .clickable(onClick = callbacks.onEditWorkspace)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
         ) {
             // The tip about editing the workspace rings what shows of it, not the whole tappable room.
@@ -1320,26 +1127,9 @@ private fun WorkspaceHeader(
         }
         if (!nameHidden) {
             SmallIconButton(
-                icon = R.drawable.dejavu_ic_clipboard_24,
-                description = R.string.dejavu_open_clipboard_link,
-                enabled = tabButtonsEnabled && canOpenClipboard,
-                onClick = onOpenClipboard,
-            )
-            SmallIconButton(
-                icon = R.drawable.dejavu_ic_reopen_tab_24,
-                description = R.string.dejavu_reopen_closed_tab,
-                enabled = tabButtonsEnabled && canReopenClosedTab,
-                onClick = onReopenClosedTab,
-                modifier = reopenButton,
-            )
-        }
-        // The workspace of a device on the account cannot have folders of its own, nor be deleted: sync handles it.
-        if (!isDevice && !nameHidden) {
-            SmallIconButton(
-                icon = R.drawable.dejavu_ic_create_folder_24,
-                description = R.string.dejavu_action_new_folder,
-                modifier = Modifier.tipTarget(Tip.FOLDER, TipGesture.Tap),
-                onClick = onNewFolder,
+                icon = iconsR.drawable.mozac_ic_plus_24,
+                description = R.string.dejavu_add_workspace,
+                onClick = callbacks.onNewWorkspace,
             )
         }
         Box {
@@ -1357,14 +1147,23 @@ private fun WorkspaceHeader(
                     text = stringResource(R.string.dejavu_add_workspace),
                     onClick = {
                         menuOpen = false
-                        onNewWorkspace()
+                        callbacks.onNewWorkspace()
                     },
                 )
+                if (!hasPins && !isDevice) {
+                    DejavuMenuItem(
+                        text = stringResource(R.string.dejavu_action_new_folder),
+                        onClick = {
+                            menuOpen = false
+                            callbacks.onNewFolder()
+                        },
+                    )
+                }
                 DejavuMenuItem(
                     text = stringResource(R.string.dejavu_workspace_edit),
                     onClick = {
                         menuOpen = false
-                        onEdit()
+                        callbacks.onEditWorkspace()
                     },
                     isNew = privacyNew,
                 )
@@ -1373,7 +1172,7 @@ private fun WorkspaceHeader(
                     enabled = canMoveLeft,
                     onClick = {
                         menuOpen = false
-                        onMove(-1)
+                        callbacks.onMoveWorkspace(-1)
                     },
                 )
                 DejavuMenuItem(
@@ -1381,7 +1180,7 @@ private fun WorkspaceHeader(
                     enabled = canMoveRight,
                     onClick = {
                         menuOpen = false
-                        onMove(1)
+                        callbacks.onMoveWorkspace(1)
                     },
                 )
                 if (!isDevice) {
@@ -1390,7 +1189,7 @@ private fun WorkspaceHeader(
                         enabled = canDelete,
                         onClick = {
                             menuOpen = false
-                            onDelete()
+                            callbacks.onDeleteWorkspace()
                         },
                     )
                 }
@@ -1421,14 +1220,9 @@ private val GroupColors = mapOf(
 
 private const val HALF = 0.5f
 
-/**
- * How many pinned tabs inside folder [folderId], subfolders included, are open and awake, their tab among
- * [awakeTabIds]. Sleeping tabs are not counted, the same as closed ones.
- */
-private fun WorkspaceState.openTabsIn(folderId: String, awakeTabIds: Set<String>): Int {
-    val inside = descendantIds(folderId)
-    return pins.count { it.id in inside && it.tabId != null && it.tabId in awakeTabIds }
-}
+/** Counts awake tabs in the whole pinned section or among the descendants of a folded folder. */
+internal fun List<PinnedItem>.awakeTabCount(awakeTabIds: Set<String>, pinIds: Set<String>? = null): Int =
+    count { !it.isFolder && it.tabId != null && it.tabId in awakeTabIds && (pinIds == null || it.id in pinIds) }
 
 /** The icon of a folder: the outline of a folder, dashed when nothing is inside. */
 @DrawableRes

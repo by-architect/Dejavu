@@ -190,20 +190,12 @@ val TabSessionState.isAwake: Boolean
     get() = engineState.engineSession != null
 
 /**
- * The open tabs as the home lists them. Two lists are equal when the home would draw them the same: same tabs with the
- * same address, title, icon, container and awake state, so load progress and other tab state changes leave it as it
- * is and the home does not recompose for them.
+ * The open tabs as the home lists them. Only changes that affect what the home shows cause it to recompose.
  */
 class HomeTabs(val tabs: List<TabSessionState>) {
-    override fun equals(other: Any?): Boolean =
-        other is HomeTabs && tabs.size == other.tabs.size &&
-            tabs.indices.all { sameForHome(tabs[it], other.tabs[it]) }
+    override fun equals(other: Any?): Boolean = other is HomeTabs && isSameOnHome(tabs, other.tabs)
 
     override fun hashCode(): Int = tabs.fold(tabs.size) { hash, tab -> hash * 31 + tab.id.hashCode() }
-
-    private fun sameForHome(a: TabSessionState, b: TabSessionState): Boolean =
-        a.id == b.id && a.content.url == b.content.url && a.content.title == b.content.title &&
-            a.content.icon == b.content.icon && a.contextId == b.contextId && a.isAwake == b.isAwake
 }
 
 /** The page's title, or the name of its site when the page has no title of its own. */
@@ -212,9 +204,8 @@ val TabSessionState.displayTitle: String
 
 /**
  * Whether [old] and [new] look the same on the home and in its rows, dialogs and actions: the same tabs in the same
- * order, with the same id, address, title, icon, container and awake state. Those are all the tab fields the home
- * reads; the rows of private tabs show their icon. Load progress, security and media change many times per page load
- * and are left out.
+ * order, with the same id, address, title, icon, container, sort times and awake state. Load progress, security
+ * and media change many times per page load and are left out.
  */
 fun isSameOnHome(old: List<TabSessionState>, new: List<TabSessionState>): Boolean =
     old === new || (old.size == new.size && old.indices.all { isSameOnHome(old[it], new[it]) })
@@ -222,6 +213,8 @@ fun isSameOnHome(old: List<TabSessionState>, new: List<TabSessionState>): Boolea
 private fun isSameOnHome(old: TabSessionState, new: TabSessionState): Boolean =
     old === new || (
         old.id == new.id &&
+            old.createdAt == new.createdAt &&
+            old.lastAccess == new.lastAccess &&
             old.content.url == new.content.url &&
             old.content.title == new.content.title &&
             old.content.icon === new.content.icon &&

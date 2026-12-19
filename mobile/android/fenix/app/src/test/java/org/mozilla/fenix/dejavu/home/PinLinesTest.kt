@@ -49,14 +49,13 @@ class PinLinesTest {
         return pinLines(state, "workspace", collapsed)
     }
 
-    private fun clearRow(
-        visiblePins: Boolean = false,
+    private fun clearButton(
         tabs: Boolean = false,
         data: Boolean = false,
         clearingTabs: Boolean = false,
         clearingData: Boolean = false,
         selecting: Boolean = false,
-    ) = ClearRowState(visiblePins, tabs, data, clearingTabs, clearingData, selecting)
+    ) = ClearButtonState(tabs, data, clearingTabs, clearingData, selecting)
 
     @Test
     fun `the header is the parent of top level pins and folders and split rows keep their folder depth`() {
@@ -71,33 +70,52 @@ class PinLinesTest {
     }
 
     @Test
-    fun `Clear rounds off the pinned section only when both it and the pins are visible`() {
-        assertTrue(clearRow(visiblePins = true, tabs = true).inPinnedSection)
-        assertTrue(clearRow(visiblePins = true, data = true).inPinnedSection)
-        assertFalse(clearRow(visiblePins = true).inPinnedSection)
-        assertFalse(clearRow(visiblePins = true, tabs = true, selecting = true).inPinnedSection)
-        assertFalse(clearRow(tabs = true).inPinnedSection)
+    fun `Clear is hidden while selecting or when there is nothing to clear`() {
+        assertFalse(clearButton(tabs = true, selecting = true).showClear)
+        assertFalse(clearButton(data = true, selecting = true).showClear)
+        assertFalse(clearButton().showClear)
     }
 
     @Test
-    fun `Clear still targets unpinned tabs before data without visible pins`() {
-        val tabs = clearRow(tabs = true, data = true)
+    fun `Clear targets unpinned tabs before data`() {
+        val tabs = clearButton(tabs = true, data = true)
         assertTrue(tabs.showClear)
         assertTrue(tabs.clearTabs)
-        val data = clearRow(data = true)
+        val data = clearButton(data = true)
         assertTrue(data.showClear)
         assertFalse(data.clearTabs)
-        assertFalse(clearRow(tabs = true, selecting = true).showClear)
-        assertFalse(clearRow().showClear)
     }
 
     @Test
     fun `Clear keeps its target while tabs or data are being cleared`() {
-        val tabs = clearRow(visiblePins = true, clearingTabs = true, data = true)
-        assertTrue(tabs.clearing && tabs.inPinnedSection && tabs.clearTabs)
-        val data = clearRow(clearingData = true)
+        val tabs = clearButton(clearingTabs = true, data = true)
+        assertTrue(tabs.clearing && tabs.showClear && tabs.clearTabs)
+        val data = clearButton(clearingData = true)
         assertTrue(data.clearing && data.showClear)
         assertFalse(data.clearTabs)
+    }
+
+    @Test
+    fun `folded pins count awake tabs even inside folded folders`() {
+        val pins = listOf(
+            pin("folder", kind = PinKind.FOLDER).copy(collapsed = true),
+            pin("inside", parentId = "folder"),
+            pin("outside"),
+            pin("sleeping"),
+            pin("closed", tabId = null),
+        )
+        val awake = setOf("tab-inside", "tab-outside", "unpinned")
+
+        assertEquals(2, pins.awakeTabCount(awake))
+        assertEquals(1, pins.awakeTabCount(awake, setOf("inside")))
+    }
+
+    @Test
+    fun `folded pins have no count when all pinned tabs are asleep or closed`() {
+        val pins = listOf(pin("sleeping"), pin("closed", tabId = null))
+
+        assertEquals(0, pins.awakeTabCount(emptySet()))
+        assertEquals(0, pins.awakeTabCount(setOf("unpinned")))
     }
 
     @Test

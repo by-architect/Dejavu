@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -45,6 +46,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -166,6 +168,8 @@ internal fun WallpaperTheme(wallpaper: WorkspaceWallpaper?, content: @Composable
     FirefoxTheme(theme = wallpaper?.let { wallpaperTheme(it, appTheme) } ?: appTheme, content = content)
 }
 
+internal val LocalHomeShades = compositionLocalOf<HomeShades> { error("Missing home theme") }
+
 /**
  * Shows the home screen's [content] over the workspace with [wallpaper]: in its look, see [WallpaperTheme], with the
  * dialogs and menus opened over it in the colors of [popupTheme].
@@ -173,11 +177,29 @@ internal fun WallpaperTheme(wallpaper: WorkspaceWallpaper?, content: @Composable
 @Composable
 internal fun OverWallpaper(
     wallpaper: WorkspaceWallpaper?,
+    veil: Veil?,
+    gradient: WorkspaceTheme?,
     popupTheme: WorkspaceTheme?,
     content: @Composable () -> Unit,
 ) {
     WallpaperTheme(wallpaper) {
-        CompositionLocalProvider(LocalPopupTheme provides popupTheme, content = content)
+        val colors = MaterialTheme.colorScheme
+        val shades = remember(wallpaper, veil, gradient, colors) {
+            val base = when {
+                wallpaper != null && veil != null ->
+                    wallpaperBase(wallpaper.colors, veil.colors, veil.alpha, colors.surface)
+                gradient != null && gradient.colors.isNotEmpty() ->
+                    Color(gradient.colors[gradient.colors.size / 2]).copy(alpha = gradient.opacity)
+                        .compositeOver(colors.surface)
+                else -> colors.surface
+            }
+            homeShades(base, colors.surface, colors.onSurface, colors.onSurfaceVariant)
+        }
+        CompositionLocalProvider(
+            LocalHomeShades provides shades,
+            LocalPopupTheme provides popupTheme,
+            content = content,
+        )
     }
 }
 
@@ -242,7 +264,7 @@ internal fun readableVeil(shade: Float, veil: Float, text: Float): Float {
     return 1f
 }
 
-private fun toSrgb(linear: Float): Float =
+internal fun toSrgb(linear: Float): Float =
     if (linear <= LINEAR_KNEE) linear * SRGB_SLOPE else (1 + SRGB_OFFSET) * linear.pow(1 / SRGB_GAMMA) - SRGB_OFFSET
 
 private fun toLinear(srgb: Float): Float =

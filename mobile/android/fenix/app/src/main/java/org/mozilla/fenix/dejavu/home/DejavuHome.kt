@@ -132,7 +132,6 @@ import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.settings.BarButton
 import org.mozilla.fenix.dejavu.settings.SidebarLook
 import org.mozilla.fenix.dejavu.sync.workspaceIconText
-import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.dejavu.ui.LockCover
 import org.mozilla.fenix.dejavu.ui.TapIcon
 import org.mozilla.fenix.dejavu.ui.awaitWindowFocus
@@ -391,6 +390,11 @@ fun DejavuHome(
 
     fun veilAt(page: Int): Veil? =
         if (page == privateIndex) null else state.workspaces.getOrNull(page)?.let { veils[it.id] }
+
+    @Composable
+    fun PageTheme(page: Int, content: @Composable () -> Unit) {
+        OverWallpaper(wallpaperAt(page), veilAt(page), gradientAt(page), popupThemeAt(page), content)
+    }
 
     // Like Zen, there is only one private workspace: asking for a private tab elsewhere leads to it once it exists.
     val newPrivateTab: () -> Unit = {
@@ -672,7 +676,7 @@ fun DejavuHome(
 
     // Next to a page, the system bars' icons are the page's, see PageTint.
     if (!isSidebar) SystemBarIconsOver(wallpaperAt(pagerState.currentPage), searching)
-    OverWallpaper(wallpaperAt(pagerState.currentPage), popupThemeAt(pagerState.currentPage)) {
+    PageTheme(pagerState.currentPage) {
         // The wallpapers and the theme are drawn behind the system bars too, with the content kept clear of them.
         Box(
             modifier = modifier
@@ -943,7 +947,7 @@ fun DejavuHome(
                             )
                         }
                         // Each page in the look of its own wallpaper, so both show right while swiping between them.
-                        WallpaperTheme(wallpaperAt(page)) {
+                        PageTheme(page) {
                             LockablePage(
                                 hidden = hiddenAt(page),
                                 title = stringResource(R.string.dejavu_workspace_locked, workspace.name),
@@ -1043,11 +1047,9 @@ fun DejavuHome(
     }
 }
 
-private const val SEARCH_BACKGROUND_ALPHA = 0.10f
-
 @Composable
 private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) {
-    val searchBackground = MaterialTheme.colorScheme.onSurface.copy(alpha = SEARCH_BACKGROUND_ALPHA)
+    val shades = LocalHomeShades.current
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
@@ -1065,21 +1067,21 @@ private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) 
                 .weight(1f)
                 .heightIn(min = 48.dp)
                 .clip(CircleShape)
-                .background(searchBackground)
+                .background(shades.control)
                 .clickable(role = Role.Button, onClick = onSearchClick)
                 .padding(horizontal = 16.dp),
         ) {
             Icon(
                 painter = iconPainter(R.drawable.dejavu_ic_search_24),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = shades.label,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(10.dp))
             Text(
                 text = stringResource(R.string.dejavu_search_hint),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = shades.label,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1499,7 +1501,7 @@ private fun WorkspaceDot(
     val icon = workspaceIconText(workspace.icon)
     val background = when {
         isDragged -> MaterialTheme.colorScheme.primaryContainer
-        isActive && icon != null -> MaterialTheme.colorScheme.surfaceContainerHighest
+        isActive && icon != null -> LocalHomeShades.current.active
         else -> Color.Transparent
     }
     Box(
