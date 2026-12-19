@@ -105,6 +105,11 @@ import org.mozilla.fenix.utils.Settings
 internal fun WelcomePageContent(page: WelcomePage, look: WelcomeLook?, onSignIn: () -> Unit) {
     when (page) {
         WelcomePage.INTRO -> IntroPage()
+        WelcomePage.SEARCH -> SearchPage()
+        WelcomePage.LOOK -> if (look != null) LookPage(look)
+        WelcomePage.BARS -> BarsPage()
+        WelcomePage.THEME -> ThemePage()
+        WelcomePage.ADS -> AdsPage()
         WelcomePage.IMPORT -> {
             PageHeader(
                 icon = iconsR.drawable.mozac_ic_import_data_24,
@@ -119,11 +124,6 @@ internal fun WelcomePageContent(page: WelcomePage, look: WelcomeLook?, onSignIn:
                 modifier = Modifier.padding(top = 12.dp).rise(FIRST_CHOICE + 1),
             )
         }
-        WelcomePage.SEARCH -> SearchPage()
-        WelcomePage.LOOK -> if (look != null) LookPage(look)
-        WelcomePage.BARS -> BarsPage()
-        WelcomePage.THEME -> ThemePage()
-        WelcomePage.ADS -> AdsPage()
         WelcomePage.DEFAULT_BROWSER -> DefaultBrowserPage()
         WelcomePage.SYNC -> SyncPage(onSignIn)
     }
