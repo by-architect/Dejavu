@@ -103,7 +103,6 @@ import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
-import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.dejavu.discover.newDot
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.discover.tipTarget
@@ -638,7 +637,6 @@ internal fun WorkspacePage(
                         if (clearRow.clearTabs) callbacks.onClearUnpinned() else callbacks.onClearData(false)
                     },
                     onClearData = {
-                        Tips.done(Tip.CLEAR)
                         motions.clearTapped()
                         callbacks.onClearData(false)
                     },
@@ -1196,10 +1194,7 @@ private fun NewTabRow(
                             taps.tap()
                             callbacks.onNewTabClick()
                         },
-                        onLongClick = {
-                            Tips.done(Tip.NEW_TAB)
-                            menuOpen = true
-                        },
+                        onLongClick = { menuOpen = true },
                     )
                     .padding(horizontal = if (compact) 0.dp else 12.dp, vertical = 14.dp),
             ) {

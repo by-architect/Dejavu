@@ -65,7 +65,6 @@ import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.containers.splitTemporary
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
-import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
@@ -186,8 +185,8 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)? = null, onTap: ((
             .combinedClickable(
                 role = Role.Button,
                 onLongClickLabel = holdLabel.takeIf { onHold == null && hold != null },
-                onLongClick = hold?.let { counterAction(tipped, it) },
-                onClick = counterAction(tipped) { if (onTap != null) onTap() else listing = true },
+                onLongClick = hold,
+                onClick = onTap ?: { listing = true },
             )
             .semantics { contentDescription = description },
     ) {
@@ -319,17 +318,6 @@ private fun ContainerMenu(tabId: String, current: String?, expanded: Boolean, on
         }
     }
 }
-
-/** The [action] of a page counter, which on the counter the tip points at, when [tipped], counts that tip as done. */
-private fun counterAction(tipped: Boolean, action: () -> Unit): () -> Unit =
-    if (tipped) {
-        {
-            Tips.done(Tip.PAGE_COUNT)
-            action()
-        }
-    } else {
-        action
-    }
 
 /**
  * The pages of the tab with [tabId], newest first (see [pagesOf]), in a menu growing out of the page counter while

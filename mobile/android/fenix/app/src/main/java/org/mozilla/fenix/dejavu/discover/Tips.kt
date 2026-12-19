@@ -5,10 +5,8 @@
 package org.mozilla.fenix.dejavu.discover
 
 import android.content.Context
-import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -147,19 +145,13 @@ internal class TipTarget(
 }
 
 /**
- * The tips about gestures nothing on the screen shows. Places that a tip points at say so with `tipTarget`, and each
- * screen's [TipHost] shows the first tip not seen yet whose place is in view, after the screen has stayed still for a
- * moment. A tip counts as seen once it closes: by Got it, by a touch anywhere else, or because the user did what it
- * tells, which [done] reports also while it is not showing. The settings choose which tips show, see [TipsMode].
+ * Each [TipHost] starts with the first unseen tip whose target is in view. Only the buttons on the tip can
+ * mark it as seen. The settings choose which tips show, see [TipsMode].
  */
 internal object Tips {
     private val targets = mutableStateMapOf<Any, TipTarget>()
 
-    // The tips closed since Dejavu started, which wait to be among the seen ones.
-    private val closed = mutableStateListOf<Tip>()
-    private var closedAt = 0L
-
-    /** The tip showing now, or `null`. */
+    /** The tip whose target is highlighted, or `null`. */
     var shown by mutableStateOf<Tip?>(null)
         private set
 
@@ -203,18 +195,19 @@ internal object Tips {
     /** The place of [tip] that is in view, if any. */
     fun targetOf(tip: Tip): TipTarget? = targets.values.firstOrNull { it.tip == tip && it.inView }
 
-    /**
-     * The tip to show on [screen], of the ones that [shows] lets through, where the tips with keys among [seen] were
-     * seen: the one showing, while its place stays in view, or else the first one due whose place is in view.
-     */
-    fun pick(screen: TipScreen, seen: Set<String>, shows: (Tip) -> Boolean = { true }): Tip? {
-        fun unseen(tip: Tip) = tip.key !in seen && tip !in closed
-        fun due(tip: Tip) = tip.screen == screen && unseen(tip) && shows(tip) && targetOf(tip) != null
-        return shown?.takeIf(::due) ?: Tip.entries.firstOrNull(::due)
+    /** Keep [current] even when its target scrolls away. Only start a new tip with its target in view. */
+    fun pick(
+        screen: TipScreen,
+        seen: Set<String>,
+        current: Tip? = null,
+        shows: (Tip) -> Boolean = { true },
+    ): Tip? {
+        fun due(tip: Tip) = tip.screen == screen && tip.key !in seen && shows(tip)
+        return current?.takeIf(::due) ?: Tip.entries.firstOrNull { due(it) && targetOf(it) != null }
     }
 
-    /** Shows [tip], or none. */
-    fun show(tip: Tip?) {
+    /** Shows the ring and gesture on the target of [tip]. */
+    fun show(tip: Tip) {
         shown = tip
     }
 
@@ -223,29 +216,8 @@ internal object Tips {
         if (shown?.screen == screen) shown = null
     }
 
-    /** How long the next tip still waits after the last one closed, so tips do not come one right after another. */
-    fun pauseLeft(): Long = (closedAt + NEXT_TIP_PAUSE_MS - SystemClock.uptimeMillis()).coerceAtLeast(0L)
-
-    /** Hides [tip], closed before it could be read, for a while; it shows again later. */
-    fun putOff(tip: Tip) {
-        if (shown != tip) return
-        shown = null
-        closedAt = SystemClock.uptimeMillis()
-    }
-
-    /** Counts [tip] as seen, as when the user did what it tells or closed it, and closes it if it shows. */
-    fun done(tip: Tip) {
-        DejavuSettings.peek()?.markTipSeen(tip.key)
-        if (tip !in closed) closed.add(tip)
-        if (shown == tip) {
-            shown = null
-            closedAt = SystemClock.uptimeMillis()
-        }
-    }
-
     /** Chooses [mode]; a mode that shows more tips than the last one shows each of them once more. */
     fun setMode(settings: DejavuSettings, mode: TipsMode) {
-        if (mode.showsMoreThan(settings.tipsMode.value)) closed.clear()
         settings.setTipsMode(mode)
         if (mode == TipsMode.OFF) shown = null
     }
@@ -257,10 +229,7 @@ internal object Tips {
     fun hideAll(settings: DejavuSettings) {
         settings.markTipsSeen(Tip.entries.map { it.key })
         if (settings.tipsMode.value == TipsMode.ALL) settings.setTipsMode(TipsMode.NEW_FEATURES)
-        if (shown != null) {
-            shown = null
-            closedAt = SystemClock.uptimeMillis()
-        }
+        shown = null
     }
 
     /**
@@ -294,8 +263,6 @@ internal object Tips {
             .setNegativeButton(R.string.dejavu_cancel, null)
             .show()
     }
-
-    private const val NEXT_TIP_PAUSE_MS = 6_000L
 }
 
 // How much of a place has to show for its tip to point at it.
