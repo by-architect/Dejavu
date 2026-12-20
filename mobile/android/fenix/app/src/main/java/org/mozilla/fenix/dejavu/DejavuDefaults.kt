@@ -29,6 +29,7 @@ import mozilla.components.feature.search.ext.createSearchEngine
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.ADDITIONAL_BUNDLED_SEARCH_ENGINE_IDS
 import org.mozilla.fenix.dejavu.browser.ProtectionSettings
+import org.mozilla.fenix.dejavu.features.FeatureTour
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
@@ -212,7 +213,7 @@ internal object DejavuDefaults {
         if (applied < 6) FenixOnboarding(context).finish()
         prefs.edit {
             putInt(KEY_VERSION, VERSION)
-            if (applied in 1 until DNS_OFF_VERSION) putBoolean(DejavuSettings.KEY_DNS_NOTICE, true)
+            if (applied == 0) putString(DejavuSettings.KEY_WHATS_NEW_SEEN, FeatureTour.CURRENT_VERSION)
         }
         if (stopStoryDownloads) {
             // Downloads scheduled by an earlier version keep running until they are cancelled. The first use of
@@ -237,10 +238,6 @@ internal object DejavuDefaults {
             .filter { it.getBoolean(key, false) }
             .forEach { it.edit { putBoolean(key, false) } }
     }
-
-    fun takeDnsNotice(context: Context): Boolean =
-        DejavuSettings.get(context).consumeDnsNotice() &&
-            context.components.settings.getDohSettingsMode() == Engine.DohSettingsMode.OFF
 
     /**
      * Enhanced Tracking Protection is Strict, as in IronFox: on top of Standard it blocks tracking content and

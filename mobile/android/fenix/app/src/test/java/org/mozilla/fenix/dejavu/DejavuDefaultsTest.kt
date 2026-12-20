@@ -24,6 +24,8 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.ProtectedTabs
 import org.mozilla.fenix.dejavu.browser.ProtectionSettings
 import org.mozilla.fenix.dejavu.browser.SiteFixes
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.features.FeatureTour
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.helpers.perf.TestStrictModeManager
@@ -90,20 +92,37 @@ class DejavuDefaultsTest {
     }
 
     @Test
-    fun `a new install starts with DNS over HTTPS off and no update notice`() {
+    fun `a new install starts with DNS over HTTPS off and no update tour`() {
+        every { testContext.components.strictMode } returns TestStrictModeManager()
+        DejavuDefaults.applyOnce(testContext)
+
+        val prefs = testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE)
         assertEquals(Engine.DohSettingsMode.OFF, settings.getDohSettingsMode())
-        assertFalse(DejavuDefaults.takeDnsNotice(testContext))
+        assertEquals(FeatureTour.CURRENT_VERSION, prefs.getString(DejavuSettings.KEY_WHATS_NEW_SEEN, null))
     }
 
     @Test
-    fun `checking the DNS notice on the home screen does not reopen preferences`() {
+    fun `the update tour opens once without reopening preferences even if DNS was turned back on`() {
+        testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE).edit {
+            putInt("defaults_version", 11)
+            putString(DejavuSettings.KEY_WHATS_NEW_SEEN, "4.1")
+        }
+        DejavuDefaults.applyOnce(testContext)
+        settings.setDohSettingsMode(Engine.DohSettingsMode.MAX)
         DejavuSettings.get(testContext)
         val home = object : ContextWrapper(testContext) {
             override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences =
                 error("The home screen already loaded its preferences")
         }
 
-        assertFalse(DejavuDefaults.takeDnsNotice(home))
+        val dejavu = DejavuSettings.get(home)
+        assertTrue(FeatureTour.isDue(dejavu.whatsNewSeen))
+        dejavu.markWhatsNewSeen()
+        DejavuDefaults.applyOnce(testContext)
+
+        assertFalse(FeatureTour.isDue(dejavu.whatsNewSeen))
+        assertTrue(NewThing.WHATS_NEW.key in dejavu.seenNewThings.value)
+        assertEquals(Engine.DohSettingsMode.MAX, settings.getDohSettingsMode())
     }
 
     @Test
@@ -114,13 +133,10 @@ class DejavuDefaultsTest {
             settings.setDohSettingsMode(previous)
             DejavuDefaults.applyOnce(testContext)
             assertEquals(Engine.DohSettingsMode.OFF, settings.getDohSettingsMode())
-            assertTrue(DejavuDefaults.takeDnsNotice(testContext))
-            assertFalse(DejavuDefaults.takeDnsNotice(testContext))
 
             settings.setDohSettingsMode(Engine.DohSettingsMode.MAX)
             DejavuDefaults.applyOnce(testContext)
             assertEquals(Engine.DohSettingsMode.MAX, settings.getDohSettingsMode())
-            assertFalse(DejavuDefaults.takeDnsNotice(testContext))
         }
     }
 

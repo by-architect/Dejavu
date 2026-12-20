@@ -130,11 +130,8 @@ internal enum class NewThing(
     PRIVATE_TAB("private_tab", "5.0", inSettings = false),
     ADD_WORKSPACE("add_workspace", "5.0", inSettings = false),
 
-    /**
-     * The new chapters of What's new, on top of the settings, which show what has no dot of its own, see
-     * [org.mozilla.fenix.dejavu.features.FeatureTour]. A version that adds a chapter gives it its key and version.
-     */
-    WHATS_NEW("whats_new_4_1", "4.1"),
+    /** The latest chapter of What's new in Settings. */
+    WHATS_NEW("whats_new_5_0", FeatureTour.CURRENT_VERSION),
     ;
 
     companion object {

@@ -104,6 +104,7 @@ class NewThingsTest {
                 NewThing.STARTPAGE,
                 NewThing.PRIVATE_TAB,
                 NewThing.ADD_WORKSPACE,
+                NewThing.WHATS_NEW,
             ),
             from42,
         )
@@ -112,10 +113,7 @@ class NewThingsTest {
             from42 + setOf(NewThing.LOADING_COLORS, NewThing.MATCH_PAGE_COLOR, NewThing.SWIPE_ACTIONS),
             from41,
         )
-        assertEquals(
-            from41 + setOf(NewThing.KEYBOARD_SHORTCUTS, NewThing.TAB_SIDEBAR, NewThing.WHATS_NEW),
-            from40,
-        )
+        assertEquals(from41 + setOf(NewThing.KEYBOARD_SHORTCUTS, NewThing.TAB_SIDEBAR), from40)
         assertEquals(NewThing.entries.toSet(), from30)
         assertFalse(NewThing.ACCENT_COLOR.cameWithUpdate("4.0.2", largeScreen = false))
         assertTrue(NewThing.KEYBOARD_SHORTCUTS.cameWithUpdate("4.0.2", largeScreen = false))
