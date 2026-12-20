@@ -46,7 +46,7 @@ import org.mozilla.fenix.dejavu.DejavuLinks
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
 import org.mozilla.fenix.ext.components
 
-private const val GOAL_CENTS = 5_000
+private const val GOAL_CENTS = 10_000
 private const val FILL_MS = 850L
 private const val SWEEP_MS = 4_000L
 private val REFRESH_MS = TimeUnit.MINUTES.toMillis(15)

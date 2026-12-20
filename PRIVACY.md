@@ -93,7 +93,7 @@ on your phone, it shows the first letter of the site's name.
 ### Buy me a coffee
 
 When the **Buy me a coffee** row is visible in **Settings**, Dejavu asks GitHub for the month and the total donated
-toward the $50 goal. It checks again every 15 minutes while the row stays on screen. GitHub receives the request
+toward the $100 goal. It checks again every 15 minutes while the row stays on screen. GitHub receives the request
 without cookies, browsing history or an account identifier. The public file contains no supporter details.
 Tapping the row opens Buy Me a Coffee in the browser.
 

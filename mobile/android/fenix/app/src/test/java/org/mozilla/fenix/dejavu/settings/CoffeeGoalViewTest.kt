@@ -84,52 +84,54 @@ class CoffeeGoalViewTest {
         val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
         val amount = row.findViewById<TextView>(R.id.coffee_amount)
         assertEquals(View.VISIBLE, bar.visibility)
-        assertTrue(amount.text.endsWith("goal · $50"))
-        assertEquals(5000, bar.max)
+        assertTrue(amount.text.endsWith("goal · $100"))
+        assertEquals(10_000, bar.max)
         assertEquals(0, bar.progress)
 
         val goal = bar.parent as CoffeeGoalView
         goal.show(month, null)
-        assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
+        assertEquals("December goal · $100\nDonation total unavailable", amount.text.toString())
         assertEquals(View.VISIBLE, bar.visibility)
 
         goal.show(month, 0)
-        assertEquals("December · $0 / $50", amount.text.toString())
+        assertEquals("December · $0 / $100", amount.text.toString())
         assertEquals(0, bar.progress)
     }
 
     @Test
-    fun `the bar stops at fifty dollars and the amount keeps counting`() {
+    fun `the bar stops at one hundred dollars and the amount keeps counting`() {
         val context = ContextThemeWrapper(testContext, R.style.NormalTheme)
         val row = LayoutInflater.from(context).inflate(R.layout.dejavu_preference_coffee, null)
         val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
         val amount = row.findViewById<TextView>(R.id.coffee_amount)
         val goal = bar.parent as CoffeeGoalView
-        goal.show(month, 2500)
-        assertEquals("December · $25 / $50", amount.text.toString())
+        goal.show(month, 5_000)
+        assertEquals("December · $50 / $100", amount.text.toString())
         assertEquals(View.VISIBLE, bar.visibility)
-        assertEquals(5000, bar.max)
-        assertEquals(2500, bar.progress)
+        assertEquals(10_000, bar.max)
+        assertEquals(5_000, bar.progress)
         assertNull(bar.foreground)
 
-        goal.show(month, 5000)
-        assertEquals("December · $50 / $50", amount.text.toString())
-        assertEquals(5000, bar.progress)
+        goal.show(month, 10_000)
+        assertEquals("December · $100 / $100", amount.text.toString())
+        assertEquals(10_000, bar.progress)
         val rainbow = bar.foreground
         assertNotNull(rainbow)
 
-        goal.show(month, 5525)
-        assertEquals("December · $55.25 / $50", amount.text.toString())
-        assertEquals(5000, bar.progress)
+        goal.show(month, 10_525)
+        assertEquals("December · $105.25 / $100", amount.text.toString())
+        assertEquals(10_000, bar.progress)
         assertSame(rainbow, bar.foreground)
 
-        goal.show(month, 4999)
+        goal.show(month, 9_999)
+        assertEquals("December · $99.99 / $100", amount.text.toString())
+        assertEquals(9_999, bar.progress)
         assertNull(bar.foreground)
-        goal.show(month, 5000)
+        goal.show(month, 10_000)
         goal.show(month, null)
         assertNull(bar.foreground)
         assertEquals(View.VISIBLE, bar.visibility)
-        assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
+        assertEquals("December goal · $100\nDonation total unavailable", amount.text.toString())
         assertEquals(0, bar.progress)
     }
 }
