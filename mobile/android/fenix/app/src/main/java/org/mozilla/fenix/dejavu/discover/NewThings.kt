@@ -118,11 +118,8 @@ internal enum class NewThing(
     HIGH_REFRESH_RATE("high_refresh_rate", "5.0"),
     ADD_TO_HOME_SCREEN("add_to_home_screen", "5.0"),
 
-    /**
-     * The new chapters of What's new, on top of the settings, which show what has no dot of its own, see
-     * [org.mozilla.fenix.dejavu.features.FeatureTour]. A version that adds a chapter gives it its key and version.
-     */
-    WHATS_NEW("whats_new_4_1", "4.1"),
+    /** The latest chapter of What's new in Settings. */
+    WHATS_NEW("whats_new_5_0", FeatureTour.CURRENT_VERSION),
     ;
 
     companion object {

@@ -223,13 +223,10 @@ class ProtectionSettings(private val context: Context, private val settings: Set
         }
 
     /**
-     * Moves Firefox's tracking protection level to the protections Dejavu shows, which Firefox's custom level carries.
-     * Strict, Dejavu's default before, becomes Dejavu's defaults: it blocked suspected fingerprinters in every tab,
-     * which can break sites, so now only in private tabs, and every site fix is on. Standard keeps blocking tracking
-     * content in private tabs only. Custom keeps its choices, with its cookies moved to one of the two Dejavu shows.
-     * Tracking protection turned off turns the protections against trackers off.
+     * A fresh install lets embedded content load and leaves suspected fingerprinting protection off in both tab types.
+     * On updates, move the previous Firefox level to the individual controls in Custom.
      */
-    fun takeOverTrackingProtection() {
+    fun takeOverTrackingProtection(freshInstall: Boolean = false) {
         val strict = settings.useStrictTrackingProtection
         val custom = settings.useCustomTrackingProtection && !strict
         when {
@@ -248,11 +245,16 @@ class ProtectionSettings(private val context: Context, private val settings: Set
                 blockCrossSiteCookies = blocked
             }
             else -> {
-                trackingContent = if (strict) ProtectedTabs.ALL else ProtectedTabs.PRIVATE
+                trackingContent =
+                    when {
+                        freshInstall -> ProtectedTabs.OFF
+                        strict -> ProtectedTabs.ALL
+                        else -> ProtectedTabs.PRIVATE
+                    }
                 blockCrossSiteCookies = false
                 blockCryptominers = true
                 blockKnownFingerprinters = true
-                suspectedFingerprinters = ProtectedTabs.PRIVATE
+                suspectedFingerprinters = if (freshInstall) ProtectedTabs.OFF else ProtectedTabs.PRIVATE
                 clearRedirectTrackers = true
                 siteFixes = if (strict && !settings.strictAllowListBaselineTrackingProtection) {
                     SiteFixes.OFF

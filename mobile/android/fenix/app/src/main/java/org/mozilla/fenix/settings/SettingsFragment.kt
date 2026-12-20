@@ -409,7 +409,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
                 // Dejavu: what each version brought, its source code, its email, and a way to support it.
                 resources.getString(R.string.pref_key_dejavu_whats_new) -> {
                     DejavuFeatureTourFragment().show(parentFragmentManager, DejavuFeatureTourFragment.TAG)
-                    NewThings.seen(requireContext(), NewThing.WHATS_NEW)
+                    dejavuSettings().markWhatsNewSeen()
                     null
                 }
 

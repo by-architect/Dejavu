@@ -22,6 +22,7 @@ import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.browser.FloatingButtonPlace
 import org.mozilla.fenix.dejavu.browser.LoadingColorsChoice
 import org.mozilla.fenix.dejavu.containers.ContainerPick
+import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.TipsMode
 import org.mozilla.fenix.dejavu.history.HistoryGrouping
 import org.mozilla.fenix.dejavu.menu.ActionsBarLayout
@@ -316,12 +317,6 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putBoolean(KEY_WELCOME_SEEN, seen) }
     }
 
-    internal fun consumeDnsNotice(): Boolean {
-        if (!prefs.getBoolean(KEY_DNS_NOTICE, false)) return false
-        prefs.edit { remove(KEY_DNS_NOTICE) }
-        return true
-    }
-
     /**
      * How much the tips about gestures nothing on the screen shows, and the orange dots on what updates brought, point
      * out, see [TipsMode].
@@ -354,13 +349,14 @@ class DejavuSettings private constructor(context: Context) {
     /** Remembers that the user looked at the new thing with [key]. */
     fun markNewThingSeen(key: String) = addKeys(_seenNewThings, KEY_SEEN_NEW_THINGS, listOf(key))
 
-    /**
-     * The newest version whose changes the tour of Dejavu 2.0 to 3.0 showed when it started, like "2.0", or `null`
-     * without one. The welcome pages tell an update from an older version by it.
-     */
-    var whatsNewSeen: String?
+    /** The latest chapter already shown, or the version a fresh install started with. */
+    val whatsNewSeen: String?
         get() = prefs.getString(KEY_WHATS_NEW_SEEN, null)
-        set(value) = prefs.edit { putString(KEY_WHATS_NEW_SEEN, value) }
+
+    internal fun markWhatsNewSeen() {
+        prefs.edit { putString(KEY_WHATS_NEW_SEEN, NewThing.WHATS_NEW.version) }
+        markNewThingSeen(NewThing.WHATS_NEW.key)
+    }
 
     /** When Clear data last deleted the data pages leave behind, like cookies, in milliseconds, or 0. */
     var clearedDataAt: Long
@@ -775,7 +771,6 @@ class DejavuSettings private constructor(context: Context) {
 
         // Kept from before the rename to Dejavu, so saved data still loads.
         private const val PREFS_NAME = "kaizen_settings"
-        internal const val KEY_DNS_NOTICE = "dns_off_notice"
         private const val SECRETS_NAME = "dejavu_secrets"
         private const val KEY_PINNED_ROW_ACTIONS = "pinned_row_actions"
         private const val KEY_UNPINNED_ROW_ACTIONS = "unpinned_row_actions"
@@ -821,7 +816,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_AWAKE_TAB_LIMIT = "awake_tab_limit"
         private const val KEY_WELCOME_SEEN = "welcome_seen"
         private const val KEY_CLEARED_DATA_AT = "cleared_data_at"
-        private const val KEY_WHATS_NEW_SEEN = "whats_new_seen"
+        internal const val KEY_WHATS_NEW_SEEN = "whats_new_seen"
         private const val KEY_TIPS_ENABLED = "tips_enabled"
         private const val KEY_TIPS_MODE = "tips_mode"
         private const val KEY_SEEN_TIPS = "seen_tips"

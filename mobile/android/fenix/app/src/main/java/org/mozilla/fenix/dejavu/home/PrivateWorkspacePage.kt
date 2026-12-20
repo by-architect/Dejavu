@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,7 +37,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.first
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.lib.state.ext.observeAsComposableState
@@ -60,9 +63,7 @@ import org.mozilla.fenix.dejavu.ui.DejavuDialog
 import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
 import org.mozilla.fenix.dejavu.ui.DejavuMenuItem
-import org.mozilla.fenix.dejavu.ui.TapIcon
 import org.mozilla.fenix.dejavu.ui.iconPainter
-import org.mozilla.fenix.dejavu.ui.rememberIconTaps
 import org.mozilla.fenix.dejavu.ui.rememberUnlockPrompt
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceTheme
 import org.mozilla.fenix.ext.components
@@ -85,24 +86,22 @@ internal val privateWorkspaceTheme = WorkspaceTheme(
 @Composable
 internal fun SecureWindowWhile(secure: Boolean) {
     val context = LocalContext.current
-    // Firefox clears the flag as it leaves private browsing, so it is set again after each change of mode.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    // Firefox resets the flag on restart, even when the browsing mode hasn't changed.
     val mode by context.components.appStore.observeAsComposableState { it.mode }
-    LaunchedEffect(secure, mode) {
+    LaunchedEffect(secure, mode, lifecycleOwner) {
         val window = context.getActivityWindow() ?: return@LaunchedEffect
-        if (secure && !context.components.settings.shouldSecureModeBeOverridden) {
-            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-            windowSecuredHere = true
-        } else if (windowSecuredHere) {
-            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
-            windowSecuredHere = false
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (secure && !context.components.settings.shouldSecureModeBeOverridden) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                windowSecuredHere = true
+            } else if (windowSecuredHere) {
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                windowSecuredHere = false
+            }
         }
     }
 }
-
-private const val PRIVATE_LIST_KEY = "private"
-
-// Rows before the first tab: the header, the divider and New Tab.
-private const val FIRST_PRIVATE_TAB_INDEX = 3
 
 /** Whether [SecureWindowWhile] set the window's secure flag, which it clears once nothing private shows anymore. */
 private var windowSecuredHere = false
@@ -149,13 +148,13 @@ internal fun PrivateWorkspacePage(
             onEmptied()
         }
     }
-    val listState = rememberHomeListState(PRIVATE_LIST_KEY)
+    val listState = rememberHomeListState(PRIVATE_PAGE_KEY)
     LaunchedEffect(Unit) {
         val index = tabs.indexOfFirst { it.id == selectedTabId }.takeIf { it >= 0 } ?: return@LaunchedEffect
-        listState.revealWhenShown(FIRST_PRIVATE_TAB_INDEX + index)
+        listState.revealWhenShown(FIRST_TAB_OFFSET + index)
     }
-    Box(modifier = Modifier.fillMaxSize()) {
-        LazyColumn(state = listState, modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+    WorkspacePanel(motions) {
+        LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
             item(key = "header") {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -176,7 +175,7 @@ internal fun PrivateWorkspacePage(
                         Icon(
                             painter = iconPainter(R.drawable.dejavu_ic_private_tab_24),
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.size(18.dp),
                         )
                         Spacer(Modifier.width(8.dp))
@@ -184,27 +183,9 @@ internal fun PrivateWorkspacePage(
                             text = stringResource(R.string.dejavu_private_workspace),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    TextButton(
-                        onClick = {
-                            motions.clearTapped()
-                            onCloseAll()
-                        },
-                        modifier = Modifier.motionButton(motions, MotionButton.CLEAR),
-                    ) {
-                        Icon(
-                            painter = iconPainter(iconsR.drawable.mozac_ic_delete_24),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.dejavu_private_close_all),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.error,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     Box {
@@ -236,40 +217,42 @@ internal fun PrivateWorkspacePage(
                     }
                 }
             }
-            item(key = "divider") {
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
-                        .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
-                )
-            }
             item(key = "new_tab") {
-                val taps = rememberIconTaps()
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .animateItem(fadeInSpec = null, placementSpec = placement, fadeOutSpec = null)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
-                        .clickable {
-                            taps.tap()
-                            onNewTab()
-                        }
-                        .padding(horizontal = 12.dp, vertical = 14.dp),
+                        .padding(vertical = 2.dp),
                 ) {
-                    TapIcon(
-                        icon = R.drawable.dejavu_ic_new_tab_24,
-                        taps = taps,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(20.dp).padding(start = 3.dp),
+                    NewTabButton(
+                        description = stringResource(R.string.dejavu_new_private_tab),
+                        onClick = onNewTab,
                     )
-                    Spacer(Modifier.width(19.dp))
-                    Text(
-                        text = stringResource(R.string.dejavu_new_private_tab),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    Spacer(Modifier.weight(1f))
+                    TextButton(
+                        onClick = {
+                            motions.clearTapped()
+                            onCloseAll()
+                        },
+                        enabled = tabs.isNotEmpty() && !motions.isClearing,
+                        modifier = Modifier.motionButton(motions, MotionButton.CLEAR),
+                    ) {
+                        Icon(
+                            painter = iconPainter(iconsR.drawable.mozac_ic_delete_24),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = stringResource(R.string.dejavu_private_close_all),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.error,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
             items(tabs, key = { it.id }) { tab ->
@@ -298,7 +281,6 @@ internal fun PrivateWorkspacePage(
                 )
             }
         }
-        RowMotionsOverlay(motions, modifier = Modifier.matchParentSize().padding(horizontal = 8.dp))
     }
     if (editing) PrivateWorkspaceDialog(onDismiss = { editing = false })
 }

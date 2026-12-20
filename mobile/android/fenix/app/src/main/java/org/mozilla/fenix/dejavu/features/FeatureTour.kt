@@ -46,6 +46,7 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -96,20 +97,21 @@ import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.theme.FirefoxTheme
 
 /**
- * A feature the tour shows: its title, where to find it, and its animation. The animations and the GIFs to share
- * them are made by scripts/make-media-gifs.py in the Kaizen project, which writes the same titles on the GIFs.
+ * A page in What's new. The phone animations are made by scripts/make-media-gifs.py and scripts/make-media-tour.py.
  *
  * @property title What the feature does, in a few words.
- * @property animation The phone showing the feature, an animated WebP.
+ * @property animation The phone showing the feature, or null for a text page.
  * @property where The steps to the feature's settings, or nothing when it has none. The settings gear in front stands
  *   for the first step, Settings, which is left out so long paths fit.
  * @property whereIcon The icon in front of [where].
+ * @property message The explanation on a text page.
  */
 enum class DejavuFeature(
     @param:StringRes val title: Int,
-    @param:RawRes val animation: Int,
+    @param:RawRes val animation: Int?,
     val where: List<Int> = emptyList(),
     @param:DrawableRes val whereIcon: Int = R.drawable.dejavu_ic_settings_24,
+    @param:StringRes val message: Int? = null,
 ) {
     SLEEP(
         R.string.dejavu_feature_sleep,
@@ -188,6 +190,40 @@ enum class DejavuFeature(
         R.raw.dejavu_feature_search_keywords,
         listOf(R.string.preferences_search, R.string.preferences_default_search_engine),
     ),
+    DNS_OFF(R.string.dejavu_dns_off_title, animation = null, message = R.string.dejavu_dns_off_message),
+    SITE_SHIELD(R.string.dejavu_feature_site_shield, R.raw.dejavu_feature_site_shield),
+    CONTAINERS(R.string.dejavu_feature_containers, R.raw.dejavu_feature_containers),
+    PULL_SEARCH(R.string.dejavu_feature_pull_search, R.raw.dejavu_feature_pull_search),
+    PINNED_TABS(R.string.dejavu_feature_pinned_tabs, R.raw.dejavu_feature_pinned_tabs),
+    SORT_TABS(R.string.dejavu_feature_sort_tabs, R.raw.dejavu_feature_sort_tabs),
+    PRIVATE_TAB(R.string.dejavu_feature_private_tab, R.raw.dejavu_feature_private_tab),
+    BROWSER_IMPORT(
+        R.string.dejavu_feature_browser_import,
+        R.raw.dejavu_feature_browser_import,
+        listOf(R.string.dejavu_settings_tabs_workspaces, R.string.dejavu_settings_tabs_import_export),
+    ),
+    TRANSLATE(R.string.dejavu_feature_translate, R.raw.dejavu_feature_translate),
+    HOME_SHORTCUT(R.string.dejavu_feature_home_shortcut, R.raw.dejavu_feature_home_shortcut),
+    SHARE_ACTION(
+        R.string.dejavu_feature_share_action,
+        R.raw.dejavu_feature_share_action,
+        listOf(R.string.preferences_customize, R.string.dejavu_settings_tab_actions),
+    ),
+    BACKUPS(
+        R.string.dejavu_feature_backups,
+        R.raw.dejavu_feature_backups,
+        listOf(R.string.dejavu_settings_tabs_workspaces, R.string.dejavu_settings_backup),
+    ),
+    ZEN_RESTORE(
+        R.string.dejavu_feature_zen_restore,
+        R.raw.dejavu_feature_zen_restore,
+        listOf(R.string.dejavu_settings_tabs_workspaces, R.string.dejavu_settings_backup),
+    ),
+    REFRESH_RATE(
+        R.string.dejavu_feature_refresh_rate,
+        R.raw.dejavu_feature_refresh_rate,
+        listOf(R.string.preferences_customize, R.string.dejavu_settings_animations),
+    ),
 }
 
 /**
@@ -198,12 +234,11 @@ enum class DejavuFeature(
  */
 data class TourChapter(val version: String, val features: List<DejavuFeature>)
 
-/** The tour of what each version of Dejavu brought, which only What's new in the settings shows. */
+/** What's new shows the latest chapter after an update and the full tour in Settings. */
 object FeatureTour {
-    /**
-     * What each version brought, oldest first. A version with something to show adds its chapter at the end. What an
-     * orange dot already leads to, see [org.mozilla.fenix.dejavu.discover.NewThing], needs no page of its own.
-     */
+    const val CURRENT_VERSION = "5.0"
+
+    /** What each version brought, oldest first. */
     val Releases = listOf(
         TourChapter(
             version = "1.0",
@@ -243,7 +278,28 @@ object FeatureTour {
                 DejavuFeature.SEARCH_KEYWORDS,
             ),
         ),
+        TourChapter(
+            version = CURRENT_VERSION,
+            features = listOf(
+                DejavuFeature.DNS_OFF,
+                DejavuFeature.SITE_SHIELD,
+                DejavuFeature.CONTAINERS,
+                DejavuFeature.PULL_SEARCH,
+                DejavuFeature.PINNED_TABS,
+                DejavuFeature.SORT_TABS,
+                DejavuFeature.PRIVATE_TAB,
+                DejavuFeature.BROWSER_IMPORT,
+                DejavuFeature.TRANSLATE,
+                DejavuFeature.HOME_SHORTCUT,
+                DejavuFeature.SHARE_ACTION,
+                DejavuFeature.BACKUPS,
+                DejavuFeature.ZEN_RESTORE,
+                DejavuFeature.REFRESH_RATE,
+            ),
+        ),
     )
+
+    internal fun isDue(lastSeen: String?): Boolean = lastSeen == null || compareVersions(lastSeen, CURRENT_VERSION) < 0
 
     /** Compares versions like "2.0" and "1.10" part by part, a missing part counting as 0. */
     fun compareVersions(a: String, b: String): Int {
@@ -360,6 +416,8 @@ fun FeatureTourCard(
     val scope = rememberCoroutineScope()
     val isLast = pagerState.currentPage == pages.lastIndex
     val chapter = pages.getOrNull(pagerState.currentPage)?.first ?: 0
+    val chapterPage = pagerState.currentPage - starts[chapter]
+    val chapterSize = chapters[chapter].features.size
     val animationHeight = (LocalConfiguration.current.screenHeightDp * ANIMATION_SHARE).dp.coerceAtMost(MAX_ANIMATION)
     fun goTo(page: Int) = scope.launch { pagerState.animateScrollToPage(page) }
 
@@ -380,34 +438,45 @@ fun FeatureTourCard(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
-            ) {
-                chapters.forEachIndexed { index, item ->
-                    ChapterChip(
-                        label = item.version,
-                        selected = index == chapter,
-                        onClick = { goTo(starts[index]) },
-                    )
+            if (chapters.size == 1) {
+                Text(
+                    text = "${stringResource(R.string.dejavu_settings_whats_new)} · ${chapters.single().version}",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState()),
+                ) {
+                    chapters.forEachIndexed { index, item ->
+                        ChapterChip(
+                            label = item.version,
+                            selected = index == chapter,
+                            onClick = { goTo(starts[index]) },
+                        )
+                    }
                 }
             }
             Spacer(Modifier.width(8.dp))
             Text(
-                text = stringResource(R.string.dejavu_features_page, pagerState.currentPage + 1, pages.size),
+                text = stringResource(R.string.dejavu_features_page, chapterPage + 1, chapterSize),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) { page ->
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.weight(1f, fill = false).fillMaxWidth().padding(top = 12.dp),
+        ) { page ->
             FeaturePage(
                 feature = pages[page].second,
                 playing = page == pagerState.currentPage,
                 animationHeight = animationHeight,
             )
         }
-        // Every page of the tour, the other chapters' too, so that a tour opened on one chapter shows there is more.
-        PageDots(count = pages.size, current = pagerState.currentPage)
+        PageDots(count = chapterSize, current = chapterPage)
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
@@ -461,7 +530,7 @@ private fun ChapterChip(label: String, selected: Boolean, onClick: () -> Unit) {
 private fun FeaturePage(feature: DejavuFeature, playing: Boolean, animationHeight: Dp) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+        modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp),
     ) {
         val titleStyle = MaterialTheme.typography.titleLarge
         Text(
@@ -469,7 +538,7 @@ private fun FeaturePage(feature: DejavuFeature, playing: Boolean, animationHeigh
             style = titleStyle,
             color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
-            minLines = 2,
+            minLines = if (feature.animation == null) 1 else 2,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             autoSize = TextAutoSize.StepBased(
@@ -477,15 +546,25 @@ private fun FeaturePage(feature: DejavuFeature, playing: Boolean, animationHeigh
                 maxFontSize = titleStyle.fontSize,
             ),
         )
-        // Pages without settings keep the same room, so the phone stays in place while swiping.
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.height(WHERE_HEIGHT).padding(top = 8.dp)) {
-            if (feature.where.isNotEmpty()) WherePill(feature)
+        feature.message?.let {
+            Text(
+                text = stringResource(it),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            )
         }
-        FeatureAnimation(
-            animation = feature.animation,
-            playing = playing,
-            modifier = Modifier.padding(top = 8.dp).height(animationHeight).aspectRatio(ANIMATION_RATIO),
-        )
+        feature.animation?.let { animation ->
+            // Pages without settings keep the same room, so the phone stays in place while swiping.
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.height(WHERE_HEIGHT).padding(top = 8.dp)) {
+                if (feature.where.isNotEmpty()) WherePill(feature)
+            }
+            FeatureAnimation(
+                animation = animation,
+                playing = playing,
+                modifier = Modifier.padding(top = 8.dp).height(animationHeight).aspectRatio(ANIMATION_RATIO),
+            )
+        }
     }
 }
 

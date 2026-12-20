@@ -857,40 +857,42 @@ fun DejavuHome(
                             val hiddenTitle = stringResource(R.string.dejavu_private_hidden)
                             val unlockButton = stringResource(R.string.pbm_authentication_unlock)
                             val showButton = stringResource(R.string.dejavu_private_show)
-                            LockablePage(
-                                hidden = hiddenAt(page),
-                                title = if (privateLocked) unlockPrivateTitle else hiddenTitle,
-                                onUnlock = { unhide(page) },
-                                icon = if (privateLocked) {
-                                    iconsR.drawable.mozac_ic_lock_24
-                                } else {
-                                    R.drawable.dejavu_ic_private_tab_24
-                                },
-                                button = if (privateLocked) unlockButton else showButton,
-                            ) {
-                                PrivateWorkspacePage(
-                                    look = look,
-                                    tabs = privateTabs,
-                                    selectedTabId = selectedTabId,
-                                    onTabClick = { interactor.onTabClick(it.id) },
-                                    onCloseTab = { interactor.onCloseTab(it.id) },
-                                    onNewTab = interactor::onNewPrivateTab,
-                                    onCloseAll = interactor::onClosePrivateTabs,
-                                    onEmptied = {
-                                        scope.launch {
-                                            // The workspace it turns to sets itself up first, while nothing moves, so
-                                            // the pages turn smoothly.
-                                            turningFromPrivate = true
-                                            try {
-                                                awaitSteadyFrames()
-                                                pagerState.animateScrollToPage(state.workspaces.lastIndex)
-                                            } finally {
-                                                turningFromPrivate = false
-                                            }
-                                        }
+                            PageTheme(page) {
+                                LockablePage(
+                                    hidden = hiddenAt(page),
+                                    title = if (privateLocked) unlockPrivateTitle else hiddenTitle,
+                                    onUnlock = { unhide(page) },
+                                    icon = if (privateLocked) {
+                                        iconsR.drawable.mozac_ic_lock_24
+                                    } else {
+                                        R.drawable.dejavu_ic_private_tab_24
                                     },
-                                    swipeActions = swipeActions,
-                                )
+                                    button = if (privateLocked) unlockButton else showButton,
+                                ) {
+                                    PrivateWorkspacePage(
+                                        look = look,
+                                        tabs = privateTabs,
+                                        selectedTabId = selectedTabId,
+                                        onTabClick = { interactor.onTabClick(it.id) },
+                                        onCloseTab = { interactor.onCloseTab(it.id) },
+                                        onNewTab = interactor::onNewPrivateTab,
+                                        onCloseAll = interactor::onClosePrivateTabs,
+                                        onEmptied = {
+                                            scope.launch {
+                                                // The workspace it turns to sets itself up first, while nothing moves,
+                                                // so the pages turn smoothly.
+                                                turningFromPrivate = true
+                                                try {
+                                                    awaitSteadyFrames()
+                                                    pagerState.animateScrollToPage(state.workspaces.lastIndex)
+                                                } finally {
+                                                    turningFromPrivate = false
+                                                }
+                                            }
+                                        },
+                                        swipeActions = swipeActions,
+                                    )
+                                }
                             }
                             return@HorizontalPager
                         }
@@ -1432,16 +1434,15 @@ private fun WorkspaceBar(
                         .clickable(onClickLabel = stringResource(R.string.dejavu_private_workspace)) {
                             privateTaps.tap()
                             onPrivateClick()
-                        },
+                        }
+                        .semantics { selected = isPrivateActive },
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(WorkspaceMarkSize)
                             .clip(CircleShape)
-                            .background(
-                                if (isPrivateActive) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
-                            ),
+                            .background(if (isPrivateActive) LocalHomeShades.current.active else Color.Transparent),
                     ) {
                         TapIcon(
                             icon = R.drawable.dejavu_ic_private_tab_24,
