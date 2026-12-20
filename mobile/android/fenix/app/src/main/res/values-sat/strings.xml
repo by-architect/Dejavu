@@ -19,8 +19,6 @@
   <string name="content_description_menu">ᱰᱷᱮᱨ ᱮᱴᱟᱜᱟᱜ</string>
   <!-- Content description (not visible, for screen readers etc.): "Private Browsing" menu button. -->
   <string name="content_description_private_browsing">ᱱᱤᱡᱮᱨᱟᱜ ᱵᱽᱨᱟᱣᱡᱤᱝ</string>
-  <!-- Content description (not visible, for screen readers etc.): "Normal Browsing" menu button. -->
-  <string name="content_description_normal_browsing">ᱥᱟᱫᱷᱟᱨᱚᱱ ᱵᱽᱨᱟᱣᱡᱤᱝ</string>
   <!-- Placeholder text shown in the search bar before a user enters text for the default engine -->
   <string name="search_hint">ᱥᱮᱸᱫᱽᱨᱟ ᱟᱨ ᱵᱟᱝ ᱴᱷᱤᱠᱬᱟᱹ ᱟᱫᱮᱨ ᱢᱮ</string>
   <!-- Shorter placeholder text shown in the search bar when an additional action (voice search) is rendered alongside the hint. -->
@@ -225,8 +223,6 @@
   <string name="resync_button_content_description">ᱨᱤᱥᱭᱝᱠ</string>
   <!-- Browser menu button that opens the find in page menu -->
   <string name="browser_menu_find_in_page">ᱥᱟᱦᱴᱟ ᱨᱮ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ</string>
-  <!-- Browser menu button that opens the translations dialog, which has options to translate the current browser page. -->
-  <string name="browser_menu_translations">ᱥᱟᱦᱴᱟ ᱛᱚᱨᱡᱚᱢᱟᱭ ᱢᱮ</string>
   <!-- Browser menu button that saves the current tab to a collection -->
   <string name="browser_menu_save_to_collection_2">ᱛᱩᱢᱟᱹᱞ ᱨᱮ ᱥᱟᱺᱪᱟᱣ ᱢᱮ</string>
   <!-- Browser menu button that open a share menu to share the current site -->
@@ -265,8 +261,6 @@
   <string name="browser_menu_passwords">ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ ᱠᱚ</string>
   <!-- Content description (not visible, for screen readers etc.) for the handle used to drag the main menu at the bottom of the screen. -->
   <string name="browser_close_main_menu_handlebar_content_description">ᱢᱮᱱᱩ ᱵᱚᱱᱫᱚᱭ ᱢᱮ</string>
-  <!-- Content description (not visible, for screen readers etc.) for main menu navigation header. -->
-  <string name="browser_main_menu_content_description_navigation_header">ᱯᱟᱱᱛᱮ ᱚᱲᱟᱜ</string>
   <!-- Content description (not visible, for screen readers etc.) for bottom sheet handlebar custom tab menu. -->
   <string name="browser_custom_tab_menu_handlebar_content_description">ᱠᱟᱥᱴᱚᱢ ᱴᱮᱵᱽ ᱢᱮᱱᱩ ᱥᱤᱴ ᱵᱚᱱᱫᱚᱭ ᱢᱮ</string>
   <!-- Browser menu label that bookmarks the currently visited page -->
@@ -281,10 +275,6 @@
   <string name="browser_menu_translate_page_2">ᱥᱟᱦᱴᱟ ᱛᱚᱨᱡᱚᱢᱟᱭ ᱢᱮ</string>
   <!-- Browser menu label for navigating to the summarization feature, which provides site summarization for the current visited page -->
   <string name="browser_menu_summarize_page">ᱥᱟᱦᱴᱟ ᱩᱥᱟᱹᱨ ᱥᱟᱹᱦᱤᱡ ᱫᱮᱠᱷᱟᱣ ᱢᱮ</string>
-  <!-- Browser menu badge text for summarization feature -->
-  <string name="browser_menu_summarize_page_badge">ᱱᱟᱶᱟ</string>
-  <!-- Browser menu badge text for new, highlighted feature -->
-  <string name="browser_menu_page_badge_text">ᱱᱟᱶᱟ</string>
   <!-- Browser menu label for navigating to the Web Compat Reporter feature, which provides users the ability to send bug reports for broken sites. -->
   <string name="browser_menu_webcompat_reporter_2">ᱨᱟᱹᱯᱩᱫ ᱥᱟᱭᱤᱴ ᱨᱤᱯᱚᱨᱴ ᱢᱮ</string>
   <!-- Browser menu label for adding a tab to a tab group -->
@@ -305,8 +295,6 @@
   <string name="browser_menu_default_banner_title">%1$s ᱟᱢᱟᱜ ᱢᱩᱞ ᱞᱮᱠᱷᱟᱛᱮ ᱫᱮᱠᱷᱟᱣ ᱢᱮ</string>
   <!-- Label text within the set as default banner -->
   <string name="browser_menu_default_banner_subtitle_2">ᱩᱥᱟᱹᱨᱟ, ᱯᱨᱟᱭᱣᱮᱴ, ᱟᱨ ᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱛᱮᱭᱟᱨ ᱟᱠᱟᱱᱟ ᱾</string>
-  <!-- Content description (not visible, for screen readers etc.) for recommended extensions in main menu -->
-  <string name="browser_menu_recommended_extensions_content_description">ᱰᱷᱮᱨ ᱵᱤᱵᱨᱚᱬ</string>
   <!--
     Extensions management fragment
 
@@ -694,8 +682,6 @@
   <string name="preferences_search">ᱥᱮᱸᱫᱽᱨᱟ</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">ᱥᱮᱸᱫᱽᱨᱟ ᱤᱧᱡᱤᱱ</string>
-  <!-- Settings item to add a search widget on the device's homescreen. -->
-  <string name="preferences_add_search_widget_from_settings">ᱚᱲᱟᱜ ᱥᱠᱨᱤᱱ ᱣᱤᱡᱮᱴ</string>
   <!-- Preference for settings related to Search engines suggestions -->
   <string name="preferences_search_engines_suggestions">ᱥᱮᱸᱫᱽᱨᱟ ᱤᱧᱡᱤᱱ ᱠᱷᱚᱱ ᱵᱟᱛᱟᱣᱟᱜᱠᱚ</string>
   <!-- Preference Category for settings related to Search address bar -->
@@ -2949,7 +2935,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">%2$.1f GB ᱠᱷᱚᱱ %1$.1f GB ᱥᱟᱨᱮᱡ ᱠᱟᱱᱟ</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">%2$.1f GB ᱠᱷᱚᱱ %1$.1f GB ᱥᱟᱨᱮᱡ ᱠᱟᱱᱟ</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -3349,12 +3335,6 @@
   <string name="homepage_shortcuts_add_website_title">ᱢᱤᱫ ᱣᱮᱵᱽᱥᱟᱭᱤᱴ URL ᱟᱫᱮᱨ ᱢᱮ</string>
   <!-- Title for the "Popular sites" section in the "Add to homepage" bottom sheet. -->
   <string name="homepage_shortcuts_popular_sites">ᱧᱩᱛᱩᱢᱟᱱ ᱥᱟᱭᱤᱴ</string>
-  <!-- Title text displayed in the dialog when shortcuts limit is reached. -->
-  <string name="shortcut_max_limit_title">ᱠᱷᱟᱴᱚᱢᱟᱪᱷᱟ ᱞᱤᱢᱤᱴ ᱥᱮᱴᱮᱨ ᱦᱩᱭ ᱮᱱᱟ</string>
-  <!-- Content description text displayed in the dialog when shortcut limit is reached. -->
-  <string name="shortcut_max_limit_content">ᱢᱤᱫ ᱱᱟᱶᱟ ᱠᱷᱟᱴᱚᱢᱟᱪᱷᱟ ᱥᱮᱞᱮᱫᱽ ᱞᱟᱹᱜᱤᱫ, ᱢᱤᱫᱴᱟᱝ ᱚᱰᱚᱠ ᱢᱮ ᱾ ᱥᱟᱭᱤᱴ ᱴᱤᱯᱟᱹᱣ ᱟᱨ ᱚᱛᱟ ᱛᱷᱤᱨ ᱠᱟᱛᱮ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱟᱨ ᱚᱰᱚᱠ ᱢᱮ ᱾</string>
-  <!-- Confirmation dialog button text when top sites limit is reached. -->
-  <string name="top_sites_max_limit_confirmation_button">ᱴᱷᱤᱠ, ᱵᱟᱰᱟᱭ ᱠᱮᱜᱼᱟᱹᱧ</string>
   <!-- Label for the preference to show the shortcuts for the most visited top sites on the homepage -->
   <string name="top_sites_toggle_top_recent_sites_4">ᱠᱷᱟᱴᱚᱢᱟᱪᱷᱟ ᱠᱚ</string>
   <!-- Title text displayed in the rename top site dialog. -->
@@ -3445,7 +3425,11 @@
     Header text for a section on the home screen.
   -->
   <string name="pocket_stories_header_2">ᱠᱟᱹᱦᱱᱤᱠᱚ</string>
-  <!-- Header text for the Stories screen. -->
+  <!--
+    Pocket recommended stories
+
+    Header text for the Stories screen.
+  -->
   <string name="stories_screen_text_news">ᱠᱷᱚᱵᱚᱨ</string>
   <!--
     Context description text for the "Discover more" button in the stories home screen section
@@ -3599,8 +3583,6 @@
   <string name="automatic_translation_option_always_translate_title_preference">ᱡᱟᱣᱜᱮ ᱛᱚᱨᱡᱚᱢᱟᱭ ᱢᱮ</string>
   <!-- Preference option for always translate. Radio button summary text. %1$s is the name of the app (for example "Firefox"). -->
   <string name="automatic_translation_option_always_translate_summary_preference">ᱥᱟᱦᱴᱟ ᱞᱟᱫᱮ ᱡᱷᱚᱜ %1$s ᱫᱚ ᱱᱚᱶᱟ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱟᱡᱛᱮ ᱥᱟᱦᱴᱟ ᱛᱚᱨᱡᱚᱢᱟᱭ ᱟ ᱾</string>
-  <!-- Preference option for never translate. Radio button title text. -->
-  <string name="automatic_translation_option_never_translate_title_preference">%S ᱛᱤᱥ ᱦᱚᱸ ᱟᱞᱚᱢ ᱛᱚᱨᱡᱚᱢᱟᱭᱟ</string>
   <!-- Preference option for never translate. Radio button summary text. %1$s is the name of the app (for example "Firefox"). -->
   <string name="automatic_translation_option_never_translate_summary_preference">ᱱᱚᱶᱟ ᱯᱟᱹᱨᱥᱤ ᱛᱮ %1$s ᱱᱚᱶᱟ ᱥᱟᱭᱤᱴ ᱵᱟᱭ ᱛᱚᱨᱡᱚᱢᱟ ᱪᱷᱚᱭᱟ ᱾</string>
   <!--

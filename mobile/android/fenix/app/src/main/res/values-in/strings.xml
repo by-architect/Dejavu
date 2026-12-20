@@ -19,8 +19,6 @@
   <string name="content_description_menu">Opsi lainnya</string>
   <!-- Content description (not visible, for screen readers etc.): "Private Browsing" menu button. -->
   <string name="content_description_private_browsing">Penjelajahan pribadi</string>
-  <!-- Content description (not visible, for screen readers etc.): "Normal Browsing" menu button. -->
-  <string name="content_description_normal_browsing">Penjelajahan normal</string>
   <!-- Placeholder text shown in the search bar before a user enters text for the default engine -->
   <string name="search_hint">Cari atau masukkan alamat</string>
   <!-- Shorter placeholder text shown in the search bar when an additional action (voice search) is rendered alongside the hint. -->
@@ -235,8 +233,6 @@
   <string name="resync_button_content_description">Sinkron ulang</string>
   <!-- Browser menu button that opens the find in page menu -->
   <string name="browser_menu_find_in_page">Temukan di laman</string>
-  <!-- Browser menu button that opens the translations dialog, which has options to translate the current browser page. -->
-  <string name="browser_menu_translations">Terjemahkan laman</string>
   <!-- Browser menu button that saves the current tab to a collection -->
   <string name="browser_menu_save_to_collection_2">Simpan ke koleksi</string>
   <!-- Browser menu button that open a share menu to share the current site -->
@@ -275,8 +271,6 @@
   <string name="browser_menu_passwords">Kata sandi</string>
   <!-- Content description (not visible, for screen readers etc.) for the handle used to drag the main menu at the bottom of the screen. -->
   <string name="browser_close_main_menu_handlebar_content_description">Tutup menu</string>
-  <!-- Content description (not visible, for screen readers etc.) for main menu navigation header. -->
-  <string name="browser_main_menu_content_description_navigation_header">Navigasi</string>
   <!-- Content description (not visible, for screen readers etc.) for bottom sheet handlebar custom tab menu. -->
   <string name="browser_custom_tab_menu_handlebar_content_description">Tutup lembar menu tab ubahan</string>
   <!-- URL bar indicator shown on a cached version of the website, when the tab is reloading, but the content is not live yet -->
@@ -295,10 +289,6 @@
   <string name="browser_menu_translate_page_2">Terjemahkan laman</string>
   <!-- Browser menu label for navigating to the summarization feature, which provides site summarization for the current visited page -->
   <string name="browser_menu_summarize_page">Ringkas laman</string>
-  <!-- Browser menu badge text for summarization feature -->
-  <string name="browser_menu_summarize_page_badge">Baru</string>
-  <!-- Browser menu badge text for new, highlighted feature -->
-  <string name="browser_menu_page_badge_text">Baru</string>
   <!-- Browser menu label for navigating to the Web Compat Reporter feature, which provides users the ability to send bug reports for broken sites. -->
   <string name="browser_menu_webcompat_reporter_2">Laporkan situs yang rusak</string>
   <!-- Browser menu label for adding a tab to a tab group -->
@@ -319,8 +309,6 @@
   <string name="browser_menu_default_banner_title">Jadikan %1$s baku Anda</string>
   <!-- Label text within the set as default banner -->
   <string name="browser_menu_default_banner_subtitle_2">Cepat, pribadi, dan dibuat untuk Anda.</string>
-  <!-- Content description (not visible, for screen readers etc.) for recommended extensions in main menu -->
-  <string name="browser_menu_recommended_extensions_content_description">Informasi lebih lanjut</string>
   <!--
     Extensions management fragment
 
@@ -720,8 +708,6 @@
   <string name="preferences_search_engines">Mesin pencari</string>
   <!-- Settings item that adds the Firefox search widget to the device's home screen (tapping it opens the confirmation dialogue) -->
   <string name="preferences_search_widget_in_home_screen">Tambahkan widget pencarian ke layar Beranda</string>
-  <!-- Settings item to add a search widget on the device's homescreen. -->
-  <string name="preferences_add_search_widget_from_settings">Widget layar beranda</string>
   <!-- Preference for settings related to Search engines suggestions -->
   <string name="preferences_search_engines_suggestions">Saran dari mesin pencari</string>
   <!-- Preference Category for settings related to Search address bar -->
@@ -1152,8 +1138,6 @@
   <string name="preferences_enable_sync_title">Sinkronkan peranti ini</string>
   <!-- Preference summary for the toggle that turns sync on or off for the device, shown when sync is on. -->
   <string name="preferences_enable_sync_summary_sync_enabled">Data Anda dicadangkan dan tersedia di perangkat yang disinkronkan.</string>
-  <!-- Preference summary for the toggle that turns sync on or off for the device, shown when sync is off. It explains where synced data comes from. %1$s is the Firefox brand name. -->
-  <string name="preferences_enable_sync_summary_sync_disabled">Menggunakan data tersimpan di akun %1$s Anda.</string>
   <!-- Summary for the sync preference category. -->
   <string name="preferences_sync_category_summary">Kelola apa yang disinkronkan di semua perangkat Anda yang terhubung</string>
   <!-- Summary for the sync preference category, when user has disabled all synchronisation items. -->
@@ -3070,7 +3054,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">%1$.1f GB dari %2$.1f GB tersisa</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">%1$.1f GB dari %2$.1f GB tersisa</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -3484,12 +3468,6 @@
   <string name="homepage_shortcuts_add_website_title">Masukkan URL Situs Web</string>
   <!-- Title for the "Popular sites" section in the "Add to homepage" bottom sheet. -->
   <string name="homepage_shortcuts_popular_sites">Situs populer</string>
-  <!-- Title text displayed in the dialog when shortcuts limit is reached. -->
-  <string name="shortcut_max_limit_title">Batas pintasan tercapai</string>
-  <!-- Content description text displayed in the dialog when shortcut limit is reached. -->
-  <string name="shortcut_max_limit_content">Untuk menambah pintasan baru, hapus salah satunya. Sentuh dan tahan situs dan pilih hapus.</string>
-  <!-- Confirmation dialog button text when top sites limit is reached. -->
-  <string name="top_sites_max_limit_confirmation_button">Oke, Paham!</string>
   <!-- Label for the preference to show the shortcuts for the most visited top sites on the homepage -->
   <string name="top_sites_toggle_top_recent_sites_4">Pintasan</string>
   <!-- Title text displayed in the rename top site dialog. -->
@@ -3580,7 +3558,11 @@
     Header text for a section on the home screen.
   -->
   <string name="pocket_stories_header_2">Cerita</string>
-  <!-- Header text for the Stories screen. -->
+  <!--
+    Pocket recommended stories
+
+    Header text for the Stories screen.
+  -->
   <string name="stories_screen_text_news">Berita</string>
   <!--
     Context description text for the "Discover more" button in the stories home screen section
@@ -4459,11 +4441,7 @@
   <string name="terms_of_use_prompt_body_line_two_alternative" tools:ignore="UnusedResources">Anda dapat mempelajari lebih lanjut %1$s.</string>
   <!-- Link text for terms_of_use_prompt_body_line_two_alternative that links to a site with more information about the Terms of Use -->
   <string name="terms_of_use_prompt_body_line_two_alternative_link" tools:ignore="UnusedResources">di sini</string>
-  <!--
-    Sports widget
-
-    Label shown on the sports widget scoreboard when a match is currently being played live.
-  -->
+  <!-- Label shown on the sports widget scoreboard when a match is currently being played live. -->
   <string name="wrex_widget_match_live">LANGSUNG</string>
   <!-- Label shown on the sports widget match status badge when the start of a match has been delayed. -->
   <string name="wrex_widget_match_delayed">Tertunda</string>
@@ -4530,8 +4508,6 @@
   <string name="wrex_widget_error_try_refreshing">Coba segarkan atau periksa kembali nanti.</string>
   <!-- Sports widget error card title shown when the latest match results fail to load. -->
   <string name="wrex_widget_error_results_load_failed_title">Tidak dapat menampilkan hasil sekarang</string>
-  <!-- Content description (for accessibility, not displayed) for teams which have not yet been determined in the match schedule. -->
-  <string name="wrex_widget_team_to_be_determined">Tim belum ditentukan</string>
   <!--
     Privacy notice homepage banner
 
@@ -4594,8 +4570,6 @@
   <string name="lens_camera_loading_cancel_button">Batal</string>
   <!-- Snackbar message shown when an image picked from the gallery or taken with the camera could not be opened or read, so it was never sent to Google Lens. Shown after returning to the camera. -->
   <string name="lens_camera_image_load_failed_v2">Tidak dapat memuat gambar ini.</string>
-  <!-- Snackbar message shown when an image picked from the gallery could not be opened or read, so it was never sent to Google Lens. Shown after returning to the camera. -->
-  <string name="lens_camera_image_load_failed">Tidak dapat memuat citra ini. Coba yang lain.</string>
   <!-- Snackbar message shown when an image picked from the gallery or taken with the camera could not be searched because of a network problem or an error from Google Lens. Shown after returning to the camera, next to the lens_camera_upload_failed_retry_button action. -->
   <string name="lens_camera_upload_failed">Tidak dapat memperoleh hasil dari Google Lens</string>
   <!-- Action in the snackbar shown when an image picked from the gallery or taken with the camera could not be searched with Google Lens. Tapping it searches the same image again. -->
@@ -4688,12 +4662,6 @@
     Content description for the reader view panel: a group of buttons floating over the content, which allow customizing the reader view or activating the Listen to Page feature
   -->
   <string name="reader_mode_panel_content_description_2">Opsi Tampilan Baca</string>
-  <!--
-    Listen to page
-
-    Content description for the reader mode panel: a group of buttons floating over the content
-  -->
-  <string name="reader_mode_panel_content_description">Opsi Mode Pembaca</string>
   <!-- Content description for the button in the reader view panel that turns on the Listen to Page feature (playback of content begins when button is pressed) -->
   <string name="reader_mode_panel_listen_content_description">Baca Lantang</string>
   <!-- Content description for media player displayed in Reader view when the Listen to Page (Read Aloud) feature is selected -->

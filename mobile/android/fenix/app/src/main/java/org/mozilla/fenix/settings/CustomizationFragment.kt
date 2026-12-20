@@ -28,6 +28,7 @@ import mozilla.components.feature.summarize.settings.SummarizationSettings
 import org.mozilla.fenix.FeatureFlags
 import org.mozilla.fenix.GleanMetrics.AppTheme
 import org.mozilla.fenix.GleanMetrics.CustomizationSettings
+import org.mozilla.fenix.GleanMetrics.CustomizeMenu
 import org.mozilla.fenix.GleanMetrics.PullToRefreshInBrowser
 import org.mozilla.fenix.GleanMetrics.ToolbarSettings
 import org.mozilla.fenix.R
@@ -74,6 +75,8 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     protected open val showsBars: Boolean
         get() = false
 
+    private var isOledThemeApplied = false
+
     // Cached reactive feature state used when (re)building preferences.
     // Defaults match the DataStore defaults (summarization off, translations on)
     private var dynamicFeaturesStatus =
@@ -89,6 +92,8 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             if (showsBars) R.xml.dejavu_bars_preferences else R.xml.customization_preferences,
             rootKey,
         )
+
+        isOledThemeApplied = requireComponents.settings.shouldUseOledTheme
 
         setupPreferences(dynamicFeaturesStatus)
     }
@@ -366,7 +371,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         radioDarkestTheme.isVisible = settings.enableOledTheme
         radioDarkestTheme.onClickListener {
             AppTheme.oledThemeSelected.record(AppTheme.OledThemeSelectedExtra("SETTINGS"))
-            setNewTheme(AppCompatDelegate.MODE_NIGHT_YES)
+            setNewTheme(AppCompatDelegate.MODE_NIGHT_YES, useOledTheme = true)
         }
     }
 
@@ -379,8 +384,12 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         }
     }
 
-    private fun setNewTheme(mode: Int) {
-        if (AppCompatDelegate.getDefaultNightMode() == mode) return
+    private fun setNewTheme(mode: Int, useOledTheme: Boolean = false) {
+        // Avoid recreating the activity if the selected theme is already applied. Dark and Darkest both use
+        // MODE_NIGHT_YES, so switching between them leaves the night mode unchanged.
+        if (AppCompatDelegate.getDefaultNightMode() == mode && isOledThemeApplied == useOledTheme) return
+
+        isOledThemeApplied = useOledTheme
         AppCompatDelegate.setDefaultNightMode(mode)
         activity?.recreate()
         with(requireComponents.core) {
@@ -676,6 +685,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
                 CustomizationSettings.dynamicToolbar.set(requireComponents.settings.isDynamicToolbarEnabled)
             }
             resources.getString(R.string.pref_key_customize_menu) -> {
+                CustomizeMenu.launched.record(CustomizeMenu.LaunchedExtra(source = "settings"))
                 nav(
                     id = R.id.customizationFragment,
                     directions = CustomizationFragmentDirections.actionCustomizationFragmentToCustomizeMenuFragment(),

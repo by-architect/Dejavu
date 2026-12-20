@@ -67,8 +67,8 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
+import org.mozilla.fenix.addons.WebExtensionMenuAction
 import org.mozilla.fenix.browser.tabstrip.TabSidebarLayout
-import org.mozilla.fenix.components.menu.store.WebExtensionMenuItem
 import org.mozilla.fenix.dejavu.actions.ActionIcon
 import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.icon
@@ -374,7 +374,7 @@ private fun SheetHandle(modifier: Modifier = Modifier) {
 fun MoreMenu(
     rows: List<List<MoreMenuEntry>>,
     state: MoreMenuState,
-    extensions: List<WebExtensionMenuItem>,
+    extensions: List<ExtensionButton>,
     extensionsExpanded: Boolean,
     onToggleExtensions: () -> Unit,
     onEntryClick: (MoreMenuEntry) -> Unit,
@@ -508,7 +508,7 @@ private fun CustomizeReaderViewRow(onClick: () -> Unit) {
 /** A full width row that opens a drawer with the buttons of the installed extensions. */
 @Composable
 fun ExtensionsDrawer(
-    extensions: List<WebExtensionMenuItem>,
+    extensions: List<ExtensionButton>,
     expanded: Boolean,
     onToggle: () -> Unit,
     onManage: () -> Unit,
@@ -544,7 +544,7 @@ fun ExtensionsDrawer(
                     text = if (extensions.isEmpty()) {
                         stringResource(R.string.dejavu_menu_manage_extensions)
                     } else {
-                        extensions.joinToString(", ") { it.label }
+                        extensions.joinToString(", ") { it.action.label }
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -567,9 +567,11 @@ fun ExtensionsDrawer(
     }
 }
 
+class ExtensionButton(val action: WebExtensionMenuAction, val onClick: () -> Unit)
+
 /** The buttons of the installed extensions, then a link to their settings. */
 @Composable
-fun ExtensionList(extensions: List<WebExtensionMenuItem>, onManage: () -> Unit) {
+fun ExtensionList(extensions: List<ExtensionButton>, onManage: () -> Unit) {
     Column {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = DIVIDER_ALPHA))
         extensions.forEach { extension -> ExtensionRow(extension) }
@@ -598,14 +600,15 @@ fun ExtensionList(extensions: List<WebExtensionMenuItem>, onManage: () -> Unit) 
 }
 
 @Composable
-private fun ExtensionRow(extension: WebExtensionMenuItem) {
+private fun ExtensionRow(button: ExtensionButton) {
+    val extension = button.action
     val enabled = extension.enabled != false
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clickable(enabled = enabled, onClick = extension.onClick)
+            .clickable(enabled = enabled, onClick = button.onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp)
             .alpha(if (enabled) 1f else DISABLED_ALPHA),
     ) {

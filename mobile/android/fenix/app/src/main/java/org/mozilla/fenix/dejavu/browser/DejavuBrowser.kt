@@ -205,7 +205,7 @@ fun NavController.openDejavuMenu(
     splitWay: SplitOrientation? = null,
     anchored: Boolean = false,
 ) {
-    val directions = NavGraphDirections.actionGlobalMenuDialogFragment(accesspoint = MenuAccessPoint.Browser)
+    val directions = NavGraphDirections.actionGlobalDejavuMenu(accessPoint = MenuAccessPoint.Browser)
     if (currentDestination?.id != R.id.browserFragment) return
     val arguments = DejavuMenu.arguments(fromBar, opening, splitWay, anchored)
     navigate(directions.actionId, directions.arguments.apply { putAll(arguments) })
@@ -222,8 +222,8 @@ fun NavController.openDejavuShield() = openDejavuMenu(fromBar = true, opening = 
  * comes back with the shield. Does nothing once the browser is gone from behind the dialog.
  */
 fun NavController.switchToDejavuShield() {
-    if (currentDestination?.id != R.id.menuDialogFragment && currentDestination?.id != R.id.browserFragment) return
-    val directions = NavGraphDirections.actionGlobalMenuDialogFragment(accesspoint = MenuAccessPoint.Browser)
+    if (currentDestination?.id != R.id.menuFragment && currentDestination?.id != R.id.browserFragment) return
+    val directions = NavGraphDirections.actionGlobalDejavuMenu(accessPoint = MenuAccessPoint.Browser)
     val arguments = DejavuMenu.arguments(fromBar = true, opening = DejavuMenu.Opening.SHIELD)
     navigate(
         directions.actionId,

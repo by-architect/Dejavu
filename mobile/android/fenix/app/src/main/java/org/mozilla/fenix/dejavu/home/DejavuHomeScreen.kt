@@ -792,7 +792,7 @@ private class DefaultDejavuHomeInteractor(
         openPage(PageGenie.Button.DOWNLOADS, NavGraphDirections.actionGlobalDownloadsFragment())
 
     override fun onExtensionsClick() {
-        navController.navigate(NavGraphDirections.actionGlobalMenuDialogFragment(accesspoint = MenuAccessPoint.Home))
+        navController.navigate(NavGraphDirections.actionGlobalDejavuMenu(accessPoint = MenuAccessPoint.Home))
     }
 
     override fun onBookmarksClick() =

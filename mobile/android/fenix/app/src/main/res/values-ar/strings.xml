@@ -19,8 +19,6 @@
   <string name="content_description_menu">خيارات إضافية</string>
   <!-- Content description (not visible, for screen readers etc.): "Private Browsing" menu button. -->
   <string name="content_description_private_browsing">التصفح الخاص</string>
-  <!-- Content description (not visible, for screen readers etc.): "Normal Browsing" menu button. -->
-  <string name="content_description_normal_browsing">التصفّح العادي</string>
   <!-- Placeholder text shown in the search bar before a user enters text for the default engine -->
   <string name="search_hint">ابحث أو أدخِل عنوانا</string>
   <!-- Shorter placeholder text shown in the search bar when an additional action (voice search) is rendered alongside the hint. -->
@@ -180,6 +178,18 @@
     Label for popup button that appears when long-pressing the main menu. Tapping it allows the user to customize the main menu layout.
   -->
   <string name="customize_menu">خصّص القائمة</string>
+  <!-- Alert message shown in the "Customize menu" screen when the user tries to hide a menu section which cannot be hidden. -->
+  <string name="customize_menu_cannot_hide_section">لا يمكن إخفاء هذا القسم</string>
+  <!-- Title of the screen where the user chooses which items of a menu section are shown in the menu and in which order. -->
+  <string name="edit_menu_items">حرّر عناصر القائمة</string>
+  <!-- Title of the dialog shown when resetting the menu to its default layout (removing all user customizations) -->
+  <string name="menu_customize_reset_dialog_title">صفّر إلى القائمة المبدئية؟</string>
+  <!-- Message of the dialog shown when resetting the menu to its default layout (removing all user customizations) -->
+  <string name="menu_customize_reset_dialog_message">يؤدي هذا إلى إزالة التخصيصات ولا يمكن التراجع عنه.</string>
+  <!-- Primary button on the menu reset dialog. Tapping it removes all user customizations. -->
+  <string name="menu_customize_reset_dialog_reset">صفّر</string>
+  <!-- Secondary button on the menu reset dialog. Tapping it cancels the reset process and preserves all user-made customizations. -->
+  <string name="menu_customize_reset_dialog_cancel">ألغِ</string>
   <!-- Content description (not visible, for screen readers etc.): Navigate backward (browsing history) -->
   <string name="browser_menu_back">السابق</string>
   <!-- Content description (not visible, for screen readers etc.): Navigate forward (browsing history) -->
@@ -225,8 +235,6 @@
   <string name="resync_button_content_description">أعِد المزامنة</string>
   <!-- Browser menu button that opens the find in page menu -->
   <string name="browser_menu_find_in_page">ابحث في الصفحة</string>
-  <!-- Browser menu button that opens the translations dialog, which has options to translate the current browser page. -->
-  <string name="browser_menu_translations">ترجم الصفحة</string>
   <!-- Browser menu button that saves the current tab to a collection -->
   <string name="browser_menu_save_to_collection_2">احفظ في التجميعة</string>
   <!-- Browser menu button that open a share menu to share the current site -->
@@ -265,8 +273,6 @@
   <string name="browser_menu_passwords">كلمات المرور</string>
   <!-- Content description (not visible, for screen readers etc.) for the handle used to drag the main menu at the bottom of the screen. -->
   <string name="browser_close_main_menu_handlebar_content_description">إغلاق القائمة</string>
-  <!-- Content description (not visible, for screen readers etc.) for main menu navigation header. -->
-  <string name="browser_main_menu_content_description_navigation_header">تصفّح</string>
   <!-- Content description (not visible, for screen readers etc.) for bottom sheet handlebar custom tab menu. -->
   <string name="browser_custom_tab_menu_handlebar_content_description">إغلاق قائمة خيارات التبويب المخصصة</string>
   <!-- Browser menu label that bookmarks the currently visited page -->
@@ -281,10 +287,10 @@
   <string name="browser_menu_translate_page_2">ترجمة الصفحة</string>
   <!-- Browser menu label for navigating to the summarization feature, which provides site summarization for the current visited page -->
   <string name="browser_menu_summarize_page">تلخيص الصفحة</string>
-  <!-- Browser menu badge text for summarization feature -->
-  <string name="browser_menu_summarize_page_badge">جديد</string>
   <!-- Browser menu label for navigating to the Web Compat Reporter feature, which provides users the ability to send bug reports for broken sites. -->
   <string name="browser_menu_webcompat_reporter_2">الإبلاغ عن موقع مُعطَّل</string>
+  <!-- Browser menu label for moving a tab to a tab group -->
+  <string name="browser_menu_move_to_tab_group">انقل إلى مجموعة</string>
   <!-- Browser menu label that is displayed when the current page has been translated by the translation feature. -->
   <string name="browser_menu_translated">مترجمة</string>
   <!-- Browser menu label for the print feature -->
@@ -293,7 +299,7 @@
     Browser menu label for the Delete browsing data on quit feature.
     %1$s is the name of the app (for example "Firefox").
   -->
-  <string name="browser_menu_delete_browsing_data_on_quit">اخرج من %s</string>
+  <string name="browser_menu_delete_browsing_data_on_quit">اخرج من %1$s</string>
   <!--
     Content description for a banner within the menu which prompt the user to make this app their default browser.
     %1$s is the name of the app (for example "Firefox").
@@ -301,8 +307,6 @@
   <string name="browser_menu_default_banner_title">تعيين %1$s كمتصفحك الافتراضي</string>
   <!-- Label text within the set as default banner -->
   <string name="browser_menu_default_banner_subtitle_2">سريع وخاص وصٌنع خصيصًا لك.</string>
-  <!-- Content description (not visible, for screen readers etc.) for recommended extensions in main menu -->
-  <string name="browser_menu_recommended_extensions_content_description">المزيد من المعلومات</string>
   <!--
     Extensions management fragment
 
@@ -568,6 +572,12 @@
   <string name="nova_onboarding_sync_subtitle">يمكنك الوصول إلى علاماتك المرجعية وكلمات مرورك والمزيد على أي جهاز في لمح البصر. تبقى بياناتك الشخصية آمنة ومحمية بفضل التشفير.</string>
   <!-- Sync onboarding button. -->
   <string name="nova_onboarding_sync_button">ابدأ المزامنة</string>
+  <!-- Title of onboarding pairing card. Displayed when installing Firefox for Android by using a pairing link from Firefox for Desktop. "Scan" refers to scanning the QR code displayed on the computer. -->
+  <string name="nova_onboarding_sync_pairing_title">امسح ضوئيًا لإكمال عملية الاقتران بحاسوبك</string>
+  <!-- Body of the onboarding pairing card. Provides troubleshooting instructions when the QR code is not being displayed on the pairing computer. The "firefox.com/pair" URL should not be translated or edited. Bold tags should be preserved. -->
+  <string name="nova_onboarding_sync_pairing_body"><![CDATA[لا يوجد رمز QR؟ انتقل إلى <b>firefox.com/pair</b> على حاسوبك.]]></string>
+  <!-- Primary button of the onboarding pairing card. Opens the camera to scan the pairing QR code. -->
+  <string name="nova_onboarding_sync_pairing_scan_button">امسح رمز الاقتران</string>
   <!-- Marketing onboarding title. -->
   <string name="nova_onboarding_marketing_title">ساعدنا في بناء شبكة إنترنت أفضل</string>
   <!--
@@ -688,8 +698,6 @@
   <string name="preferences_search">البحث</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">محركات البحث</string>
-  <!-- Settings item to add a search widget on the device's homescreen. -->
-  <string name="preferences_add_search_widget_from_settings">أداة الشاشة الرئيسية</string>
   <!-- Preference for settings related to Search engines suggestions -->
   <string name="preferences_search_engines_suggestions">الاقتراحات من محركات البحث</string>
   <!-- Preference Category for settings related to Search address bar -->
@@ -2377,6 +2385,8 @@
   <string name="snackbar_private_tab_closed">إغلاق التبويب الخاص</string>
   <!-- Text shown in snackbar to undo deleting a tab, top site or collection -->
   <string name="snackbar_deleted_undo">تراجَع</string>
+  <!-- Button text displayed with a confirmation message when the user adds or moves a page to a tab group. Tapping it displays the tab group. -->
+  <string name="snackbar_action_view">اعرض</string>
   <!--
     QR code scanner prompt which appears after scanning a code, but before navigating to it
     %1$s is the name of the app (for example "Firefox"), %2$s is the URL or text scanned
@@ -2919,7 +2929,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">%1$.1f ج.بايت من أصل %2$.1f ج.بايت متبقية</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">%1$.1f ج.بايت من أصل %2$.1f ج.بايت متبقية</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -3281,12 +3291,6 @@
   <string name="homepage_shortcuts_add_website_title">أدخل عنوان URL للموقع الإلكتروني</string>
   <!-- Title for the "Popular sites" section in the "Add to homepage" bottom sheet. -->
   <string name="homepage_shortcuts_popular_sites">المواقع الشائعة</string>
-  <!-- Title text displayed in the dialog when shortcuts limit is reached. -->
-  <string name="shortcut_max_limit_title">بلغت أقصى حدّ للاختصارات</string>
-  <!-- Content description text displayed in the dialog when shortcut limit is reached. -->
-  <string name="shortcut_max_limit_content">لإضافة اختصار جديد، أزِل واحدًا. اضغط مطولًا على الموقع واختر أزِل.</string>
-  <!-- Confirmation dialog button text when top sites limit is reached. -->
-  <string name="top_sites_max_limit_confirmation_button">حسنًا، فهمت</string>
   <!-- Label for the preference to show the shortcuts for the most visited top sites on the homepage -->
   <string name="top_sites_toggle_top_recent_sites_4">الاختصارات</string>
   <!-- Title text displayed in the rename top site dialog. -->
@@ -3377,7 +3381,11 @@
     Header text for a section on the home screen.
   -->
   <string name="pocket_stories_header_2">القصص</string>
-  <!-- Header text for the Stories screen. -->
+  <!--
+    Pocket recommended stories
+
+    Header text for the Stories screen.
+  -->
   <string name="stories_screen_text_news">الأخبار</string>
   <!--
     Context description text for the "Discover more" button in the stories home screen section

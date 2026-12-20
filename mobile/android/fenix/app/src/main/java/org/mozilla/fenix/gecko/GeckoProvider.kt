@@ -118,6 +118,7 @@ object GeckoProvider {
         val safeBrowsing = context.components.settings.safeBrowsingEnabled
         val builder =
             GeckoRuntimeSettings.Builder()
+                .proguardUuid(context.components.buildMetadata.proguardUuid)
                 // Dejavu: without a crash handler the engine writes no crash dumps, which can hold parts of pages, as
                 // they would never be sent: Dejavu's builds do not report crashes.
                 .crashHandler(CrashHandlerService::class.java.takeIf { BuildConfig.CRASH_REPORTING })

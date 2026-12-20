@@ -59,6 +59,7 @@ import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.components.appstate.AppState
 import org.mozilla.fenix.components.appstate.setup.checklist.SetupChecklistState
 import org.mozilla.fenix.components.appstate.setup.checklist.getSetupChecklistCollection
+import org.mozilla.fenix.components.appstate.sports.SportsWidgetState
 import org.mozilla.fenix.components.bookmarks.lastSavedFolderCache
 import org.mozilla.fenix.components.ipprotection.IPProtection
 import org.mozilla.fenix.components.ipprotection.IPProtectionAuthSources
@@ -150,7 +151,7 @@ class Components(
             applicationScope,
         )
     }
-    val services by lazy { Services(context, core.store, backgroundServices.accountManager) }
+    val services by lazy { Services(context, core.store, backgroundServices.accountManager, settings) }
     val core by lazy {
         Core(context, analytics.crashReporter, strictMode, performance.visualCompletenessQueue, applicationScope)
     }
@@ -336,6 +337,7 @@ class Components(
                                 },
                             recentHistory = emptyList(),
                             setupChecklistState = setupChecklistState(),
+                            sportsWidgetState = setupSportsWidgetState(),
                         )
                         .run { filterState(blocklistHandler) },
                 middlewares =
@@ -403,6 +405,12 @@ class Components(
             browserUseCases = { useCases.fenixBrowserUseCases },
         )
     }
+
+    private fun setupSportsWidgetState() =
+        SportsWidgetState(
+            isFeatureEnabled = settings.enableHomepageWrexhamWidget,
+            isVisible = settings.showHomepageWrexhamWidget,
+        )
 
     private fun setupChecklistState() =
         if (settings.showSetupChecklist) {
@@ -501,6 +509,8 @@ class Components(
     val ads by lazy {
         Ads(context = context)
     }
+
+    val sports by lazy { Sports(context = context, crashReporter = analytics.crashReporter) }
 
     val relayEligibilityStore by lazy {
         RelayEligibilityStore(middleware = listOf(ClearLastUsedMiddleware()))
@@ -605,6 +615,7 @@ class Components(
                 DefaultTabRepository(
                     browserStore = core.store,
                     tabsUseCases = useCases.tabsUseCases,
+                    fenixBrowserUseCases = useCases.fenixBrowserUseCases,
                 ),
             tabGroupRepository = core.tabGroupRepository,
             isInactiveTabsEnabled = settings::inactiveTabsAreEnabled,

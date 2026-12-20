@@ -59,6 +59,7 @@ import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.compose.base.utils.parseHtml
 import mozilla.components.concept.engine.Engine
+import mozilla.components.compose.menu.store.MenuStore
 import mozilla.components.lib.state.ext.observeAsComposableState
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.NavGraphDirections
@@ -67,7 +68,6 @@ import org.mozilla.fenix.addons.findWebExtensionMenuAction
 import org.mozilla.fenix.components.Components
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.menu.store.MenuAction
-import org.mozilla.fenix.components.menu.store.MenuStore
 import org.mozilla.fenix.dejavu.browser.BlockerState
 import org.mozilla.fenix.dejavu.browser.CertificateFacts
 import org.mozilla.fenix.dejavu.browser.ConnectionFacts
