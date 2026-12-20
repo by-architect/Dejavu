@@ -725,11 +725,12 @@ in touch.
 
 ### Supporters
 
-Members of the crew on Buy Me a Coffee, by level. The list is updated once a month; members who keep their support
-private are not shown.
+Thank you to everyone who [buys us a coffee](https://buymeacoffee.com/ByArchitect) or
+[joins the crew](https://buymeacoffee.com/ByArchitect/membership). We update this list once a month and only show
+public names.
 
 <!-- supporters:start -->
-No members yet. Be the first: [join the crew](https://buymeacoffee.com/ByArchitect/membership).
+**One-time supporters** · Quinn Brown · L R
 <!-- supporters:end -->
 
 ## Build from source

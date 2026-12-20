@@ -1,36 +1,45 @@
 #!/usr/bin/env python3
-"""Writes the Supporters list in Dejavu's README from the active Buy Me a Coffee memberships.
+"""Writes active members and one-time Buy Me a Coffee supporters to Dejavu's README.
 
 Usage: supporters.py < README.md > README.new.md
-Reads the members from the Buy Me a Coffee API with the token in the BMC_TOKEN environment variable, and replaces what
-is between the supporters:start and supporters:end markers. Members are grouped by level (Neo first), by how much they
-pay a month: a yearly membership counts as a tenth of its price, since a year costs ten months. Members who keep their
-support private are left out, and only the name they chose on Buy Me a Coffee is shown, never their email.
+Reads public names with BMC_TOKEN and replaces the text between the supporters markers.
+Memberships are grouped by level. A year costs ten months. One-time gifts count across all months.
 """
 import json
 import os
 import re
 import sys
 import unicodedata
+import urllib.parse
 import urllib.request
 
 START, END = "<!-- supporters:start -->", "<!-- supporters:end -->"
-JOIN = "https://buymeacoffee.com/ByArchitect/membership"
+ONE_TIME = "One-time supporters"
 # Monthly price each level starts at, highest first. Keep in step with the levels on Buy Me a Coffee.
 LEVELS = [("Neo", 15), ("Trinity", 7), ("Morpheus", 3)]
 MAX_NAME = 40
 
 
-def members():
-    url = "https://developers.buymeacoffee.com/api/v1/subscriptions?status=active"
-    while url:
-        request = urllib.request.Request(
-            url, headers={"Authorization": f"Bearer {os.environ['BMC_TOKEN']}", "User-Agent": "dejavu-supporters"}
-        )
-        with urllib.request.urlopen(request) as response:
+def records(endpoint, **params):
+    number = 1
+    while True:
+        url = f"https://developers.buymeacoffee.com/api/v1/{endpoint}?{urllib.parse.urlencode(params)}"
+        request = urllib.request.Request(url, headers={"User-Agent": "dejavu-supporters"})
+        request.add_unredirected_header("Authorization", f"Bearer {os.environ['BMC_TOKEN']}")
+        with urllib.request.urlopen(request, timeout=20) as response:
             page = json.load(response)
-        yield from page.get("data") or []
-        url = page.get("next_page_url")
+        if number == 1 and page.get("error") == f"No {endpoint}":
+            return
+        if not isinstance(page.get("data"), list) or page.get("current_page", number) != number:
+            raise ValueError(f"Invalid Buy Me a Coffee {endpoint} page")
+        more = bool(page.get("next_page_url"))
+        if (more and not page["data"]) or ("last_page" in page and more != (number < page["last_page"])):
+            raise ValueError(f"Incomplete Buy Me a Coffee {endpoint} page")
+        yield from page["data"]
+        if not more:
+            return
+        number += 1
+        params["page"] = number
 
 
 def level(member):
@@ -42,34 +51,56 @@ def level(member):
 
 
 def clean(name):
+    if not name or re.search(r"\S@\S", name):
+        return ""
     # Only letters, numbers, spaces and simple punctuation, so a name cannot add links, pictures or markup.
-    name = "".join(c for c in unicodedata.normalize("NFC", name or "") if unicodedata.category(c)[0] in "LNZ" or c in ".-'")
+    name = "".join(
+        c for c in unicodedata.normalize("NFC", name) if unicodedata.category(c)[0] in "LNZ" or c in ".-'"
+    )
     name = re.sub(r"\s+", " ", name).strip()
     return name[: MAX_NAME - 1].rstrip() + "…" if len(name) > MAX_NAME else name
 
 
-def section(groups):
-    if not any(groups.values()):
-        return f"No members yet. Be the first: [join the crew]({JOIN})."
-    lines = [f"**{name}** · " + " · ".join(groups[name]) for name, _ in LEVELS if groups[name]]
-    return "  \n".join(lines) + f"\n\nThank you all. [Join the crew]({JOIN})."
+def section(members, payments):
+    groups = {name: [] for name, _ in LEVELS}
+    groups[ONE_TIME] = []
+    seen = set()
+
+    def add(group, display_name):
+        name = clean(display_name)
+        key = name.casefold()
+        if name and key not in seen and key not in {"anonymous", "someone"}:
+            groups[group].append(name)
+            seen.add(key)
+
+    for member in sorted(members, key=lambda m: m.get("subscription_created_on") or ""):
+        # message_visibility 1 means the member made their support public.
+        if member.get("message_visibility") not in (1, "1"):
+            continue
+        where = level(member)
+        if where:
+            add(where, member.get("payer_name"))
+    for payment in sorted(payments, key=lambda p: p.get("support_created_on") or ""):
+        if payment.get("support_visibility") not in (1, "1"):
+            continue
+        if payment.get("support_hidden") not in (None, 0, "0"):
+            continue
+        if payment.get("is_refunded") not in (None, 0, "0") or payment.get("refunded_at"):
+            continue
+        add(ONE_TIME, payment.get("supporter_name"))
+
+    lines = [f"**{label}** · " + " · ".join(names) for label, names in groups.items() if names]
+    return "\n\n".join(lines) or "No public names to show yet."
 
 
 def main():
     readme = sys.stdin.read()
     if START not in readme or END not in readme:
         sys.exit("The README has no supporters markers.")
-    groups = {name: [] for name, _ in LEVELS}
-    for member in sorted(members(), key=lambda m: m.get("subscription_created_on") or ""):
-        # message_visibility 1 means the member made their support public.
-        if member.get("message_visibility") != 1:
-            continue
-        name, where = clean(member.get("payer_name")), level(member)
-        if name and where:
-            groups[where].append(name)
     before, rest = readme.split(START, 1)
     after = rest.split(END, 1)[1]
-    sys.stdout.write(f"{before}{START}\n{section(groups)}\n{END}{after}")
+    names = section(records("subscriptions", status="active"), records("supporters", page=1))
+    sys.stdout.write(f"{before}{START}\n{names}\n{END}{after}")
 
 
 if __name__ == "__main__":
