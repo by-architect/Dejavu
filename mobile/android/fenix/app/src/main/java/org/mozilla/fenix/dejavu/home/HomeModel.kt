@@ -259,6 +259,7 @@ internal val DeviceTabActions = setOf(
     TabAction.UNPIN,
     TabAction.BOOKMARK,
     TabAction.SHARE,
+    TabAction.WHATSAPP,
     TabAction.COPY_LINK,
     TabAction.DUPLICATE,
     TabAction.SPLIT_VIEW,
@@ -290,6 +291,7 @@ private fun TabAction.appliesToTargets(targets: ActionTargets): Boolean = when (
     TabAction.UNPIN -> targets.allPins.any { !it.essential }
     TabAction.SLEEP -> targets.awakeTabs.isNotEmpty()
     TabAction.BOOKMARK, TabAction.SHARE, TabAction.COPY_LINK -> targets.links.any { it.first.isNotBlank() }
+    TabAction.WHATSAPP -> targets.canShareExternally()
     TabAction.DUPLICATE -> targets.tabs.isNotEmpty() || targets.allPins.isNotEmpty()
     TabAction.RESET_PIN -> targets.changedPins.isNotEmpty() || targets.closedChangedPins.isNotEmpty()
     TabAction.REPLACE_PIN -> targets.changedPins.isNotEmpty()
@@ -313,8 +315,11 @@ private fun TabAction.appliesToTargets(targets: ActionTargets): Boolean = when (
 fun RowAction.appliesTo(targets: ActionTargets): Boolean = when (this) {
     is RowAction.BuiltIn -> action.appliesTo(targets)
     // A custom action sends pages to a server or shares them to an app, so it is not offered for private tabs.
-    is RowAction.Custom -> targets.tabs.none { it.content.private } && targets.links.any { it.first.isNotBlank() }
+    is RowAction.Custom -> targets.canShareExternally()
 }
+
+private fun ActionTargets.canShareExternally() =
+    openTabs.none { it.content.private } && links.any { it.first.isNotBlank() }
 
 /**
  * The buttons of one row: the user's choice, without the actions that do nothing for it. Closing cannot take away a

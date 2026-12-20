@@ -34,6 +34,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ListItemDefaults
@@ -321,35 +322,22 @@ class DejavuActionListFragment : DejavuComposeFragment(R.string.dejavu_settings_
     @Composable
     override fun DejavuScreen() {
         val settings = remember { dejavuSettings() }
-        val customActions by settings.customActions.collectAsState()
         val place = list.place
-        val actions = RowAction.available(place, customActions)
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             if (place == ActionPlace.SELECTION) {
-                val hiddenKeys by settings.hiddenSelectionKeys.collectAsState()
-                ActionSwitches(
-                    title = R.string.dejavu_settings_actions,
-                    hint = stringResource(list.hint),
-                    actions = actions,
-                    isChecked = { it.key !in hiddenKeys },
-                    canCheckMore = true,
-                    onChange = { key, on -> settings.setSelectionAction(key, enabled = on) },
-                )
+                SettingsHint(stringResource(list.hint))
+                SettingsHeader(stringResource(R.string.dejavu_settings_actions))
             } else {
-                val keys by settings.rowKeys(place).collectAsState()
-                ActionSwitches(
-                    title = R.string.dejavu_settings_buttons,
-                    hint = listOfNotNull(
+                SettingsHint(
+                    listOfNotNull(
                         stringResource(list.hint, DejavuSettings.MAX_ROW_ACTIONS),
                         list.note?.let { stringResource(it) },
                     ).joinToString("\n\n"),
-                    actions = actions,
-                    isChecked = { it.key in keys },
-                    canCheckMore = actions.count { it.key in keys } < DejavuSettings.MAX_ROW_ACTIONS,
-                    onChange = { key, on -> settings.setRowAction(place, key = key, enabled = on) },
                 )
+                SettingsHeader(stringResource(R.string.dejavu_settings_buttons))
             }
+            ActionCheckboxes(settings, place)
             Spacer(Modifier.height(24.dp))
         }
     }
@@ -379,27 +367,39 @@ private fun placeSummary(place: ActionPlace, placements: Placements, customActio
     }
 }
 
-@Suppress("LongParameterList")
 @Composable
-private fun ActionSwitches(
-    @StringRes title: Int,
-    hint: String,
-    actions: List<RowAction>,
-    isChecked: (RowAction) -> Boolean,
-    canCheckMore: Boolean,
-    onChange: (String, Boolean) -> Unit,
-) {
-    SettingsHint(hint)
-    SettingsHeader(stringResource(title))
+internal fun SelectionActionsDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val settings = remember { DejavuSettings.get(context) }
+    DejavuDialog(
+        title = stringResource(ActionPlace.SELECTION.label),
+        icon = iconsR.drawable.mozac_ic_edit_24,
+        onDismissRequest = onDismiss,
+        buttons = {
+            DejavuDialogButton(
+                text = stringResource(R.string.dejavu_done),
+                onClick = onDismiss,
+                style = DejavuButtonStyle.Primary,
+            )
+        },
+    ) {
+        ActionCheckboxes(settings, ActionPlace.SELECTION, inDialog = true)
+    }
+}
+
+@Composable
+private fun ActionCheckboxes(settings: DejavuSettings, place: ActionPlace, inDialog: Boolean = false) {
+    val customActions by settings.customActions.collectAsState()
+    val actions = RowAction.available(place, customActions)
+    val placements = rememberPlacements(settings)
     actions.forEachIndexed { index, action ->
-        val checked = isChecked(action)
-        SwitchListItem(
+        val checked = placements.isIn(action, place)
+        PlaceRow(
             label = action.label,
             checked = checked,
-            enabled = checked || canCheckMore,
-            showSwitchAfter = true,
-            modifier = Modifier.settingsCard(index, actions.size),
-            onClick = { onChange(action.key, it) },
+            enabled = checked || !placements.isFull(place),
+            modifier = if (inDialog) Modifier else Modifier.settingsCard(index, actions.size),
+            onChange = { settings.setPlaced(action, place, it) },
         )
     }
 }
@@ -428,9 +428,9 @@ private class Placements(
 
 @Composable
 private fun rememberPlacements(settings: DejavuSettings): Placements {
-    val pinned by settings.pinnedRowKeys.collectAsState()
-    val unpinned by settings.unpinnedRowKeys.collectAsState()
-    val folders by settings.folderRowKeys.collectAsState()
+    val pinned by settings.rowKeys(ActionPlace.PINNED_ROWS).collectAsState()
+    val unpinned by settings.rowKeys(ActionPlace.UNPINNED_ROWS).collectAsState()
+    val folders by settings.rowKeys(ActionPlace.FOLDER_ROWS).collectAsState()
     val hidden by settings.hiddenSelectionKeys.collectAsState()
     val menuRows by settings.moreMenuRows.collectAsState()
     val bar by settings.actionsBarKeys.collectAsState()
@@ -594,16 +594,24 @@ private fun SwipeChoiceRow(
 }
 
 @Composable
-private fun PlaceRow(label: String, note: String?, checked: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
+private fun PlaceRow(
+    label: String,
+    checked: Boolean,
+    enabled: Boolean,
+    onChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    note: String? = null,
+) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .clickable(enabled = enabled) { onChange(!checked) }
+            .heightIn(min = 48.dp)
+            .toggleable(value = checked, enabled = enabled, role = Role.Checkbox, onValueChange = onChange)
             .alpha(if (enabled) 1f else PLACE_DISABLED_ALPHA)
-            .padding(vertical = 2.dp),
+            .padding(end = 12.dp, top = 4.dp, bottom = 4.dp),
     ) {
-        Checkbox(checked = checked, onCheckedChange = onChange, enabled = enabled)
+        Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, modifier = Modifier.width(48.dp))
         Spacer(Modifier.width(8.dp))
         Column {
             Text(text = label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)

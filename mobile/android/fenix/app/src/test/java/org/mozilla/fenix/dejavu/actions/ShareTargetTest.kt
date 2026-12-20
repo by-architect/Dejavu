@@ -4,6 +4,9 @@
 
 package org.mozilla.fenix.dejavu.actions
 
+import android.content.ComponentName
+import android.content.Intent
+import android.content.IntentFilter
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -11,7 +14,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mozilla.fenix.R
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 
 @RunWith(RobolectricTestRunner::class)
 class ShareTargetTest {
@@ -20,6 +26,39 @@ class ShareTargetTest {
         name = "WhatsApp: Alice",
         target = ShareTarget("com.whatsapp", "com.whatsapp.contact.picker.ContactPicker", "+905321234567"),
     )
+
+    @Test
+    fun `the WhatsApp shortcut opens its share screen with the selected links together`() {
+        val app = RuntimeEnvironment.getApplication()
+        val screen = ComponentName("com.whatsapp", "com.whatsapp.Picker")
+        val packages = shadowOf(app.packageManager)
+        packages.addActivityIfNotPresent(screen)
+        packages.addIntentFilterForActivity(
+            screen,
+            IntentFilter(Intent.ACTION_SEND).apply {
+                addCategory(Intent.CATEGORY_DEFAULT)
+                addDataType("text/plain")
+            },
+        )
+        val links = listOf("https://one.example/" to "One", "" to "", "https://two.example/" to "Two")
+
+        assertNull(ShareActionRunner.run(app, ShareTarget.WhatsApp, "WhatsApp", links))
+        val share = shadowOf(app).nextStartedActivity
+        assertEquals(screen, share.component)
+        assertEquals(Intent.ACTION_SEND, share.action)
+        assertEquals("https://one.example/\nhttps://two.example/", share.getStringExtra(Intent.EXTRA_TEXT))
+    }
+
+    @Test
+    fun `missing WhatsApp reports the problem without sending links to another app`() {
+        val app = RuntimeEnvironment.getApplication()
+        val links = listOf("https://one.example/" to "One")
+
+        val error = ShareActionRunner.run(app, ShareTarget.WhatsApp, "WhatsApp", links)
+
+        assertEquals(app.getString(R.string.dejavu_share_action_not_installed, "WhatsApp"), error)
+        assertNull(shadowOf(app).nextStartedActivity)
+    }
 
     @Test
     fun `a share action comes back from its JSON`() {

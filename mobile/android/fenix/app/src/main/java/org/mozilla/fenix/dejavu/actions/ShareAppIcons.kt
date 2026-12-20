@@ -66,7 +66,10 @@ internal object ShareAppIcons {
 
 /** The app this action shares to, `null` when it is not a share action. */
 val RowAction.shareTarget: ShareTarget?
-    get() = (this as? RowAction.Custom)?.action?.share
+    get() = when (this) {
+        is RowAction.BuiltIn -> ShareTarget.WhatsApp.takeIf { action == TabAction.WHATSAPP }
+        is RowAction.Custom -> action.share
+    }
 
 /** The icon of the app [target] shares to, `null` without a target, while it loads, or when its app is gone. */
 @Composable

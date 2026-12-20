@@ -15,6 +15,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +33,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -108,6 +110,7 @@ import org.mozilla.fenix.components.appstate.AppAction.PrivateBrowsingLockAction
 import org.mozilla.fenix.dejavu.actions.ActionIcon
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.RowAction
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.SwipeActions
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.actions.forSplitWays
@@ -130,6 +133,7 @@ import org.mozilla.fenix.dejavu.discover.newDot
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.settings.BarButton
+import org.mozilla.fenix.dejavu.settings.SelectionActionsDialog
 import org.mozilla.fenix.dejavu.settings.SidebarLook
 import org.mozilla.fenix.dejavu.sync.workspaceIconText
 import org.mozilla.fenix.dejavu.ui.LockCover
@@ -1193,51 +1197,73 @@ private fun SelectionTopBar(
 }
 
 @Composable
-private fun SelectionBar(
+internal fun SelectionBar(
     actions: List<RowAction>,
     onAction: (RowAction) -> Unit,
 ) {
-    Column(
+    var editing by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    FlowRow(
+        maxItemsInEachRow = SELECTION_ACTIONS_PER_ROW,
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .heightIn(max = (LocalConfiguration.current.screenHeightDp / 2).dp)
+            .background(colors.surfaceContainer)
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 4.dp, vertical = 6.dp),
     ) {
-        actions.chunked(SELECTION_ACTIONS_PER_ROW).forEach { row ->
-            Row(modifier = Modifier.fillMaxWidth()) {
-                row.forEach { action ->
-                    SelectionAction(action, onAction, Modifier.weight(1f))
-                }
-                repeat(SELECTION_ACTIONS_PER_ROW - row.size) { Spacer(Modifier.weight(1f)) }
-            }
+        actions.forEach { action ->
+            val builtIn = (action as? RowAction.BuiltIn)?.action
+            val destructive = builtIn == TabAction.CLOSE || builtIn == TabAction.DELETE
+            SelectionButton(
+                label = action.label,
+                icon = action.icon,
+                share = action.shareTarget,
+                color = if (destructive) colors.error else colors.onSurface,
+                modifier = Modifier.weight(1f),
+                onClick = { onAction(action) },
+            )
         }
+        SelectionButton(
+            label = stringResource(R.string.dejavu_menu_edit),
+            icon = iconsR.drawable.mozac_ic_edit_24,
+            color = colors.onPrimary,
+            modifier = Modifier.weight(1f).background(colors.primary, RoundedCornerShape(12.dp)),
+            onClick = { editing = true },
+        )
+        val emptyCells = SELECTION_ACTIONS_PER_ROW - 1 - actions.size % SELECTION_ACTIONS_PER_ROW
+        if (emptyCells > 0) Spacer(Modifier.weight(emptyCells.toFloat()))
+    }
+    if (editing) {
+        SelectionActionsDialog(onDismiss = { editing = false })
     }
 }
 
 @Composable
-private fun SelectionAction(
-    action: RowAction,
-    onAction: (RowAction) -> Unit,
+private fun SelectionButton(
+    label: String,
+    @DrawableRes icon: Int,
+    color: Color,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    share: ShareTarget? = null,
 ) {
-    val isDestructive = action is RowAction.BuiltIn && (action.action == TabAction.CLOSE || action.action == TabAction.DELETE)
-    val color = if (isDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .clickable { onAction(action) }
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 2.dp),
     ) {
         ActionIcon(
-            icon = action.icon,
-            share = action.shareTarget,
+            icon = icon,
+            share = share,
             tint = color,
             modifier = Modifier.size(22.dp),
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            text = action.label,
+            text = label,
             style = MaterialTheme.typography.labelSmall,
             color = color,
             textAlign = TextAlign.Center,

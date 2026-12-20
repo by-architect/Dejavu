@@ -25,6 +25,7 @@ import org.mozilla.fenix.dejavu.actions.ActionContext
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.CustomActionRunner
 import org.mozilla.fenix.dejavu.actions.ShareActionRunner
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.browser.SplitSpace
 import org.mozilla.fenix.dejavu.containers.ContainerPick
@@ -85,6 +86,9 @@ internal class TabActionRunner(
             TabAction.SLEEP -> targets.awakeTabs.forEach { store.dispatch(EngineAction.SuspendEngineSessionAction(it.id)) }
             TabAction.BOOKMARK -> bookmark(targets.links)
             TabAction.SHARE -> share(targets.links)
+            TabAction.WHATSAPP -> ShareActionRunner.run(
+                context, ShareTarget.WhatsApp, context.getString(action.label), targets.links,
+            )?.let(notify)
             TabAction.COPY_LINK -> copyLinks(targets.links)
             TabAction.DUPLICATE -> duplicate(targets)
             TabAction.RESET_PIN -> {

@@ -192,6 +192,7 @@
     <string name="dejavu_action_sleep">Sleep</string>
     <string name="dejavu_action_bookmark">Bookmark</string>
     <string name="dejavu_action_share">Share</string>
+    <string name="dejavu_action_whatsapp" translatable="false">WhatsApp</string>
     <string name="dejavu_action_copy_link">Copy link</string>
     <string name="dejavu_action_duplicate">Duplicate</string>
     <string name="dejavu_action_move_to_workspace">Move to workspace</string>
