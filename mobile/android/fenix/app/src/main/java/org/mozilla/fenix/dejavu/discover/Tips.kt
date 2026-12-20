@@ -30,7 +30,7 @@ import org.mozilla.fenix.dejavu.settings.DejavuSettings
 internal val MENU_SWIPE = 22.dp
 
 /** The screen a tip shows on. */
-internal enum class TipScreen { HOME, PAGE }
+internal enum class TipScreen { HOME, PAGE, SHARE }
 
 /**
  * How much the tips and the orange dots of [NewThing] point out, chosen in the settings, from the mode that shows the
@@ -84,7 +84,12 @@ internal enum class Tip(
     val screen: TipScreen = TipScreen.HOME,
 ) {
     WORKSPACE_NAME("workspace_name", R.string.dejavu_tip_workspace_name, "1.0"),
-    NEW_TAB("new_tab", R.string.dejavu_tip_new_tab, "1.0"),
+    NEW_TAB("new_tab", R.string.dejavu_tip_tab_bar_new_tab, "1.0"),
+    PULL_TO_SEARCH("pull_to_search", R.string.dejavu_tip_pull_to_search, "5.0"),
+    SORT_TABS("sort_tabs", R.string.dejavu_tip_sort_tabs, "5.0"),
+    FOLD_PINS("fold_pins", R.string.dejavu_tip_fold_pins, "5.0"),
+    MEDIA_PLAYER("media_player", R.string.dejavu_tip_media_player, "5.0"),
+    SUGGESTION_KEYS("suggestion_keys", R.string.dejavu_tip_suggestion_keys, "5.0"),
     PIN("pin", R.string.dejavu_tip_pin_new_tab, "1.0"),
     FOLDER("folder", R.string.dejavu_tip_folder, "1.0"),
     CLEAR("clear", R.string.dejavu_tip_clear_unpinned, "3.0"),
@@ -93,9 +98,12 @@ internal enum class Tip(
     WORKSPACES("workspaces", R.string.dejavu_tip_workspaces, "1.0"),
     SPLIT("split", R.string.dejavu_tip_split, "2.1"),
     PAGE_MENU("page_menu", R.string.dejavu_tip_menu_up, "1.0", TipScreen.PAGE),
+    SITE_SHIELD("site_shield", R.string.dejavu_tip_site_shield, "5.0", TipScreen.PAGE),
     // Holding the page count moved from the site's protections to its container in 5.0, so the tip shows again.
     PAGE_COUNT("page_count_container", R.string.dejavu_tip_page_count_container, "5.0", TipScreen.PAGE),
+    TRANSLATE("translate_page", R.string.dejavu_tip_translate, "5.0", TipScreen.PAGE),
     TAB_BAR_NEW_TAB("tab_bar_new_tab", R.string.dejavu_tip_tab_bar_new_tab, "4.2", TipScreen.PAGE),
+    SHARE_APP("share_app", R.string.dejavu_tip_share_app, "5.0", TipScreen.SHARE),
 }
 
 /** Whether the gesture of this tip came with an update to a Dejavu whose data began with [startVersion]. */

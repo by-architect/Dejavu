@@ -38,7 +38,10 @@ class SettingsCategoriesTest {
         assertEquals(SettingsCategory.APPEARANCE, categories[R.string.pref_key_customize])
         assertEquals(SettingsCategory.APPEARANCE, categories[R.string.pref_key_dejavu_bars])
         assertEquals(SettingsCategory.CONTROLS, categories[R.string.pref_key_dejavu_more_menu])
+        assertEquals(SettingsCategory.CONTROLS, categories[R.string.pref_key_dejavu_tab_actions])
         assertEquals(SettingsCategory.TABS, categories[R.string.pref_key_dejavu_tabs_workspaces])
+        assertEquals(SettingsCategory.SEARCH, categories[R.string.pref_key_dejavu_external_links])
+        assertEquals(SettingsCategory.SEARCH, categories[R.string.pref_key_search_settings])
         assertEquals(SettingsCategory.PRIVACY, categories[R.string.pref_key_private_browsing])
     }
 

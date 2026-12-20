@@ -31,6 +31,10 @@ import mozilla.components.feature.share.RecentAppsStorage
 import mozilla.components.support.utils.ext.packageManagerCompatHelper
 import org.mozilla.fenix.R
 import org.mozilla.fenix.databinding.FragmentShareBinding
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.showsIn
+import org.mozilla.fenix.dejavu.features.dataStartVersion
+import org.mozilla.fenix.dejavu.settings.dejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.share.DefaultShareController.Companion.ACTION_COPY_LINK_TO_CLIPBOARD
@@ -140,6 +144,12 @@ class ShareFragment : AppCompatDialogFragment() {
             shareCloseView.setGroup(args.shareGroupTitle, args.shareGroupColor)
         }
         shareToAppsView = ShareToAppsView(binding.appsShareLayout, shareInteractor)
+        val settings = dejavuSettings()
+        if (Tip.SHARE_APP.key !in settings.seenTips.value &&
+            Tip.SHARE_APP.showsIn(settings.tipsMode.value, requireContext().dataStartVersion())
+        ) {
+            shareToAppsView.showShareTip(binding.shareWrapper)
+        }
 
         binding.savePdf.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         binding.savePdf.setContent {

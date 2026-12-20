@@ -210,7 +210,7 @@ class AppIconPreference @JvmOverloads constructor(context: Context, attrs: Attri
         var shown by remember { mutableStateOf(DejavuAppIcon.current(context)) }
         var asked by remember { mutableStateOf<DejavuAppIcon?>(null) }
         // The new icons have the orange dot until Customize is left.
-        val iconsNew = NewThing.APP_ICON in rememberUnseenNewThings()
+        val unseen = rememberUnseenNewThings()
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
@@ -222,7 +222,8 @@ class AppIconPreference @JvmOverloads constructor(context: Context, attrs: Attri
                     onClick = { if (icon != shown) asked = icon },
                     modifier = Modifier.weight(1f),
                 ) {
-                    AppIconPicture(icon, isNew = iconsNew)
+                    val feature = if (icon == DejavuAppIcon.BLACK) NewThing.BLACK_ICON else NewThing.APP_ICON
+                    AppIconPicture(icon, isNew = feature in unseen)
                 }
             }
         }

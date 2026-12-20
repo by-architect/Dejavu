@@ -101,9 +101,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Dejavu: orange dots on what is new here, until the user leaves, and on the screens that hold new things: the
-        // menu's settings with the new Full screen and Screenshot buttons, the keyboard shortcuts, the tab actions with
-        // the swipe actions, and the bars with the tab sidebar and the page color switch.
+        // Keep dots on this screen until it closes, and follow the dots on deeper screens as they change.
         findPreference<Preference>(getString(R.string.pref_key_dejavu_more_menu))?.let {
             NewThings.follow(it, NewThing.MENU_BUTTONS, viewLifecycleOwner)
         }
@@ -111,7 +109,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             NewThings.follow(it, setOf(NewThing.KEYBOARD_SHORTCUTS), viewLifecycleOwner)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_tab_actions))?.let {
-            NewThings.follow(it, setOf(NewThing.SWIPE_ACTIONS), viewLifecycleOwner)
+            NewThings.follow(it, NewThing.TAB_ACTIONS, viewLifecycleOwner)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_bars))?.let {
             NewThings.follow(it, NewThing.BARS, viewLifecycleOwner)
@@ -121,6 +119,12 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_match_page_color))?.let {
             NewThings.mark(it, NewThing.MATCH_PAGE_COLOR)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_home_media_player))?.let {
+            NewThings.mark(it, NewThing.HOME_MEDIA_PLAYER)
+        }
+        findPreference<Preference>(getString(R.string.pref_key_dejavu_essential_names))?.let {
+            NewThings.mark(it, NewThing.ESSENTIAL_NAMES)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_loading_colors_rainbow))?.parent?.let {
             NewThings.mark(it, NewThing.LOADING_COLORS)
@@ -135,7 +139,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
             NewThings.mark(it, NewThing.ICON_STYLE)
         }
         findPreference<Preference>(getString(R.string.pref_key_dejavu_app_icon))?.parent?.let {
-            NewThings.mark(it, NewThing.APP_ICON)
+            NewThings.markAny(it, NewThing.APP_ICONS)
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -175,20 +179,9 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     override fun onPause() {
         super.onPause()
         // Dejavu: what is new on this screen was shown once it is left.
-        if (!showsBars) {
-            listOf(
-                NewThing.APP_ICON,
-                NewThing.ACCENT_COLOR,
-                NewThing.ICON_STYLE,
-                NewThing.ANIMATIONS,
-                NewThing.LOADING_COLORS,
-                NewThing.HIGH_REFRESH_RATE,
-            ).forEach { NewThings.seen(requireContext(), it) }
-        } else {
-            if (NewThings.isNew(requireContext(), NewThing.TAB_SIDEBAR)) {
-                NewThings.seen(requireContext(), NewThing.TAB_SIDEBAR)
-            }
-            NewThings.seen(requireContext(), NewThing.MATCH_PAGE_COLOR)
+        val shown = if (showsBars) NewThing.BARS else NewThing.CUSTOMIZE_SCREEN
+        shown.forEach { thing ->
+            if (NewThings.isNew(requireContext(), thing)) NewThings.seen(requireContext(), thing)
         }
     }
 

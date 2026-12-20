@@ -49,6 +49,8 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.rememberNewUntilExit
 import org.mozilla.fenix.dejavu.settings.DejavuComposeFragment
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.settings.SettingsHeader
@@ -99,7 +101,10 @@ class DejavuTabsImportExportFragment : DejavuComposeFragment(R.string.dejavu_set
         }
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            SettingsHeader(stringResource(R.string.dejavu_browser_import))
+            SettingsHeader(
+                stringResource(R.string.dejavu_browser_import),
+                isNew = rememberNewUntilExit(NewThing.BROWSER_IMPORT),
+            )
             SettingsHint(stringResource(R.string.dejavu_browser_import_hint))
             BrowserImportActions()
             SettingsHeader(stringResource(R.string.dejavu_sidebery_heading))

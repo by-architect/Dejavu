@@ -47,6 +47,14 @@ class NewThingsTest {
     }
 
     @Test
+    fun `the menu and bars share the editor dots, including desktop mode memory`() {
+        val desktop = MoreMenuEntry.BuiltIn(MoreMenuItem.DESKTOP_SITE)
+        assertTrue(desktop.isNewAmong(setOf(NewThing.DESKTOP_MODE)))
+        assertFalse(desktop.isNewAmong(setOf(NewThing.ADD_TO_HOME_SCREEN)))
+        assertEquals(NewThing.MENU_BUTTONS, MoreMenuItem.entries.mapNotNull { it.newThing }.toSet())
+    }
+
+    @Test
     fun `Settings has the dot while anything in the settings is new, except in the menu's editor`() {
         val settings = MoreMenuEntry.BuiltIn(MoreMenuItem.SETTINGS)
 
@@ -81,7 +89,26 @@ class NewThingsTest {
         val from40 = NewThing.entries.filter { it.cameWithUpdate("4.0", largeScreen = true) }.toSet()
         val from30 = NewThing.entries.filter { it.cameWithUpdate("3.0", largeScreen = true) }.toSet()
 
-        assertEquals(setOf(NewThing.HIGH_REFRESH_RATE, NewThing.ADD_TO_HOME_SCREEN, NewThing.WHATS_NEW), from42)
+        assertEquals(
+            setOf(
+                NewThing.HIGH_REFRESH_RATE,
+                NewThing.ADD_TO_HOME_SCREEN,
+                NewThing.DESKTOP_MODE,
+                NewThing.BLACK_ICON,
+                NewThing.ESSENTIAL_NAMES,
+                NewThing.HOME_MEDIA_PLAYER,
+                NewThing.SHARE_ACTION,
+                NewThing.EXTERNAL_LINK_ASK,
+                NewThing.BACKUP,
+                NewThing.BROWSER_IMPORT,
+                NewThing.STARTPAGE,
+                NewThing.PRIVATE_TAB,
+                NewThing.ADD_WORKSPACE,
+                NewThing.WHATS_NEW,
+            ),
+            from42,
+        )
+        assertEquals(from42, NewThing.entries.filter { it.cameWithUpdate("4.2.0", largeScreen = false) }.toSet())
         assertEquals(
             from42 + setOf(NewThing.LOADING_COLORS, NewThing.MATCH_PAGE_COLOR, NewThing.SWIPE_ACTIONS),
             from41,
@@ -105,10 +132,38 @@ class NewThingsTest {
         assertTrue(NewThing.TAB_SIDEBAR in NewThing.CUSTOMIZE)
         assertEquals(NewThing.BARS, NewThing.ledToBy(R.string.pref_key_dejavu_bars))
         assertTrue(NewThing.MATCH_PAGE_COLOR in NewThing.BARS && NewThing.MATCH_PAGE_COLOR in NewThing.CUSTOMIZE)
-        assertEquals(setOf(NewThing.SWIPE_ACTIONS), NewThing.ledToBy(R.string.pref_key_dejavu_tab_actions))
+        assertEquals(
+            setOf(NewThing.SWIPE_ACTIONS, NewThing.SHARE_ACTION),
+            NewThing.ledToBy(R.string.pref_key_dejavu_tab_actions),
+        )
+        assertTrue(NewThing.HOME_MEDIA_PLAYER in NewThing.BARS)
+        assertTrue(NewThing.CUSTOMIZE.containsAll(NewThing.BARS + NewThing.TAB_ACTIONS + NewThing.APP_ICONS))
+        assertTrue(NewThing.ESSENTIAL_NAMES in NewThing.CUSTOMIZE)
         assertTrue(NewThing.LOADING_COLORS in NewThing.CUSTOMIZE && NewThing.SWIPE_ACTIONS in NewThing.CUSTOMIZE)
         assertEquals(NewThing.MENU_BUTTONS, NewThing.ledToBy(R.string.pref_key_dejavu_more_menu))
         assertTrue(NewThing.ledToBy(R.string.pref_key_addons).isEmpty())
+    }
+
+    @Test
+    fun `the new workspace and search settings have dots on each route, and home buttons stay out of settings`() {
+        val tabs = NewThing.ledToBy(R.string.pref_key_dejavu_tabs_workspaces)
+        assertEquals(
+            setOf(NewThing.ESSENTIALS, NewThing.EXTERNAL_LINK_ASK, NewThing.BACKUP, NewThing.BROWSER_IMPORT),
+            tabs,
+        )
+        assertEquals(setOf(NewThing.EXTERNAL_LINK_ASK), NewThing.ledToBy(R.string.pref_key_dejavu_external_links))
+        assertEquals(setOf(NewThing.STARTPAGE), NewThing.ledToBy(R.string.pref_key_search_settings))
+        assertFalse(setOf(NewThing.PRIVATE_TAB, NewThing.ADD_WORKSPACE).inSettings())
+        assertEquals(NewThing.entries.size, NewThing.entries.map { it.key }.distinct().size)
+    }
+
+    @Test
+    fun `leaving Customize keeps dots for settings further in`() {
+        val remaining = NewThing.CUSTOMIZE - NewThing.CUSTOMIZE_SCREEN
+        assertTrue(remaining.containsAll(NewThing.BARS + NewThing.TAB_ACTIONS + NewThing.MENU_BUTTONS))
+        assertTrue(NewThing.KEYBOARD_SHORTCUTS in remaining)
+        assertFalse(NewThing.BLACK_ICON in remaining)
+        assertFalse(NewThing.ESSENTIAL_NAMES in remaining)
     }
 
     @Test

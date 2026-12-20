@@ -29,6 +29,9 @@ import mozilla.components.concept.engine.utils.ABOUT_HOME_URL
 import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.components
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.ui.iconPainter
 
 private data class ShownShield(val look: ShieldLook, val marked: Boolean)
@@ -67,6 +70,12 @@ internal fun ShieldButton(tabId: String?, onClick: () -> Unit, modifier: Modifie
         contentAlignment = Alignment.Center,
         modifier = modifier
             .fillMaxSize()
+            .tipTarget(
+                Tip.SITE_SHIELD,
+                TipGesture.Tap,
+                enabled = tabId == null && shield.look != ShieldLook.NEUTRAL && shield.look != ShieldLook.LOCAL_FILE,
+                drawsItself = true,
+            )
             .clip(CircleShape)
             .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
             .semantics { contentDescription = if (state == label) label else "$label. $state" },

@@ -23,6 +23,7 @@ import org.mozilla.fenix.dejavu.actions.RowAction
 import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.namedShareScreens
 import org.mozilla.fenix.dejavu.actions.queryShareScreens
+import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.ext.components
 
 /**
@@ -106,5 +107,6 @@ fun addShareAction(context: Context, name: String, target: ShareTarget, newOne: 
     val action = settings.customActions.value.firstOrNull { it.share == target }?.takeUnless { newOne }
         ?: CustomAction.shareAction(UUID.randomUUID().toString(), name, target).also(settings::saveCustomAction)
     settings.addToMoreMenu(RowAction.keyOf(action.id))
+    settings.markNewThingSeen(NewThing.SHARE_ACTION.key)
     return action
 }

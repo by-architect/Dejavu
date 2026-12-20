@@ -1208,7 +1208,12 @@
     <string name="dejavu_tip_new_tab">Hold New Tab for a private tab, or a tab in a container.</string>
     <!-- Tip next to a tab on the home screen. "The line" is the line between the pinned tabs above it and the other tabs below it. -->
     <string name="dejavu_tip_pin">Hold a tab and drag it above the line to pin it, or below the line to unpin it.</string>
-    <string name="dejavu_tip_pin_new_tab">Hold a tab and drag it above New Tab to pin it. Drag it back below New Tab to unpin it.</string>
+    <string name="dejavu_tip_pin_new_tab">Hold a tab and drag it above the + row to pin it. Drag it below the row to unpin it.</string>
+    <string name="dejavu_tip_pull_to_search">Pull down at the top of your tabs. Release when the search icon fills to search in a new tab.</string>
+    <string name="dejavu_tip_sort_tabs">Tap here to sort unpinned tabs. Each workspace remembers its own order.</string>
+    <string name="dejavu_tip_fold_pins">Tap here to fold or unfold pinned tabs. When folded, the number shows how many are awake.</string>
+    <string name="dejavu_tip_media_player">Tap the title to return to the tab playing this media.</string>
+    <string name="dejavu_tip_suggestion_keys">Use the up and down arrow keys to choose a search suggestion. Press Enter to open it.</string>
     <!-- Tip next to the button that makes a new folder on the home screen. -->
     <string name="dejavu_tip_folder">Tap here to make a folder for pinned tabs. Drop tabs onto a folder to put them inside.</string>
     <!-- Tip next to the "Clear" button on the home screen, which closes the tabs below the line; holding it deletes the browsing data chosen in the settings. -->
@@ -1226,6 +1231,9 @@
     <string name="dejavu_tip_menu_up">Swipe this bar up to open the menu.</string>
     <!-- Tip next to the address bar above a web page; pulling it down opens the menu. -->
     <string name="dejavu_tip_menu_down">Pull the address bar down to open the menu.</string>
+    <string name="dejavu_tip_site_shield">Tap the shield to check the connection, see blocked trackers or change site permissions.</string>
+    <string name="dejavu_tip_translate">Tap here to translate this page or choose another language.</string>
+    <string name="dejavu_tip_share_app">Hold an app to add a button that shares to it in one tap from the More menu.</string>
     <!-- Tip next to the page count at the end of the address bar, a number in a ring that counts the pages Back goes through, in the color of the tab's container. Tapping it lists those pages; holding it moves the tab to another container. -->
     <string name="dejavu_tip_page_count_container">Tap the page count to go back to any page, or hold it to move the tab to another container.</string>
     <!-- Tip next to the "+" button of the tab bar above or below a web page; holding it opens a menu with a private tab and the containers. -->

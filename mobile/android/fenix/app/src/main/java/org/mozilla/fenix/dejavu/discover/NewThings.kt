@@ -15,6 +15,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -117,35 +118,49 @@ internal enum class NewThing(
     /** The switch for the screen's fastest refresh rate as pages scroll, among the animations in Customize. */
     HIGH_REFRESH_RATE("high_refresh_rate", "5.0"),
     ADD_TO_HOME_SCREEN("add_to_home_screen", "5.0"),
+    DESKTOP_MODE("desktop_mode_memory", "5.0"),
+    BLACK_ICON("black_icon", "5.0"),
+    ESSENTIAL_NAMES("essential_names", "5.0"),
+    HOME_MEDIA_PLAYER("home_media_player", "5.0"),
+    SHARE_ACTION("share_action", "5.0"),
+    EXTERNAL_LINK_ASK("external_link_ask", "5.0"),
+    BACKUP("backup", "5.0"),
+    BROWSER_IMPORT("browser_import", "5.0"),
+    STARTPAGE("startpage", "5.0"),
+    PRIVATE_TAB("private_tab", "5.0", inSettings = false),
+    ADD_WORKSPACE("add_workspace", "5.0", inSettings = false),
 
     /** The latest chapter of What's new in Settings. */
     WHATS_NEW("whats_new_5_0", FeatureTour.CURRENT_VERSION),
     ;
 
     companion object {
-        /** The new things found in Customize. */
-        val CUSTOMIZE =
-            setOf(
-                APP_ICON,
-                ACCENT_COLOR,
-                ICON_STYLE,
-                ANIMATIONS,
-                FULL_SCREEN,
-                SCREENSHOT,
-                KEYBOARD_SHORTCUTS,
-                TAB_SIDEBAR,
-                LOADING_COLORS,
-                MATCH_PAGE_COLOR,
-                SWIPE_ACTIONS,
-                HIGH_REFRESH_RATE,
-                ADD_TO_HOME_SCREEN,
-            )
+        val APP_ICONS = setOf(APP_ICON, BLACK_ICON)
 
         /** The new buttons for the menu and the bars, which wait in the menu's settings. */
-        val MENU_BUTTONS = setOf(FULL_SCREEN, SCREENSHOT, ADD_TO_HOME_SCREEN)
+        val MENU_BUTTONS = setOf(FULL_SCREEN, SCREENSHOT, ADD_TO_HOME_SCREEN, DESKTOP_MODE)
 
         /** The new things found in Customize's bars. */
-        val BARS = setOf(TAB_SIDEBAR, MATCH_PAGE_COLOR)
+        val BARS = setOf(TAB_SIDEBAR, MATCH_PAGE_COLOR, HOME_MEDIA_PLAYER)
+        val TAB_ACTIONS = setOf(SWIPE_ACTIONS, SHARE_ACTION)
+        val TABS_WORKSPACE_ENTRIES = listOf(
+            R.string.pref_key_dejavu_essentials to ESSENTIALS,
+            R.string.pref_key_dejavu_external_links to EXTERNAL_LINK_ASK,
+            R.string.pref_key_dejavu_tabs_import_export to BROWSER_IMPORT,
+            R.string.pref_key_dejavu_backup to BACKUP,
+        )
+
+        val CUSTOMIZE_SCREEN = APP_ICONS + setOf(
+            ACCENT_COLOR,
+            ICON_STYLE,
+            ANIMATIONS,
+            LOADING_COLORS,
+            HIGH_REFRESH_RATE,
+            ESSENTIAL_NAMES,
+        )
+
+        /** The new things found in Customize. */
+        val CUSTOMIZE = CUSTOMIZE_SCREEN + KEYBOARD_SHORTCUTS + MENU_BUTTONS + BARS + TAB_ACTIONS
 
         /**
          * The entries of the Settings screen that lead to new things, by the key of their setting, with the things each
@@ -155,11 +170,13 @@ internal enum class NewThing(
         val SETTINGS_ENTRIES: List<Pair<Int, Set<NewThing>>> = listOf(
             R.string.pref_key_dejavu_whats_new to setOf(WHATS_NEW),
             R.string.pref_key_customize to CUSTOMIZE,
-            R.string.pref_key_dejavu_tabs_workspaces to setOf(ESSENTIALS),
+            R.string.pref_key_dejavu_tabs_workspaces to TABS_WORKSPACE_ENTRIES.map { it.second }.toSet(),
+            R.string.pref_key_dejavu_external_links to setOf(EXTERNAL_LINK_ASK),
+            R.string.pref_key_search_settings to setOf(STARTPAGE),
             R.string.pref_key_dejavu_workspace_lock to setOf(WORKSPACE_LOCK),
             R.string.pref_key_private_browsing to setOf(PRIVATE_BROWSING),
             R.string.pref_key_dejavu_bars to BARS,
-            R.string.pref_key_dejavu_tab_actions to setOf(SWIPE_ACTIONS),
+            R.string.pref_key_dejavu_tab_actions to TAB_ACTIONS,
             R.string.pref_key_dejavu_more_menu to MENU_BUTTONS,
         )
 
@@ -179,14 +196,21 @@ internal fun NewThing.cameWithUpdate(startVersion: String, largeScreen: Boolean)
 /** Which [NewThing]s the user has not looked at yet, see [NewThing]. */
 internal object NewThings {
     /** Whether [thing] is new to this Dejavu, see [NewThing], and the user has not looked at it yet. */
-    fun isNew(context: Context, thing: NewThing): Boolean = isNew(context, thing, settings(context).seenNewThings.value)
+    fun isNew(context: Context, thing: NewThing): Boolean {
+        val settings = settings(context)
+        return settings.tipsMode.value.showsDots && isNew(context, thing, settings.seenNewThings.value)
+    }
 
     /**
      * The [NewThing]s whose orange dots show in [mode]: the ones new to this Dejavu that the user has not looked at, of
      * the ones whose keys are in [seen], or none while the mode shows no dots.
      */
-    fun unseen(context: Context, seen: Set<String>, mode: TipsMode): Set<NewThing> =
-        if (mode.showsDots) NewThing.entries.filterTo(mutableSetOf()) { isNew(context, it, seen) } else emptySet()
+    fun unseen(context: Context, seen: Set<String>, mode: TipsMode): Set<NewThing> {
+        if (!mode.showsDots) return emptySet()
+        val start = context.dataStartVersion()
+        val large = context.isLargeScreenSize()
+        return NewThing.entries.filterTo(mutableSetOf()) { it.key !in seen && it.cameWithUpdate(start, large) }
+    }
 
     /** Remembers that the user looked at [thing], which loses its dot everywhere. */
     fun seen(context: Context, thing: NewThing) = settings(context).markNewThingSeen(thing.key)
@@ -197,8 +221,8 @@ internal object NewThings {
     /** Shows the orange dot after the title of [preference] while any of [things] is new, the way to them. */
     fun markAny(preference: Preference, things: Set<NewThing>) {
         val settings = settings(preference.context)
-        val unseen = unseen(preference.context, settings.seenNewThings.value, settings.tipsMode.value)
-        preference.showNewDot(things.any { it in unseen })
+        val seen = settings.seenNewThings.value
+        preference.showNewDot(settings.tipsMode.value.showsDots && things.any { isNew(preference.context, it, seen) })
     }
 
     /**
@@ -210,8 +234,8 @@ internal object NewThings {
             owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 val settings = settings(preference.context)
                 combine(settings.seenNewThings, settings.tipsMode) { seen, mode ->
-                    unseen(preference.context, seen, mode)
-                }.collect { unseen -> preference.showNewDot(things.any { it in unseen }) }
+                    mode.showsDots && things.any { isNew(preference.context, it, seen) }
+                }.collect { show -> preference.showNewDot(show) }
             }
         }
     }
@@ -238,15 +262,32 @@ internal fun rememberUnseenNewThings(): Set<NewThing> {
     return remember(seen, mode) { NewThings.unseen(context, seen, mode) }
 }
 
-/** Whether this button is new or [leadsToSettings] while something there is new. */
-internal fun MoreMenuEntry.isNewAmong(unseen: Set<NewThing>, leadsToSettings: Boolean = true): Boolean =
-    when ((this as? MoreMenuEntry.BuiltIn)?.item) {
-        MoreMenuItem.FULL_SCREEN -> NewThing.FULL_SCREEN in unseen
-        MoreMenuItem.SCREENSHOT -> NewThing.SCREENSHOT in unseen
-        MoreMenuItem.ADD_TO_HOME_SCREEN -> NewThing.ADD_TO_HOME_SCREEN in unseen
-        MoreMenuItem.SETTINGS -> leadsToSettings && unseen.inSettings()
-        else -> false
+@Composable
+internal fun rememberNewUntilExit(thing: NewThing): Boolean {
+    val context = LocalContext.current
+    val isNew = thing in rememberUnseenNewThings()
+    if (isNew) {
+        DisposableEffect(thing) {
+            onDispose { NewThings.seen(context, thing) }
+        }
     }
+    return isNew
+}
+
+internal val MoreMenuItem.newThing: NewThing?
+    get() = when (this) {
+        MoreMenuItem.FULL_SCREEN -> NewThing.FULL_SCREEN
+        MoreMenuItem.SCREENSHOT -> NewThing.SCREENSHOT
+        MoreMenuItem.ADD_TO_HOME_SCREEN -> NewThing.ADD_TO_HOME_SCREEN
+        MoreMenuItem.DESKTOP_SITE -> NewThing.DESKTOP_MODE
+        else -> null
+    }
+
+/** Whether this button is new or [leadsToSettings] while something there is new. */
+internal fun MoreMenuEntry.isNewAmong(unseen: Set<NewThing>, leadsToSettings: Boolean = true): Boolean {
+    val item = (this as? MoreMenuEntry.BuiltIn)?.item ?: return false
+    return if (item == MoreMenuItem.SETTINGS) leadsToSettings && unseen.inSettings() else item.newThing in unseen
+}
 
 /** Whether any of these new things is found in the settings. */
 internal fun Set<NewThing>.inSettings(): Boolean = any { it.inSettings }
@@ -290,6 +331,10 @@ internal fun Preference.showNewDot(show: Boolean) {
         return
     }
     if (plain !== current) return
+    title = plain.withNewDot(context)
+}
+
+internal fun CharSequence.withNewDot(context: Context): CharSequence {
     val metrics = context.resources.displayMetrics
     val dot = NewDotSpan(
         color = ContextCompat.getColor(context, R.color.dejavu_new_dot),
@@ -297,7 +342,7 @@ internal fun Preference.showNewDot(show: Boolean) {
         gap = DOT_GAP.value * metrics.density,
     )
     val word = " " + context.getString(R.string.dejavu_new)
-    title = SpannableStringBuilder(plain).append(word, dot, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    return SpannableStringBuilder(this).append(word, dot, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
 }
 
 /** Draws the orange dot, [gap] after the text before it, in place of the text it covers, which screen readers read. */

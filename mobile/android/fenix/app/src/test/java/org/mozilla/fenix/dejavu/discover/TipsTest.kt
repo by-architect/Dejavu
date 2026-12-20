@@ -4,7 +4,10 @@
 
 package org.mozilla.fenix.dejavu.discover
 
+import android.app.Activity
 import android.content.Context
+import android.view.View
+import android.widget.FrameLayout
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
@@ -20,6 +23,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
+import org.mozilla.fenix.share.shareTipTarget
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
@@ -142,6 +147,65 @@ class TipsTest {
         assertFalse(Tip.TAB_BAR_NEW_TAB.cameWithUpdate("4.2.0"))
         assertTrue(Tip.PAGE_COUNT.cameWithUpdate("4.2.0"))
         Tip.entries.forEach { assertFalse("${it.name} is new to 5.0.0", it.cameWithUpdate("5.0.0")) }
+    }
+
+    @Test
+    fun `Next shows only new tips on each screen after an update from version 4_2`() {
+        val home = listOf(Tip.PULL_TO_SEARCH, Tip.SORT_TABS, Tip.FOLD_PINS, Tip.MEDIA_PLAYER, Tip.SUGGESTION_KEYS)
+        val page = listOf(Tip.SITE_SHIELD, Tip.PAGE_COUNT, Tip.TRANSLATE)
+        val share = listOf(Tip.SHARE_APP)
+        val settings = newSettings()
+        Tips.setMode(settings, TipsMode.NEW_FEATURES)
+        Tip.entries.forEach { place(it) }
+
+        for ((screen, expected) in listOf(TipScreen.HOME to home, TipScreen.PAGE to page, TipScreen.SHARE to share)) {
+            fun next() = Tips.pick(screen, settings.seenTips.value) { it.showsIn(settings.tipsMode.value, "4.2.0") }
+            for (tip in expected) {
+                assertEquals(tip, next())
+                settings.markTipSeen(tip.key)
+            }
+            assertNull(next())
+        }
+        assertEquals((home + page + share).map { it.key }.toSet(), newSettings().seenTips.value)
+        assertEquals(Tip.entries.size, Tip.entries.map { it.key }.distinct().size)
+    }
+
+    @Test
+    fun `a tip for a conditional control waits for it to appear`() {
+        place(Tip.PAGE_MENU)
+        fun next(mode: TipsMode, version: String) = Tips.pick(TipScreen.PAGE, emptySet()) { it.showsIn(mode, version) }
+        assertNull(next(TipsMode.NEW_FEATURES, "4.2.0"))
+        place(Tip.TRANSLATE)
+        assertEquals(Tip.TRANSLATE, next(TipsMode.NEW_FEATURES, "4.2.0"))
+        assertNull(next(TipsMode.NEW_FEATURES, "5.0.0"))
+        assertNull(next(TipsMode.OFF, "4.2.0"))
+    }
+
+    @Test
+    fun `the share tip skips Copy link and clipped apps and follows the first app that can be held`() {
+        val controller = Robolectric.buildActivity(Activity::class.java).setup()
+        val activity = controller.get()
+        val row = FrameLayout(activity)
+        activity.setContentView(row)
+        val copy = View(activity)
+        val clipped = View(activity).apply { isLongClickable = true }
+        val app = View(activity).apply { isLongClickable = true }
+        listOf(copy, clipped, app).forEach { row.addView(it) }
+        row.layout(0, 0, 160, 80)
+        copy.layout(0, 0, 60, 80)
+        clipped.layout(120, 0, 180, 80)
+        app.layout(60, 0, 120, 80)
+
+        assertNull(shareTipTarget(sequenceOf(copy, clipped)))
+        val target = requireNotNull(shareTipTarget(sequenceOf(copy, clipped, app)))
+        assertEquals(Tip.SHARE_APP, target.tip)
+        assertEquals(TipGesture.Hold, target.gesture)
+        val location = IntArray(2)
+        app.getLocationInWindow(location)
+        assertEquals(location[0].toFloat(), target.bounds.left)
+        assertEquals(location[1].toFloat(), target.bounds.top)
+        assertTrue(target.inView)
+        controller.pause().stop().destroy()
     }
 
     @Test
