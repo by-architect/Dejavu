@@ -128,7 +128,6 @@ private const val RESET_SQUARE_ALPHA = 0.14f
 
 /** How much of its color the box behind the shown tab covers, so the workspace shows through it. */
 private const val CURRENT_ALPHA = 0.06f
-private const val PRIVATE_CURRENT_ALPHA = 0.45f
 private val IconSquareSize = 36.dp
 private val MinTouchSize = 48.dp
 
@@ -157,7 +156,7 @@ private const val PIN_PAIR_PREFIX = "pin_pair:"
 private const val PAIR_SEPARATOR = "|"
 
 // The header and the tab actions are the two non-pinned rows before the first unpinned tab.
-private const val FIRST_TAB_OFFSET = 2
+internal const val FIRST_TAB_OFFSET = 2
 
 /** Callbacks of [WorkspacePage]. */
 data class WorkspacePageCallbacks(
@@ -456,8 +455,7 @@ internal fun WorkspacePage(
     val colors = MaterialTheme.colorScheme
     val lineColor = colors.primary
     val insideColor = colors.primaryContainer
-    val shades = LocalHomeShades.current
-    val pinnedColor = shades.pinned
+    val pinnedColor = LocalHomeShades.current.pinned
 
     // A middle-click on a row does what its Close button does, but not while rows are being picked or dragged.
     fun middleClick(targets: ActionTargets, isPinned: Boolean): (() -> Unit)? =
@@ -494,19 +492,11 @@ internal fun WorkspacePage(
         )
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = WorkspaceMargin)
-            .clip(WorkspaceShape)
-            .background(shades.workspace),
-    ) {
+    WorkspacePanel(motions) {
         LazyColumn(
             state = listState,
             userScrollEnabled = !isDragging,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = ListPadding),
+            modifier = Modifier.fillMaxSize(),
         ) {
             item(key = KEY_HEADER) {
                 Column(
@@ -719,7 +709,21 @@ internal fun WorkspacePage(
                 )
             }
         }
-        RowMotionsOverlay(motions, modifier = Modifier.matchParentSize().padding(horizontal = ListPadding))
+    }
+}
+
+@Composable
+internal fun WorkspacePanel(motions: RowMotions, content: @Composable () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = WorkspaceMargin)
+            .clip(WorkspaceShape)
+            .background(LocalHomeShades.current.workspace)
+            .padding(horizontal = ListPadding),
+    ) {
+        content()
+        RowMotionsOverlay(motions, modifier = Modifier.matchParentSize())
     }
 }
 
@@ -1329,14 +1333,7 @@ private fun FolderRow(
 }
 
 @Composable
-private fun currentTabBackground(isPrivate: Boolean = false): Color {
-    val colors = MaterialTheme.colorScheme
-    return if (isPrivate) {
-        colors.surfaceContainerHighest.copy(alpha = PRIVATE_CURRENT_ALPHA)
-    } else {
-        colors.onSurface.copy(alpha = CURRENT_ALPHA)
-    }
-}
+private fun currentTabBackground(): Color = MaterialTheme.colorScheme.onSurface.copy(alpha = CURRENT_ALPHA)
 
 /**
  * The row of an open tab. [isPrivate] is for a private tab, whose site icon is its own [icon] when it has one, or else
@@ -1367,7 +1364,7 @@ internal fun TabRow(
     val iconSquare = (look.siteIconSize + ICON_SQUARE_MARGIN_DP).coerceAtMost(look.rowHeight - 4).dp
     val background = when {
         selection == true -> MaterialTheme.colorScheme.secondaryContainer
-        isCurrent && selection == null -> currentTabBackground(isPrivate)
+        isCurrent && selection == null -> currentTabBackground()
         else -> Color.Transparent
     }
     Row(

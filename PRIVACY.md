@@ -34,12 +34,14 @@ one receives, and how to turn it off where you can.
 When you open a website, it receives what every browser sends: your IP address, the address of the page, the cookies
 it saved before and details about the browser. Each website has its own privacy policy.
 
-Dejavu's tracking protection blocks trackers, tracking content, email trackers, cryptominers and known fingerprinters in
-every tab, keeps each site's cookies apart from the others, deletes the data of trackers that send you through their
-sites on the way to another one, and removes tracking parameters from the links you open. In private tabs it also makes
-your phone harder for sites to recognize. Dejavu also tells websites that you do not want your data sold or shared
-(Global Privacy Control). You can change each of these in **Settings**, under **Privacy and security**, then **Tracking
-protection**, and if a site does not work, you can turn protection off for that site with the shield in the address bar.
+On a fresh install, **Block tracking content**, **Block cross-site cookies** and **Block suspected fingerprinters**
+are off in both normal and private tabs. This helps embedded content, sign-ins and payments work, but some trackers
+may load and sites may find it easier to recognize your phone. Updating Dejavu keeps your tracking settings.
+
+By default, Dejavu keeps each site's cookies separate, blocks cryptominers and known fingerprinters, clears data from
+redirect trackers and removes tracking parameters from links. It also tells websites you do not want your data sold
+or shared (Global Privacy Control). You can change these options in **Settings** under **Privacy and security**, then
+**Tracking protection**, or turn protection off for one site with the shield in the address bar.
 
 Dejavu connects only to the sites you open. It does not connect ahead to the site the address bar suggests while you
 type, to links from other apps before they open, or to links that pages mark to load ahead.

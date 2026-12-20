@@ -103,7 +103,7 @@ internal fun TabActionsRow(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         ) {
-            NewTabButton(enabled, containers, showContainers, callbacks, button)
+            NewTabButtonWithMenu(enabled, containers, showContainers, callbacks, button)
             SmallIconButton(
                 icon = R.drawable.dejavu_ic_private_tab_24,
                 description = R.string.dejavu_new_private_tab,
@@ -150,7 +150,7 @@ internal fun TabActionsRow(
 
 /** Hold the new tab button to choose a container or open a private tab. */
 @Composable
-private fun NewTabButton(
+private fun NewTabButtonWithMenu(
     enabled: Boolean,
     containers: List<ContainerRecord>,
     showContainers: Boolean,
@@ -158,27 +158,15 @@ private fun NewTabButton(
     modifier: Modifier = Modifier,
 ) {
     var menuOpen by remember { mutableStateOf(false) }
-    val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
     Box {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = modifier
-                .heightIn(min = ButtonSize)
-                .tipTarget(Tip.NEW_TAB, TipGesture.Hold, enabled = enabled)
-                .clip(CircleShape)
-                .combinedClickable(
-                    enabled = enabled,
-                    interactionSource = interactions,
-                    indication = LocalIndication.current,
-                    role = Role.Button,
-                    onClick = callbacks.onNewTabClick,
-                    onLongClick = { menuOpen = true },
-                )
-                .alpha(if (enabled) 1f else 0.38f),
-        ) {
-            NewTabIcon(pressed || menuOpen)
-        }
+        NewTabButton(
+            description = stringResource(R.string.dejavu_new_tab),
+            onClick = callbacks.onNewTabClick,
+            modifier = modifier.tipTarget(Tip.NEW_TAB, TipGesture.Hold, enabled = enabled),
+            enabled = enabled,
+            menuOpen = menuOpen,
+            onLongClick = { menuOpen = true },
+        )
         DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
             NewTabPlaceItems(
                 containers = containers,
@@ -201,7 +189,37 @@ private fun NewTabButton(
 }
 
 @Composable
-private fun NewTabIcon(pressed: Boolean) {
+internal fun NewTabButton(
+    description: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    menuOpen: Boolean = false,
+    onLongClick: (() -> Unit)? = null,
+) {
+    val interactions = remember { MutableInteractionSource() }
+    val pressed by interactions.collectIsPressedAsState()
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .size(ButtonSize)
+            .clip(CircleShape)
+            .combinedClickable(
+                enabled = enabled,
+                interactionSource = interactions,
+                indication = LocalIndication.current,
+                role = Role.Button,
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
+            .alpha(if (enabled) 1f else 0.38f),
+    ) {
+        NewTabIcon(pressed || menuOpen, description)
+    }
+}
+
+@Composable
+private fun NewTabIcon(pressed: Boolean, description: String) {
     val colors = MaterialTheme.colorScheme
     val shape = RoundedCornerShape(7.dp)
     val spread = remember { Animatable(0f) }
@@ -228,7 +246,7 @@ private fun NewTabIcon(pressed: Boolean) {
         ) {
             Icon(
                 painter = iconPainter(iconsR.drawable.mozac_ic_plus_24),
-                contentDescription = stringResource(R.string.dejavu_new_tab),
+                contentDescription = description,
                 tint = colors.onPrimary,
                 modifier = Modifier.size(19.dp).graphicsLayer { rotationZ = 90f * spread.value },
             )

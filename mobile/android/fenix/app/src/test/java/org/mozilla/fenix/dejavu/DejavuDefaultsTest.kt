@@ -21,6 +21,9 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.browser.ProtectedTabs
+import org.mozilla.fenix.dejavu.browser.ProtectionSettings
+import org.mozilla.fenix.dejavu.browser.SiteFixes
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.features.FeatureTour
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
@@ -37,6 +40,55 @@ class DejavuDefaultsTest {
     fun setup() {
         settings = Settings(testContext)
         every { testContext.components.settings } returns settings
+    }
+
+    @Test
+    fun `a fresh install allows embedded content and keeps all site fixes on`() {
+        every { testContext.components.strictMode } returns TestStrictModeManager()
+        val protections = ProtectionSettings(testContext, settings)
+
+        DejavuDefaults.applyOnce(testContext)
+
+        assertTrue(settings.shouldUseTrackingProtection)
+        assertTrue(settings.useCustomTrackingProtection)
+        assertFalse(settings.useStrictTrackingProtection)
+        assertEquals(ProtectedTabs.OFF, protections.trackingContent)
+        assertFalse(protections.blockCrossSiteCookies)
+        assertEquals(ProtectedTabs.OFF, protections.suspectedFingerprinters)
+        assertEquals(SiteFixes.ALL, protections.siteFixes)
+    }
+
+    @Test
+    fun `updating and reopening Dejavu keep individual tracking choices`() {
+        val prefs = testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE)
+        prefs.edit { putInt("defaults_version", 11) }
+        val protections = ProtectionSettings(testContext, settings)
+        protections.takeOverTrackingProtection()
+        protections.trackingContent = ProtectedTabs.PRIVATE
+        protections.blockCrossSiteCookies = true
+        protections.suspectedFingerprinters = ProtectedTabs.ALL
+        protections.siteFixes = SiteFixes.MAJOR
+
+        repeat(2) {
+            DejavuDefaults.applyOnce(testContext)
+
+            assertEquals(ProtectedTabs.PRIVATE, protections.trackingContent)
+            assertTrue(protections.blockCrossSiteCookies)
+            assertEquals(ProtectedTabs.ALL, protections.suspectedFingerprinters)
+            assertEquals(SiteFixes.MAJOR, protections.siteFixes)
+        }
+    }
+
+    @Test
+    fun `updates from before individual controls keep the old tracking defaults`() {
+        val prefs = testContext.getSharedPreferences("kaizen_settings", Context.MODE_PRIVATE)
+        prefs.edit { putInt("defaults_version", 9) }
+
+        DejavuDefaults.applyOnce(testContext)
+
+        val protections = ProtectionSettings(testContext, settings)
+        assertEquals(ProtectedTabs.ALL, protections.trackingContent)
+        assertEquals(ProtectedTabs.PRIVATE, protections.suspectedFingerprinters)
     }
 
     @Test
