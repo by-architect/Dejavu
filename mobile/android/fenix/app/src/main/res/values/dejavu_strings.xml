@@ -893,7 +893,7 @@
     <string name="dejavu_tab_sleep_limit_hint">When one more tab wakes up, the tab you used longest ago goes to sleep.</string>
     <!-- Text of the screen shown after Dejavu crashed while starting. %1$s is the name of the app. -->
     <string name="dejavu_startup_crash_body">There was a problem opening %1$s. Reopen it to keep browsing.</string>
-    <!-- Feature tour: What's new in the settings. Each page shows one feature with a short animation, under the version that brought it. -->
+    <!-- What's new after an update and in Settings. Each chapter covers one version. -->
     <!-- Feature tour: which page is shown. %1$d is the page, %2$d is how many pages there are. -->
     <string name="dejavu_features_page">%1$d of %2$d</string>
     <!-- Feature tour: button that shows the next feature. -->
@@ -940,6 +940,19 @@
     <string name="dejavu_feature_settings_panes">See settings in two panes on tablets</string>
     <!-- Feature tour title, in the chapter of Dejavu 4.1: typing "@" and a few letters of a search engine's name, or the engine's keyword, before the search searches with that engine. "@" stays as it is. -->
     <string name="dejavu_feature_search_keywords">Search any engine with @ or a keyword</string>
+    <string name="dejavu_feature_site_shield">Tap the shield to check a site’s connection</string>
+    <string name="dejavu_feature_containers">Hold the page count to switch containers</string>
+    <string name="dejavu_feature_pull_search">Pull down on the home screen to search</string>
+    <string name="dejavu_feature_pinned_tabs">Collapse pinned tabs to count awake tabs</string>
+    <string name="dejavu_feature_sort_tabs">Sort tabs separately in each workspace</string>
+    <string name="dejavu_feature_private_tab">Open a private tab right from home</string>
+    <string name="dejavu_feature_browser_import">Import tabs from another browser</string>
+    <string name="dejavu_feature_translate">Translate a page in the new popup</string>
+    <string name="dejavu_feature_home_shortcut">Add a website to your phone’s home screen</string>
+    <string name="dejavu_feature_share_action">Spot share actions by their app icons</string>
+    <string name="dejavu_feature_backups">Pin a backup to keep it</string>
+    <string name="dejavu_feature_zen_restore">Restore workspaces from a Zen backup</string>
+    <string name="dejavu_feature_refresh_rate">Scroll at your screen’s highest refresh rate</string>
 
     <!-- Welcome pages: shown once when a fresh install of Dejavu starts, and again from About. Each page makes one choice, kept at once. Their Back, Next and Skip buttons use dejavu_back, dejavu_features_next and dejavu_features_skip. -->
     <!-- About entry that opens the welcome pages again. -->
@@ -1071,8 +1084,8 @@
     <string name="dejavu_protection_https_only_private">Private tabs open pages only over secure connections. In other tabs, someone on your network could read or change pages that are not secure.</string>
     <!-- Text under HTTPS-Only Mode when it is off. -->
     <string name="dejavu_protection_https_only_off">Turn on so pages open only over secure connections, which no one on your network can read or change.</string>
-    <string name="dejavu_dns_off_title">DNS over HTTPS is off</string>
-    <string name="dejavu_dns_off_message">This update turns off DNS over HTTPS because it can prevent sites from loading in some regions. Dejavu now uses your device’s DNS settings. You can turn DNS over HTTPS back on in Settings under Tracking protection.</string>
+    <string name="dejavu_dns_off_title">DNS over HTTPS was turned off</string>
+    <string name="dejavu_dns_off_message">DNS over HTTPS can prevent sites from loading in some regions, so Dejavu 5.0 switched to your device’s DNS settings.\n\nYou can turn DNS over HTTPS back on in Settings under Tracking protection.</string>
     <!-- Text under DNS over HTTPS when it is on. %1$s is the name of the secure DNS provider, like Quad9, or its address. -->
     <string name="dejavu_protection_doh_on">Dejavu looks up sites through %1$s over an encrypted connection, so your network and internet provider cannot see which sites you visit.</string>
     <!-- Text under DNS over HTTPS when it is off. -->

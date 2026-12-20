@@ -81,15 +81,12 @@ class NewThingsTest {
         val from40 = NewThing.entries.filter { it.cameWithUpdate("4.0", largeScreen = true) }.toSet()
         val from30 = NewThing.entries.filter { it.cameWithUpdate("3.0", largeScreen = true) }.toSet()
 
-        assertEquals(setOf(NewThing.HIGH_REFRESH_RATE, NewThing.ADD_TO_HOME_SCREEN), from42)
+        assertEquals(setOf(NewThing.HIGH_REFRESH_RATE, NewThing.ADD_TO_HOME_SCREEN, NewThing.WHATS_NEW), from42)
         assertEquals(
             from42 + setOf(NewThing.LOADING_COLORS, NewThing.MATCH_PAGE_COLOR, NewThing.SWIPE_ACTIONS),
             from41,
         )
-        assertEquals(
-            from41 + setOf(NewThing.KEYBOARD_SHORTCUTS, NewThing.TAB_SIDEBAR, NewThing.WHATS_NEW),
-            from40,
-        )
+        assertEquals(from41 + setOf(NewThing.KEYBOARD_SHORTCUTS, NewThing.TAB_SIDEBAR), from40)
         assertEquals(NewThing.entries.toSet(), from30)
         assertFalse(NewThing.ACCENT_COLOR.cameWithUpdate("4.0.2", largeScreen = false))
         assertTrue(NewThing.KEYBOARD_SHORTCUTS.cameWithUpdate("4.0.2", largeScreen = false))

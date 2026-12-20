@@ -5,10 +5,34 @@
 package org.mozilla.fenix.dejavu.features
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mozilla.fenix.R
 
 class FeatureTourTest {
+    @Test
+    fun `5_0 opens with the DNS explanation and then shows animated features`() {
+        val latest = FeatureTour.Releases.last()
+        val first = latest.features.first()
+
+        assertEquals("5.0", latest.version)
+        assertEquals(R.string.dejavu_dns_off_title, first.title)
+        assertEquals(R.string.dejavu_dns_off_message, first.message)
+        assertNull(first.animation)
+        assertTrue(latest.features.size > 1)
+        assertTrue(latest.features.drop(1).all { it.animation != null && it.message == null })
+    }
+
+    @Test
+    fun `only an unseen chapter opens automatically`() {
+        assertTrue(FeatureTour.isDue(null))
+        assertTrue(FeatureTour.isDue("4.2.0"))
+        assertFalse(FeatureTour.isDue("5.0"))
+        assertFalse(FeatureTour.isDue("5.0.1"))
+    }
+
     @Test
     fun `every feature shows once, under the version that brought it`() {
         val features = FeatureTour.Releases.flatMap { it.features }
