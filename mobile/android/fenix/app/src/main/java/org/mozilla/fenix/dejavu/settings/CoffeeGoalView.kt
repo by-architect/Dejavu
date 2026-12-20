@@ -36,7 +36,7 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.DejavuLinks
 import org.mozilla.fenix.ext.components
 
-private const val GOAL_CENTS = 5_000
+private const val GOAL_CENTS = 10_000
 private val REFRESH_MS = TimeUnit.MINUTES.toMillis(15)
 private const val TIMEOUT_SECONDS = 5L
 
