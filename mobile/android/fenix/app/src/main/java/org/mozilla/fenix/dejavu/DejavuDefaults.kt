@@ -116,9 +116,10 @@ internal object DejavuDefaults {
         val applied = prefs.getInt(KEY_VERSION, 0)
         if (applied >= VERSION) return
 
+        val freshInstall = applied == 0
         var stopStoryDownloads = false
         with(context.components.settings) {
-            if (applied < 1) {
+            if (freshInstall) {
                 // New tabs start from the Dejavu home screen instead of an about:home tab.
                 enableHomepageAsNewTab = false
                 toolbarExpandedShortcutKey = ShortcutType.HOMEPAGE.value
@@ -192,7 +193,7 @@ internal object DejavuDefaults {
                 File(context.filesDir, "minidumps").deleteRecursively()
             }
             if (applied < 10) {
-                useStrictTrackingProtection(context)
+                if (!freshInstall) useStrictTrackingProtection(context)
                 // Normal tabs tell websites not to sell or share the user's data too. Earlier versions saved it as off
                 // as soon as the tracking protection settings were opened.
                 shouldEnableGlobalPrivacyControl = true
@@ -200,7 +201,7 @@ internal object DejavuDefaults {
             if (applied < 11) {
                 // Dejavu's tracking protection settings show each protection on its own, kept in Firefox's custom
                 // level.
-                ProtectionSettings(context, this).takeOverTrackingProtection()
+                ProtectionSettings(context, this).takeOverTrackingProtection(freshInstall)
             }
             if (applied < DNS_OFF_VERSION) {
                 setDohSettingsMode(Engine.DohSettingsMode.OFF)
