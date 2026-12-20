@@ -537,7 +537,16 @@
     <string name="dejavu_tip_workspace_name">Adını, simgesini, renklerini ve duvar kağıdını değiştirmek için çalışma alanının adına dokunun.</string>
     <string name="dejavu_tip_new_tab">Gizli sekme veya kapsayıcıda bir sekme açmak için Yeni sekme\'ye basılı tutun.</string>
     <string name="dejavu_tip_pin">Bir sekmeyi basılı tutun ve sabitlemek için çizginin üstüne, sabitlemeyi kaldırmak için çizginin altına sürükleyin.</string>
-    <string name="dejavu_tip_pin_new_tab">Bir sekmeyi sabitlemek için basılı tutup “Yeni sekme” satırının üstüne sürükleyin. Sabitlemeyi kaldırmak için satırın altına sürükleyin.</string>
+    <string name="dejavu_tip_pin_new_tab">Bir sekmeyi sabitlemek için basılı tutup + düğmesinin olduğu satırın üstüne sürükleyin. Sabitlemeyi kaldırmak için satırın altına sürükleyin.</string>
+    <string name="dejavu_tip_pull_to_search">Sekme listesinin en üstündeyken aşağı çekin. Yeni sekmede arama yapmak için arama simgesi dolunca bırakın.</string>
+    <string name="dejavu_tip_sort_tabs">Sabitlenmemiş sekmeleri sıralamak için buraya dokunun. Her çalışma alanı kendi sıralamasını hatırlar.</string>
+    <string name="dejavu_tip_fold_pins">Sabitlenmiş sekmeleri daraltmak veya genişletmek için buraya dokunun. Daraltıldığında sayı, kaç sekmenin uyanık olduğunu gösterir.</string>
+    <string name="dejavu_tip_media_player">Medyayı oynatan sekmeye dönmek için başlığa dokunun.</string>
+    <string name="dejavu_tip_suggestion_keys">Yukarı ve aşağı ok tuşlarıyla bir arama önerisi seçin. Açmak için Enter tuşuna basın.</string>
+    <string name="dejavu_tip_site_shield">Bağlantıyı kontrol etmek, engellenen izleyicileri görmek veya site izinlerini değiştirmek için kalkana dokunun.</string>
+    <string name="dejavu_tip_translate">Bu sayfayı çevirmek veya başka bir dil seçmek için buraya dokunun.</string>
+    <string name="dejavu_tip_share_app">Diğer menüsünden tek dokunuşla paylaşım yapabileceğiniz bir düğme eklemek için uygulamayı basılı tutun.</string>
+    <string name="dejavu_tip_page_count_container">Önceki bir sayfaya dönmek için sayfa sayısına dokunun. Sekmeyi başka bir kapsayıcıya taşımak için sayıyı basılı tutun.</string>
     <string name="dejavu_tip_folder">Sabitlenmiş sekmeler için klasör oluşturmak üzere buraya dokunun. Sekmeleri bir klasöre koymak için klasörün üzerine bırakın.</string>
     <string name="dejavu_tip_clear">Çizginin altındaki sekmeleri kapatmak için Temizle\'ye dokunun veya seçtiğiniz verileri silmek için basılı tutun.</string>
     <string name="dejavu_tip_clear_unpinned">Sabitlenmemiş sekmeleri kapatmak için Temizle\'ye dokunun veya seçtiğiniz verileri silmek için basılı tutun.</string>

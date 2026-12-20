@@ -156,5 +156,6 @@ private const val RESISTANCE = 0.5f
 private const val MAX_PULL = 1.4f
 private const val MARK_START_SCALE = 0.5f
 private val PULL_DISTANCE = 72.dp
+internal val SEARCH_SWIPE = PULL_DISTANCE / RESISTANCE
 private val MARK_SIZE = 40.dp
 private val MARK_SHADOW = 4.dp

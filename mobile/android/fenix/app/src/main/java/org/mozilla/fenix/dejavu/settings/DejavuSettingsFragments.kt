@@ -101,6 +101,8 @@ import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.containers.drawable
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.NewThings
+import org.mozilla.fenix.dejavu.discover.newDot
+import org.mozilla.fenix.dejavu.discover.rememberNewUntilExit
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.menu.ActionsBarLayout
 import org.mozilla.fenix.dejavu.menu.menuKey
@@ -205,19 +207,15 @@ class DejavuTabActionsFragment : DejavuComposeFragment(R.string.dejavu_settings_
         )
         var choosing by remember { mutableStateOf<RowAction?>(null) }
         var choosingSwipe by remember { mutableStateOf<SwipeDirection?>(null) }
-        // New in 4.2: the orange dot stays on the swipe actions while this screen shows, and goes once it is left.
-        val context = LocalContext.current
-        val swipesNew = NewThing.SWIPE_ACTIONS in rememberUnseenNewThings()
-        DisposableEffect(Unit) {
-            onDispose { NewThings.seen(context, NewThing.SWIPE_ACTIONS) }
-        }
+        val swipesNew = rememberNewUntilExit(NewThing.SWIPE_ACTIONS)
+        val shareNew = NewThing.SHARE_ACTION in rememberUnseenNewThings()
 
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             SettingsHint(stringResource(R.string.dejavu_settings_tab_actions_hint))
             FilledButton(
                 text = stringResource(R.string.dejavu_custom_action_add),
                 icon = iconPainter(iconsR.drawable.mozac_ic_plus_24),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).newDot(shareNew),
                 onClick = { openEditor(null) },
             )
             SettingsHeader(stringResource(R.string.dejavu_settings_where_actions_show))
@@ -853,7 +851,8 @@ class DejavuExternalLinksFragment : DejavuComposeFragment(R.string.dejavu_settin
                 checked = ask && !openInPrivate,
                 enabled = !openInPrivate,
                 showSwitchAfter = true,
-                modifier = Modifier.settingsCard(index = 1, count = 2),
+                modifier = Modifier.settingsCard(index = 1, count = 2)
+                    .newDot(rememberNewUntilExit(NewThing.EXTERNAL_LINK_ASK)),
                 onClick = { checked -> settings.setExternalLinkAsk(checked) },
             )
             Column(modifier = Modifier.alpha(if (openInPrivate) DISABLED_ALPHA else 1f)) {

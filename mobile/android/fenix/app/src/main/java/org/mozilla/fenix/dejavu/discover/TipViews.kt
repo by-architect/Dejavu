@@ -436,7 +436,9 @@ private fun DrawScope.drawTip(
  * [bubble] when that lies on the same side.
  */
 private fun DrawScope.fingerStart(place: Rect, gesture: TipGesture, at: Float, screen: Rect, bubble: Rect): Offset {
-    if (gesture !is TipGesture.Swipe || !gesture.overPage) return Offset(place.left + place.width * at, place.center.y)
+    val touch = Offset(place.left + place.width * at, place.center.y)
+    if (gesture !is TipGesture.Swipe) return touch
+    if (!gesture.overPage) return touch - Offset(gesture.dx.toPx(), gesture.dy.toPx()) / 2f
     val away = OVER_PAGE.toPx()
     val clear = BUBBLE_CLEARANCE.toPx()
     val above = place.center.y > screen.center.y

@@ -67,6 +67,9 @@ import mozilla.components.feature.media.R as mediaR
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.MediaClock
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.ui.iconPainter
 
 /**
@@ -184,7 +187,11 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpen),
+                modifier = Modifier
+                    .weight(1f)
+                    .tipTarget(Tip.MEDIA_PLAYER, TipGesture.Tap, enabled = !compact)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onOpen),
             ) {
                 Artwork(media)
                 Spacer(Modifier.width(10.dp))

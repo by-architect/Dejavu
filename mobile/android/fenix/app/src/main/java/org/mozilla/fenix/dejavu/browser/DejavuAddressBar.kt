@@ -649,6 +649,7 @@ private fun TranslateButton(translated: Boolean, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(TRANSLATE_SIZE)
+            .tipTarget(Tip.TRANSLATE, TipGesture.Tap, enabled = !translated, drawsItself = true)
             .clip(CircleShape)
             .background(if (translated) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             .clickable(onClickLabel = stringResource(R.string.dejavu_menu_translate)) {

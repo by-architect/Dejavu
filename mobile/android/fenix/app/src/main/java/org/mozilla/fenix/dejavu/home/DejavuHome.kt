@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.dejavu.home
 
+import android.content.res.Configuration
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
@@ -121,6 +122,8 @@ import org.mozilla.fenix.dejavu.containers.ContainerColor
 import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
 import org.mozilla.fenix.dejavu.containers.color
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.NewThings
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.TipHost
@@ -930,7 +933,10 @@ fun DejavuHome(
                                 onNewFolder = {
                                     dialog = HomeDialog.NewFolder(workspace.id, parentId = null)
                                 },
-                                onNewWorkspace = { dialog = HomeDialog.EditWorkspace(null) },
+                                onNewWorkspace = {
+                                    NewThings.seen(context, NewThing.ADD_WORKSPACE)
+                                    dialog = HomeDialog.EditWorkspace(null)
+                                },
                                 onEditWorkspace = {
                                     dialog = HomeDialog.EditWorkspace(workspace.id)
                                 },
@@ -939,7 +945,10 @@ fun DejavuHome(
                                 onNewTabClick = interactor::onSearchClick,
                                 onNewTabInContainer = interactor::onNewTabInContainer,
                                 onNewPrivateTab = newPrivateTab,
-                                onNewPrivateTabSearch = interactor::onNewPrivateTab,
+                                onNewPrivateTabSearch = {
+                                    NewThings.seen(context, NewThing.PRIVATE_TAB)
+                                    interactor.onNewPrivateTab()
+                                },
                                 onManageContainers = interactor::onManageContainers,
                                 onClearUnpinned = { interactor.onClearUnpinned(workspace.id) },
                                 onClearData = ::clearData,
@@ -959,6 +968,7 @@ fun DejavuHome(
                                     look = look,
                                     state = state,
                                     workspace = workspace,
+                                    canPullToSearch = pullToSearch.enabled && page == pagerState.currentPage,
                                     pinsCollapsed = workspace.id in collapsedPins,
                                     onPinsCollapsed = { interactor.onPinsCollapsed(workspace.id, it) },
                                     tabs = pageTabs,
@@ -1052,6 +1062,9 @@ fun DejavuHome(
 @Composable
 private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) {
     val shades = LocalHomeShades.current
+    val configuration = LocalConfiguration.current
+    val hardwareKeyboard = configuration.keyboard == Configuration.KEYBOARD_QWERTY &&
+        configuration.hardKeyboardHidden == Configuration.HARDKEYBOARDHIDDEN_NO
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
@@ -1068,6 +1081,7 @@ private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) 
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = 48.dp)
+                .tipTarget(Tip.SUGGESTION_KEYS, TipGesture.Tap, enabled = hardwareKeyboard)
                 .clip(CircleShape)
                 .background(shades.control)
                 .clickable(role = Role.Button, onClick = onSearchClick)

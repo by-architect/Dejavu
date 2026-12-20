@@ -5,6 +5,7 @@
 package org.mozilla.fenix.dejavu.settings
 
 import android.os.Bundle
+import android.view.View
 import androidx.annotation.IdRes
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
@@ -95,12 +96,18 @@ class DejavuTabsWorkspacesFragment : DejavuSettingsGroupFragment(
         Entry(R.string.pref_key_dejavu_backup, R.id.dejavu_backup_graph),
     )
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        NewThing.TABS_WORKSPACE_ENTRIES.forEach { (key, thing) ->
+            NewThings.follow(requirePreference(key), setOf(thing), viewLifecycleOwner)
+        }
+    }
+
     override fun update(settings: Settings) {
         requirePreference<Preference>(R.string.pref_key_tabs).summary = settings.getTabTimeoutString()
         requirePreference<Preference>(R.string.pref_key_open_links_in_apps).summary =
             settings.getOpenLinksInAppsString()
         setupHomepagePreference(settings)
-        NewThings.mark(requirePreference(R.string.pref_key_dejavu_essentials), NewThing.ESSENTIALS)
     }
 
     @VisibleForTesting

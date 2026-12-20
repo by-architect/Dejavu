@@ -300,6 +300,7 @@ internal fun WorkspacePage(
     canDeleteWorkspace: Boolean,
     canMoveLeft: Boolean,
     canMoveRight: Boolean,
+    canPullToSearch: Boolean = false,
     hasClosedTab: Boolean = false,
     hasClipboardLink: Boolean = false,
     revealTabId: String? = null,
@@ -493,6 +494,14 @@ internal fun WorkspacePage(
     }
 
     WorkspacePanel(motions) {
+        if (canPullToSearch && !listState.canScrollBackward) {
+            Spacer(
+                Modifier
+                    .fillMaxWidth()
+                    .height(SEARCH_SWIPE + MinTouchSize)
+                    .tipTarget(Tip.PULL_TO_SEARCH, TipGesture.Swipe(dy = SEARCH_SWIPE)),
+            )
+        }
         LazyColumn(
             state = listState,
             userScrollEnabled = !isDragging,
@@ -1020,6 +1029,7 @@ private fun PinnedSectionHeader(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = MinTouchSize)
+            .tipTarget(Tip.FOLD_PINS, TipGesture.Tap, enabled = enabled)
             .clip(RowShape)
             .clickable(
                 enabled = enabled,
@@ -1129,16 +1139,18 @@ private fun WorkspaceHeader(
                 )
             }
         }
+        val unseen = rememberUnseenNewThings()
         if (!nameHidden) {
             SmallIconButton(
                 icon = iconsR.drawable.mozac_ic_plus_24,
                 description = R.string.dejavu_add_workspace,
+                modifier = Modifier.newDot(NewThing.ADD_WORKSPACE in unseen),
                 onClick = callbacks.onNewWorkspace,
             )
         }
         Box {
             // The lock and the history of each workspace, new in its dialog, have the orange dot on the way there.
-            val privacyNew = NewThing.WORKSPACE_PRIVACY in rememberUnseenNewThings()
+            val privacyNew = NewThing.WORKSPACE_PRIVACY in unseen
             SmallIconButton(
                 icon = iconsR.drawable.mozac_ic_ellipsis_vertical_24,
                 description = R.string.dejavu_workspace_menu,

@@ -58,6 +58,8 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.compose.list.SwitchListItem
 import org.mozilla.fenix.compose.list.TextListItem
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.rememberNewUntilExit
 import org.mozilla.fenix.dejavu.settings.DejavuComposeFragment
 import org.mozilla.fenix.dejavu.settings.SettingsHeader
 import org.mozilla.fenix.dejavu.settings.SettingsHint
@@ -150,7 +152,8 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
         Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             SettingsHint(stringResource(R.string.dejavu_backup_hint_all))
 
-            SettingsHeader(stringResource(R.string.dejavu_backup_auto_header))
+            val backupNew = rememberNewUntilExit(NewThing.BACKUP)
+            SettingsHeader(stringResource(R.string.dejavu_backup_auto_header), isNew = backupNew)
             SwitchListItem(
                 label = stringResource(R.string.dejavu_backup_auto),
                 description = stringResource(R.string.dejavu_backup_auto_summary),
@@ -228,7 +231,7 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
                 SettingsHint(stringResource(R.string.dejavu_backup_pin_hint))
             }
 
-            SettingsHeader(stringResource(R.string.dejavu_backup_file_header))
+            SettingsHeader(stringResource(R.string.dejavu_backup_file_header), isNew = backupNew)
             IconListItem(
                 label = stringResource(R.string.dejavu_backup_save),
                 beforeIconPainter = iconPainter(iconsR.drawable.mozac_ic_save_file_24),
@@ -245,7 +248,7 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
             )
             SettingsHint(stringResource(R.string.dejavu_backup_private_note))
 
-            SettingsHeader(stringResource(R.string.dejavu_sync_source_zen))
+            SettingsHeader(stringResource(R.string.dejavu_sync_source_zen), isNew = backupNew)
             ZenSection(
                 folder = zenFolder,
                 folderLabel = zenFolderLabel,

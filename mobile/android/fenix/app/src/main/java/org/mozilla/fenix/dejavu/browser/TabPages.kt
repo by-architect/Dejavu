@@ -174,7 +174,7 @@ internal fun PageCounter(tabId: String?, onHold: (() -> Unit)? = null, onTap: ((
     ).joinToString(". ")
     val holdLabel = stringResource(R.string.dejavu_action_change_container)
     val hold = onHold ?: { pickingContainer = true }.takeUnless { counted.isPrivate }
-    val tipped = tabId == null
+    val tipped = tabId == null && hold != null
 
     Box(
         contentAlignment = Alignment.Center,

@@ -52,8 +52,11 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
 import org.mozilla.fenix.dejavu.containers.NewTabPlaceItems
+import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.newDot
+import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.settings.TabSort
 import org.mozilla.fenix.dejavu.ui.DejavuDropdownMenu
@@ -108,7 +111,7 @@ internal fun TabActionsRow(
                 icon = R.drawable.dejavu_ic_private_tab_24,
                 description = R.string.dejavu_new_private_tab,
                 enabled = enabled,
-                modifier = button,
+                modifier = button.newDot(NewThing.PRIVATE_TAB in rememberUnseenNewThings()),
                 onClick = callbacks.onNewPrivateTabSearch,
             )
             SmallIconButton(
@@ -275,7 +278,9 @@ private fun SortTabsButton(
             icon = R.drawable.mozac_ic_sort_24,
             description = R.string.dejavu_sort_tabs,
             enabled = enabled,
-            modifier = modifier.semantics { stateDescription = current },
+            modifier = modifier
+                .tipTarget(Tip.SORT_TABS, TipGesture.Tap, enabled = enabled)
+                .semantics { stateDescription = current },
             onClick = { menuOpen = true },
         )
         DejavuDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {

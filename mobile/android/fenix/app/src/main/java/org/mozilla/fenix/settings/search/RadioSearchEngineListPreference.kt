@@ -35,6 +35,10 @@ import mozilla.components.support.ktx.android.view.toScope
 import org.mozilla.fenix.GleanMetrics.Events
 import org.mozilla.fenix.R
 import org.mozilla.fenix.databinding.SearchEngineRadioButtonBinding
+import org.mozilla.fenix.dejavu.DejavuDefaults
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.NewThings
+import org.mozilla.fenix.dejavu.discover.withNewDot
 import org.mozilla.fenix.dejavu.keywordFor
 import org.mozilla.fenix.dejavu.keywordOwner
 import org.mozilla.fenix.dejavu.withDefaultEngineKeywords
@@ -168,7 +172,12 @@ constructor(
         binding.radioButton.tag = engine.id
         binding.radioButton.isChecked = isSelected
         binding.radioButton.setOnCheckedChangeListener(this)
-        binding.engineText.text = engine.name
+        binding.engineText.text =
+            if (DejavuDefaults.isAddedWebSearch(engine) && NewThings.isNew(context, NewThing.STARTPAGE)) {
+                engine.name.withNewDot(context)
+            } else {
+                engine.name
+            }
         binding.overflowMenu.isVisible = true
         binding.overflowMenu.setOnClickListener {
             SearchEngineMenu(
