@@ -41,7 +41,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozClick(MainMenuSelectors.MORE_BUTTON)
             .mozClick(MainMenuSelectors.TRANSLATE_BUTTON)
             .mozVerifyElementsByGroup(BrowserPageSelectors.Group.NOT_TRANSLATED_PAGE_TRANSLATION_SHEET)
-            .mozSwipeElementUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET, SwipeDirection.DOWN, maxSwipes = 3)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
         on.browserPage
             .openMainMenu()
             .mozClick(MainMenuSelectors.MORE_BUTTON)
@@ -111,7 +111,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozPressBack()
             .mozPressBack()
             .mozPressBack()
-            .mozSwipeElementUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET, SwipeDirection.DOWN, maxSwipes = 3)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
 
         // A brand-new tab, so the second French page gets its own chance to offer a translation.
         on.tabDrawer
@@ -127,7 +127,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             // The point of the test. Legacy used assertIsNotDisplayed with no wait, which Compose also
             // satisfies when the node is simply absent — so it could hold before the prompt had any chance
             // to appear. This waits out the offer window instead and requires it to never show.
-            .mozVerifyElementStaysAbsent(BrowserPageSelectors.TRANSLATION_SHEET)
+            .mozVerifyElementStaysAbsent(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
     }
 
     // TestRail link: https://mozilla.testrail.io/index.php?/cases/view/2437107
@@ -189,12 +189,8 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .verifyTranslationSheetWithReload(testPage.url.toString())
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozClick(TranslationsSelectors.ALWAYS_TRANSLATE_LANGUAGE("French"))
-            .mozClick(TranslationsSelectors.TRANSLATION_SHEET_BACK_BUTTON)
-            .mozSwipeElementUntilAbsent(
-                TranslationsSelectors.TRANSLATION_SHEET_HANDLE,
-                SwipeDirection.DOWN,
-                maxSwipes = 3,
-            )
+            .mozClick(TranslationsSelectors.TRANSLATION_OPTIONS_BACK_BUTTON)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
             .mozWaitUntilAbsent(
                 TranslationsSelectors.TRANSLATION_IN_PROGRESS_SNACK_BAR,
                 TestAssetHelper.waitingTimeLong,
@@ -271,12 +267,9 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozVerifyElementIsSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
             .mozClick(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
             .mozVerifyElementIsNotSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
-            .mozClick(TranslationsSelectors.TRANSLATION_SHEET_BACK_BUTTON)
-            .mozSwipeElementUntilAbsent(
-                TranslationsSelectors.TRANSLATION_SHEET_HANDLE,
-                SwipeDirection.DOWN,
-                maxSwipes = 3,
-            )
+            .mozPressBack()
+            .mozVerify(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_TO)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
         on.tabDrawer.navigateToPage().closeAllTabs()
         on.home.navigateToPage()
         on.browserPage
@@ -293,12 +286,9 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozVerifyElementIsNotSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
             .mozClick(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
             .mozVerifyElementIsSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
-            .mozClick(TranslationsSelectors.TRANSLATION_SHEET_BACK_BUTTON)
-            .mozSwipeElementUntilAbsent(
-                TranslationsSelectors.TRANSLATION_SHEET_HANDLE,
-                SwipeDirection.DOWN,
-                maxSwipes = 3,
-            )
+            .mozClick(TranslationsSelectors.TRANSLATION_OPTIONS_BACK_BUTTON)
+            .mozVerify(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_TO)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
         on.tabDrawer.navigateToPage().closeAllTabs()
         on.home.navigateToPage()
         on.browserPage.navigateToPage(secondTestPage).verifyTranslationSheetWithReload(secondTestPage)
@@ -344,7 +334,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
         on.browserPage
             .mozPressBackUntilGone(SettingsTranslationSelectors.TOOLBAR_TITLE)
             .mozVerifyElementIsNotSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
-            .mozSwipeElementUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET, SwipeDirection.DOWN, maxSwipes = 3)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
         on.browserPage
             .navigateToPage(secondPage.url.toString(), forceNavigation = true)
             .verifyTranslationSheetIsDisplayed(isDisplayed = false)

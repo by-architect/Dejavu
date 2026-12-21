@@ -35,7 +35,7 @@ class TranslationsDialogStore(
 }
 
 /**
- * The current state of the Translations bottom sheet dialog.
+ * The current state of the translation dialog.
  *
  * @property isTranslated The page is currently translated.
  * @property isTranslationInProgress The page is currently attempting a translation.
@@ -45,12 +45,12 @@ class TranslationsDialogStore(
  * @property error An error that can occur during the translation process.
  * @property documentLangDisplayName Language name to display in case [TranslationError.LanguageNotSupportedError]
  *   appears.
- * @property dismissDialogState Whether the dialog bottom sheet should be dismissed.
+ * @property dismissDialogState Whether the dialog should be dismissed.
  * @property initialFrom Initial "from" language, based on the translation state and page state.
  * @property initialTo Initial "to" language, based on the translation state and page state.
  * @property fromLanguages Translation menu items to be shown in the translate from dropdown.
  * @property toLanguages Translation menu items to be shown in the translate to dropdown.
- * @property translatedPageTitle Title of the bottom sheet dialogue if the page was translated.
+ * @property translatedPageTitle Dialog title if the page was translated.
  */
 data class TranslationsDialogState(
     var isTranslated: Boolean = false,
@@ -75,7 +75,7 @@ sealed class TranslationsDialogAction : Action {
     /**
      * When FetchSupportedLanguages is dispatched, an [TranslationOperation.FETCH_SUPPORTED_LANGUAGES] will be
      * dispatched to the [BrowserStore]. This action should be used when an [UpdateTranslationError] appears and the
-     * user presses the "Try Again" button from the [TranslationsDialogBottomSheet].
+     * user presses the "Try Again" button from the [TranslationsDialog].
      */
     data object FetchSupportedLanguages : TranslationsDialogAction()
 
@@ -136,7 +136,7 @@ sealed class TranslationsDialogAction : Action {
         TranslationsDialogAction()
 }
 
-/** Positive button type from the translation bottom sheet. */
+/** Positive button type for the translation dialog. */
 sealed class PositiveButtonType {
     /** The translating indicator will appear. */
     data object InProgress : PositiveButtonType()
@@ -148,7 +148,7 @@ sealed class PositiveButtonType {
     data object Enabled : PositiveButtonType()
 }
 
-/** Dismiss translation bottom sheet type. */
+/** Dismissal state of the translation dialog. */
 sealed class DismissDialogState {
     /** The dialog should be dismissed. */
     data object Dismiss : DismissDialogState()

@@ -19,8 +19,6 @@
   <string name="content_description_menu">Додатково</string>
   <!-- Content description (not visible, for screen readers etc.): "Private Browsing" menu button. -->
   <string name="content_description_private_browsing">Приватний перегляд</string>
-  <!-- Content description (not visible, for screen readers etc.): "Normal Browsing" menu button. -->
-  <string name="content_description_normal_browsing">Звичайний перегляд</string>
   <!-- Placeholder text shown in the search bar before a user enters text for the default engine -->
   <string name="search_hint">Введіть запит чи адресу</string>
   <!-- Shorter placeholder text shown in the search bar when an additional action (voice search) is rendered alongside the hint. -->
@@ -225,8 +223,6 @@
   <string name="resync_button_content_description">Синхронізувати повторно</string>
   <!-- Browser menu button that opens the find in page menu -->
   <string name="browser_menu_find_in_page">Знайти на сторінці</string>
-  <!-- Browser menu button that opens the translations dialog, which has options to translate the current browser page. -->
-  <string name="browser_menu_translations">Перекласти сторінку</string>
   <!-- Browser menu button that saves the current tab to a collection -->
   <string name="browser_menu_save_to_collection_2">Зберегти до збірки</string>
   <!-- Browser menu button that open a share menu to share the current site -->
@@ -265,8 +261,6 @@
   <string name="browser_menu_passwords">Паролі</string>
   <!-- Content description (not visible, for screen readers etc.) for the handle used to drag the main menu at the bottom of the screen. -->
   <string name="browser_close_main_menu_handlebar_content_description">Закрити меню</string>
-  <!-- Content description (not visible, for screen readers etc.) for main menu navigation header. -->
-  <string name="browser_main_menu_content_description_navigation_header">Навігація</string>
   <!-- Content description (not visible, for screen readers etc.) for bottom sheet handlebar custom tab menu. -->
   <string name="browser_custom_tab_menu_handlebar_content_description">Закрити сторінку меню користувацьких вкладок</string>
   <!-- URL bar indicator shown on a cached version of the website, when the tab is reloading, but the content is not live yet -->
@@ -285,10 +279,6 @@
   <string name="browser_menu_translate_page_2">Перекласти сторінку</string>
   <!-- Browser menu label for navigating to the summarization feature, which provides site summarization for the current visited page -->
   <string name="browser_menu_summarize_page">Підсумувати вміст сторінки</string>
-  <!-- Browser menu badge text for summarization feature -->
-  <string name="browser_menu_summarize_page_badge">Нове</string>
-  <!-- Browser menu badge text for new, highlighted feature -->
-  <string name="browser_menu_page_badge_text">Нове</string>
   <!-- Browser menu label for navigating to the Web Compat Reporter feature, which provides users the ability to send bug reports for broken sites. -->
   <string name="browser_menu_webcompat_reporter_2">Повідомити про пошкоджений сайт</string>
   <!-- Browser menu label for adding a tab to a tab group -->
@@ -309,8 +299,6 @@
   <string name="browser_menu_default_banner_title">Зробити %1$s типовим браузером</string>
   <!-- Label text within the set as default banner -->
   <string name="browser_menu_default_banner_subtitle_2">Швидкий, приватний, створений для вас.</string>
-  <!-- Content description (not visible, for screen readers etc.) for recommended extensions in main menu -->
-  <string name="browser_menu_recommended_extensions_content_description">Докладніше</string>
   <!--
     Extensions management fragment
 
@@ -706,8 +694,6 @@
   <string name="preferences_search">Пошук</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">Пошукові системи</string>
-  <!-- Settings item to add a search widget on the device's homescreen. -->
-  <string name="preferences_add_search_widget_from_settings">Віджет на головному екрані</string>
   <!-- Preference for settings related to Search engines suggestions -->
   <string name="preferences_search_engines_suggestions">Пропозиції від пошукових систем</string>
   <!-- Preference Category for settings related to Search address bar -->
@@ -1019,9 +1005,9 @@
   <!-- Title for the "Green" alternative app icon variant in the icon picker screen. -->
   <string name="alternative_app_icon_option_green">Зелена</string>
   <!-- Title for the "Blue" alternative app icon variant in the icon picker screen. -->
-  <string name="alternative_app_icon_option_blue">Блакитна</string>
+  <string name="alternative_app_icon_option_blue">Синя</string>
   <!-- Title for the "Purple" alternative app icon variant in the icon picker screen. -->
-  <string name="alternative_app_icon_option_purple">Бузкова</string>
+  <string name="alternative_app_icon_option_purple">Пурпурова</string>
   <!-- Title for the "Purple Dark" alternative app icon variant in the icon picker screen. -->
   <string name="alternative_app_icon_option_purple_dark">Темно-пурпурова</string>
   <!-- Title for the "Sunrise" gradient alternative app icon variant in the icon picker screen. The app icon features a soft yellow-to-blue gradient background, resembling the colors of early morning light. -->
@@ -1113,7 +1099,7 @@
   <!-- Preference for triggering sync -->
   <string name="preferences_sync_now">Синхронізувати</string>
   <!-- Preference category for sync -->
-  <string name="preferences_sync_category">Оберіть що синхронізувати</string>
+  <string name="preferences_sync_category">Оберіть, що синхронізувати</string>
   <!-- Preference category for sync controls -->
   <string name="preferences_category_sync">Синхронізовані дані</string>
   <!-- Summary for the sync preference category. -->
@@ -1351,7 +1337,7 @@
     Message to warn users that a large number of tabs will be opened
     %s will be replaced by app name.
   -->
-  <string name="open_all_warning_message">Відкриття такої кількості вкладок може сповільнити %s поки вони завантажуватимуться. Ви дійсно хочете продовжити?</string>
+  <string name="open_all_warning_message">Відкриття такої кількості вкладок може сповільнити %s, поки завантажуватимуться сторінки. Ви дійсно хочете продовжити?</string>
   <!-- Dialog button text for confirming open all tabs -->
   <string name="open_all_warning_confirm">Відкрити вкладки</string>
   <!-- Dialog button text for canceling open all tabs -->
@@ -1713,9 +1699,9 @@
   <!-- Tab group color: Pink -->
   <string name="tab_group_color_pink">Рожевий</string>
   <!-- Tab group color: Purple -->
-  <string name="tab_group_color_purple">Бузковий</string>
+  <string name="tab_group_color_purple">Пурпуровий</string>
   <!-- Tab group color: Blue -->
-  <string name="tab_group_color_blue">Блакитний</string>
+  <string name="tab_group_color_blue">Синій</string>
   <!-- Tab group color: Cyan -->
   <string name="tab_group_color_cyan">Бірюзовий</string>
   <!-- Tab group color: Green -->
@@ -2401,13 +2387,13 @@
   <!-- Send tab to synced devices: Authentication error button - Allows user to remove the currently connected account -->
   <string name="sync_send_tab_error_auth_remove_account">Вилучити обліковий запис</string>
   <!-- Send tab to synced devices: Empty state title - Displayed when the user has no synced devices -->
-  <string name="sync_send_tab_empty_state_title">Немає під\'єднаних пристроїв</string>
+  <string name="sync_send_tab_empty_state_title">Немає під’єднаних пристроїв</string>
   <!-- Send tab to synced devices: Empty state message - Displayed when the user has no synced devices -->
   <string name="sync_send_tab_empty_state_description" tools:ignore="BrandUsage">Щоб надіслати вкладку, ввійдіть у Firefox на іншому пристрої.</string>
   <!-- Send tab to synced devices: Empty state link - Displayed when the user has no synced devices -->
-  <string name="sync_send_tab_empty_state_link">Дізнатися, як під\'єднати пристрій</string>
+  <string name="sync_send_tab_empty_state_link">Дізнатися, як під’єднати пристрій</string>
   <!-- Send tab to synced devices: Connectivity Error title -->
-  <string name="sync_send_tab_error_connection_title">Перевірте своє з\'єднання з інтернетом</string>
+  <string name="sync_send_tab_error_connection_title">Перевірте своє з’єднання з інтернетом</string>
   <!-- Send tab to synced devices: Connectivity Error message - Suggested user action after internet connection has been established -->
   <string name="sync_send_tab_error_connection_text">Потім спробуйте повторно надіслати вкладку.</string>
   <!-- Send tab to synced devices: Connectivity Error button - When tapped, refreshes the list of connected devices. -->
@@ -3036,7 +3022,7 @@
     %1$.1f is the data remaining in GB (for example "8.3").
     %2$.1f is the total monthly allowance in GB (for example "50.0").
   -->
-  <string name="ip_protection_data_limit_value">Залишилося %1$.1f ГБ з %2$.1f ГБ</string>
+  <string name="ip_protection_data_limit_value" tools:ignore="UnusedResources">Залишилося %1$.1f ГБ з %2$.1f ГБ</string>
   <!--
     Text shown below the data usage bar describing when the monthly allowance resets.
     %1$.0f is the total monthly data allowance in GB (for example "50").
@@ -3442,12 +3428,6 @@
   <string name="homepage_shortcuts_add_website_title">Введіть URL-адресу вебсайту</string>
   <!-- Title for the "Popular sites" section in the "Add to homepage" bottom sheet. -->
   <string name="homepage_shortcuts_popular_sites">Популярні сайти</string>
-  <!-- Title text displayed in the dialog when shortcuts limit is reached. -->
-  <string name="shortcut_max_limit_title">Досягнуто обмеження кількості ярликів</string>
-  <!-- Content description text displayed in the dialog when shortcut limit is reached. -->
-  <string name="shortcut_max_limit_content">Щоб додати новий ярлик, вилучіть один. Торкніться й утримуйте сайт, потім виберіть вилучити.</string>
-  <!-- Confirmation dialog button text when top sites limit is reached. -->
-  <string name="top_sites_max_limit_confirmation_button">Гаразд, зрозуміло</string>
   <!-- Label for the preference to show the shortcuts for the most visited top sites on the homepage -->
   <string name="top_sites_toggle_top_recent_sites_4">Ярлики</string>
   <!-- Title text displayed in the rename top site dialog. -->
@@ -3538,7 +3518,11 @@
     Header text for a section on the home screen.
   -->
   <string name="pocket_stories_header_2">Історії</string>
-  <!-- Header text for the Stories screen. -->
+  <!--
+    Pocket recommended stories
+
+    Header text for the Stories screen.
+  -->
   <string name="stories_screen_text_news">Новини</string>
   <!--
     Context description text for the "Discover more" button in the stories home screen section
@@ -4489,8 +4473,6 @@
   <string name="lens_camera_loading_status">Виконується пошук</string>
   <!-- Button shown under an image picked from the gallery or taken with the camera while it is being sent to Google Lens. Tapping it stops the search and returns to the camera. -->
   <string name="lens_camera_loading_cancel_button">Скасувати</string>
-  <!-- Snackbar message shown when an image picked from the gallery could not be opened or read, so it was never sent to Google Lens. Shown after returning to the camera. -->
-  <string name="lens_camera_image_load_failed">Не вдалося завантажити це зображення. Спробуйте інше.</string>
   <!-- Snackbar message shown when an image picked from the gallery or taken with the camera could not be searched because of a network problem or an error from Google Lens. Shown after returning to the camera, next to the lens_camera_upload_failed_retry_button action. -->
   <string name="lens_camera_upload_failed">Не вдалося отримати результати в Google Lens</string>
   <!-- Action in the snackbar shown when an image picked from the gallery or taken with the camera could not be searched with Google Lens. Tapping it searches the same image again. -->
@@ -4569,12 +4551,6 @@
   <string name="pdf_tools_signature_clear_button">Очистити</string>
   <!-- The text for the button that adds the signature the user has typed to the PDF. -->
   <string name="pdf_tools_signature_add_button">Додати</string>
-  <!--
-    Listen to page
-
-    Content description for the reader mode panel: a group of buttons floating over the content
-  -->
-  <string name="reader_mode_panel_content_description">Параметри режиму читання</string>
   <!-- Content description for the button in the reader view panel that turns on the Listen to Page feature (playback of content begins when button is pressed) -->
   <string name="reader_mode_panel_listen_content_description">Читати вголос</string>
   <!-- Content description for media player displayed in Reader view when the Listen to Page (Read Aloud) feature is selected -->

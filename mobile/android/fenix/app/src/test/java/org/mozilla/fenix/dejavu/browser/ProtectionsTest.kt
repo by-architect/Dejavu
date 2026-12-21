@@ -42,7 +42,30 @@ class ProtectionsTest {
         TrackingProtectionPolicyFactory(settings, testContext.resources).createTrackingProtectionPolicy()
 
     @Test
-    fun `Strict becomes Dejavu's defaults in Firefox's custom level`() {
+    fun `fresh installs allow embedded content and isolate cookies while keeping other protections`() {
+        protections.takeOverTrackingProtection(freshInstall = true)
+
+        val policy = policy()
+
+        assertFalse(policy.contains(TrackingCategory.SCRIPTS_AND_SUB_RESOURCES))
+        assertFalse(policy.contains(TrackingCategory.EMAIL))
+        assertEquals(false, policy.strictSocialTrackingProtection)
+        assertEquals(false, policy.fingerprintingProtection)
+        assertEquals(false, policy.fingerprintingProtectionPrivateBrowsing)
+        assertEquals(CookiePolicy.ACCEPT_FIRST_PARTY_AND_ISOLATE_OTHERS, policy.cookiePolicy)
+        assertEquals(CookiePolicy.ACCEPT_FIRST_PARTY_AND_ISOLATE_OTHERS, policy.cookiePolicyPrivateMode)
+        assertTrue(policy.allowListBaselineTrackingProtection)
+        assertTrue(policy.allowListConvenienceTrackingProtection)
+        assertTrue(policy.contains(TrackingCategory.CRYPTOMINING))
+        assertTrue(policy.contains(TrackingCategory.FINGERPRINTING))
+        assertTrue(policy.cookiePurging)
+        assertEquals(BounceTrackingProtectionMode.ENABLED, policy.bounceTrackingProtectionMode)
+        assertTrue(protections.removeLinkTracking)
+        assertTrue(protections.globalPrivacyControl)
+    }
+
+    @Test
+    fun `updating from Strict moves protections into Firefox's custom level`() {
         useLevel(strict = true)
 
         protections.takeOverTrackingProtection()
@@ -60,7 +83,7 @@ class ProtectionsTest {
     }
 
     @Test
-    fun `Dejavu's defaults block as Strict did, except suspected fingerprinters in normal tabs`() {
+    fun `updating from Strict keeps its blocking except suspected fingerprinters in normal tabs`() {
         useLevel(strict = true)
         protections.takeOverTrackingProtection()
 

@@ -61,6 +61,9 @@ import org.mozilla.fenix.dejavu.actions.HttpMethod
 import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.customActionExamples
 import org.mozilla.fenix.dejavu.actions.isSecretHeader
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.newDotAfterText
+import org.mozilla.fenix.dejavu.discover.rememberNewUntilExit
 import org.mozilla.fenix.dejavu.ui.DejavuTextField
 import org.mozilla.fenix.dejavu.ui.iconPainter
 
@@ -210,6 +213,7 @@ private fun CustomActionEditor(
                 text = stringResource(R.string.dejavu_custom_action_kind_share),
                 selected = sharing,
                 onClick = { sharing = true },
+                isNew = rememberNewUntilExit(NewThing.SHARE_ACTION),
             )
         }
 
@@ -436,6 +440,7 @@ private fun Chip(
     selected: Boolean,
     onClick: () -> Unit,
     monospace: Boolean = false,
+    isNew: Boolean = false,
 ) {
     val shape = RoundedCornerShape(8.dp)
     Text(
@@ -447,7 +452,8 @@ private fun Chip(
             .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .border(1.dp, MaterialTheme.colorScheme.outline, shape)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .newDotAfterText(isNew),
     )
 }
 

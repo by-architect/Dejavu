@@ -49,7 +49,7 @@
     See https://github.com/mozilla-mobile/focus-android/issues/2106
     %1$s will be replaced by the app name (e.g. Firefox Focus)
   -->
-  <string name="menu_custom_tab_branding">%s මගින් බලගැන්වේ</string>
+  <string name="menu_custom_tab_branding">%1$s මගින් බලගැන්වේ</string>
   <!--
     This is the title of a dialog that shows all the share targets (apps or contacts) when
     sharing an URL.
@@ -416,15 +416,14 @@
     item in the list of browsers. Clicking it will open the app store installed on the device (usually that's Google Play).
   -->
   <string name="download_firefox" tools:ignore="BrandUsage">ෆයර්ෆොක්ස් බාගන්න</string>
-  <!--
-    Text shown in Security Information Popup
-
-    %1$s will be replaced with the organization for which the certificate
-    used by the site was issued. For example, the certificate in use by
-    the site https://eidas.ec.europa.eu/ was issued to "The European
-    Commission".
-  -->
-  <string name="qualified_identity">සහතිකය නිකුත් කළේ: %1$s</string>
+  <!-- Link in the header of the tracking protection panel when the site is secure. Tapping it opens a page showing the website's certificate details. -->
+  <string name="connection_details_secure_connection_link">ආරක්‍ෂිත සම්බන්‍ධතාවකි</string>
+  <!-- Action description (not visible, for screen readers etc.) for the “Secure connection” link in the tracking protection panel header, which opens a page showing the website's certificate details. Screen readers announce it after “Double tap to” -->
+  <string name="connection_details_view_certificate_details">සහතිකයේ විස්තර බලන්න</string>
+  <!-- Title of the section that contains the website's certificate information (issued to, verified by, etc.) as verified by the browser (thus guaranteeing the HTTPS connection is secure) -->
+  <string name="certificate_details_secure_connection_title">ආරක්‍ෂිත සම්බන්‍ධතාවකි</string>
+  <!-- Label for the organization, locality and country the website's certificate was issued to -->
+  <string name="certificate_details_issued_to_label">සහතික ලාභියා:</string>
   <string name="preference_autocomplete_duplicate_url_error">ඒ.ස.නි. දැනටමත් පවතී</string>
   <!-- Label for the Find in page button -->
   <string name="find_in_page">පිටුවේ සොයන්න</string>
@@ -510,7 +509,7 @@
   <!-- Title of the preference to enable "HTTPS-Only" mode -->
   <string name="preference_https_only_title">HTTPS-පමණි ප්‍රකාරය</string>
   <!-- Description of the preference to enable "HTTPS-Only" mode. -->
-  <string name="preference_https_only_summary3">ඉහළ ආරක්‍ෂාවක් සඳහා HTTPS සංකේතන කෙටුම්පත භාවිතයෙන් අඩවි වෙත ස්වයංක්‍රීයව සම්බන්ධ වීමට තැත් කරයි.</string>
+  <string name="preference_https_only_summary3">ඉහළ ආරක්‍ෂාවක් සඳහා HTTPS සංකේතන කෙටුම්පත භාවිතයෙන් අඩවි වෙත ස්වයංක්‍රියව සම්බන්ධ වීමට තැත් කරයි.</string>
   <!-- Preference for exceptions tracking protection -->
   <string name="preference_exceptions">හැරදැමීම්</string>
   <!-- Description for the exceptions preference screen -->

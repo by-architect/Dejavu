@@ -15,6 +15,8 @@ import "chrome://browser/content/aiwindow/components/aitab-timeline.mjs";
 import "chrome://browser/content/aiwindow/components/aitab-table.mjs";
 // eslint-disable-next-line import-x/no-unassigned-import
 import "chrome://browser/content/aiwindow/components/aitab-highlights.mjs";
+// eslint-disable-next-line import-x/no-unassigned-import
+import "chrome://browser/content/aiwindow/components/aitab-image.mjs";
 
 // eslint-disable-next-line import-x/no-unassigned-import
 import "chrome://browser/content/aiwindow/components/aitab-error.mjs";
@@ -265,6 +267,8 @@ export class AITabPage extends MozLitElement {
       .heading=${textBlock.lead ?? ""}
       .paragraphs=${textBlock.paragraphs ?? []}
       .references=${textBlock.references ?? []}
+      .image=${textBlock.image ?? null}
+      image-position=${textBlock.image_position ?? "left"}
     ></aitab-text-block>`;
 
     return this.#renderBlock(textBlock, markup);

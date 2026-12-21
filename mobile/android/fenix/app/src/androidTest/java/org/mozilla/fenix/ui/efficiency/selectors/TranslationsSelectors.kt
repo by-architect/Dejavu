@@ -17,7 +17,7 @@ object TranslationsSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,
             value = getStringResource(R.string.translation_option_bottom_sheet_title_heading),
-            description = "Translations sheet options button",
+            description = "Translation options button",
             readiness = PageReadinessProfiles.IDENTITY_ANCHOR,
         )
 
@@ -25,21 +25,14 @@ object TranslationsSelectors : SelectorContainer {
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_TEXT,
             value = getStringResource(R.string.translation_option_bottom_sheet_translation_settings),
-            description = "the Translation settings button on the options sheet",
+            description = "the Translation settings button on the options dialog",
         )
 
-    val TRANSLATION_SHEET_BACK_BUTTON =
+    val TRANSLATION_OPTIONS_BACK_BUTTON =
         Selector(
-            strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,
-            value = "Navigate back",
-            description = "the Translation sheet back button",
-        )
-
-    val TRANSLATION_SHEET_HANDLE =
-        Selector(
-            strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,
-            value = getStringResource(R.string.translation_option_bottom_sheet_close_content_description),
-            description = "the Translation sheet handle",
+            strategy = SelectorStrategy.COMPOSE_BY_TEXT,
+            value = getStringResource(R.string.dejavu_back),
+            description = "Back to translation",
         )
 
     val TRANSLATION_IN_PROGRESS_SNACK_BAR =
@@ -50,7 +43,7 @@ object TranslationsSelectors : SelectorContainer {
         )
 
     /**
-     * The "Never translate <language>" row on the options sheet. Uses the parameterized resource rather than the legacy
+     * The "Never translate <language>" row on the options dialog. Uses the parameterized resource rather than the legacy
      * test's hand-concatenated "Never translate " + language literal.
      *
      * MERGED, not the usual COMPOSE_BY_TEXT, and that is load-bearing. SwitchListItem puts the state on the row itself

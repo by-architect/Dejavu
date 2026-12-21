@@ -69,6 +69,7 @@ enum class TabAction(
     SLEEP("sleep", R.string.dejavu_action_sleep, R.drawable.dejavu_ic_sleep_24, Everywhere),
     BOOKMARK("bookmark", R.string.dejavu_action_bookmark, R.drawable.dejavu_ic_bookmark_add_24, Everywhere),
     SHARE("share", R.string.dejavu_action_share, R.drawable.dejavu_ic_share_24, Everywhere),
+    WHATSAPP("whatsapp", R.string.dejavu_action_whatsapp, R.drawable.dejavu_ic_share_24, setOf(ActionPlace.SELECTION)),
     COPY_LINK("copy_link", R.string.dejavu_action_copy_link, iconsR.drawable.mozac_ic_link_24, Everywhere),
     DUPLICATE("duplicate", R.string.dejavu_action_duplicate, iconsR.drawable.mozac_ic_copy_24, Everywhere),
     MOVE_TO_WORKSPACE(
@@ -179,7 +180,7 @@ enum class TabAction(
          */
         val ordered: List<TabAction> = listOf(
             UNPIN, PIN, RESET_PIN, REPLACE_PIN, ADD_TO_ESSENTIALS, REMOVE_FROM_ESSENTIALS, RENAME_TAB, SLEEP, BOOKMARK, SHARE,
-            COPY_LINK, DUPLICATE, SPLIT_VIEW, SPLIT_TOP_AND_BOTTOM, SPLIT_SIDE_BY_SIDE, UNSPLIT, NEW_FOLDER,
+            WHATSAPP, COPY_LINK, DUPLICATE, SPLIT_VIEW, SPLIT_TOP_AND_BOTTOM, SPLIT_SIDE_BY_SIDE, UNSPLIT, NEW_FOLDER,
             NEW_SUBFOLDER, RENAME_FOLDER, MOVE_TO_FOLDER, MOVE_TO_WORKSPACE, CHANGE_CONTAINER, UNPACK_FOLDER, DELETE,
             CLOSE,
         )

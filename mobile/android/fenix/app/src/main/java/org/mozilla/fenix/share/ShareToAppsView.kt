@@ -4,12 +4,28 @@
 
 package org.mozilla.fenix.share
 
+import android.graphics.Rect
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toComposeRect
+import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.children
 import org.mozilla.fenix.databinding.ShareToAppsBinding
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.TipHost
+import org.mozilla.fenix.dejavu.discover.TipScreen
+import org.mozilla.fenix.dejavu.discover.TipTarget
+import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.share.listadapters.AppShareAdapter
 import org.mozilla.fenix.share.listadapters.AppShareOption
+import org.mozilla.fenix.theme.DefaultThemeProvider
+import org.mozilla.fenix.theme.FirefoxTheme
 
 /** Callbacks for possible user interactions on the [ShareCloseView] */
 interface ShareToAppsInteractor {
@@ -38,6 +54,35 @@ class ShareToAppsView(
         binding.recentAppsList.adapter = recentAdapter
     }
 
+    internal fun showShareTip(container: ViewGroup) {
+        val overlay = ComposeView(container.context)
+        container.addView(overlay, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        overlay.setContent {
+            DisposableEffect(overlay) {
+                val observer = container.viewTreeObserver
+                fun place() {
+                    val target = shareTipTarget(binding.recentAppsList.children + binding.appsList.children)
+                    if (target == null) Tips.remove(overlay) else Tips.place(overlay, target)
+                }
+                val layout = ViewTreeObserver.OnGlobalLayoutListener(::place)
+                val scroll = ViewTreeObserver.OnScrollChangedListener(::place)
+                observer.addOnGlobalLayoutListener(layout)
+                observer.addOnScrollChangedListener(scroll)
+                place()
+                onDispose {
+                    if (observer.isAlive) {
+                        observer.removeOnGlobalLayoutListener(layout)
+                        observer.removeOnScrollChangedListener(scroll)
+                    }
+                    Tips.remove(overlay)
+                }
+            }
+            FirefoxTheme(theme = DefaultThemeProvider.provideTheme()) {
+                TipHost(TipScreen.SHARE, allowed = true, modifier = Modifier.fillMaxSize(), drawsTargets = true)
+            }
+        }
+    }
+
     fun setShareTargets(targets: List<AppShareOption>) {
         binding.progressBar.visibility = View.GONE
 
@@ -55,4 +100,18 @@ class ShareToAppsView(
         binding.recentAppsContainer.visibility = View.VISIBLE
         recentAdapter.submitList(recentTargets)
     }
+}
+
+internal fun shareTipTarget(items: Sequence<View>): TipTarget? {
+    val rect = Rect()
+    // Copy link cannot be held, and the horizontal list also lays out apps outside the window.
+    val app = items.firstOrNull {
+        it.isShown && it.isLongClickable && it.getLocalVisibleRect(rect) &&
+            rect.width() == it.width && rect.height() == it.height
+    } ?: return null
+    val location = IntArray(2)
+    app.getLocationInWindow(location)
+    rect.offsetTo(location[0], location[1])
+    val tip = Tip.SHARE_APP
+    return TipTarget(tip, TipGesture.Hold, tip.text, 0.5f, rect.toComposeRect(), app.width, app.height, drawsItself = false)
 }

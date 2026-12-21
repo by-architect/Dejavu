@@ -19,10 +19,10 @@ import mozilla.components.concept.storage.BookmarkInfo
 import mozilla.components.concept.storage.BookmarkNode
 import mozilla.components.concept.storage.BookmarkNodeType
 import mozilla.components.concept.storage.BookmarksStorage
+import mozilla.components.feature.importer.ImporterEvent
 import mozilla.components.feature.tabs.TabsUseCases
 import mozilla.components.lib.state.Middleware
 import mozilla.components.lib.state.Store
-import org.mozilla.fenix.bookmarks.importer.FenixImporterEvent
 import org.mozilla.fenix.browser.browsingmode.BrowsingMode
 import org.mozilla.fenix.components.bookmarks.BookmarksUseCase
 import org.mozilla.fenix.components.usecases.FenixBrowserUseCases
@@ -55,9 +55,9 @@ private const val SEARCH_DELAY_MS = 250L
  *   caller cancellation.
  * @param reportResultGlobally Invoked when an error occurs that needs to be reported even if the feature goes out of
  *   scope.
- * @param importEvents Provides the [Flow] of [FenixImporterEvent]s produced by the bookmarks import dialog. The
- *   middleware subscribes on [ViewAppeared] in the normal flow and dispatches [ImportAction.ImportFailed] when a
- *   [FenixImporterEvent.Failure] is emitted.
+ * @param importEvents Provides the [Flow] of [ImporterEvent]s produced by the bookmarks import dialog. The middleware
+ *   subscribes on [ViewAppeared] in the normal flow and dispatches [ImportAction.ImportFailed] when a
+ *   [ImporterEvent.Failure] is emitted.
  * @param lifecycleScope lifecycle bound CoroutineScope scope used to cancel jobs when leaving bookmarks.
  * @param chooseExportFile Invoked to ask the user for the file every bookmark is exported to.
  */
@@ -79,7 +79,7 @@ internal class BookmarksMiddleware(
     private val saveBookmarkSortOrder: suspend (BookmarksListSortOrder) -> Unit,
     private val editBookmarkUseCase: BookmarksUseCase.EditBookmarkUseCase,
     private val reportResultGlobally: (BookmarksGlobalResultReport) -> Unit,
-    private val importEvents: () -> Flow<FenixImporterEvent>,
+    private val importEvents: () -> Flow<ImporterEvent>,
     private val lifecycleScope: CoroutineScope,
     private val chooseExportFile: () -> Unit = {},
     // Dejavu: after a delete, so the search keywords of deleted bookmarks go too.
@@ -112,11 +112,11 @@ internal class BookmarksMiddleware(
                     importEvents()
                         .onEach { result ->
                             when (result) {
-                                FenixImporterEvent.Started -> store.dispatch(ImportAction.ImportStarted)
-                                FenixImporterEvent.Canceled -> store.dispatch(ImportAction.ImportCancelled)
-                                is FenixImporterEvent.Failure ->
+                                ImporterEvent.Started -> store.dispatch(ImportAction.ImportStarted)
+                                ImporterEvent.Canceled -> store.dispatch(ImportAction.ImportCancelled)
+                                is ImporterEvent.Failure ->
                                     store.dispatch(ImportAction.ImportFailed(error = result.error))
-                                is FenixImporterEvent.Success ->
+                                is ImporterEvent.Success ->
                                     store.dispatch(action = ImportAction.ImportSucceeded(result.importCount))
                             }
                         }

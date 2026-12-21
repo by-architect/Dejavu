@@ -197,9 +197,11 @@ internal object GeckoPrefs {
     ).map(::Regex)
 
     /** Whether the pref [name] belongs to this install rather than to the user. */
-    fun isDeviceKey(name: String): Boolean =
-        name in DEVICE_NAMES || DEVICE_PREFIXES.any(name::startsWith) ||
+    fun isDeviceKey(name: String): Boolean {
+        if (name == "dom.push.enabled" || name == "dom.push.connection.enabled") return false
+        return name in DEVICE_NAMES || DEVICE_PREFIXES.any(name::startsWith) ||
             DEVICE_PATTERNS.any { it.containsMatchIn(name) }
+    }
 
     /** Gecko's profile folder, as profiles.ini names the default profile, or `null` before Gecko made one. */
     fun profileDir(context: Context): File? {
@@ -223,6 +225,8 @@ internal object GeckoPrefs {
         return runCatching { PrefsJs.parse(file.readText()) }.getOrDefault(emptyMap()).filterKeys { !isDeviceKey(it) }
     }
 
+    fun hasPendingRestore(context: Context): Boolean = File(context.filesDir, PENDING_FILE).isFile
+
     /** Keeps [prefs] to put in place of the user's prefs the next time Dejavu starts, see [applyPending]. */
     fun restoreAtNextStart(context: Context, prefs: Map<String, Any>) {
         val json = JSONObject().apply { prefs.forEach { (name, value) -> put(name, value) } }
@@ -235,16 +239,16 @@ internal object GeckoPrefs {
      */
     fun applyPending(context: Context) {
         val pending = File(context.filesDir, PENDING_FILE).takeIf { it.isFile } ?: return
-        val dir = profileDir(context) ?: return
         runCatching {
+            val dir = profileDir(context) ?: return
             val json = JSONObject(pending.readText())
             val prefs = json.keys().asSequence().mapNotNull { name -> prefValue(json.opt(name))?.let { name to it } }
                 .toMap()
             val file = File(dir, PREFS_FILE)
             val current = if (file.isFile) file.readText() else ""
             writeAtomically(file, PrefsJs.replaceUserPrefs(current, prefs, ::isDeviceKey))
+            pending.delete()
         }.onFailure { logger.warn("Restoring the prefs of about:config failed", it) }
-        pending.delete()
     }
 
     /** [value] as a pref holds it: a Boolean, an Int or a String; `null` for anything else. */
@@ -258,10 +262,7 @@ internal object GeckoPrefs {
     private fun writeAtomically(file: File, text: String) {
         val partial = File(file.parentFile, file.name + ".part")
         partial.writeText(text)
-        if (!partial.renameTo(file)) {
-            file.delete()
-            partial.renameTo(file)
-        }
+        check(partial.renameTo(file)) { "Could not replace ${file.name}" }
     }
 
     const val PREFS_FILE = "prefs.js"

@@ -4,15 +4,20 @@
 
 package org.mozilla.fenix.dejavu.backup
 
+import android.os.Build
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import kotlinx.coroutines.runBlocking
 import mozilla.components.browser.state.state.ContainerState
 import mozilla.components.concept.engine.permission.SitePermissions
+import mozilla.components.support.test.robolectric.testContext
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -25,12 +30,14 @@ import org.mozilla.fenix.dejavu.actions.CustomHeader
 import org.mozilla.fenix.dejavu.actions.HttpMethod
 import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.containers.ContainerColor
+import org.mozilla.fenix.dejavu.settings.DejavuAppIcon
 import org.mozilla.fenix.dejavu.sync.DejavuSyncSource
 import org.mozilla.fenix.dejavu.workspaces.PinKind
 import org.mozilla.fenix.dejavu.workspaces.PinnedItem
 import org.mozilla.fenix.dejavu.workspaces.Workspace
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceState
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class BackupJsonTest {
@@ -70,6 +77,7 @@ class BackupJsonTest {
             ),
         ),
         geckoPrefs: Map<String, Any>? = mapOf("javascript.enabled" to false, "network.trr.mode" to 3, "ua" to "x"),
+        appIcon: DejavuAppIcon? = null,
     ) = DejavuBackup(
         appVersion = "5.0.0",
         createdAt = createdAt,
@@ -85,6 +93,7 @@ class BackupJsonTest {
         ),
         sync = BackupSync(enabled = true, normalTabs = false, source = DejavuSyncSource.ZEN),
         geckoPrefs = geckoPrefs,
+        appIcon = appIcon,
         siteSettings = SiteSettings(
             sites = listOf(
                 SitePermissions(
@@ -104,7 +113,7 @@ class BackupJsonTest {
         ),
     )
 
-    private fun read(text: String, engines: Map<String, String> = emptyMap()): DejavuBackup {
+    private fun read(text: String, engines: Map<String, String> = backup().searchEngines.orEmpty()): DejavuBackup {
         val read = BackupJson.read(text, "Workspace", 0L, engines)
         assertTrue(read is BackupRead.Found)
         return (read as BackupRead.Found).backup
@@ -113,7 +122,7 @@ class BackupJsonTest {
     @Test
     fun `everything a backup holds reads back the same`() {
         val original = backup()
-        val restored = read(BackupJson.write(original), original.searchEngines)
+        val restored = read(BackupJson.write(original), original.searchEngines.orEmpty())
 
         assertEquals(original.appVersion, restored.appVersion)
         assertEquals(original.createdAt, restored.createdAt)
@@ -134,11 +143,38 @@ class BackupJsonTest {
         assertEquals(original.siteSettings.gecko.map { it.toString() }, restored.siteSettings.gecko.map { it.toString() })
         assertEquals(original.searchEngines, restored.searchEngines)
         // The DataStore files of this install's state are never restored, even from a file that holds them.
-        assertEquals(setOf("fenix_preferences.preferences_pb"), restored.dataStores.keys)
+        assertEquals(setOf("fenix_preferences.preferences_pb"), restored.dataStores!!.keys)
         assertTrue(
-            original.dataStores.getValue("fenix_preferences.preferences_pb")
+            original.dataStores!!.getValue("fenix_preferences.preferences_pb")
                 .contentEquals(restored.dataStores.getValue("fenix_preferences.preferences_pb")),
         )
+    }
+
+    @Test
+    fun `supported app icons round trip and changing the icon triggers a new backup`() {
+        val original = BackupJson.toJson(backup())
+        assertFalse(original.has("appIcon"))
+        assertNull(read(original.toString()).appIcon)
+        val fingerprints = DejavuAppIcon.choices.map { icon ->
+            val saved = BackupJson.toJson(backup(appIcon = icon))
+            assertEquals(icon, read(saved.toString()).appIcon)
+            BackupJson.fingerprint(saved)
+        }
+        assertEquals(DejavuAppIcon.choices.size, fingerprints.distinct().size)
+        assertNull(read(original.put("appIcon", "FUTURE").toString()).appIcon)
+        assertNull(read(original.put("appIcon", "CLASSIC").toString()).appIcon)
+    }
+
+    @Test
+    @Config(sdk = [Build.VERSION_CODES.S_V2])
+    fun `restore offers a different available launcher icon without applying it automatically`() {
+        assertNull(backup().iconToOffer(testContext))
+        assertNull(backup(appIcon = DejavuAppIcon.BLACK).iconToOffer(testContext))
+        assertNull(backup(appIcon = DejavuAppIcon.CLASSIC).iconToOffer(testContext))
+        val blue = backup(appIcon = DejavuAppIcon.BLUE)
+        assertEquals(DejavuAppIcon.BLUE, blue.iconToOffer(testContext))
+        assertFalse(restoreAppIcon(null, DejavuAppIcon.BLUE))
+        assertEquals(DejavuAppIcon.BLACK, DejavuAppIcon.current(testContext))
     }
 
     @Test
@@ -167,22 +203,114 @@ class BackupJsonTest {
     }
 
     @Test
-    fun `parts that cannot be read are left out, the rest is restored`() {
+    fun `unreadable tabs leave the workspaces intact`() {
         val json = JSONObject(BackupJson.write(backup()))
-        json.put("geckoPrefs", JSONObject().put("a", JSONObject().put("type", "int").put("value", "nope")))
         json.put("tabs", JSONObject())
-        json.put("settings", JSONObject().put("dejavu", JSONObject().put("x", JSONObject().put("type", "weird"))))
         val restored = read(json.toString())
-        assertEquals(emptyMap<String, Any>(), restored.geckoPrefs)
         assertEquals(emptyList<BackupTab>(), restored.tabs)
-        assertEquals(mapOf("dejavu" to emptyMap<String, Any>()), restored.settings)
         assertEquals(2, restored.state.workspaces.size)
+    }
+
+    @Test
+    fun `missing preferences preserve current values and empty maps request a reset`() {
+        val json = BackupJson.toJson(backup()).apply {
+            remove("settings")
+            remove("geckoPrefs")
+        }
+        val missing = read(json.toString())
+        assertTrue(missing.settings.isEmpty())
+        assertNull(missing.geckoPrefs)
+
+        json.put("settings", JSONObject().put("dejavu", JSONObject()))
+        json.put("geckoPrefs", JSONObject())
+        val empty = read(json.toString())
+        assertTrue(empty.settings.getValue("dejavu").isEmpty())
+        assertFalse(empty.settings.containsKey("fenix"))
+        assertEquals(emptyMap<String, Any>(), empty.geckoPrefs)
+    }
+
+    @Test
+    fun `one bad typed preference rejects the snapshot before any store can be cleared`() {
+        val original = backup()
+        fun rejected(edit: JSONObject.() -> Unit) {
+            val json = BackupJson.toJson(original).apply(edit)
+            val result = BackupJson.read(json.toString(), "Workspace", 0L, original.searchEngines.orEmpty())
+            assertEquals(BackupRead.NotBackup, result)
+        }
+
+        rejected { put("settings", JSONArray()) }
+        rejected { getJSONObject("settings").put("dejavu", JSONObject.NULL) }
+        rejected { put("geckoPrefs", JSONArray()) }
+        rejected { getJSONObject("geckoPrefs").put("unsupported", JSONObject().put("type", "long").put("value", 1)) }
+        val invalid = listOf(
+            JSONObject.NULL,
+            JSONObject().put("type", "weird").put("value", "text"),
+            JSONObject().put("type", "boolean"),
+            JSONObject().put("type", "int").put("value", "nope"),
+            JSONObject().put("type", "int").put("value", Int.MAX_VALUE + 1L),
+            JSONObject().put("type", "long").put("value", 1.5),
+            JSONObject().put("type", "float").put("value", Double.MAX_VALUE),
+            JSONObject().put("type", "strings").put("value", JSONArray().put("ok").put(1)),
+        )
+        for (entry in invalid) {
+            rejected { getJSONObject("settings").getJSONObject("dejavu").put("bad", entry) }
+            rejected { put("geckoPrefs", JSONObject().put("bad", entry)) }
+        }
     }
 
     @Test
     fun `search engines named in backup json are the only ones taken from the file`() {
         val restored = read(BackupJson.write(backup()), mapOf("ZW5naW5l.xml" to "<SearchPlugin/>", "other.xml" to "x"))
-        assertEquals(setOf("ZW5naW5l.xml"), restored.searchEngines.keys)
+        assertEquals(setOf("ZW5naW5l.xml"), restored.searchEngines!!.keys)
+    }
+
+    @Test
+    fun `rollback clears newer settings only for sections present in the backup`() {
+        val stores = folder.newFolder("datastore")
+        val desktop = File(stores, "fenix_preferences.preferences_pb").apply { writeText("desktop") }
+        val preserved = listOf("debug_settings.preferences_pb", "future.pb", "unrelated").map { name ->
+            File(stores, name).apply { writeText("keep") }
+        }
+        val large = File(stores, "listen_to_page_settings.preferences_pb")
+        large.writeBytes(ByteArray(BackupStores.MAX_DATA_STORE_SIZE.toInt() + 1))
+        val engines = folder.newFolder("search-engines")
+        val engine = File(engines, "added.xml").apply { writeText("old") }
+        val other = File(engines, "other.txt").apply { writeText("keep") }
+        val json = BackupJson.toJson(backup()).apply {
+            remove("dataStores")
+            remove("searchEngines")
+            remove("customActions")
+        }
+        val legacy = read(json.toString())
+        assertNull(legacy.customActions)
+        assertTrue(BackupSettingsFiles.restore(folder.root, legacy))
+        assertTrue(desktop.exists())
+        assertTrue(engine.exists())
+        json.put("dataStores", JSONObject()).put("searchEngines", JSONArray()).put("customActions", JSONArray())
+        val empty = read(json.toString())
+        assertEquals(emptyList<CustomAction>(), empty.customActions)
+        assertTrue(BackupSettingsFiles.restore(folder.root, empty))
+        assertFalse(desktop.exists())
+        assertFalse(engine.exists())
+        assertTrue(large.exists())
+        (preserved + other).forEach { assertEquals("keep", it.readText()) }
+    }
+
+    @Test
+    fun `damaged sections cannot be mistaken for an empty snapshot`() = runBlocking {
+        val json = BackupJson.toJson(backup())
+        assertEquals(BackupRead.NotBackup, BackupJson.read(json.toString(), "W", 0))
+        json.put("searchEngines", JSONArray())
+        assertFalse(BackupSettingsFiles.valid(read(json.toString())))
+        json.put("dataStores", JSONObject().put("fenix_preferences.preferences_pb", "!!!"))
+        assertEquals(BackupRead.NotBackup, BackupJson.read(json.toString(), "W", 0))
+        json.put("dataStores", JSONObject().put("../bad.pb", ""))
+        assertEquals(BackupRead.NotBackup, BackupJson.read(json.toString(), "W", 0))
+        json.put("dataStores", JSONObject()).put("customActions", JSONArray().put(JSONObject()))
+        assertEquals(BackupRead.NotBackup, BackupJson.read(json.toString(), "W", 0))
+        json.put("customActions", JSONArray()).put("searchEngines", JSONArray().put("added.xml"))
+        assertFalse(BackupSettingsFiles.valid(read(json.toString(), mapOf("added.xml" to "<SearchPlugin>"))))
+        assertTrue(BackupSettingsFiles.valid(read(json.toString(), mapOf("added.xml" to "<SearchPlugin/>"))))
     }
 
     @Test

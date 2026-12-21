@@ -122,6 +122,13 @@ object SettingsCategories {
             R.id.dejavu_containers_graph,
         ),
         SettingsShortcut(
+            SettingsCategory.TABS,
+            R.string.pref_key_dejavu_backup,
+            R.string.dejavu_settings_backup,
+            R.string.dejavu_settings_backup_summary,
+            R.id.dejavu_backup_graph,
+        ),
+        SettingsShortcut(
             SettingsCategory.APPEARANCE,
             R.string.pref_key_dejavu_bars,
             R.string.dejavu_settings_bars_2,
@@ -160,6 +167,7 @@ object SettingsCategories {
         R.id.tabsSettingsFragment to SettingsCategory.TABS,
         R.id.dejavu_tab_sleep_graph to SettingsCategory.TABS,
         R.id.dejavu_containers_graph to SettingsCategory.TABS,
+        R.id.dejavu_backup_graph to SettingsCategory.TABS,
         R.id.homeSettingsFragment to SettingsCategory.TABS,
         R.id.customizationFragment to SettingsCategory.APPEARANCE,
         R.id.dejavu_bars_graph to SettingsCategory.APPEARANCE,

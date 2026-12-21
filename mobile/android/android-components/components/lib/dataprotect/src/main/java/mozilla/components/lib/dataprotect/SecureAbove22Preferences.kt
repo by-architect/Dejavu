@@ -45,6 +45,12 @@ private interface KeyValuePreferences {
     fun clear()
 }
 
+private interface EditablePreferences : KeyValuePreferences {
+    fun editString(key: String, value: String?): SharedPreferences.Editor
+
+    override fun putString(key: String, value: String) = editString(key, value).apply()
+}
+
 /**
  * A wrapper around [SharedPreferences] which encrypts contents on supported API versions (23+). Otherwise, this simply
  * delegates to [SharedPreferences].
@@ -76,6 +82,9 @@ class SecureAbove22Preferences(
 
     override fun putString(key: String, value: String) = impl.putString(key, value)
 
+    /** Writes or removes one value on a worker thread before an immediate process restart. */
+    fun putStringAndCommit(key: String, value: String?): Boolean = impl.editString(key, value).commit()
+
     override fun remove(key: String) = impl.remove(key)
 
     override fun clear() = impl.clear()
@@ -90,7 +99,7 @@ private class InsecurePreferencesImpl21(
     context: Context,
     name: String,
     migrateFromSecureStorage: Boolean = true,
-) : KeyValuePreferences {
+) : EditablePreferences {
     companion object {
         private const val SUFFIX = "_kp_pre_m"
     }
@@ -133,9 +142,8 @@ private class InsecurePreferencesImpl21(
 
     override fun getString(key: String) = prefs.getString(key, null)
 
-    override fun putString(key: String, value: String) {
-        prefs.edit { putString(key, value) }
-    }
+    override fun editString(key: String, value: String?): SharedPreferences.Editor =
+        prefs.edit().putString(key, value)
 
     override fun remove(key: String) {
         prefs.edit { remove(key) }
@@ -152,7 +160,7 @@ private class SecurePreferencesImpl23(
     name: String,
     migrateFromPlaintextStorage: Boolean = true,
     crashReporting: CrashReporting? = null,
-) : KeyValuePreferences {
+) : EditablePreferences {
     companion object {
         private const val SUFFIX = "_kp_post_m"
         private const val BASE_64_FLAGS = Base64.URL_SAFE or Base64.NO_PADDING
@@ -211,12 +219,13 @@ private class SecurePreferencesImpl23(
         }
     }
 
-    override fun putString(key: String, value: String) {
+    override fun editString(key: String, value: String?): SharedPreferences.Editor {
+        if (value == null) return prefs.edit().remove(key)
         generateManagedKeyIfNecessary()
         val encrypted = keystore.encryptBytes(value.toByteArray(StandardCharsets.UTF_8))
         val data = Base64.encodeToString(encrypted, BASE_64_FLAGS)
 
-        prefs.edit { putString(key, data) }
+        return prefs.edit().putString(key, data)
     }
 
     override fun remove(key: String) {

@@ -18,7 +18,9 @@ import mozilla.components.concept.fetch.Response
 import mozilla.components.support.test.robolectric.testContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -108,15 +110,26 @@ class CoffeeGoalViewTest {
         assertEquals(View.VISIBLE, bar.visibility)
         assertEquals(10_000, bar.max)
         assertEquals(5_000, bar.progress)
+        assertNull(bar.foreground)
 
         goal.show(month, 10_000)
         assertEquals("December · $100 / $100", amount.text.toString())
         assertEquals(10_000, bar.progress)
+        val rainbow = bar.foreground
+        assertNotNull(rainbow)
 
         goal.show(month, 10_525)
         assertEquals("December · $105.25 / $100", amount.text.toString())
         assertEquals(10_000, bar.progress)
+        assertSame(rainbow, bar.foreground)
+
+        goal.show(month, 9_999)
+        assertEquals("December · $99.99 / $100", amount.text.toString())
+        assertEquals(9_999, bar.progress)
+        assertNull(bar.foreground)
+        goal.show(month, 10_000)
         goal.show(month, null)
+        assertNull(bar.foreground)
         assertEquals(View.VISIBLE, bar.visibility)
         assertEquals("December goal · $100\nDonation total unavailable", amount.text.toString())
         assertEquals(0, bar.progress)

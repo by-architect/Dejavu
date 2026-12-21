@@ -16,6 +16,7 @@ import org.junit.runner.RunWith
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.HttpMethod
 import org.mozilla.fenix.dejavu.actions.RowAction
+import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.browser.FloatingButtonPlace
 import org.mozilla.fenix.dejavu.discover.TipsMode
@@ -31,6 +32,21 @@ class DejavuSettingsTest {
         DejavuSettings::class.java.getDeclaredConstructor(Context::class.java)
             .apply { isAccessible = true }
             .newInstance(testContext)
+
+    @Test
+    fun `WhatsApp starts checked on the selection bar and remembers when it is hidden and shown again`() {
+        val key = TabAction.WHATSAPP.key
+        fun isShown(settings: DejavuSettings) =
+            resolveSelectionActions(settings.hiddenSelectionKeys.value, settings.customActions.value).any { it.key == key }
+
+        val settings = newSettings()
+        assertTrue(isShown(settings))
+        settings.setSelectionAction(key, enabled = false)
+        val restored = newSettings()
+        assertFalse(isShown(restored))
+        restored.setSelectionAction(key, enabled = true)
+        assertTrue(isShown(newSettings()))
+    }
 
     @Test
     fun `essential names are optional and independent from hiding essentials`() {

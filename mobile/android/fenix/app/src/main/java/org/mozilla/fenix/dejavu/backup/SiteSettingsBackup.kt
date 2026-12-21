@@ -25,12 +25,28 @@ import org.mozilla.geckoview.GeckoSession.PermissionDelegate.ContentPermission
  * storage and the sites tracking protection is off for, see [ContentPermission]; the rest, like camera and microphone,
  * is in a database of its own, see [OnDiskSitePermissionsStorage]. Private tabs keep none.
  *
- * @property sites The sites of the database, with what they were allowed or denied.
- * @property gecko What Gecko keeps, as GeckoView writes it, see [ContentPermission.toJson].
+ * @param sites The sites of the database, with what they were allowed or denied.
+ * @param gecko What Gecko keeps, as GeckoView writes it, see [ContentPermission.toJson].
  */
-internal class SiteSettings(val sites: List<SitePermissions>, val gecko: List<JSONObject>) {
+internal class SiteSettings(sites: List<SitePermissions>, gecko: List<JSONObject>) {
+    // Extension origins contain a profile-specific UUID. Filter them from old backups as well.
+    val sites = sites.filterNot { it.origin.isExtensionOrigin() }
+    val gecko = gecko.filterNot {
+        it.optBoolean("privateMode") ||
+            it.optString("uri").isExtensionOrigin() ||
+            it.optString("thirdPartyOrigin").isExtensionOrigin()
+    }
+
     val isEmpty: Boolean
         get() = sites.isEmpty() && gecko.isEmpty()
+
+    fun forContainers(containers: List<BackupContainer>): SiteSettings {
+        val saved = containers.map { it.contextId }.toSet()
+        val permissions = gecko.filter { it.isNull("contextId") || it.optString("contextId") in saved }
+        return if (permissions.size == gecko.size) this else SiteSettings(sites, permissions)
+    }
+
+    private fun String.isExtensionOrigin() = startsWith("moz-extension:", ignoreCase = true)
 }
 
 /** Reads and restores [SiteSettings]. Restoring adds the backup's to the ones on this phone, or changes them. */
@@ -41,7 +57,6 @@ internal object SiteSettingsBackup {
             runCatching { context.components.core.geckoRuntime.storageController.allPermissions.await() }
                 .getOrNull()
                 .orEmpty()
-                .filter { !it.privateMode }
                 .mapNotNull { runCatching { it.toJson() }.getOrNull() }
         }
         return SiteSettings(sites, gecko)

@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.dejavu.home
 
+import android.content.res.Configuration
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
@@ -12,15 +13,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,6 +34,7 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -81,6 +84,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -107,6 +111,7 @@ import org.mozilla.fenix.components.appstate.AppAction.PrivateBrowsingLockAction
 import org.mozilla.fenix.dejavu.actions.ActionIcon
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.RowAction
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.SwipeActions
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.actions.forSplitWays
@@ -120,23 +125,23 @@ import org.mozilla.fenix.dejavu.containers.ContainerColor
 import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
 import org.mozilla.fenix.dejavu.containers.color
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.NewThings
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.TipHost
 import org.mozilla.fenix.dejavu.discover.TipScreen
-import org.mozilla.fenix.dejavu.discover.Tips
 import org.mozilla.fenix.dejavu.discover.inSettings
 import org.mozilla.fenix.dejavu.discover.newDot
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
 import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.settings.BarButton
+import org.mozilla.fenix.dejavu.settings.SelectionActionsDialog
 import org.mozilla.fenix.dejavu.settings.SidebarLook
 import org.mozilla.fenix.dejavu.sync.workspaceIconText
-import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.dejavu.ui.LockCover
 import org.mozilla.fenix.dejavu.ui.TapIcon
 import org.mozilla.fenix.dejavu.ui.awaitWindowFocus
-import org.mozilla.fenix.dejavu.ui.glass
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.ui.lockedContent
 import org.mozilla.fenix.dejavu.ui.mayAskToUnlock
@@ -255,7 +260,7 @@ interface DejavuHomeInteractor : TabEditor {
  * the account and settings buttons, shows on top and the workspace bar at the bottom, or the other way round when
  * [searchAtBottom]; selecting keeps its bars where they are, the selection on top and its actions at the bottom.
  * [hasDataToClear] tells whether the data chosen for Clear data has anything to delete, which shows the Clear button.
- * Tips about gestures nothing shows point them out while [tipsAllowed], when nothing else needs the user's attention.
+ * Tips point out gestures while [tipsAllowed].
  * A locked workspace, see [WorkspaceLock], and the private tabs while [privateLocked], show blurred under a cover that
  * unlocks them, which asks by itself once they are turned to.
  * While a search screen is open over it ([searching]), the system bars' icons follow the theme, see
@@ -393,6 +398,11 @@ fun DejavuHome(
     fun veilAt(page: Int): Veil? =
         if (page == privateIndex) null else state.workspaces.getOrNull(page)?.let { veils[it.id] }
 
+    @Composable
+    fun PageTheme(page: Int, content: @Composable () -> Unit) {
+        OverWallpaper(wallpaperAt(page), veilAt(page), gradientAt(page), popupThemeAt(page), content)
+    }
+
     // Like Zen, there is only one private workspace: asking for a private tab elsewhere leads to it once it exists.
     val newPrivateTab: () -> Unit = {
         if (privateIndex != null && !onPrivatePage) {
@@ -402,19 +412,11 @@ fun DejavuHome(
         }
     }
 
-    // Swiping to another workspace is what the tip about the workspaces tells, unlike being taken to one, as to a
-    // workspace just made.
-    var swiped by remember { mutableStateOf(false) }
-    LaunchedEffect(pagerState) {
-        pagerState.interactionSource.interactions.collect { if (it is DragInteraction.Start) swiped = true }
-    }
     LaunchedEffect(pagerState.settledPage, privateIndex) {
         keepsPrivatePage = privateIndex != null && pagerState.settledPage == privateIndex
     }
     LaunchedEffect(pagerState.settledPage) {
         state.workspaces.getOrNull(pagerState.settledPage)?.let { interactor.onWorkspaceSelected(it.id) }
-        if (swiped) Tips.done(Tip.WORKSPACES)
-        swiped = false
     }
 
     // Unlocking asks for the fingerprint, face or screen lock, then shows the page and does what was asked for on it.
@@ -560,7 +562,6 @@ fun DejavuHome(
             } else {
                 latestInteractor.onDrop(over, current.selection, target)
             }
-            tipsDoneBy(target, current.selection).forEach(Tips::done)
             selection = null
             dragStack.release(drop = true, fallback = fallback) { cards ->
                 withTimeoutOrNull(LANDING_WAIT_MS) { snapshotFlow { latestState }.first { it !== before } }
@@ -623,7 +624,6 @@ fun DejavuHome(
     BackHandler(enabled = selection != null) { selection = null }
 
     fun runAction(action: RowAction, targets: ActionTargets, workspaceId: String) {
-        (action as? RowAction.BuiltIn)?.action?.let(::tipOf)?.let(Tips::done)
         when (action) {
             is RowAction.Custom -> interactor.onCustomAction(action.action, targets)
             is RowAction.BuiltIn -> when (action.action) {
@@ -683,7 +683,7 @@ fun DejavuHome(
 
     // Next to a page, the system bars' icons are the page's, see PageTint.
     if (!isSidebar) SystemBarIconsOver(wallpaperAt(pagerState.currentPage), searching)
-    OverWallpaper(wallpaperAt(pagerState.currentPage), popupThemeAt(pagerState.currentPage)) {
+    PageTheme(pagerState.currentPage) {
         // The wallpapers and the theme are drawn behind the system bars too, with the content kept clear of them.
         Box(
             modifier = modifier
@@ -761,10 +761,7 @@ fun DejavuHome(
                             scope.launch { pagerState.animateScrollToPage(index) }
                         },
                         onPrivateClick = { privateIndex?.let { scope.launch { pagerState.animateScrollToPage(it) } } },
-                        onMove = { workspaceId, index ->
-                            Tips.done(Tip.WORKSPACES)
-                            interactor.onMoveWorkspace(workspaceId, index)
-                        },
+                        onMove = interactor::onMoveWorkspace,
                         downloads = downloads,
                         onDownloadsClick = interactor::onDownloadsClick,
                         onExtensionsClick = interactor::onExtensionsClick,
@@ -806,7 +803,6 @@ fun DejavuHome(
                         isDropTarget = essentialsDrop == EssentialsDrop.ACTIVE,
                         onClick = ::onPinClick,
                         onStartDrag = { pin ->
-                            Tips.done(Tip.ESSENTIAL_HOLD)
                             selection = (selection ?: Selection()) + Selection(pinIds = setOf(pin.id))
                         },
                         onMove = { pinId, index ->
@@ -868,40 +864,42 @@ fun DejavuHome(
                             val hiddenTitle = stringResource(R.string.dejavu_private_hidden)
                             val unlockButton = stringResource(R.string.pbm_authentication_unlock)
                             val showButton = stringResource(R.string.dejavu_private_show)
-                            LockablePage(
-                                hidden = hiddenAt(page),
-                                title = if (privateLocked) unlockPrivateTitle else hiddenTitle,
-                                onUnlock = { unhide(page) },
-                                icon = if (privateLocked) {
-                                    iconsR.drawable.mozac_ic_lock_24
-                                } else {
-                                    R.drawable.dejavu_ic_private_tab_24
-                                },
-                                button = if (privateLocked) unlockButton else showButton,
-                            ) {
-                                PrivateWorkspacePage(
-                                    look = look,
-                                    tabs = privateTabs,
-                                    selectedTabId = selectedTabId,
-                                    onTabClick = { interactor.onTabClick(it.id) },
-                                    onCloseTab = { interactor.onCloseTab(it.id) },
-                                    onNewTab = interactor::onNewPrivateTab,
-                                    onCloseAll = interactor::onClosePrivateTabs,
-                                    onEmptied = {
-                                        scope.launch {
-                                            // The workspace it turns to sets itself up first, while nothing moves, so
-                                            // the pages turn smoothly.
-                                            turningFromPrivate = true
-                                            try {
-                                                awaitSteadyFrames()
-                                                pagerState.animateScrollToPage(state.workspaces.lastIndex)
-                                            } finally {
-                                                turningFromPrivate = false
-                                            }
-                                        }
+                            PageTheme(page) {
+                                LockablePage(
+                                    hidden = hiddenAt(page),
+                                    title = if (privateLocked) unlockPrivateTitle else hiddenTitle,
+                                    onUnlock = { unhide(page) },
+                                    icon = if (privateLocked) {
+                                        iconsR.drawable.mozac_ic_lock_24
+                                    } else {
+                                        R.drawable.dejavu_ic_private_tab_24
                                     },
-                                    swipeActions = swipeActions,
-                                )
+                                    button = if (privateLocked) unlockButton else showButton,
+                                ) {
+                                    PrivateWorkspacePage(
+                                        look = look,
+                                        tabs = privateTabs,
+                                        selectedTabId = selectedTabId,
+                                        onTabClick = { interactor.onTabClick(it.id) },
+                                        onCloseTab = { interactor.onCloseTab(it.id) },
+                                        onNewTab = interactor::onNewPrivateTab,
+                                        onCloseAll = interactor::onClosePrivateTabs,
+                                        onEmptied = {
+                                            scope.launch {
+                                                // The workspace it turns to sets itself up first, while nothing moves,
+                                                // so the pages turn smoothly.
+                                                turningFromPrivate = true
+                                                try {
+                                                    awaitSteadyFrames()
+                                                    pagerState.animateScrollToPage(state.workspaces.lastIndex)
+                                                } finally {
+                                                    turningFromPrivate = false
+                                                }
+                                            }
+                                        },
+                                        swipeActions = swipeActions,
+                                    )
+                                }
                             }
                             return@HorizontalPager
                         }
@@ -937,12 +935,13 @@ fun DejavuHome(
                                     }
                                 },
                                 onNewFolder = {
-                                    Tips.done(Tip.FOLDER)
                                     dialog = HomeDialog.NewFolder(workspace.id, parentId = null)
                                 },
-                                onNewWorkspace = { dialog = HomeDialog.EditWorkspace(null) },
+                                onNewWorkspace = {
+                                    NewThings.seen(context, NewThing.ADD_WORKSPACE)
+                                    dialog = HomeDialog.EditWorkspace(null)
+                                },
                                 onEditWorkspace = {
-                                    Tips.done(Tip.WORKSPACE_NAME)
                                     dialog = HomeDialog.EditWorkspace(workspace.id)
                                 },
                                 onDeleteWorkspace = { dialog = HomeDialog.DeleteWorkspace(workspace.id) },
@@ -950,7 +949,10 @@ fun DejavuHome(
                                 onNewTabClick = interactor::onSearchClick,
                                 onNewTabInContainer = interactor::onNewTabInContainer,
                                 onNewPrivateTab = newPrivateTab,
-                                onNewPrivateTabSearch = interactor::onNewPrivateTab,
+                                onNewPrivateTabSearch = {
+                                    NewThings.seen(context, NewThing.PRIVATE_TAB)
+                                    interactor.onNewPrivateTab()
+                                },
                                 onManageContainers = interactor::onManageContainers,
                                 onClearUnpinned = { interactor.onClearUnpinned(workspace.id) },
                                 onClearData = ::clearData,
@@ -960,7 +962,7 @@ fun DejavuHome(
                             )
                         }
                         // Each page in the look of its own wallpaper, so both show right while swiping between them.
-                        WallpaperTheme(wallpaperAt(page)) {
+                        PageTheme(page) {
                             LockablePage(
                                 hidden = hiddenAt(page),
                                 title = stringResource(R.string.dejavu_workspace_locked, workspace.name),
@@ -970,6 +972,7 @@ fun DejavuHome(
                                     look = look,
                                     state = state,
                                     workspace = workspace,
+                                    canPullToSearch = pullToSearch.enabled && page == pagerState.currentPage,
                                     pinsCollapsed = workspace.id in collapsedPins,
                                     onPinsCollapsed = { interactor.onPinsCollapsed(workspace.id, it) },
                                     tabs = pageTabs,
@@ -1038,12 +1041,10 @@ fun DejavuHome(
                 }
             }
             DataPourOverlay(pour, Modifier.fillMaxSize())
-            // Tips point at their places from above everything, once the screen is still and nothing else is going on.
             TipHost(
                 screen = TipScreen.HOME,
                 allowed = tipsAllowed && selection == null && dialog == null && drag == null &&
-                    !pagerState.isScrollInProgress && !onPrivatePage && currentWorkspace.device == null &&
-                    !currentHidden,
+                    !onPrivatePage && currentWorkspace.device == null && !currentHidden,
                 modifier = Modifier.fillMaxSize(),
                 drawsTargets = true,
             )
@@ -1064,9 +1065,13 @@ fun DejavuHome(
 
 @Composable
 private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) {
+    val shades = LocalHomeShades.current
+    val configuration = LocalConfiguration.current
+    val hardwareKeyboard = configuration.keyboard == Configuration.KEYBOARD_QWERTY &&
+        configuration.hardKeyboardHidden == Configuration.HARDKEYBOARDHIDDEN_NO
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 4.dp),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 4.dp),
     ) {
         BarIconButton(
             icon = R.drawable.dejavu_ic_profile_24,
@@ -1079,22 +1084,24 @@ private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) 
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .weight(1f)
-                .height(46.dp)
-                .glass(glass, CircleShape)
-                .clickable(onClick = onSearchClick)
+                .heightIn(min = 48.dp)
+                .tipTarget(Tip.SUGGESTION_KEYS, TipGesture.Tap, enabled = hardwareKeyboard)
+                .clip(CircleShape)
+                .background(shades.control)
+                .clickable(role = Role.Button, onClick = onSearchClick)
                 .padding(horizontal = 16.dp),
         ) {
             Icon(
                 painter = iconPainter(R.drawable.dejavu_ic_search_24),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = shades.label,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(10.dp))
             Text(
                 text = stringResource(R.string.dejavu_search_hint),
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = shades.label,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1204,51 +1211,73 @@ private fun SelectionTopBar(
 }
 
 @Composable
-private fun SelectionBar(
+internal fun SelectionBar(
     actions: List<RowAction>,
     onAction: (RowAction) -> Unit,
 ) {
-    Column(
+    var editing by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    FlowRow(
+        maxItemsInEachRow = SELECTION_ACTIONS_PER_ROW,
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .heightIn(max = (LocalConfiguration.current.screenHeightDp / 2).dp)
+            .background(colors.surfaceContainer)
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 4.dp, vertical = 6.dp),
     ) {
-        actions.chunked(SELECTION_ACTIONS_PER_ROW).forEach { row ->
-            Row(modifier = Modifier.fillMaxWidth()) {
-                row.forEach { action ->
-                    SelectionAction(action, onAction, Modifier.weight(1f))
-                }
-                repeat(SELECTION_ACTIONS_PER_ROW - row.size) { Spacer(Modifier.weight(1f)) }
-            }
+        actions.forEach { action ->
+            val builtIn = (action as? RowAction.BuiltIn)?.action
+            val destructive = builtIn == TabAction.CLOSE || builtIn == TabAction.DELETE
+            SelectionButton(
+                label = action.label,
+                icon = action.icon,
+                share = action.shareTarget,
+                color = if (destructive) colors.error else colors.onSurface,
+                modifier = Modifier.weight(1f),
+                onClick = { onAction(action) },
+            )
         }
+        SelectionButton(
+            label = stringResource(R.string.dejavu_menu_edit),
+            icon = iconsR.drawable.mozac_ic_edit_24,
+            color = colors.onPrimary,
+            modifier = Modifier.weight(1f).background(colors.primary, RoundedCornerShape(12.dp)),
+            onClick = { editing = true },
+        )
+        val emptyCells = SELECTION_ACTIONS_PER_ROW - 1 - actions.size % SELECTION_ACTIONS_PER_ROW
+        if (emptyCells > 0) Spacer(Modifier.weight(emptyCells.toFloat()))
+    }
+    if (editing) {
+        SelectionActionsDialog(onDismiss = { editing = false })
     }
 }
 
 @Composable
-private fun SelectionAction(
-    action: RowAction,
-    onAction: (RowAction) -> Unit,
+private fun SelectionButton(
+    label: String,
+    @DrawableRes icon: Int,
+    color: Color,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    share: ShareTarget? = null,
 ) {
-    val isDestructive = action is RowAction.BuiltIn && (action.action == TabAction.CLOSE || action.action == TabAction.DELETE)
-    val color = if (isDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .clickable { onAction(action) }
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = 8.dp, horizontal = 2.dp),
     ) {
         ActionIcon(
-            icon = action.icon,
-            share = action.shareTarget,
+            icon = icon,
+            share = share,
             tint = color,
             modifier = Modifier.size(22.dp),
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            text = action.label,
+            text = label,
             style = MaterialTheme.typography.labelSmall,
             color = color,
             textAlign = TextAlign.Center,
@@ -1445,16 +1474,15 @@ private fun WorkspaceBar(
                         .clickable(onClickLabel = stringResource(R.string.dejavu_private_workspace)) {
                             privateTaps.tap()
                             onPrivateClick()
-                        },
+                        }
+                        .semantics { selected = isPrivateActive },
                 ) {
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(WorkspaceMarkSize)
                             .clip(CircleShape)
-                            .background(
-                                if (isPrivateActive) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
-                            ),
+                            .background(if (isPrivateActive) LocalHomeShades.current.active else Color.Transparent),
                     ) {
                         TapIcon(
                             icon = R.drawable.dejavu_ic_private_tab_24,
@@ -1514,7 +1542,7 @@ private fun WorkspaceDot(
     val icon = workspaceIconText(workspace.icon)
     val background = when {
         isDragged -> MaterialTheme.colorScheme.primaryContainer
-        isActive && icon != null -> MaterialTheme.colorScheme.surfaceContainerHighest
+        isActive && icon != null -> LocalHomeShades.current.active
         else -> Color.Transparent
     }
     Box(
@@ -1548,25 +1576,6 @@ private fun WorkspaceDot(
             }
         }
     }
-}
-
-/** The tips that tell of what a drop of [selection] on [target] did. */
-private fun tipsDoneBy(target: DropTarget, selection: Selection): List<Tip> = when (target) {
-    DropTarget.Essentials -> listOf(Tip.ESSENTIAL_ADD)
-    is DropTarget.SplitWith -> listOf(Tip.SPLIT)
-    is DropTarget.IntoFolder -> listOf(Tip.FOLDER, Tip.PIN)
-    is DropTarget.NextToPin, is DropTarget.PinnedEdge -> listOf(Tip.PIN)
-    is DropTarget.NextToTab, DropTarget.UnpinnedStart -> listOfNotNull(Tip.PIN.takeIf { selection.pinIds.isNotEmpty() })
-}
-
-/** The tip that tells of a gesture doing what [action] does, if any. */
-private fun tipOf(action: TabAction): Tip? = when (action) {
-    TabAction.PIN, TabAction.UNPIN -> Tip.PIN
-    TabAction.NEW_FOLDER, TabAction.MOVE_TO_FOLDER -> Tip.FOLDER
-    TabAction.ADD_TO_ESSENTIALS -> Tip.ESSENTIAL_ADD
-    TabAction.REMOVE_FROM_ESSENTIALS -> Tip.ESSENTIAL_HOLD
-    TabAction.SPLIT_VIEW, TabAction.SPLIT_TOP_AND_BOTTOM, TabAction.SPLIT_SIDE_BY_SIDE -> Tip.SPLIT
-    else -> null
 }
 
 /** Fades a horizontally scrolling row out on the sides it can still scroll to. */

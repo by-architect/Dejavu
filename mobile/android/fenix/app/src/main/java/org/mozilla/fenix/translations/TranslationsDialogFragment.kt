@@ -4,25 +4,27 @@
 
 package org.mozilla.fenix.translations
 
-import android.app.Dialog
 import android.content.DialogInterface
+import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.layout.Column
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
+import androidx.core.graphics.drawable.toDrawable
+import androidx.fragment.app.DialogFragment
 import androidx.fragment.compose.content
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
-import com.google.android.material.R as materialR
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import mozilla.components.browser.state.selector.findCustomTab
 import mozilla.components.browser.state.selector.findTabOrCustomTabOrSelectedTab
 import mozilla.components.browser.state.store.BrowserStore
@@ -35,10 +37,11 @@ import org.mozilla.fenix.GleanMetrics.Translations
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.appstate.AppAction
+import org.mozilla.fenix.dejavu.browser.shownPopupTheme
+import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.openToBrowser
 import org.mozilla.fenix.ext.requireComponents
-import org.mozilla.fenix.ext.runIfFragmentIsAttached
 import org.mozilla.fenix.nimbus.FxNimbus
 import org.mozilla.fenix.settings.SupportUtils
 import org.mozilla.fenix.theme.FirefoxTheme
@@ -46,14 +49,14 @@ import org.mozilla.fenix.translations.preferences.downloadlanguages.DownloadLang
 import org.mozilla.fenix.translations.preferences.downloadlanguages.DownloadLanguageFileDialogType
 import org.mozilla.fenix.translations.preferences.downloadlanguages.DownloadLanguagesFeature
 
-/** The enum is to know what bottom sheet to open. */
+/** The page to show when the translation dialog opens. */
 enum class TranslationsDialogAccessPoint {
     Translations,
     TranslationsOptions,
 }
 
-/** A bottom sheet fragment displaying the Firefox Translation dialog. */
-class TranslationsDialogFragment : BottomSheetDialogFragment() {
+/** Shows translation controls and options for the requested tab. */
+class TranslationsDialogFragment : DialogFragment() {
 
     private val args by navArgs<TranslationsDialogFragmentArgs>()
 
@@ -65,25 +68,21 @@ class TranslationsDialogFragment : BottomSheetDialogFragment() {
 
     private lateinit var translationsDialogStore: TranslationsDialogStore
 
-    private var behavior: BottomSheetBehavior<View>? = null
     private var isTranslationInProgress: Boolean? = null
     private var isDataSaverEnabledAndWifiDisabled = false
 
-    override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
-        super.onCreateDialog(savedInstanceState).apply {
-            setOnShowListener {
-                runIfFragmentIsAttached {
-                    val bottomSheet = findViewById<View?>(materialR.id.design_bottom_sheet)
-                    bottomSheet?.let {
-                        it.setBackgroundResource(android.R.color.transparent)
-                        behavior = BottomSheetBehavior.from(it)
-                        behavior?.peekHeight = resources.displayMetrics.heightPixels
-                        behavior?.state = BottomSheetBehavior.STATE_EXPANDED
-                        behavior?.skipCollapsed = true
-                    }
-                }
-            }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setStyle(STYLE_NO_TITLE, 0)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.apply {
+            setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+            setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         }
+    }
 
     @Suppress("LongMethod", "CognitiveComplexMethod")
     override fun onCreateView(
@@ -104,9 +103,10 @@ class TranslationsDialogFragment : BottomSheetDialogFragment() {
             )
         return content {
             FirefoxTheme {
-                var translationsVisibility by remember {
+                var showTranslation by rememberSaveable {
                     mutableStateOf(args.translationsDialogAccessPoint == TranslationsDialogAccessPoint.Translations)
                 }
+                BackHandler(enabled = !showTranslation) { showTranslation = true }
 
                 val translationsDialogState = translationsDialogStore.observeAsComposableState { it }.value
 
@@ -119,7 +119,7 @@ class TranslationsDialogFragment : BottomSheetDialogFragment() {
                 isTranslationInProgress = translationsDialogState.isTranslationInProgress
 
                 if (translationsDialogState.dismissDialogState is DismissDialogState.Dismiss) {
-                    dismissDialog()
+                    LaunchedEffect(Unit) { dismissDialog() }
                 }
 
                 var showDownloadLanguageFileDialog by remember {
@@ -129,44 +129,39 @@ class TranslationsDialogFragment : BottomSheetDialogFragment() {
                 var revertAlwaysTranslateLanguageCheckBox by remember {
                     mutableStateOf(false)
                 }
-                TranslationDialogBottomSheet(
-                    onRequestDismiss = { behavior?.state = BottomSheetBehavior.STATE_HIDDEN }
-                ) {
-                    TranslationsAnimation(showMainSheet = translationsVisibility) { showMainPage ->
+                CompositionLocalProvider(LocalPopupTheme provides shownPopupTheme(args.sessionId)) {
+                    TranslationsAnimation(showMainPage = showTranslation) { showMainPage ->
                         if (showMainPage) {
-                            Column {
-                                TranslationsDialogContent(
-                                    learnMoreUrl = learnMoreUrl,
-                                    showPageSettings = FxNimbus.features.translations.value().pageSettingsEnabled,
-                                    translationsDialogState = translationsDialogState,
-                                    onSettingClicked = {
-                                        Translations.action.record(Translations.ActionExtra("page_settings"))
-                                        translationsVisibility = false
-                                    },
-                                    onShowDownloadLanguageFileDialog = {
-                                        showDownloadLanguageFileDialog = true
-                                    },
-                                )
-                            }
+                            TranslationsDialogContent(
+                                learnMoreUrl = learnMoreUrl,
+                                showPageSettings = FxNimbus.features.translations.value().pageSettingsEnabled,
+                                translationsDialogState = translationsDialogState,
+                                onSettingClicked = {
+                                    Translations.action.record(Translations.ActionExtra("page_settings"))
+                                    showTranslation = false
+                                },
+                                onShowDownloadLanguageFileDialog = {
+                                    showDownloadLanguageFileDialog = true
+                                    revertAlwaysTranslateLanguageCheckBox = false
+                                },
+                            )
                         } else {
-                            Column {
-                                TranslationsOptionsDialogContent(
-                                    learnMoreUrl = learnMoreUrl,
-                                    showGlobalSettings = FxNimbus.features.translations.value().globalSettingsEnabled,
-                                    isTranslated = translationsDialogState.isTranslated == true,
-                                    initialFrom = translationsDialogState.initialFrom,
-                                    onBackClicked = { translationsVisibility = true },
-                                    onTranslate = {
-                                        translate(
-                                            translationsDialogState = translationsDialogState,
-                                            onShowDownloadLanguageFileDialog = {
-                                                showDownloadLanguageFileDialog = true
-                                                revertAlwaysTranslateLanguageCheckBox = true
-                                            },
-                                        )
-                                    },
-                                )
-                            }
+                            TranslationsOptionsDialogContent(
+                                learnMoreUrl = learnMoreUrl,
+                                showGlobalSettings = FxNimbus.features.translations.value().globalSettingsEnabled,
+                                isTranslated = translationsDialogState.isTranslated,
+                                initialFrom = translationsDialogState.initialFrom,
+                                onBackClicked = { showTranslation = true },
+                                onTranslate = {
+                                    translate(
+                                        translationsDialogState = translationsDialogState,
+                                        onShowDownloadLanguageFileDialog = {
+                                            showDownloadLanguageFileDialog = true
+                                            revertAlwaysTranslateLanguageCheckBox = true
+                                        },
+                                    )
+                                },
+                            )
                         }
                     }
 
@@ -248,6 +243,7 @@ class TranslationsDialogFragment : BottomSheetDialogFragment() {
             learnMoreUrl = learnMoreUrl,
             showPageSettings = showPageSettings,
             showFirstTime = requireComponents.settings.showFirstTimeTranslation,
+            onDismiss = ::dismiss,
             onSettingClicked = onSettingClicked,
             onLearnMoreClicked = { openBrowserAndLoad(learnMoreUrl) },
             onPositiveButtonClicked = {
@@ -369,20 +365,20 @@ class TranslationsDialogFragment : BottomSheetDialogFragment() {
 
         val localView = LocalView.current
 
-        TranslationsOptionsDialog(
-            context = requireContext(),
+        TranslationOptionsDialog(
             translationPageSettings = pageSettingsState,
             translationPageSettingsError = pageSettingsError,
             offerTranslation = offerTranslation,
             showGlobalSettings = showGlobalSettings,
             initialFrom = initialFrom,
+            onDismiss = ::dismiss,
             onStateChange = { type, checked ->
                 if (type is TranslationPageSettingsOption.AlwaysTranslateLanguage && checked && !isTranslated) {
                     onTranslate()
                 }
                 translationsDialogStore.dispatch(
                     TranslationsDialogAction.UpdatePageSettingsValue(
-                        type as TranslationPageSettingsOption,
+                        type,
                         checked,
                     )
                 )

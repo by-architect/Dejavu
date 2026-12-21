@@ -22,6 +22,7 @@ import org.mozilla.fenix.dejavu.browser.BarsLayout
 import org.mozilla.fenix.dejavu.browser.FloatingButtonPlace
 import org.mozilla.fenix.dejavu.browser.LoadingColorsChoice
 import org.mozilla.fenix.dejavu.containers.ContainerPick
+import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.TipsMode
 import org.mozilla.fenix.dejavu.history.HistoryGrouping
 import org.mozilla.fenix.dejavu.menu.ActionsBarLayout
@@ -322,7 +323,7 @@ class DejavuSettings private constructor(context: Context) {
      */
     val tipsMode: StateFlow<TipsMode> = _tipsMode.asStateFlow()
 
-    /** Keys of the tips that were shown and closed, or whose gesture the user made. */
+    /** Keys of the tips the user acknowledged or hid. */
     val seenTips: StateFlow<Set<String>> = _seenTips.asStateFlow()
 
     /** Keys of the new things the user looked at, see [org.mozilla.fenix.dejavu.discover.NewThing]. */
@@ -348,13 +349,14 @@ class DejavuSettings private constructor(context: Context) {
     /** Remembers that the user looked at the new thing with [key]. */
     fun markNewThingSeen(key: String) = addKeys(_seenNewThings, KEY_SEEN_NEW_THINGS, listOf(key))
 
-    /**
-     * The newest version whose changes the tour of Dejavu 2.0 to 3.0 showed when it started, like "2.0", or `null`
-     * without one. The welcome pages tell an update from an older version by it.
-     */
-    var whatsNewSeen: String?
+    /** The latest chapter already shown, or the version a fresh install started with. */
+    val whatsNewSeen: String?
         get() = prefs.getString(KEY_WHATS_NEW_SEEN, null)
-        set(value) = prefs.edit { putString(KEY_WHATS_NEW_SEEN, value) }
+
+    internal fun markWhatsNewSeen() {
+        prefs.edit { putString(KEY_WHATS_NEW_SEEN, NewThing.WHATS_NEW.version) }
+        markNewThingSeen(NewThing.WHATS_NEW.key)
+    }
 
     /** When Clear data last deleted the data pages leave behind, like cookies, in milliseconds, or 0. */
     var clearedDataAt: Long
@@ -508,6 +510,15 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putString(KEY_COLLAPSED_PINS, updated.joinToString(",")) }
     }
 
+    internal fun tabSort(workspaceId: String): TabSort {
+        val key = prefs.getString(KEY_TAB_SORT + workspaceId, null)
+        return TabSort.entries.firstOrNull { it.key == key } ?: TabSort.MANUAL
+    }
+
+    internal fun setTabSort(workspaceId: String, sort: TabSort) {
+        prefs.edit { putString(KEY_TAB_SORT + workspaceId, sort.key) }
+    }
+
     /** Hides the essential [pinId] on this phone, or shows it again. */
     fun setEssentialHidden(pinId: String, hidden: Boolean) {
         val ids = if (hidden) _hiddenEssentials.value + pinId else _hiddenEssentials.value - pinId
@@ -641,9 +652,19 @@ class DejavuSettings private constructor(context: Context) {
     }
 
     /** Replaces every custom action with [actions], like restoring a backup does. */
-    fun replaceCustomActions(actions: List<CustomAction>) {
-        _customActions.value = actions
-        writeCustomActions()
+    fun replaceCustomActions(actions: List<CustomAction>): Boolean {
+        val json = actions.takeIf { it.isNotEmpty() }?.let { JSONArray(it.map(CustomAction::toJson)).toString() }
+        val encrypted = runCatching { secrets.putStringAndCommit(KEY_CUSTOM_ACTIONS, json) }
+        if (encrypted.getOrNull() == false) return false
+        val fallback = if (encrypted.isFailure) {
+            if (json == null || !secrets.putStringAndCommit(KEY_CUSTOM_ACTIONS, null)) return false
+            json
+        } else {
+            null
+        }
+        val saved = prefs.edit().putString(KEY_CUSTOM_ACTIONS, fallback).commit()
+        if (saved) _customActions.value = actions
+        return saved
     }
 
     private fun readKeys(key: String, default: List<TabAction>): List<String> =
@@ -789,6 +810,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_ESSENTIALS_SHOWN = "essentials_shown"
         private const val KEY_ESSENTIAL_NAMES = "essential_names"
         private const val KEY_COLLAPSED_PINS = "collapsed_pins"
+        private const val KEY_TAB_SORT = "tab_sort_"
         private const val KEY_HIDDEN_ESSENTIALS = "hidden_essentials"
         private const val KEY_BARS_LAYOUT = "bars_layout"
         private const val KEY_HOME_SEARCH_AT_BOTTOM = "home_search_at_bottom"
@@ -804,7 +826,7 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_AWAKE_TAB_LIMIT = "awake_tab_limit"
         private const val KEY_WELCOME_SEEN = "welcome_seen"
         private const val KEY_CLEARED_DATA_AT = "cleared_data_at"
-        private const val KEY_WHATS_NEW_SEEN = "whats_new_seen"
+        internal const val KEY_WHATS_NEW_SEEN = "whats_new_seen"
         private const val KEY_TIPS_ENABLED = "tips_enabled"
         private const val KEY_TIPS_MODE = "tips_mode"
         private const val KEY_SEEN_TIPS = "seen_tips"
@@ -849,6 +871,12 @@ fun resolveRowActions(keys: List<String>, place: ActionPlace, customActions: Lis
 /** The actions of the selection bar in display order, without the ones hidden with [hiddenKeys]. */
 fun resolveSelectionActions(hiddenKeys: Set<String>, customActions: List<CustomAction>): List<RowAction> =
     RowAction.available(ActionPlace.SELECTION, customActions).filter { it.key !in hiddenKeys }
+
+internal enum class TabSort(val key: String) {
+    LAST_OPENED("last_opened"),
+    LAST_USED("last_used"),
+    MANUAL("manual"),
+}
 
 /** A button of the home screen's bottom bar that the sidebar can leave out, see [SidebarLook.hiddenBarButtons]. */
 enum class BarButton(val key: String) {

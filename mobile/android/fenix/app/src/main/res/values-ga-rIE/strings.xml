@@ -19,8 +19,6 @@
   <string name="content_description_menu">Tuilleadh roghanna</string>
   <!-- Content description (not visible, for screen readers etc.): "Private Browsing" menu button. -->
   <string name="content_description_private_browsing">Brabhsáil Phríobháideach</string>
-  <!-- Content description (not visible, for screen readers etc.): "Normal Browsing" menu button. -->
-  <string name="content_description_normal_browsing">Gnáthbhrabhsáil</string>
   <!-- Placeholder text shown in the search bar before a user enters text for the default engine -->
   <string name="search_hint">Cuardaigh nó cuir seoladh isteach</string>
   <!-- Shorter placeholder text shown in the search bar when an additional action (voice search) is rendered alongside the hint. -->
@@ -109,8 +107,6 @@
   <string name="resync_button_content_description">Athshioncronú</string>
   <!-- Browser menu button that opens the find in page menu -->
   <string name="browser_menu_find_in_page">Aimsigh sa leathanach</string>
-  <!-- Browser menu button that opens the translations dialog, which has options to translate the current browser page. -->
-  <string name="browser_menu_translations">Aistrigh an leathanach seo</string>
   <!-- Browser menu button that open a share menu to share the current site -->
   <string name="browser_menu_share">Comhroinn</string>
   <!-- Browser menu button that goes to the homepage screen -->

@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
 import java.io.File
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -124,7 +125,9 @@ internal object AutoBackup {
         val app = context.applicationContext
         if (appContext != null) return
         appContext = app
+        val started = System.currentTimeMillis()
         scope.launch(Dispatchers.IO) {
+            clearInterruptedRestores(app.cacheDir, started)
             takeRestored(app)?.let { complete ->
                 val message = if (complete) R.string.dejavu_backup_restored else R.string.dejavu_backup_restore_failed
                 withContext(Dispatchers.Main) {
@@ -143,12 +146,12 @@ internal object AutoBackup {
             if (System.currentTimeMillis() - _status.value.lastAt >= DAY_MS) requestBackup()
         }
         scope.launch(Dispatchers.IO) {
-            for (request in requests) {
+            while (requests.receiveCatching().isSuccess) {
                 delay(settleMs)
                 // The changes made while waiting go into this backup too.
                 var more = requests.tryReceive().isSuccess
                 while (more) more = requests.tryReceive().isSuccess
-                runCatching { backUp(app, BackupKind.AUTO, force = false) }
+                backupAttempt { backUp(app, BackupKind.AUTO, force = false) }
                     .onFailure { logger.warn("Backing up by itself failed", it) }
             }
         }
@@ -162,15 +165,12 @@ internal object AutoBackup {
     /** Makes a backup now, even if nothing changed since the last one. Returns whether it was written. */
     suspend fun backUpNow(context: Context): Boolean = backUp(context.applicationContext, BackupKind.AUTO, force = true)
 
-    /** Backs up how things are just before a restore replaces them, see [BackupKind.BEFORE_RESTORE]. */
-    suspend fun backUpBeforeRestore(context: Context) {
-        runCatching { backUp(context.applicationContext, BackupKind.BEFORE_RESTORE, force = true, evenIfPaused = true) }
-            .onFailure { logger.warn("Backing up before a restore failed", it) }
-    }
+    /** Saves a recovery copy and pauses automatic backups until restart only if the copy succeeded. */
+    suspend fun backUpBeforeRestore(context: Context): Boolean =
+        backUp(context.applicationContext, BackupKind.BEFORE_RESTORE, force = true)
 
-    /** Stops backing up until Dejavu restarts, as a restore is changing everything. */
-    fun pause() {
-        paused = true
+    fun resumeAfterFailedRestart() {
+        paused = false
     }
 
     /** Remembers how a restore went, to tell once Dejavu started again. */
@@ -187,7 +187,13 @@ internal object AutoBackup {
     fun setKeep(context: Context, keep: Int) {
         prefs(context).edit { putInt(KEY_KEEP, keep) }
         _status.value = _status.value.copy(keep = keep)
-        appContext?.let { app -> CoroutineScope(Dispatchers.IO).launch { runCatching { prune(folder(app), keep) } } }
+        appContext?.let { app ->
+            CoroutineScope(Dispatchers.IO).launch {
+                mutex.withLock {
+                    if (!paused && _status.value.keep == keep) runCatching { prune(folder(app), keep) }
+                }
+            }
+        }
     }
 
     /**
@@ -228,7 +234,8 @@ internal object AutoBackup {
     suspend fun list(context: Context): List<BackupFile> = withContext(Dispatchers.IO) {
         val picked = folder(context).takeIf { it is BackupFolder.Picked }
         val fromPicked = picked?.let { runCatching { it.list() }.getOrDefault(emptyList()) }.orEmpty()
-        (fromPicked + internalFolder(context).list())
+        // A failed write in the picked folder can leave a partial file alongside its working internal fallback.
+        (internalFolder(context).list() + fromPicked)
             .distinctBy { it.name }
             .sortedByDescending { it.name.filter(Char::isDigit) }
     }
@@ -251,60 +258,71 @@ internal object AutoBackup {
      * one is less than a day old; [force] makes one anyway. A picked folder Dejavu can no longer write to gives way to
      * the one inside Dejavu, so a backup is still made, and the status tells it failed.
      */
-    @Suppress("ReturnCount")
     private suspend fun backUp(
         context: Context,
         kind: BackupKind,
         force: Boolean,
-        evenIfPaused: Boolean = false,
-    ): Boolean = withContext(Dispatchers.IO) { backUpLocked(context, kind, force, evenIfPaused) }
-
-    @Suppress("ReturnCount")
-    private suspend fun backUpLocked(
-        context: Context,
-        kind: BackupKind,
-        force: Boolean,
-        evenIfPaused: Boolean,
-    ): Boolean = mutex.withLock {
-            if (paused && !evenIfPaused) return@withLock false
+    ): Boolean = withContext(Dispatchers.IO) {
+        mutex.withLock {
+            if (paused) return@withLock false
             if (!force && !prefs(context).getBoolean(KEY_ENABLED, true)) return@withLock false
             _status.value = _status.value.copy(running = true)
             try {
-                val backups = DejavuBackups(context)
-                val backup = backups.collect(kind)
-                val fingerprint = BackupJson.fingerprint(BackupJson.toJson(backup))
-                val prefs = prefs(context)
-                val lastAt = prefs.getLong(KEY_LAST_AT, 0L)
-                val unchanged = fingerprint == prefs.getString(KEY_LAST_FINGERPRINT, null)
-                if (!force && unchanged && backup.createdAt - lastAt < DAY_MS) return@withLock true
-                val name = BackupZip.name(backup.createdAt, kind)
-                val wanted = folder(context)
-                val written = withContext(Dispatchers.IO) {
-                    runCatching { backups.write(wanted.create(name), backup) }.isSuccess ||
-                        (wanted is BackupFolder.Picked && runCatching {
-                            backups.write(internalFolder(context).create(name), backup)
-                        }.isSuccess)
+                val written = backupAttempt { backUpLocked(context, kind, force) }.getOrElse { error ->
+                    logger.warn("Backing up failed", error)
+                    prefs(context).edit { putBoolean(KEY_FAILED, true) }
+                    false
                 }
-                val failed = !written || (wanted is BackupFolder.Picked && !wanted.isWritable)
-                prefs.edit {
-                    putBoolean(KEY_FAILED, failed)
-                    if (written) {
-                        putLong(KEY_LAST_AT, backup.createdAt)
-                        putString(KEY_LAST_FILE, name)
-                        putString(KEY_LAST_FINGERPRINT, fingerprint)
-                    }
-                }
-                withContext(Dispatchers.IO) {
-                    val keep = prefs.getInt(KEY_KEEP, DEFAULT_KEEP)
-                    runCatching { prune(wanted, keep) }
-                    if (wanted is BackupFolder.Picked) runCatching { prune(internalFolder(context), keep) }
-                }
+                if (written && kind == BackupKind.BEFORE_RESTORE) paused = true
                 written
             } finally {
                 refreshStatus(context)
                 _status.value = _status.value.copy(running = false)
             }
         }
+    }
+
+    private suspend fun backUpLocked(context: Context, kind: BackupKind, force: Boolean): Boolean {
+        val backups = DejavuBackups(context)
+        val backup = backups.collect(kind)
+        val fingerprint = BackupJson.fingerprint(BackupJson.toJson(backup))
+        val prefs = prefs(context)
+        val lastAt = prefs.getLong(KEY_LAST_AT, 0L)
+        val unchanged = fingerprint == prefs.getString(KEY_LAST_FINGERPRINT, null)
+        if (!force && unchanged && backup.createdAt - lastAt < DAY_MS) return true
+        // The one the user asked for with Back up now is marked, so a later one in the same hour does not replace it.
+        val made = BackupZip.name(backup.createdAt, kind)
+        val asked = force && kind == BackupKind.AUTO
+        val name = availableName(if (asked) made.removeSuffix(".zip") + ASKED_MARK + ".zip" else made, list(context))
+        val wanted = folder(context)
+        val saved = backupAttempt {
+            wanted.write(name) { backups.write(it, backup) }
+            wanted
+        }.getOrElse { error ->
+            if (wanted !is BackupFolder.Picked) throw error
+            logger.warn("Saving in the chosen folder failed", error)
+            internalFolder(context).also { folder -> folder.write(name) { backups.write(it, backup) } }
+        }
+        val failed = saved !== wanted || (wanted is BackupFolder.Picked && !wanted.isWritable)
+        prefs.edit {
+            putBoolean(KEY_FAILED, failed)
+            putLong(KEY_LAST_AT, backup.createdAt)
+            putString(KEY_LAST_FILE, name)
+            putString(KEY_LAST_FINGERPRINT, fingerprint)
+        }
+        // A restore still needs to reopen its source archive, which may be the oldest unpinned backup.
+        if (kind != BackupKind.BEFORE_RESTORE) {
+            runCatching { prune(saved, prefs.getInt(KEY_KEEP, DEFAULT_KEEP)) }
+        }
+        return true
+    }
+
+    private fun availableName(name: String, files: List<BackupFile>): String {
+        val taken = files.mapTo(mutableSetOf()) { BackupZip.pinnedName(it.name, pinned = false) }
+        if (name !in taken) return name
+        val base = name.removeSuffix(".zip")
+        return generateSequence(1) { it + 1 }.map { "$base-$it.zip" }.first { it !in taken }
+    }
 
     /**
      * Pins [file], or unpins it for `false`, see [BackupFile.pinned]: a pinned backup stays besides the newest
@@ -317,11 +335,36 @@ internal object AutoBackup {
         }
     }
 
-    /** Deletes the oldest automatic backups of [folder] that are not pinned, so only the newest [keep] of them stay. */
+    /** Deletes the automatic backups of [folder] that [prunable] picks. */
     @VisibleForTesting
     internal fun prune(folder: BackupFolder, keep: Int) {
-        folder.list().filterNot { it.pinned }.drop(keep.coerceAtLeast(1)).forEach { it.delete() }
+        prunable(folder.list(), keep).forEach { it.delete() }
     }
+
+    /**
+     * The backups of [files], newest first, that are not kept: an automatic backup made by itself in the same hour as
+     * a newer one, which already holds its changes, so a burst of changes leaves one backup instead of pushing older
+     * ones out, and then all but the newest [keep]. Pinned backups always stay, and one made with Back up now is not
+     * replaced within its hour.
+     */
+    @VisibleForTesting
+    internal fun prunable(files: List<BackupFile>, keep: Int): List<BackupFile> {
+        val hours = mutableSetOf<String>()
+        val (counted, sameHour) = files.filterNot { it.pinned }.partition { file ->
+            val hour = HOUR_OF_AUTO_BACKUP.find(file.name)?.groupValues?.get(1)
+            val asked = ASKED_NAME.containsMatchIn(file.name)
+            hour == null || file.kind != BackupKind.AUTO || asked || hours.add(hour)
+        }
+        return sameHour + counted.drop(keep.coerceAtLeast(1))
+    }
+
+    // The hour an automatic backup was made in, from its name, see BackupZip.name.
+    private val HOUR_OF_AUTO_BACKUP = Regex("^dejavu-auto-(\\d{4}-\\d{2}-\\d{2}-\\d{2})\\d{4}")
+
+    // The end of the name of a backup made with Back up now, before ".zip", and of its other names: renamed when it
+    // took the name of another one made the same second, see availableName, and pinned.
+    private const val ASKED_MARK = "-now"
+    private val ASKED_NAME = Regex("$ASKED_MARK(-\\d+)?(-pinned)?\\.zip$")
 
     private fun internalFolder(context: Context) = BackupFolder.Internal(File(context.filesDir, INTERNAL_FOLDER))
 
@@ -334,7 +377,7 @@ internal object AutoBackup {
     private fun takeRestored(context: Context): Boolean? {
         val prefs = prefs(context)
         if (!prefs.contains(KEY_RESTORED)) return null
-        val complete = prefs.getBoolean(KEY_RESTORED, true)
+        val complete = prefs.getBoolean(KEY_RESTORED, true) && !GeckoPrefs.hasPendingRestore(context)
         prefs.edit { remove(KEY_RESTORED) }
         return complete
     }
@@ -378,6 +421,7 @@ internal object AutoBackup {
                             }
                         }
                         path?.startsWith(GECKO_PERMISSIONS) == true -> requestBackup()
+                        path == ExtensionBackup.DATABASE && event and FileObserver.MODIFY == 0 -> requestBackup()
                     }
                 }
             }
@@ -422,4 +466,16 @@ internal object AutoBackup {
                 .collect { requestBackup() }
         }
     }
+}
+
+private suspend fun <T> backupAttempt(block: suspend () -> T): Result<T> =
+    runCatching { block() }.onFailure { error ->
+        if (error !is Exception || error is CancellationException) throw error
+    }
+
+internal fun clearInterruptedRestores(cache: File, started: Long) {
+    val restoreDirectory = Regex("(extension|wallpaper)-restore-[0-9a-f-]{36}")
+    cache.listFiles().orEmpty().filter {
+        restoreDirectory.matches(it.name) && it.isDirectory && it.lastModified() < started
+    }.forEach { it.deleteRecursively() }
 }

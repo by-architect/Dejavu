@@ -31,12 +31,16 @@ import mozilla.components.feature.share.RecentAppsStorage
 import mozilla.components.support.utils.ext.packageManagerCompatHelper
 import org.mozilla.fenix.R
 import org.mozilla.fenix.databinding.FragmentShareBinding
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.showsIn
+import org.mozilla.fenix.dejavu.features.dataStartVersion
+import org.mozilla.fenix.dejavu.settings.dejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.share.DefaultShareController.Companion.ACTION_COPY_LINK_TO_CLIPBOARD
 import org.mozilla.fenix.share.listadapters.AppShareOption
-import org.mozilla.fenix.theme.DefaultThemeProvider
 import org.mozilla.fenix.theme.FirefoxTheme
+import org.mozilla.fenix.theme.getThemeProvider
 
 class ShareFragment : AppCompatDialogFragment() {
 
@@ -140,10 +144,16 @@ class ShareFragment : AppCompatDialogFragment() {
             shareCloseView.setGroup(args.shareGroupTitle, args.shareGroupColor)
         }
         shareToAppsView = ShareToAppsView(binding.appsShareLayout, shareInteractor)
+        val settings = dejavuSettings()
+        if (Tip.SHARE_APP.key !in settings.seenTips.value &&
+            Tip.SHARE_APP.showsIn(settings.tipsMode.value, requireContext().dataStartVersion())
+        ) {
+            shareToAppsView.showShareTip(binding.shareWrapper)
+        }
 
         binding.savePdf.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         binding.savePdf.setContent {
-            FirefoxTheme(theme = DefaultThemeProvider.provideTheme()) {
+            FirefoxTheme(theme = getThemeProvider().provideNonPrivateTheme()) {
                 SaveToPDFItem {
                     shareInteractor.onSaveToPDF(tabId = args.sessionId)
                 }
@@ -152,7 +162,7 @@ class ShareFragment : AppCompatDialogFragment() {
 
         binding.print.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
         binding.print.setContent {
-            FirefoxTheme(theme = DefaultThemeProvider.provideTheme()) {
+            FirefoxTheme(theme = getThemeProvider().provideNonPrivateTheme()) {
                 PrintItem {
                     shareInteractor.onPrint(tabId = args.sessionId)
                 }

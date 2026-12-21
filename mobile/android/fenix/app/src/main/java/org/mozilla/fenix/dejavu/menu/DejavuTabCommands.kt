@@ -25,12 +25,12 @@ import org.mozilla.fenix.dejavu.actions.ActionContext
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.CustomActionRunner
 import org.mozilla.fenix.dejavu.actions.ShareActionRunner
-import org.mozilla.fenix.dejavu.browser.DejavuSearchStart
 import org.mozilla.fenix.dejavu.browser.NewTabSearch
 import org.mozilla.fenix.dejavu.browser.SavePage
 import org.mozilla.fenix.dejavu.browser.SearchBackdrop
 import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
+import org.mozilla.fenix.dejavu.discover.newThing
 import org.mozilla.fenix.dejavu.home.ClosedTabReopener
 import org.mozilla.fenix.dejavu.home.folderPathOf
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
@@ -57,6 +57,7 @@ internal class DejavuTabCommands(
      * @return Whether [item] was carried out.
      */
     fun run(item: MoreMenuItem, workspaces: WorkspaceState): Boolean {
+        item.newThing?.let { settings.markNewThingSeen(it.key) }
         val pin = workspaces.pinOf(tab.id)
         when (item) {
             MoreMenuItem.SAVE_PAGE -> SavePage.save(appContext, tab)
@@ -164,7 +165,6 @@ internal fun openNewTab(
         return
     }
     NewTabSearch.start(tab.id)
-    if (DejavuSettings.get(navController.context).barsLayout.value.addressBarAtBottom) DejavuSearchStart.fromBottom()
     SearchBackdrop.capturePage(tab.id) {
         navController.navigate(
             NavGraphDirections.actionGlobalHome(focusOnAddressBar = true, sessionToStartSearchFor = tab.id),

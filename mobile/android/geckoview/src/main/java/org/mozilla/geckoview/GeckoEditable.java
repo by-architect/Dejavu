@@ -41,6 +41,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.util.ArrayDeque;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.mozilla.gecko.GeckoEditableChild;
@@ -82,11 +83,9 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
   private final ConcurrentLinkedQueue<Action> mActions;
   private KeyCharacterMap mKeyMap;
 
-  // mIcRunHandler is the Handler that currently runs Gecko-to-IC Runnables
-  // mIcPostHandler is the Handler to post Gecko-to-IC Runnables to
-  // The two can be different when switching from one handler to another
-  private Handler mIcRunHandler;
-  private Handler mIcPostHandler;
+  private volatile Handler mIcHandler;
+  private Handler mPendingIcHandler;
+  private final ArrayDeque<Runnable> mPendingIcTasks = new ArrayDeque<>();
 
   // Parent process child used as a default for key events.
   /* package */ IGeckoEditableChild mDefaultChild; // Used by IC thread.
@@ -533,8 +532,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
     static final int TYPE_SET_SPAN = 2;
     // For Editable.removeSpan() call; use with onImeSynchronize
     static final int TYPE_REMOVE_SPAN = 3;
-    // For switching handler; use with onImeSynchronize
-    static final int TYPE_SET_HANDLER = 4;
 
     final int mType;
     int mStart;
@@ -542,7 +539,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
     CharSequence mSequence;
     Object mSpanObject;
     int mSpanFlags;
-    Handler mHandler;
 
     Action(final int type) {
       mType = type;
@@ -616,12 +612,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       action.mSpanObject = object;
       return action;
     }
-
-    static Action newSetHandler(final Handler handler) {
-      final Action action = new Action(TYPE_SET_HANDLER);
-      action.mHandler = handler;
-      return action;
-    }
   }
 
   private void icOfferAction(final Action action) {
@@ -636,7 +626,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
 
     switch (action.mType) {
       case Action.TYPE_EVENT:
-      case Action.TYPE_SET_HANDLER:
         break;
 
       case Action.TYPE_SET_SPAN:
@@ -679,7 +668,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
   private void icPerformAction(final Action action) throws RemoteException {
     switch (action.mType) {
       case Action.TYPE_EVENT:
-      case Action.TYPE_SET_HANDLER:
         mFocusedChild.onImeSynchronize();
         break;
 
@@ -847,7 +835,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
     mProxy =
         (Editable) Proxy.newProxyInstance(Editable.class.getClassLoader(), PROXY_INTERFACES, this);
 
-    mIcRunHandler = mIcPostHandler = ThreadUtils.getUiHandler();
+    mIcHandler = ThreadUtils.getUiHandler();
   }
 
   @Override // IGeckoEditableParent
@@ -866,7 +854,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       Log.d(LOGTAG, "setListener " + newListener);
     }
 
-    mIcPostHandler.post(
+    postToInputConnection(
         new Runnable() {
           @Override
           public void run() {
@@ -880,11 +868,11 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
   }
 
   private boolean onIcThread() {
-    return mIcRunHandler.getLooper() == Looper.myLooper();
+    return mIcHandler.getLooper() == Looper.myLooper();
   }
 
   private void assertOnIcThread() {
-    ThreadUtils.assertOnThread(mIcRunHandler.getLooper().getThread(), AssertBehavior.THROW);
+    ThreadUtils.assertOnThread(mIcHandler.getLooper().getThread(), AssertBehavior.THROW);
   }
 
   private Object getField(final Object obj, final String field, final Object def) {
@@ -1456,48 +1444,51 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
 
   @Override // SessionTextInput.EditableClient
   public Handler setInputConnectionHandler(final Handler handler) {
-    if (handler == mIcRunHandler) {
-      return mIcRunHandler;
+    // Drain the old handler locally. A Gecko reply can be lost on blur or a full text
+    // reset, and waiting for it here can block the UI thread indefinitely.
+    synchronized (mPendingIcTasks) {
+      if (mPendingIcHandler == null) {
+        if (handler == mIcHandler || !mIcHandler.post(this::switchInputConnectionHandler)) {
+          return mIcHandler;
+        }
+      }
+      mPendingIcHandler = handler;
+      return mIcHandler;
     }
-    if (DEBUG) {
-      assertOnIcThread();
+  }
+
+  private void switchInputConnectionHandler() {
+    synchronized (mPendingIcTasks) {
+      final boolean changed = mIcHandler != mPendingIcHandler;
+      mIcHandler = mPendingIcHandler;
+      mPendingIcHandler = null;
+      while (!mPendingIcTasks.isEmpty()) {
+        mIcHandler.post(mPendingIcTasks.remove());
+      }
+      if (changed) {
+        // Android keeps the old looper until it asks for the input connection again.
+        mIcHandler.post(this::icRestartAfterSwitch);
+      }
     }
+  }
 
-    // There are three threads at this point: Gecko thread, old IC thread, and new IC
-    // thread, and we want to safely switch from old IC thread to new IC thread.
-    // We first send a TYPE_SET_HANDLER action to the Gecko thread; this ensures that
-    // the Gecko thread is stopped at a known point. At the same time, the old IC
-    // thread blocks on the action; this ensures that the old IC thread is stopped at
-    // a known point. Finally, inside the Gecko thread, we post a Runnable to the old
-    // IC thread; this Runnable switches from old IC thread to new IC thread. We
-    // switch IC thread on the old IC thread to ensure any pending Runnables on the
-    // old IC thread are processed before we switch over. Inside the Gecko thread, we
-    // also post a Runnable to the new IC thread; this Runnable blocks until the
-    // switch is complete; this ensures that the new IC thread won't accept
-    // InputConnection calls until after the switch.
-
-    handler.post(
-        new Runnable() { // Make the new IC thread wait.
-          @Override
-          public void run() {
-            synchronized (handler) {
-              while (mIcRunHandler != handler) {
-                try {
-                  handler.wait();
-                } catch (final InterruptedException e) {
-                }
-              }
-            }
-          }
-        });
-
-    icOfferAction(Action.newSetHandler(handler));
-    return handler;
+  private void icRestartAfterSwitch() {
+    if (mListener != null && mFocusedChild != null) {
+      icRestartInput(
+          GeckoSession.TextInputDelegate.RESTART_REASON_CONTENT_CHANGE,
+          /* toggleSoftInput */ false);
+    }
   }
 
   @Override // SessionTextInput.EditableClient
   public void postToInputConnection(final Runnable runnable) {
-    mIcPostHandler.post(runnable);
+    synchronized (mPendingIcTasks) {
+      if (mPendingIcHandler != null) {
+        mPendingIcTasks.add(runnable);
+      } else {
+        mIcHandler.post(runnable);
+      }
+    }
   }
 
   @Override // SessionTextInput.EditableClient
@@ -1522,25 +1513,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
     } catch (final RemoteException e) {
       Log.e(LOGTAG, "Remote call to insert image failed", e);
     }
-  }
-
-  private void geckoSetIcHandler(final Handler newHandler) {
-    // On Gecko or binder thread.
-    mIcPostHandler.post(
-        new Runnable() { // posting to old IC thread
-          @Override
-          public void run() {
-            synchronized (newHandler) {
-              mIcRunHandler = newHandler;
-              newHandler.notify();
-            }
-          }
-        });
-
-    // At this point, all future Runnables should be posted to the new IC thread, but
-    // we don't switch mIcRunHandler yet because there may be pending Runnables on the
-    // old IC thread still waiting to run.
-    mIcPostHandler = newHandler;
   }
 
   private void geckoActionReply(final Action action) {
@@ -1627,10 +1599,6 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       case Action.TYPE_REMOVE_SPAN:
         mText.currentRemoveSpan(action.mSpanObject);
         break;
-
-      case Action.TYPE_SET_HANDLER:
-        geckoSetIcHandler(action.mHandler);
-        break;
     }
   }
 
@@ -1689,7 +1657,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       }
     }
 
-    mIcPostHandler.post(
+    postToInputConnection(
         new Runnable() {
           @Override
           public void run() {
@@ -1818,7 +1786,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       return;
     }
 
-    mIcPostHandler.post(
+    postToInputConnection(
         new Runnable() {
           @Override
           public void run() {
@@ -2259,7 +2227,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
 
     // It is ready to synchronize Java text with Gecko text when no more input events is
     // dispatched.
-    mIcPostHandler.post(
+    postToInputConnection(
         new Runnable() {
           @Override
           public void run() {
@@ -2391,7 +2359,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       return;
     }
 
-    mIcPostHandler.post(
+    postToInputConnection(
         new Runnable() {
           @Override
           public void run() {
@@ -2415,7 +2383,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       return;
     }
 
-    mIcPostHandler.post(
+    postToInputConnection(
         new Runnable() {
           @Override
           public void run() {
@@ -2718,6 +2686,7 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
       final @NonNull KeyEvent event) {
     if (keyCode == KeyEvent.KEYCODE_UNKNOWN) {
       // KEYCODE_UNKNOWN means the characters are in KeyEvent.getCharacters()
+      @SuppressWarnings("deprecation")
       final String str = event.getCharacters();
       for (int i = 0; i < str.length(); i++) {
         final KeyEvent charEvent = getCharKeyEvent(str.charAt(i));
@@ -2747,8 +2716,9 @@ import org.mozilla.geckoview.SessionTextInput.EditableListener.IMEState;
   /** Get a key that represents a given character. */
   private static KeyEvent getCharKeyEvent(final char c) {
     final long time = SystemClock.uptimeMillis();
-    return new KeyEvent(
-        time, time, KeyEvent.ACTION_MULTIPLE, KeyEvent.KEYCODE_UNKNOWN, /* repeat */ 0) {
+    @SuppressWarnings("deprecation")
+    final int action = KeyEvent.ACTION_MULTIPLE;
+    return new KeyEvent(time, time, action, KeyEvent.KEYCODE_UNKNOWN, /* repeat */ 0) {
       @Override
       public int getUnicodeChar() {
         return c;

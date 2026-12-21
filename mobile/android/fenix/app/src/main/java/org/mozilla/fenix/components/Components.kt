@@ -59,6 +59,7 @@ import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.components.appstate.AppState
 import org.mozilla.fenix.components.appstate.setup.checklist.SetupChecklistState
 import org.mozilla.fenix.components.appstate.setup.checklist.getSetupChecklistCollection
+import org.mozilla.fenix.components.appstate.sports.SportsWidgetState
 import org.mozilla.fenix.components.bookmarks.lastSavedFolderCache
 import org.mozilla.fenix.components.ipprotection.IPProtection
 import org.mozilla.fenix.components.ipprotection.IPProtectionAuthSources
@@ -74,6 +75,7 @@ import org.mozilla.fenix.crashes.CrashReportingAppMiddleware
 import org.mozilla.fenix.crashes.SettingsCrashReportCache
 import org.mozilla.fenix.datastore.customizedBrowserMenuInfoDataStore
 import org.mozilla.fenix.datastore.pocketStoriesSelectedCategoriesDataStore
+import org.mozilla.fenix.dejavu.settings.SettingsSearch
 import org.mozilla.fenix.distributions.DefaultDistributionBrowserStoreProvider
 import org.mozilla.fenix.distributions.DefaultDistributionProviderChecker
 import org.mozilla.fenix.distributions.DefaultDistributionSettings
@@ -150,7 +152,7 @@ class Components(
             applicationScope,
         )
     }
-    val services by lazy { Services(context, core.store, backgroundServices.accountManager) }
+    val services by lazy { Services(context, core.store, backgroundServices.accountManager, settings) }
     val core by lazy {
         Core(context, analytics.crashReporter, strictMode, performance.visualCompletenessQueue, applicationScope)
     }
@@ -336,6 +338,7 @@ class Components(
                                 },
                             recentHistory = emptyList(),
                             setupChecklistState = setupChecklistState(),
+                            sportsWidgetState = setupSportsWidgetState(),
                         )
                         .run { filterState(blocklistHandler) },
                 middlewares =
@@ -403,6 +406,12 @@ class Components(
             browserUseCases = { useCases.fenixBrowserUseCases },
         )
     }
+
+    private fun setupSportsWidgetState() =
+        SportsWidgetState(
+            isFeatureEnabled = settings.enableHomepageWrexhamWidget,
+            isVisible = settings.showHomepageWrexhamWidget,
+        )
 
     private fun setupChecklistState() =
         if (settings.showSetupChecklist) {
@@ -475,6 +484,10 @@ class Components(
     }
 
     private fun createSettingsIndexerExclusions(): Set<String> = buildSet {
+        if (!settings.openLinksInYoutubeFeatureEnabled) {
+            addAll(SettingsSearch.youtubeLinkOptions(context::getString).keys)
+        }
+
         if (!settings.isAutofillSupported) {
             add(context.getString(R.string.pref_key_passwords))
             add(context.getString(R.string.pref_key_credit_cards))
@@ -501,6 +514,8 @@ class Components(
     val ads by lazy {
         Ads(context = context)
     }
+
+    val sports by lazy { Sports(context = context, crashReporter = analytics.crashReporter) }
 
     val relayEligibilityStore by lazy {
         RelayEligibilityStore(middleware = listOf(ClearLastUsedMiddleware()))
@@ -605,6 +620,7 @@ class Components(
                 DefaultTabRepository(
                     browserStore = core.store,
                     tabsUseCases = useCases.tabsUseCases,
+                    fenixBrowserUseCases = useCases.fenixBrowserUseCases,
                 ),
             tabGroupRepository = core.tabGroupRepository,
             isInactiveTabsEnabled = settings::inactiveTabsAreEnabled,

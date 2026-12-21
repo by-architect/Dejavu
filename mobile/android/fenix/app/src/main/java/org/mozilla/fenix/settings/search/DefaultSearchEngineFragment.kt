@@ -11,6 +11,8 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import mozilla.components.support.ktx.android.view.hideKeyboard
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.NewThings
 import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
 import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.ext.showToolbar
@@ -26,6 +28,11 @@ class DefaultSearchEngineFragment : PreferenceFragmentCompat(), SystemInsetsPadd
         super.onResume()
         view?.hideKeyboard()
         showToolbar(getString(R.string.preferences_default_search_engine))
+    }
+
+    override fun onPause() {
+        super.onPause()
+        NewThings.seen(requireContext(), NewThing.STARTPAGE)
     }
 
     override fun onPreferenceTreeClick(preference: Preference): Boolean {

@@ -90,9 +90,6 @@ import org.mozilla.fenix.dejavu.workspaces.WorkspaceTheme
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpaper
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceWallpapers
 
-/** The welcome pages, in the order they show. */
-internal enum class WelcomePage { INTRO, SEARCH, LOOK, BARS, THEME, ADS, DEFAULT_BROWSER, SYNC }
-
 /**
  * The welcome pages, on [page]: the progress and Skip above, Back and Next below. Behind them is the look of the
  * workspace shown, so a wallpaper or colors picked on the way show at once. A page moving on sinks away as the next

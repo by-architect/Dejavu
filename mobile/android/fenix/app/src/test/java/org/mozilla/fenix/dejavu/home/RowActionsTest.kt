@@ -11,10 +11,14 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mozilla.fenix.dejavu.actions.ActionPlace
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.actions.HttpMethod
 import org.mozilla.fenix.dejavu.actions.RowAction
+import org.mozilla.fenix.dejavu.actions.ShareTarget
 import org.mozilla.fenix.dejavu.actions.TabAction
+import org.mozilla.fenix.dejavu.actions.shareTarget
+import org.mozilla.fenix.dejavu.settings.resolveSelectionActions
 import org.mozilla.fenix.dejavu.workspaces.PinKind
 import org.mozilla.fenix.dejavu.workspaces.PinnedItem
 import org.mozilla.fenix.dejavu.workspaces.SyncedDevice
@@ -40,6 +44,33 @@ class RowActionsTest {
     private fun keys(actions: List<RowAction>) = actions.map { it.key }
 
     private val close = listOf(RowAction.BuiltIn(TabAction.CLOSE))
+
+    @Test
+    fun `WhatsApp appears beside Share for selections with links and stays off private tabs and rows`() {
+        val actions = resolveSelectionActions(emptySet(), emptyList())
+        val whatsApp = actions[keys(actions).indexOf("share") + 1]
+        val privateTab = createTab(url = "https://private.example/", id = "private", private = true)
+
+        assertEquals("whatsapp", whatsApp.key)
+        assertEquals("com.whatsapp", whatsApp.shareTarget?.packageName)
+        assertTrue(whatsApp.appliesTo(ActionTargets(tabs = listOf(awake))))
+        assertTrue(whatsApp.appliesTo(ActionTargets(tabs = listOf(awake, asleep), restricted = true)))
+        assertFalse(whatsApp.appliesTo(ActionTargets(tabs = listOf(privateTab))))
+        assertFalse(whatsApp.appliesTo(ActionTargets()))
+        assertEquals(setOf(ActionPlace.SELECTION), TabAction.WHATSAPP.places)
+    }
+
+    @Test
+    fun `an existing WhatsApp shortcut replaces the default but a contact shortcut keeps both`() {
+        val target = ShareTarget("com.whatsapp", "Picker")
+        val app = CustomAction.shareAction("app", "WhatsApp", target)
+        val contact = CustomAction.shareAction("person", "Alice", target.copy(recipient = "+15551234567"))
+
+        val withApp = resolveSelectionActions(emptySet(), listOf(app, contact))
+        assertEquals(listOf("custom:app", "custom:person"), keys(withApp.filter { it.shareTarget != null }))
+        val withContact = resolveSelectionActions(emptySet(), listOf(contact))
+        assertEquals(listOf("whatsapp", "custom:person"), keys(withContact.filter { it.shareTarget != null }))
+    }
 
     @Test
     fun `Close puts an awake pinned tab to sleep, and unpins it once it sleeps or is closed`() {
@@ -93,7 +124,7 @@ class RowActionsTest {
 
     @Test
     fun `in the workspace of a device, tabs can only be opened and closed, and Close sleeps then unpins pinned ones`() {
-        val everything = TabAction.entries.map { RowAction.BuiltIn(it) }
+        val everything = TabAction.entries.filter { ActionPlace.UNPINNED_ROWS in it.places }.map { RowAction.BuiltIn(it) }
         val tab = ActionTargets(tabs = listOf(asleep), restricted = true)
         val pinned = ActionTargets.ofPin(pin("a", awake.id), awake, restricted = true)
 

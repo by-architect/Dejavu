@@ -5,7 +5,6 @@
 package org.mozilla.fenix.dejavu.home
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
@@ -35,19 +34,24 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.ui.icons.R as iconsR
+import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.closeOnMiddleClick
 import org.mozilla.fenix.dejavu.browser.tabZoomTarget
 import org.mozilla.fenix.dejavu.containers.ContainerRecord
@@ -55,6 +59,7 @@ import org.mozilla.fenix.dejavu.containers.color
 import org.mozilla.fenix.dejavu.discover.Tip
 import org.mozilla.fenix.dejavu.discover.TipGesture
 import org.mozilla.fenix.dejavu.discover.tipTarget
+import org.mozilla.fenix.dejavu.ui.DejavuAccent
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.workspaces.PinnedItem
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
@@ -64,10 +69,8 @@ private val TileGap = 8.dp
 private val MinTileWidth = 64.dp
 private val TileShape = RoundedCornerShape(14.dp)
 private const val MIN_COLUMNS = 3
-private const val DIMMED_ALPHA = 0.55f
-private const val LIGHT_DIMMED_ALPHA = 0.8f
-private const val CLOSED_TILE_ALPHA = 0.5f
-private const val OPEN_OUTLINE_ALPHA = 0.5f
+private const val DIMMED_ALPHA = 0.7f
+private const val ACCENT_ALPHA = 0.25f
 
 /**
  * An essential being reordered.
@@ -124,7 +127,7 @@ internal fun EssentialsGrid(
             .fillMaxWidth()
             .padding(horizontal = 8.dp)
             .clip(shape)
-            .border(2.dp, if (isDropTarget) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
+            .background(if (isDropTarget) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             .padding(4.dp),
     ) {
         val columns = ((maxWidth + TileGap) / (MinTileWidth + TileGap)).toInt().coerceAtLeast(MIN_COLUMNS)
@@ -292,42 +295,40 @@ private fun EssentialTile(
 ) {
     val title = item.label(tab)
     val isAwake = tab?.isAwake == true
+    val status = stringResource(
+        when {
+            isAwake -> R.string.dejavu_essential_awake
+            tab != null -> R.string.dejavu_essential_sleeping
+            else -> R.string.dejavu_essential_closed
+        },
+    )
     val colors = MaterialTheme.colorScheme
-    val light = colors.surface.luminance() > colors.onSurface.luminance()
-    // Like tab rows, an open essential stands out: a solid tile with an outline, the shown one in the accent color.
-    // A closed or sleeping one is faded.
+    val shades = LocalHomeShades.current
+    val highlighted = isDragged || (isCurrent && selection == null)
     val background = when {
         selection == true -> colors.secondaryContainer
-        isAwake || isCurrent -> colors.surfaceContainerHighest
-        light -> colors.surfaceContainerHigh
-        else -> colors.surfaceContainerHigh.copy(alpha = CLOSED_TILE_ALPHA)
-    }
-    val outline = when {
-        isDragged || (isCurrent && selection == null) -> colors.primary
-        isAwake && selection == null -> {
-            if (light) colors.onSurfaceVariant else colors.onSurfaceVariant.copy(alpha = OPEN_OUTLINE_ALPHA)
-        }
-        light -> colors.outline
-        else -> Color.Transparent
+        highlighted && DejavuAccent.tones != null ->
+            colors.primaryContainer.copy(alpha = ACCENT_ALPHA).compositeOver(shades.active)
+        highlighted -> shades.active
+        else -> shades.control
     }
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
             .clip(TileShape)
             .background(background)
-            .border(if (isDragged || isCurrent) 2.dp else 1.dp, outline, TileShape)
-            .clickable(onClick = onClick)
-            .semantics { contentDescription = title },
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics {
+                contentDescription = title
+                stateDescription = status
+                selected = selection ?: isCurrent
+            },
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(horizontal = 4.dp),
         ) {
-            val iconAlpha = when {
-                isAwake || isCurrent -> 1f
-                light -> LIGHT_DIMMED_ALPHA
-                else -> DIMMED_ALPHA
-            }
+            val iconAlpha = if (isAwake) 1f else DIMMED_ALPHA
             Box(contentAlignment = Alignment.Center, modifier = Modifier.size(30.dp).alpha(iconAlpha)) {
                 SiteIcon(url = tab?.content?.url ?: item.pageUrl, size = 22.dp)
             }
@@ -341,6 +342,15 @@ private fun EssentialTile(
                     modifier = Modifier.clearAndSetSemantics {},
                 )
             }
+        }
+        if (isAwake) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp)
+                    .size(7.dp)
+                    .background(colors.primary, CircleShape),
+            )
         }
         if (container != null) {
             Box(

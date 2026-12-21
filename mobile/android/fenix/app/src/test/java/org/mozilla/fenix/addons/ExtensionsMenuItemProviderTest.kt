@@ -338,7 +338,6 @@ class ExtensionsMenuItemProviderTest {
         }
 
     /** The menu item once everything known about the extensions was read and applied to it. */
-    @OptIn(ExperimentalCoroutinesApi::class)
     private val nothingToShowItem =
         StandardMenuItem(
             title = MenuItemTitle(Text.Resource(R.string.browser_menu_extensions)),
@@ -389,7 +388,6 @@ class ExtensionsMenuItemProviderTest {
             assertEquals(MenuItemState.DEFAULT, item.subMenuItems.first().state)
         }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun `GIVEN the menu was opened from custom tab WHEN clicking what an extension offers THEN keep the menu open and do not run action`() =
         runTest {
@@ -414,7 +412,6 @@ class ExtensionsMenuItemProviderTest {
             assertFalse(wasClicked)
         }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun `GIVEN extensions process is disabled in custom tab WHEN building the item THEN show greyed out item with disabled summary and no action button`() =
         runTest {
@@ -441,7 +438,6 @@ class ExtensionsMenuItemProviderTest {
             assertNull(item.actionButton)
         }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun `GIVEN the menu was opened from custom tab WHEN building expandable item THEN addon actions are shown without manage or discover items`() =
         runTest {
@@ -551,6 +547,18 @@ class ExtensionsMenuItemProviderTest {
     }
 
     @Test
+    fun `clicking an extension on the home screen runs its action on the selected tab`() = runTest {
+        var wasClicked = false
+        val extension = extension(INSTALLED_ID).copy(browserAction = extensionAction { wasClicked = true })
+        val provider = provider(browserStoreWith(extension), MenuTarget.Home)
+
+        provider.onEvent(MenuAction.WebExtensionActionClicked(INSTALLED_ID, isPageAction = false), menu)
+
+        assertTrue(menu.isDismissed)
+        assertTrue(wasClicked)
+    }
+
+    @Test
     fun `GIVEN the menu was opened from home WHEN clicking the item THEN show the extensions manager`() = runTest {
         val provider = provider(target = MenuTarget.Home)
 
@@ -605,7 +613,6 @@ class ExtensionsMenuItemProviderTest {
             assertEquals(MenuAction.Navigate.ManageExtensions, item.onClickEvent)
         }
 
-    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
     fun `GIVEN an extension update waits for the user WHEN building the item for a custom tab THEN do not point it out`() =
         runTest {

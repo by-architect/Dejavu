@@ -67,7 +67,9 @@ import mozilla.components.feature.media.R as mediaR
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.MediaClock
-import org.mozilla.fenix.dejavu.ui.glass
+import org.mozilla.fenix.dejavu.discover.Tip
+import org.mozilla.fenix.dejavu.discover.TipGesture
+import org.mozilla.fenix.dejavu.discover.tipTarget
 import org.mozilla.fenix.dejavu.ui.iconPainter
 
 /**
@@ -178,13 +180,18 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 4.dp)
-            .glass(glass, PlayerShape)
+            .clip(PlayerShape)
+            .background(LocalHomeShades.current.control)
             .padding(start = 10.dp, end = 4.dp, top = 6.dp, bottom = 4.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.weight(1f).clip(RoundedCornerShape(12.dp)).clickable(onClick = onOpen),
+                modifier = Modifier
+                    .weight(1f)
+                    .tipTarget(Tip.MEDIA_PLAYER, TipGesture.Tap, enabled = !compact)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onOpen),
             ) {
                 Artwork(media)
                 Spacer(Modifier.width(10.dp))
@@ -199,7 +206,7 @@ private fun PlayerCard(media: HomeMedia, compact: Boolean, onOpen: () -> Unit, o
                     Text(
                         text = artist,
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = LocalHomeShades.current.label,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -345,7 +352,7 @@ private fun TimeText(seconds: Double) {
     Text(
         text = formatMediaTime(seconds),
         style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        color = LocalHomeShades.current.label,
         modifier = Modifier.widthIn(min = 32.dp),
         maxLines = 1,
     )
@@ -391,12 +398,22 @@ private fun rememberPosition(tabId: String, state: MediaSessionState, duration: 
     LaunchedEffect(tabId, state.positionState, duration, playing) {
         do {
             val now = MediaClock.positionOf(tabId) ?: state.positionState.position
-            position.doubleValue = if (duration != null) now.coerceIn(0.0, duration) else now
+            position.doubleValue = if (duration != null) shownPosition(now, duration) else now
             if (playing) withFrameMillis { }
         } while (playing)
     }
     return position
 }
+
+/**
+ * Where media [duration] seconds long is shown to be when [position] says where it would be. Media still playing well
+ * past its end started over, as looping media does without the page telling, so the time runs on from the start.
+ */
+internal fun shownPosition(position: Double, duration: Double): Double =
+    if (position > duration + LOOP_SLACK_SECONDS) position % duration else position.coerceIn(0.0, duration)
+
+// Media that ends stops playing within this, so only media that started over plays on past it.
+private const val LOOP_SLACK_SECONDS = 0.5
 
 @Composable
 private fun PlayerButton(@DrawableRes icon: Int, description: String, onClick: () -> Unit, small: Boolean = false) {
@@ -404,7 +421,7 @@ private fun PlayerButton(@DrawableRes icon: Int, description: String, onClick: (
         Icon(
             painter = iconPainter(icon),
             contentDescription = description,
-            tint = if (small) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+            tint = if (small) LocalHomeShades.current.label else MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.size(if (small) 18.dp else 22.dp),
         )
     }

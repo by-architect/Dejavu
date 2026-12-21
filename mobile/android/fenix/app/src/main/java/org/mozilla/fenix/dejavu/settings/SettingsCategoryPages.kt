@@ -14,7 +14,6 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import androidx.recyclerview.widget.RecyclerView
-import java.util.WeakHashMap
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.NewThings
@@ -32,7 +31,8 @@ internal class SettingsCategoryPages(
     private val chosen: () -> SettingsCategory? = { null },
 ) : FragmentManager.FragmentLifecycleCallbacks() {
     /** What a page changed on its screen, so it can be put back when the window gets narrow. */
-    private class Page {
+    private inner class Page(val fragment: SettingsFragment) : RecyclerView.AdapterDataObserver() {
+        val adapter = fragment.listView?.adapter
         val hidden = mutableSetOf<Preference>()
         val titles = mutableMapOf<PreferenceGroup, CharSequence?>()
         var shortcuts: PreferenceCategory? = null
@@ -41,52 +41,61 @@ internal class SettingsCategoryPages(
         /** The animator the list had before the page switched it off, put back with the page. */
         var animator: RecyclerView.ItemAnimator? = null
         var animatorOff = false
-    }
 
-    private val pages = WeakHashMap<SettingsFragment, Page>()
-
-    override fun onFragmentViewCreated(fm: FragmentManager, f: Fragment, v: View, savedInstanceState: Bundle?) {
-        val fragment = f as? SettingsFragment ?: return
-        pages.getOrPut(fragment) { Page() }
-        // Firefox shows and hides settings itself, for example once an account has loaded, so the page is made again
-        // whenever the list changes.
-        fragment.listView?.adapter?.registerAdapterDataObserver(
-            object : RecyclerView.AdapterDataObserver() {
-                override fun onChanged() {
-                    if (isWide()) fragment.listView?.post { show(fragment) }
-                }
-            },
-        )
-    }
-
-    override fun onFragmentResumed(fm: FragmentManager, f: Fragment) {
-        val fragment = f as? SettingsFragment ?: return
-        show(fragment)
-        if (isWide()) {
-            (fragment.activity as? AppCompatActivity)?.title = fragment.getString(categoryOf(fragment).title)
+        // Firefox shows and hides settings itself, for example once an account has loaded.
+        override fun onChanged() {
+            if (isWide()) fragment.listView?.post { show(this) }
         }
     }
 
+    private val pages = mutableMapOf<SettingsFragment, Page>()
+
+    private fun pageFor(fragment: SettingsFragment) = pages.getOrPut(fragment) {
+        Page(fragment).apply { adapter?.registerAdapterDataObserver(this) }
+    }
+
+    override fun onFragmentViewCreated(fm: FragmentManager, f: Fragment, v: View, savedInstanceState: Bundle?) {
+        if (f is SettingsFragment) pageFor(f)
+    }
+
+    override fun onFragmentViewDestroyed(fm: FragmentManager, f: Fragment) {
+        val fragment = f as? SettingsFragment ?: return
+        val page = pages.remove(fragment) ?: return
+        page.adapter?.unregisterAdapterDataObserver(page)
+        // The fragment can reuse its preference screen when returning from a subpage.
+        fragment.preferenceScreen?.let { restore(it, page) }
+    }
+
+    override fun onFragmentResumed(fm: FragmentManager, f: Fragment) {
+        if (f is SettingsFragment) showWithTitle(pageFor(f))
+    }
+
     /** Shows or puts back the page of every main Settings screen there is, after the window changed its width. */
-    fun update() = pages.keys.toList().forEach(::show)
+    fun update() = pages.values.toList().forEach(::show)
 
     /** Makes the pages again for the category that was picked, and names the screen after it. */
     fun reload() {
-        pages.keys.toList().forEach { fragment ->
-            pages[fragment]?.let { page -> fragment.preferenceScreen?.let { restore(it, page) } }
-            show(fragment)
-            if (isWide()) {
-                (fragment.activity as? AppCompatActivity)?.title = fragment.getString(categoryOf(fragment).title)
-            }
+        pages.values.toList().forEach { page ->
+            page.fragment.preferenceScreen?.let { restore(it, page) }
+            showWithTitle(page)
+        }
+    }
+
+    private fun showWithTitle(page: Page) {
+        show(page)
+        val fragment = page.fragment
+        if (isWide()) {
+            (fragment.activity as? AppCompatActivity)?.title = fragment.getString(categoryOf(fragment).title)
         }
     }
 
     private fun categoryOf(fragment: SettingsFragment): SettingsCategory =
         chosen() ?: SettingsPane.categoryOf(fragment.arguments, fragment::getString)
 
-    private fun show(fragment: SettingsFragment) {
+    private fun show(page: Page) {
+        val fragment = page.fragment
+        if (pages[fragment] !== page) return
         val screen = fragment.preferenceScreen ?: return
-        val page = pages.getOrPut(fragment) { Page() }
         if (page.working || fragment.context == null) return
         page.working = true
         try {

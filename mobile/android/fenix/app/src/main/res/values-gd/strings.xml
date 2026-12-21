@@ -211,8 +211,6 @@
   <string name="resync_button_content_description">Ath-shiocronaich</string>
   <!-- Browser menu button that opens the find in page menu -->
   <string name="browser_menu_find_in_page">Lorg air an duilleag</string>
-  <!-- Browser menu button that opens the translations dialog, which has options to translate the current browser page. -->
-  <string name="browser_menu_translations">Eadar-theangaich an duilleag</string>
   <!-- Browser menu button that saves the current tab to a collection -->
   <string name="browser_menu_save_to_collection_2">Sàbhail ann an cruinneachadh</string>
   <!-- Browser menu button that open a share menu to share the current site -->
@@ -251,8 +249,6 @@
   <string name="browser_menu_passwords">Faclan-faire</string>
   <!-- Content description (not visible, for screen readers etc.) for the handle used to drag the main menu at the bottom of the screen. -->
   <string name="browser_close_main_menu_handlebar_content_description">Dùin an clàr-taice</string>
-  <!-- Content description (not visible, for screen readers etc.) for main menu navigation header. -->
-  <string name="browser_main_menu_content_description_navigation_header">Seòladaireachd</string>
   <!-- Content description (not visible, for screen readers etc.) for bottom sheet handlebar custom tab menu. -->
   <string name="browser_custom_tab_menu_handlebar_content_description">An siota airson clàr-taice nan tabaichean gnàthaichte a dhùnadh</string>
   <!-- Browser menu label that bookmarks the currently visited page -->
@@ -265,8 +261,6 @@
   <string name="browser_menu_translate_page_2">Eadar-theangaich an duilleag</string>
   <!-- Browser menu label for navigating to the summarization feature, which provides site summarization for the current visited page -->
   <string name="browser_menu_summarize_page">Dèan geàrr-chunntas air an duilleag</string>
-  <!-- Browser menu badge text for summarization feature -->
-  <string name="browser_menu_summarize_page_badge">Ùr</string>
   <!-- Browser menu label for navigating to the Web Compat Reporter feature, which provides users the ability to send bug reports for broken sites. -->
   <string name="browser_menu_webcompat_reporter_2">Dèan aithris air làrach bhriste</string>
   <!-- Browser menu label that is displayed when the current page has been translated by the translation feature. -->
@@ -285,8 +279,6 @@
   <string name="browser_menu_default_banner_title">Cleachd %1$s mar am brabhsair bunaiteach agad</string>
   <!-- Label text within the set as default banner -->
   <string name="browser_menu_default_banner_subtitle_2">Luath, prìobhaideach is air a dhèanamh dhutsa.</string>
-  <!-- Content description (not visible, for screen readers etc.) for recommended extensions in main menu -->
-  <string name="browser_menu_recommended_extensions_content_description">Barrachd fiosrachaidh</string>
   <!--
     Extensions management fragment
 
@@ -549,8 +541,6 @@
   <string name="preferences_search">Lorg</string>
   <!-- Preference for settings related to Search engines -->
   <string name="preferences_search_engines">Einnseanan-luirg</string>
-  <!-- Settings item to add a search widget on the device's homescreen. -->
-  <string name="preferences_add_search_widget_from_settings">Widget na sgrìn-dhachaigh</string>
   <!-- Preference for settings related to Search engines suggestions -->
   <string name="preferences_search_engines_suggestions">Molaidhean o einnseanan-luirg</string>
   <!-- Preference Category for settings related to Search address bar -->
@@ -2772,12 +2762,6 @@
     which navigates the user to a screen displaying all the shortcuts.
   -->
   <string name="homepage_shortcuts_show_all_content_description">Seall a h-uile ath-ghoirid</string>
-  <!-- Title text displayed in the dialog when shortcuts limit is reached. -->
-  <string name="shortcut_max_limit_title">Tha uiread a dh’ath-ghoiridean agad ’s a tha ceadaichte</string>
-  <!-- Content description text displayed in the dialog when shortcut limit is reached. -->
-  <string name="shortcut_max_limit_content">Airson ath-ghoirid ùr a chur ris, thoir tè eile air falbh an toiseach. Suath ris an làrach, cùm e is tagh “Thoir air falbh”.</string>
-  <!-- Confirmation dialog button text when top sites limit is reached. -->
-  <string name="top_sites_max_limit_confirmation_button">Ceart, tha mi agaibh</string>
   <!-- Label for the preference to show the shortcuts for the most visited top sites on the homepage -->
   <string name="top_sites_toggle_top_recent_sites_4">Ath-ghoiridean</string>
   <!-- Title text displayed in the rename top site dialog. -->

@@ -30,7 +30,7 @@ import org.mozilla.fenix.components.appstate.AppAction.SnackbarAction
 import org.mozilla.fenix.components.appstate.snackbar.SnackbarState
 import org.mozilla.fenix.dejavu.browser.TranslationOffers
 import org.mozilla.fenix.ext.navigateSafe
-import org.mozilla.fenix.translations.TranslationDialogBottomSheet
+import org.mozilla.fenix.translations.TranslationsDialogFragment
 import org.mozilla.fenix.translations.TranslationsFlowState
 
 /**
@@ -42,8 +42,7 @@ import org.mozilla.fenix.translations.TranslationsFlowState
  * @param appStore [AppStore] integrating all application wide features.
  * @param navController [NavController] used for navigation.
  * @param onTranslationStatusUpdate Invoked when the translation status of the current page is updated.
- * @param onShowTranslationsDialog Invoked when [TranslationDialogBottomSheet] should be automatically shown to the
- *   user.
+ * @param onShowTranslationsDialog Invoked when [TranslationsDialogFragment] should open automatically.
  * @param mainDispatcher The [CoroutineDispatcher] on which the state observation and updates will occur. Defaults to
  *   [Dispatchers.Main].
  */

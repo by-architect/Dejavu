@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.shortcut
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -31,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.DialogFragment
@@ -40,13 +42,16 @@ import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.TabSessionState
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.browser.shownPopupTheme
+import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
 import org.mozilla.fenix.dejavu.home.SiteIcon
 import org.mozilla.fenix.dejavu.home.displayTitle
+import org.mozilla.fenix.dejavu.shortcuts.WebsiteShortcuts
 import org.mozilla.fenix.dejavu.ui.DejavuButtonStyle
 import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.DejavuDialogCard
 import org.mozilla.fenix.dejavu.ui.DejavuTextField
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
+import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.theme.FirefoxTheme
 
@@ -100,9 +105,14 @@ open class CreateShortcutFragment : DialogFragment() {
     protected open fun addShortcut(tab: TabSessionState, name: String) {
         val context = requireContext().applicationContext
         val shortcuts = requireComponents.core.webAppShortcutManager
+        // Dejavu: the shortcut opens in the workspace and the container of the tab it is made from.
+        val workspaces = WorkspaceRepository.peek()?.state?.value
+        val containers = DejavuContainerStorage.get(context)
         requireActivity().lifecycleScope.launch {
             // Keep the chosen page and name even when the site offers a web app with a different start URL.
-            val shortcut = shortcuts.buildBasicShortcut(context, tab, name)
+            val basic = shortcuts.buildBasicShortcut(context, tab, name)
+            val intent = WebsiteShortcuts.withPlaceOf(Intent(basic.intent), tab, workspaces, containers::isTemporary)
+            val shortcut = ShortcutInfoCompat.Builder(basic).setIntent(intent).build()
             ShortcutManagerCompat.requestPinShortcut(context, shortcut, null)
         }
     }

@@ -18,7 +18,7 @@ import org.mozilla.fenix.R
  * the apps that can open a chat with someone, see [DirectShare].
  *
  * @property packageName Package of the app.
- * @property activityName The app's share screen. One app can have several, like a feed and stories.
+ * @property activityName The app's share screen, or empty to use the first one available.
  * @property recipient Phone number, email address or username the links go straight to, or `null` for the app's share
  * screen, where the user picks who gets them.
  */
@@ -33,6 +33,8 @@ data class ShareTarget(
         .apply { recipient?.let { put("recipient", it) } }
 
     companion object {
+        val WhatsApp = ShareTarget(packageName = "com.whatsapp", activityName = "")
+
         fun fromJson(json: JSONObject): ShareTarget? = runCatching {
             ShareTarget(
                 packageName = json.getString("package"),
@@ -162,7 +164,7 @@ private fun Context.writesTo(packageName: String, scheme: String): Boolean =
         0,
     ).isNotEmpty()
 
-private val WHATSAPP_PACKAGES = setOf("com.whatsapp", "com.whatsapp.w4b")
+private val WHATSAPP_PACKAGES = setOf(ShareTarget.WhatsApp.packageName, "com.whatsapp.w4b")
 private val TELEGRAM_PACKAGES = setOf(
     "org.telegram.messenger",
     "org.telegram.messenger.web",

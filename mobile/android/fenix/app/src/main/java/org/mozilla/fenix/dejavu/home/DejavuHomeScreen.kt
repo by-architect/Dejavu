@@ -20,7 +20,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -42,8 +41,9 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.navigation.NavController
 import androidx.navigation.NavDirections
@@ -77,7 +77,6 @@ import org.mozilla.fenix.components.accounts.FenixFxAEntryPoint
 import org.mozilla.fenix.components.appstate.AppAction.SearchAction.SearchStarted
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.menu.MenuAccessPoint
-import org.mozilla.fenix.dejavu.DejavuDefaults
 import org.mozilla.fenix.dejavu.NewTabContainerChoice
 import org.mozilla.fenix.dejavu.actions.ActionPlace
 import org.mozilla.fenix.dejavu.actions.CustomAction
@@ -86,8 +85,6 @@ import org.mozilla.fenix.dejavu.actions.SwipeActions
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.actions.swipeActionOf
 import org.mozilla.fenix.dejavu.browser.ClearData
-import org.mozilla.fenix.dejavu.browser.DejavuSearchOverlay
-import org.mozilla.fenix.dejavu.browser.DejavuSearchStart
 import org.mozilla.fenix.dejavu.browser.SearchBackdrop
 import org.mozilla.fenix.dejavu.browser.SearchPageBackdrop
 import org.mozilla.fenix.dejavu.browser.SplitSpace
@@ -96,6 +93,8 @@ import org.mozilla.fenix.dejavu.browser.blurBehindSearch
 import org.mozilla.fenix.dejavu.containers.ContainerColor
 import org.mozilla.fenix.dejavu.containers.ContainerPick
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
+import org.mozilla.fenix.dejavu.features.FeatureTour
+import org.mozilla.fenix.dejavu.features.FeatureTourCard
 import org.mozilla.fenix.dejavu.features.wasUpdated
 import org.mozilla.fenix.dejavu.openClosedPin
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
@@ -103,9 +102,6 @@ import org.mozilla.fenix.dejavu.settings.resolveRowActions
 import org.mozilla.fenix.dejavu.settings.resolveSelectionActions
 import org.mozilla.fenix.dejavu.sync.DejavuSync
 import org.mozilla.fenix.dejavu.sync.SyncSourceDialog
-import org.mozilla.fenix.dejavu.ui.DejavuButtonStyle
-import org.mozilla.fenix.dejavu.ui.DejavuDialog
-import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.dejavu.ui.workspacePopupTheme
 import org.mozilla.fenix.dejavu.welcome.Welcome
@@ -286,10 +282,13 @@ fun DejavuHomeScreen(
     val welcomeDue = Welcome.isDue(welcomeSeen, updated, settings.whatsNewSeen)
     // Once Dejavu found what the account syncs from Firefox and Zen, it asks which one workspaces follow.
     val syncStatus by DejavuSync.status.collectAsState()
-    var showDnsNotice by rememberSaveable { mutableStateOf(false) }
+    var showWhatsNew by rememberSaveable { mutableStateOf(false) }
     val canShowNotice = !isSidebar && !welcomeDue && !isSearchActive && !syncStatus.askSource
     LaunchedEffect(canShowNotice) {
-        if (canShowNotice && DejavuDefaults.takeDnsNotice(context)) showDnsNotice = true
+        if (canShowNotice && FeatureTour.isDue(settings.whatsNewSeen)) {
+            showWhatsNew = true
+            settings.markWhatsNewSeen()
+        }
     }
 
     val surface = if (!updated && welcomeDue) {
@@ -328,7 +327,7 @@ fun DejavuHomeScreen(
             interactor = interactor,
             searchAtBottom = searchAtBottom,
             hasDataToClear = hasDataToClear,
-            tipsAllowed = canShowNotice && !showDnsNotice,
+            tipsAllowed = canShowNotice && !showWhatsNew,
             privateLocked = isPrivateLocked && allPrivateTabs.isNotEmpty(),
             searching = isSearchActive,
             essentialsShown = essentialsShown,
@@ -374,11 +373,7 @@ fun DejavuHomeScreen(
 
         if (isSearchActive && !isSidebar) {
             Box(modifier = Modifier.systemBarsPadding().imePadding()) {
-                DejavuSearchOverlay(
-                    fromTop = !fenix.settings.shouldUseBottomToolbar ||
-                        fenix.appStore.state.searchState.sourceTabId == null,
-                    content = searchToolbar,
-                )
+                searchToolbar()
             }
         }
     }
@@ -399,20 +394,13 @@ fun DejavuHomeScreen(
     }
 
     val popupTheme = workspacePopupTheme(workspaceState.activeWorkspaceId)
-    if (showDnsNotice) {
+    if (showWhatsNew) {
         CompositionLocalProvider(LocalPopupTheme provides popupTheme) {
-            DejavuDialog(
-                title = stringResource(R.string.dejavu_dns_off_title),
-                onDismissRequest = { showDnsNotice = false },
-                buttons = {
-                    DejavuDialogButton(
-                        text = stringResource(R.string.dejavu_tip_got_it),
-                        style = DejavuButtonStyle.Primary,
-                        onClick = { showDnsNotice = false },
-                    )
-                },
+            Dialog(
+                onDismissRequest = { showWhatsNew = false },
+                properties = DialogProperties(usePlatformDefaultWidth = false),
             ) {
-                Text(stringResource(R.string.dejavu_dns_off_message))
+                FeatureTourCard(chapters = FeatureTour.Releases.takeLast(1), onDone = { showWhatsNew = false })
             }
         }
     } else if (!isSidebar && syncStatus.askSource) {
@@ -767,9 +755,7 @@ private class DefaultDejavuHomeInteractor(
         startSearch()
     }
 
-    /** Opens the search screen, right where it is when the search bar is at the bottom of the home screen. */
     private fun startSearch() {
-        if (settings.homeSearchAtBottom.value) DejavuSearchStart.fromBottom()
         components.appStore.dispatch(SearchStarted())
     }
 
@@ -800,7 +786,7 @@ private class DefaultDejavuHomeInteractor(
         openPage(PageGenie.Button.DOWNLOADS, NavGraphDirections.actionGlobalDownloadsFragment())
 
     override fun onExtensionsClick() {
-        navController.navigate(NavGraphDirections.actionGlobalMenuDialogFragment(accesspoint = MenuAccessPoint.Home))
+        navController.navigate(NavGraphDirections.actionGlobalDejavuMenu(accessPoint = MenuAccessPoint.Home))
     }
 
     override fun onBookmarksClick() =

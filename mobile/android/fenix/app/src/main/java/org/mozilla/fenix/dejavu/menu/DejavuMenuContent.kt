@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toDrawable
@@ -41,20 +42,24 @@ import androidx.core.view.WindowCompat
 import androidx.navigation.NavController
 import androidx.navigation.navOptions
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.selector.normalTabs
 import mozilla.components.browser.state.selector.selectedTab
+import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.TabSessionState
+import mozilla.components.compose.menu.store.MenuStore
 import mozilla.components.feature.addons.Addon
+import mozilla.components.feature.addons.AddonManagerException
 import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.R
+import org.mozilla.fenix.addons.WebExtensionMenuAction
+import org.mozilla.fenix.addons.webExtensionMenuActions
 import org.mozilla.fenix.components.Components
 import org.mozilla.fenix.components.components
 import org.mozilla.fenix.components.menu.MenuAccessPoint
-import org.mozilla.fenix.components.menu.MenuDialogFragmentDirections
+import org.mozilla.fenix.components.menu.MenuFragmentDirections
 import org.mozilla.fenix.components.menu.store.MenuAction
-import org.mozilla.fenix.components.menu.store.MenuStore
-import org.mozilla.fenix.components.menu.store.WebExtensionMenuItem
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.browser.ClearData
 import org.mozilla.fenix.dejavu.browser.SplitSpace
@@ -85,7 +90,8 @@ object DejavuMenu {
     enum class Opening { MENU, EXTENSIONS, SPLIT_PICKER, PAGE_INFO, SHIELD }
 
     /** Whether Dejavu's menu replaces Fenix's for [accessPoint]. Custom tabs keep Fenix's menu. */
-    fun replaces(accessPoint: MenuAccessPoint): Boolean = accessPoint != MenuAccessPoint.External
+    fun replaces(accessPoint: MenuAccessPoint): Boolean =
+        accessPoint == MenuAccessPoint.Browser || accessPoint == MenuAccessPoint.Home
 
     /**
      * Whether the menu is a panel growing out of the bar that opens it, or the page's details growing out of the
@@ -266,8 +272,23 @@ private fun MoreMenuContent(
     anchored: Boolean,
 ) {
     val fenix = components
-    val menuState by menuStore.stateFlow.collectAsState()
-    val extensions = menuState.extensionMenuState.browserWebExtensionMenuItem
+    val iconSize = with(LocalDensity.current) { 24.dp.roundToPx() }
+    val extensionActions by remember(fenix, iconSize) {
+        fenix.core.store.stateFlow.dejavuExtensionActions(iconSize)
+    }.collectAsState(initial = emptyList())
+    val hasTab by fenix.core.store.observeAsComposableState { it.selectedTab != null }
+    val addons by produceState<List<Addon>>(emptyList(), hasTab) {
+        if (!hasTab) {
+            value = try {
+                fenix.addonManager.getAddons()
+            } catch (_: AddonManagerException) {
+                emptyList()
+            }
+        }
+    }
+    val extensions = extensionActions.map { action ->
+        ExtensionButton(action) { menuStore.dispatch(action.menuAction(hasTab, addons)) }
+    }
     val manageExtensions = { menuStore.dispatch(MenuAction.Navigate.ManageExtensions) }
 
     MoreMenuSheet(
@@ -279,7 +300,6 @@ private fun MoreMenuContent(
         val closer = LocalMenuCloser.current
         val close: () -> Unit = if (closer == null) onDismiss else ({ closer.close() })
         if (accessPoint == MenuAccessPoint.Home) {
-            val hasTab by fenix.core.store.observeAsComposableState { it.selectedTab != null }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
@@ -296,15 +316,7 @@ private fun MoreMenuContent(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-            ExtensionList(
-                extensions =
-                    if (hasTab) {
-                        extensions
-                    } else {
-                        extensions.openingAddonPages(menuState.extensionMenuState.availableAddons, menuStore)
-                    },
-                onManage = manageExtensions,
-            )
+            ExtensionList(extensions = extensions, onManage = manageExtensions)
             return@MoreMenuSheet
         }
 
@@ -326,15 +338,22 @@ private fun MoreMenuContent(
         }
         var asking by remember { mutableStateOf<TabAction?>(null) }
         val current = tab ?: return@MoreMenuSheet
+        val editBookmark by menuStore.observeAsComposableState { menu ->
+            menu.menuGroups.firstNotNullOfOrNull { group ->
+                group.items.firstNotNullOfOrNull { it.onClickEvent as? MenuAction.Navigate.EditBookmark }
+            }
+        }
         val state = moreMenuState(
             fenix = fenix,
             tab = current,
             workspaces = workspaces,
-            isBookmarked = menuState.browserMenuState?.bookmarkState?.isBookmarked == true,
-            isDesktopMode = menuState.isDesktopMode,
+            isBookmarked = editBookmark != null,
+            isDesktopMode = current.content.desktopMode,
         )
         val actions =
-            MenuActions(context, fenix, menuStore, repository, settings, current, navController, close, closer)
+            MenuActions(
+                context, fenix, menuStore, repository, settings, current, navController, close, closer, editBookmark,
+            )
 
         asking?.let { action ->
             ShownTabActionDialog(action = action, tab = current, navController = navController, onDone = close)
@@ -382,19 +401,13 @@ private fun MoreMenuContent(
     }
 }
 
-/**
- * The buttons of the extensions while no tab is open. They have no page to work on, so each opens the extension's page
- * among the installed [addons] instead, or the list of extensions while those are still loading.
- */
-internal fun List<WebExtensionMenuItem>.openingAddonPages(addons: List<Addon>, menuStore: MenuStore) = map { item ->
-    item.copy(
-        onClick = {
-            val addon = addons.firstOrNull { it.id == item.id }
-            menuStore.dispatch(
-                addon?.let { MenuAction.Navigate.InstalledAddonDetails(it) } ?: MenuAction.Navigate.ManageExtensions
-            )
-        }
-    )
+internal fun Flow<BrowserState>.dejavuExtensionActions(iconSize: Int) =
+    webExtensionMenuActions(customTabId = null, iconSize = iconSize, listWithoutTab = true)
+
+internal fun WebExtensionMenuAction.menuAction(hasTab: Boolean, addons: List<Addon>): MenuAction {
+    if (hasTab) return MenuAction.WebExtensionActionClicked(extensionId, isPageAction)
+    val addon = addons.firstOrNull { it.id == extensionId } ?: return MenuAction.Navigate.ManageExtensions
+    return MenuAction.Navigate.InstalledAddonDetails(addon)
 }
 
 /** What the "More" menu and the bars show about [tab]. */
@@ -471,6 +484,7 @@ private class MenuActions(
     private val navController: NavController,
     private val dismiss: () -> Unit,
     private val closer: MenuCloser?,
+    private val editBookmark: MenuAction.Navigate.EditBookmark?,
 ) {
     private val commands = DejavuTabCommands(context, components, repository, settings, tab)
 
@@ -538,17 +552,15 @@ private class MenuActions(
             MoreMenuItem.ADD_TO_HOME_SCREEN -> {
                 val open = {
                     navController.nav(
-                        R.id.menuDialogFragment,
-                        MenuDialogFragmentDirections.actionMenuDialogFragmentToCreateShortcutFragment(),
+                        R.id.menuFragment,
+                        MenuFragmentDirections.actionMenuFragmentToCreateShortcutFragment(),
                         navOptions { popUpTo(R.id.browserFragment) },
                     )
                 }
                 if (closer != null) closer.closeBy(open) else open()
             }
             MoreMenuItem.FIND_IN_PAGE -> dispatch(MenuAction.FindInPage)
-            MoreMenuItem.BOOKMARK_PAGE -> dispatch(
-                if (state.isBookmarked) MenuAction.Navigate.EditBookmark() else MenuAction.AddBookmark,
-            )
+            MoreMenuItem.BOOKMARK_PAGE -> dispatch(editBookmark ?: MenuAction.AddBookmark)
             MoreMenuItem.DESKTOP_SITE -> dispatch(
                 if (state.isDesktopMode) MenuAction.RequestMobileSite else MenuAction.RequestDesktopSite,
             )

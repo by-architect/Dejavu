@@ -614,6 +614,33 @@
             android:windowSoftInputMode="adjustResize|stateAlwaysHidden" />
 
         <activity
+            android:name=".dejavu.tabimport.ImportTabsActivity"
+            android:label="@string/dejavu_browser_import_share"
+            android:theme="@style/Theme.Transparent"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/uri-list" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".pictureinpicture.PictureInPictureActivity"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:taskAffinity="" />
+
+        <activity
             android:name=".IntentReceiverActivity"
             android:theme="@style/Theme.Transparent"
             android:relinquishTaskIdentity="true"

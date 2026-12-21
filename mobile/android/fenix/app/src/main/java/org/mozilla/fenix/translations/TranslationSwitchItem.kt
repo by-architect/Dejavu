@@ -10,9 +10,7 @@ import org.mozilla.fenix.R
 /**
  * TranslationSwitchItem that will appear on Translation screens.
  *
- * @property type [TranslationSettingsOption] type depending on the screen. In [TranslationOptionsDialog] is
- *   TranslationPageSettingsOption and in [org.mozilla.fenix.translations.settings.TranslationSettings] is
- *   [TranslationSettingsScreenOption].
+ * @property type The [TranslationSettingsOption] shown on the translation settings screen.
  * @property textLabel The text that will appear on the switch item.
  * @property isChecked Whether the switch is checked or not.
  * @property isEnabled Whether the switch is enabled or not.
@@ -27,7 +25,7 @@ data class TranslationSwitchItem(
     val onStateChange: (TranslationSettingsOption, Boolean) -> Unit,
 )
 
-/** Translation settings that is related to the web-page. It will appear in [TranslationsOptionsDialog]. */
+/** Translation settings for the current page, shown in [TranslationOptionsDialog]. */
 sealed class TranslationPageSettingsOption(
     override val descriptionId: Int? = null,
     override val hasDivider: Boolean,

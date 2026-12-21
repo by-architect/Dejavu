@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.settings
 
+import android.view.View
 import androidx.fragment.app.FragmentActivity
 import androidx.preference.Preference
 import io.mockk.every
@@ -28,6 +29,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.settings.SettingsCategory
+import org.mozilla.fenix.dejavu.settings.SettingsCategoryPages
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.utils.Settings
@@ -54,6 +57,27 @@ class SettingsFragmentTest {
 
         val activity = Robolectric.buildActivity(FragmentActivity::class.java).create().get()
         activity.supportFragmentManager.beginTransaction().add(settingsFragment, "test").commitNow()
+    }
+
+    @Test
+    fun `category updates ignore destroyed views and filter the recreated view`() {
+        val pages = SettingsCategoryPages(isWide = { true }, chosen = { SettingsCategory.PRIVACY })
+        val manager = settingsFragment.parentFragmentManager
+        val preference = Preference(testContext)
+        settingsFragment.preferenceScreen.addPreference(preference)
+
+        pages.onFragmentViewCreated(manager, settingsFragment, View(testContext), null)
+        pages.update()
+        assertFalse(preference.isVisible)
+
+        pages.onFragmentViewDestroyed(manager, settingsFragment)
+        pages.update()
+        pages.reload()
+        assertTrue(preference.isVisible)
+
+        pages.onFragmentViewCreated(manager, settingsFragment, View(testContext), null)
+        pages.reload()
+        assertFalse(preference.isVisible)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class) // advanceUntilIdle

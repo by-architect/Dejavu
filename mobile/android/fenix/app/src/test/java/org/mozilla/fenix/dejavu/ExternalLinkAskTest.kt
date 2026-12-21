@@ -30,16 +30,19 @@ class ExternalLinkAskTest {
 
     private fun send(text: String?) = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
 
+    // Takes every link still waiting.
+    private fun takeAll() = generateSequence { ExternalLinkAsk.take() }.count()
+
     @Before
     fun setUp() {
-        ExternalLinkAsk.take()
+        takeAll()
         settings.setExternalLinkAsk(true)
     }
 
     @After
     fun tearDown() {
         settings.setExternalLinkAsk(false)
-        ExternalLinkAsk.take()
+        takeAll()
     }
 
     @Test
@@ -74,6 +77,35 @@ class ExternalLinkAskTest {
         assertFalse(ExternalLinkAsk.holds(testContext, view("file:///sdcard/page.html"), private = false))
         assertFalse(ExternalLinkAsk.holds(testContext, Intent(Intent.ACTION_MAIN), private = false))
         assertNull(ExternalLinkAsk.pending.value)
+    }
+
+    @Test
+    fun `links that come while one is asked about wait their turn`() {
+        assertTrue(ExternalLinkAsk.holds(testContext, view("https://a.example/"), private = false))
+        assertTrue(ExternalLinkAsk.holds(testContext, view("https://b.example/"), private = false))
+
+        assertEquals("https://a.example/", ExternalLinkAsk.pending.value?.dataString)
+        assertEquals("https://a.example/", ExternalLinkAsk.take()?.dataString)
+        assertEquals("https://b.example/", ExternalLinkAsk.pending.value?.dataString)
+        assertEquals("https://b.example/", ExternalLinkAsk.take()?.dataString)
+        assertNull(ExternalLinkAsk.pending.value)
+    }
+
+    @Test
+    fun `website shortcuts of the home screen never ask`() {
+        val shortcut = view("https://example.com/").addCategory("mozilla.components.pwa.category.SHORTCUT")
+        assertFalse(ExternalLinkAsk.holds(testContext, shortcut, private = false))
+        assertNull(ExternalLinkAsk.pending.value)
+    }
+
+    @Test
+    fun `addresses that cannot open from another app open nothing`() {
+        listOf("javascript:alert(1)", "data:text/html,x", "about:config", "mailto:a@b.example", "file:///sdcard/a.html")
+            .forEach { assertTrue(it, ExternalLinkAsk.opensNothing(view(it), "fenix-dev")) }
+        listOf("https://example.com/", "HTTP://example.com/", "content://media/downloads/1", "fenix-dev://home")
+            .forEach { assertFalse(it, ExternalLinkAsk.opensNothing(view(it), "fenix-dev")) }
+        assertFalse(ExternalLinkAsk.opensNothing(send("javascript:alert(1)"), "fenix-dev"))
+        assertFalse(ExternalLinkAsk.opensNothing(Intent(Intent.ACTION_VIEW), "fenix-dev"))
     }
 
     @Test

@@ -20,6 +20,8 @@ import mozilla.components.browser.state.state.selectedOrDefaultPrivateSearchEngi
 import mozilla.components.browser.state.state.selectedOrDefaultSearchEngine
 import mozilla.components.support.ktx.android.view.hideKeyboard
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.discover.NewThing
+import org.mozilla.fenix.dejavu.discover.NewThings
 import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
@@ -79,15 +81,11 @@ class SearchEngineFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
 
         initialiseVoiceSearchPreference(showVoiceSearchPreference)
         updateDefaultSearchEnginePreference()
+        NewThings.mark(requirePreference(R.string.pref_key_default_search_engine), NewThing.STARTPAGE)
 
         val searchSuggestionsPreference =
             requirePreference<SwitchPreferenceCompat>(R.string.pref_key_show_search_suggestions).apply {
                 isChecked = context.components.settings.shouldShowSearchSuggestions
-            }
-
-        val searchWidgetPreference =
-            requirePreference<SwitchPreferenceCompat>(R.string.pref_key_search_widget_installed_2).apply {
-                isChecked = context.components.settings.searchWidgetInstalled
             }
 
         val trendingSearchSuggestionsPreference =
@@ -161,14 +159,6 @@ class SearchEngineFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
                 isChecked = context.components.settings.shouldShowSearchOptimizationCards
             }
 
-        searchWidgetPreference.onPreferenceChangeListener =
-            object : SharedPreferenceUpdater() {
-                override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
-                    // We cannot remove a widget added to device's homescreen so this cannot be toggled by users.
-                    // The toggle status is set separately from our widget AppWidgetProvider.
-                    return false
-                }
-            }
         searchSuggestionsPreference.onPreferenceChangeListener = SharedPreferenceUpdater()
         showHistorySuggestions.onPreferenceChangeListener = SharedPreferenceUpdater()
         showBookmarkSuggestions.onPreferenceChangeListener = SharedPreferenceUpdater()

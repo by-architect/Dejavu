@@ -11,6 +11,7 @@ import android.os.Process
 import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.action.TabListAction
@@ -20,6 +21,7 @@ import mozilla.components.support.base.log.logger.Logger
 import mozilla.components.support.utils.ext.packageManagerCompatHelper
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
+import org.mozilla.fenix.dejavu.settings.DejavuAppIcon
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.sync.DejavuSync
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
@@ -52,10 +54,10 @@ internal class DejavuBackups(context: Context) {
                     val url = tab.readerState.activeUrl ?: tab.content.url
                     BackupTab(tab.id, url, tab.content.title, tab.contextId, state.workspaceOf(tab.id))
                 }
-                .filter { it.url.isNotBlank() }
             val status = DejavuSync.status.value
             DejavuBackup(
                 appVersion = versionName(),
+                appIcon = DejavuAppIcon.current(appContext),
                 createdAt = System.currentTimeMillis(),
                 kind = kind,
                 state = state,
@@ -73,18 +75,22 @@ internal class DejavuBackups(context: Context) {
                 siteSettings = siteSettings.takeUnless { it.isEmpty },
                 searchEngines = searchEngineFiles(),
                 dataStores = dataStoreFiles(),
+                extensions = ExtensionBackup.collect(GeckoPrefs.profileDir(appContext)),
             )
         }
     }
 
     /** Writes [backup], with its wallpaper pictures and search engines, to [output]. */
     suspend fun write(output: OutputStream, backup: DejavuBackup) = withContext(Dispatchers.IO) {
-        val wallpapers = WorkspaceWallpapers.get(appContext)
-        val pictures = backup.wallpapers.values.map { it.file }.distinct()
-            .filter(BackupZip::isPlainName)
-            .associateWith { wallpapers.pictureFile(it) }
-            .filterValues { it.isFile }
-        output.use { BackupZip.write(it, BackupJson.write(backup), pictures, backup.searchEngines) }
+        output.use {
+            val wallpapers = WorkspaceWallpapers.get(appContext)
+            val pictures = backup.wallpapers.values.map { it.file }.distinct().associateWith { name ->
+                check(BackupZip.isPlainName(name))
+                wallpapers.pictureFile(name).also { file -> check(file.isFile && file.length() > 0) }
+            }
+            val extensions = ExtensionBackup.files(GeckoPrefs.profileDir(appContext), backup.extensions)
+            BackupZip.write(it, BackupJson.write(backup), pictures, backup.searchEngines.orEmpty(), extensions)
+        }
     }
 
     /** Writes a backup of everything to [uri], a file the user picked. Returns whether it was written. */
@@ -103,9 +109,11 @@ internal class DejavuBackups(context: Context) {
     suspend fun read(open: () -> InputStream): BackupRead = withContext(Dispatchers.IO) {
         val json = runCatching { open().use(BackupZip::readJson) }.getOrNull()
             ?: return@withContext BackupRead.NotBackup
-        val engines = runCatching { open().use(BackupZip::readSearchEngines) }.getOrDefault(emptyMap())
+        val engines = runCatching { open().use(BackupZip::readSearchEngines) }
+            .getOrElse { return@withContext BackupRead.NotBackup }
         val defaultName = appContext.getString(R.string.dejavu_workspace_default_name)
-        BackupJson.read(json, defaultName, System.currentTimeMillis(), engines)
+        val result = BackupJson.read(json, defaultName, System.currentTimeMillis(), engines)
+        if (result is BackupRead.Found && !BackupSettingsFiles.valid(result.backup)) BackupRead.NotBackup else result
     }
 
     /**
@@ -118,10 +126,39 @@ internal class DejavuBackups(context: Context) {
      *
      * @return Whether all of it came back.
      */
-    suspend fun restore(open: () -> InputStream, backup: DejavuBackup): Boolean {
-        AutoBackup.pause()
-        AutoBackup.backUpBeforeRestore(appContext)
+    suspend fun restore(open: () -> InputStream, backup: DejavuBackup, installExtensions: Boolean = false): Boolean =
+        withContext(Dispatchers.IO) {
+            val extensions = if (installExtensions) backup.extensions else emptyList()
+            val pictures = File(appContext.cacheDir, "wallpaper-restore-" + UUID.randomUUID())
+            try {
+                val names = backup.wallpapers.filterKeys(backup.ownWorkspaceIds::contains)
+                    .values.map { it.file }.toSet()
+                if (names.isNotEmpty()) {
+                    check(pictures.mkdir())
+                    open().use { input ->
+                        BackupZip.readPictures(input, names) { name, picture ->
+                            val file = File(pictures, name)
+                            check(!file.exists() && BackupZip.copyTo(picture, file) && file.length() > 0)
+                        }
+                    }
+                    check(names.all { BackupZip.isPlainName(it) && File(pictures, it).isFile })
+                }
+                ExtensionBackup.stage(appContext, open, extensions).use { packages ->
+                    restorePrepared(backup, pictures, packages)
+                }
+            } finally {
+                pictures.deleteRecursively()
+            }
+        }
+
+    private suspend fun restorePrepared(
+        backup: DejavuBackup,
+        pictures: File,
+        packages: ExtensionBackup.Packages,
+    ): Boolean {
+        check(AutoBackup.backUpBeforeRestore(appContext))
         val parts: List<Pair<String, suspend () -> Boolean>> = listOf(
+            "extensions" to suspend { packages.install(appContext) },
             "containers" to suspend { restoreContainers(backup.containers) },
             "sync" to suspend { restoreSync(backup.sync) },
             "workspaces" to suspend {
@@ -131,10 +168,11 @@ internal class DejavuBackups(context: Context) {
                 }
                 true
             },
-            "wallpapers" to suspend { restoreWallpapers(open, backup) },
+            "wallpapers" to suspend { restoreWallpapers(pictures, backup) },
             "settings" to suspend { restoreSettings(backup) },
-            "search engines" to suspend { restoreSearchEngines(backup.searchEngines) },
-            "DataStore settings" to suspend { restoreDataStores(backup.dataStores) },
+            "settings files" to suspend {
+                withContext(Dispatchers.IO) { BackupSettingsFiles.restore(appContext.filesDir, backup) }
+            },
             "site settings" to suspend {
                 backup.siteSettings?.let { SiteSettingsBackup.restore(appContext, it) } ?: true
             },
@@ -142,15 +180,15 @@ internal class DejavuBackups(context: Context) {
                 backup.geckoPrefs?.let { withContext(Dispatchers.IO) { GeckoPrefs.restoreAtNextStart(appContext, it) } }
                 true
             },
+            "open tabs" to suspend {
+                // The restart happens before the normal session autosave.
+                val core = appContext.components.core
+                core.sessionStorage.save(core.store.state)
+            },
         )
         val complete = parts.map { (name, part) ->
             runCatching { part() }.onFailure { logger.warn("Restoring the $name failed", it) }.getOrDefault(false)
         }.all { it }
-        withContext(Dispatchers.IO) {
-            // The tabs opened again are saved now, as Dejavu restarts before it would save them by itself.
-            val store = appContext.components.core.store
-            appContext.components.core.sessionStorage.save(store.state)
-        }
         AutoBackup.restored(appContext, complete)
         return complete
     }
@@ -179,29 +217,7 @@ internal class DejavuBackups(context: Context) {
                 PrefsSnapshot.restore(store, store.preferences(appContext), values)
             }
         }
-        backup.customActions?.let { DejavuSettings.get(appContext).replaceCustomActions(it) }
-        true
-    }
-
-    /** Puts the search engines of a backup in place of the ones the user added here. */
-    private suspend fun restoreSearchEngines(engines: Map<String, String>): Boolean = withContext(Dispatchers.IO) {
-        if (engines.isEmpty()) return@withContext true
-        val folder = File(appContext.filesDir, SEARCH_ENGINES_FOLDER).apply { mkdirs() }
-        folder.listFiles()?.filter { it.isFile && it.name !in engines }?.forEach { it.delete() }
-        engines.filterKeys(BackupZip::isPlainName).all { (name, text) ->
-            BackupZip.copyTo(text.byteInputStream(Charsets.UTF_8), File(folder, name))
-        }
-    }
-
-    /**
-     * Puts the DataStore files of a backup in place. Firefox reads them as it starts, which it does again right after a
-     * restore, so writing them under their open DataStores is safe.
-     */
-    private suspend fun restoreDataStores(files: Map<String, ByteArray>): Boolean = withContext(Dispatchers.IO) {
-        val folder = File(appContext.filesDir, BackupStores.DATA_STORE_FOLDER).apply { mkdirs() }
-        files.filterKeys { BackupZip.isPlainName(it) && BackupStores.isDataStoreBackedUp(it) }.all { (name, bytes) ->
-            BackupZip.copyTo(bytes.inputStream(), File(folder, name))
-        }
+        backup.customActions?.let { DejavuSettings.get(appContext).replaceCustomActions(it) } ?: true
     }
 
     /**
@@ -236,34 +252,28 @@ internal class DejavuBackups(context: Context) {
     }
 
     /**
-     * Puts the wallpaper pictures of [backup] back from the file [open] opens and gives their workspaces their
+     * Puts the wallpaper pictures of [backup] back from [pictures] and gives their workspaces their
      * wallpapers. The user's own workspaces without a wallpaper in the backup lose theirs. Returns whether every
      * picture came back.
      */
-    private suspend fun restoreWallpapers(open: () -> InputStream, backup: DejavuBackup): Boolean =
+    private suspend fun restoreWallpapers(pictures: File, backup: DejavuBackup): Boolean =
         withContext(Dispatchers.IO) {
             val wallpapers = WorkspaceWallpapers.get(appContext)
             val wanted = backup.wallpapers.filterKeys(backup.ownWorkspaceIds::contains)
                 .filterValues { BackupZip.isPlainName(it.file) }
             val names = wanted.values.map { it.file }.toSet()
-            val copied = mutableSetOf<String>()
-            if (names.isNotEmpty()) {
-                runCatching {
-                    open().use { input ->
-                        BackupZip.readPictures(input, names) { name, picture ->
-                            if (BackupZip.copyTo(picture, wallpapers.pictureFile(name))) copied += name
-                        }
-                    }
-                }
+            for (name in names) {
+                val destination = wallpapers.pictureFile(name)
+                destination.parentFile?.mkdirs()
+                if (!File(pictures, name).renameTo(destination)) return@withContext false
             }
             val state = WorkspaceRepository.get(appContext).state.value
             val devices = state.workspaces.filter { it.device != null }.map { it.id }.toSet()
-            val kept = wanted.filterValues { it.file in copied }
             wallpapers.wallpapers.value.keys
-                .filter { it !in devices && it !in kept }
+                .filter { it !in devices && it !in wanted }
                 .forEach { wallpapers.set(it, null) }
-            kept.forEach { (workspaceId, wallpaper) -> wallpapers.set(workspaceId, wallpaper) }
-            copied.containsAll(names)
+            wanted.forEach { (workspaceId, wallpaper) -> wallpapers.set(workspaceId, wallpaper) }
+            true
         }
 
     /** Syncs workspaces the way [sync] says, with Zen or Firefox, without touching the account. */
@@ -279,8 +289,10 @@ internal class DejavuBackups(context: Context) {
 
     /** The search engines the user added, as Firefox keeps them, by file name. */
     private fun searchEngineFiles(): Map<String, String> =
-        File(appContext.filesDir, SEARCH_ENGINES_FOLDER).listFiles().orEmpty()
-            .filter { it.isFile && BackupZip.isPlainName(it.name) && it.length() <= BackupZip.MAX_SEARCH_ENGINE_SIZE }
+        File(appContext.filesDir, BackupSettingsFiles.SEARCH_ENGINES_FOLDER).listFiles().orEmpty()
+            .filter {
+                it.isFile && BackupStores.isSearchEngine(it.name) && it.length() <= BackupZip.MAX_SEARCH_ENGINE_SIZE
+            }
             .sortedBy { it.name }
             .associate { it.name to it.readText() }
 
@@ -299,17 +311,16 @@ internal class DejavuBackups(context: Context) {
     }.getOrNull().orEmpty()
 
     companion object {
-        // Where Firefox keeps the search engines the user added, one file each.
-        private const val SEARCH_ENGINES_FOLDER = "search-engines"
-
         /**
          * Starts Dejavu again, so every restored setting is read anew and the prefs of about:config go in place, as
          * Firefox Labs restarts Firefox.
          */
         fun restart(context: Context) {
             val app = context.applicationContext
-            val component = app.packageManager.getLaunchIntentForPackage(app.packageName)?.component
-            app.startActivity(Intent.makeRestartActivityTask(component))
+            runCatching {
+                val component = checkNotNull(app.packageManager.getLaunchIntentForPackage(app.packageName)?.component)
+                app.startActivity(Intent.makeRestartActivityTask(component))
+            }.onFailure { AutoBackup.resumeAfterFailedRestart() }.getOrThrow()
             Process.killProcess(Process.myPid())
         }
     }

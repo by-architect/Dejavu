@@ -138,7 +138,7 @@
     <string name="dejavu_folder_rename">Rename folder</string>
     <string name="dejavu_folder_unpack">Unpack folder</string>
     <string name="dejavu_folder_top_level">Pinned tabs, no folder</string>
-    <!-- Shown on a closed folder: how many of the tabs inside it, subfolders included, are open. -->
+    <!-- Number of awake tabs inside a folded folder or the folded pinned tabs section. -->
     <plurals name="dejavu_folder_open_tabs">
         <item quantity="one">%1$d open tab</item>
         <item quantity="other">%1$d open tabs</item>
@@ -171,6 +171,9 @@
     <string name="dejavu_essentials_show">Show essentials</string>
     <string name="pref_key_dejavu_essential_names" translatable="false">pref_key_dejavu_essential_names</string>
     <string name="dejavu_essential_names">Show names in Essentials tiles</string>
+    <string name="dejavu_essential_awake">Awake</string>
+    <string name="dejavu_essential_sleeping">Sleeping</string>
+    <string name="dejavu_essential_closed">Closed</string>
     <!-- Shown on the Essentials settings screen when there are none. -->
     <string name="dejavu_essentials_none">No essentials yet. Drag a tab to the top of the home screen to make it one.</string>
 
@@ -189,6 +192,7 @@
     <string name="dejavu_action_sleep">Sleep</string>
     <string name="dejavu_action_bookmark">Bookmark</string>
     <string name="dejavu_action_share">Share</string>
+    <string name="dejavu_action_whatsapp" translatable="false">WhatsApp</string>
     <string name="dejavu_action_copy_link">Copy link</string>
     <string name="dejavu_action_duplicate">Duplicate</string>
     <string name="dejavu_action_move_to_workspace">Move to workspace</string>
@@ -236,6 +240,8 @@
     <string name="dejavu_settings_action_place_full">No room left</string>
     <string name="dejavu_done">Done</string>
     <string name="dejavu_settings_pinned_tabs">Pinned tabs</string>
+    <string name="dejavu_collapsed">Collapsed</string>
+    <string name="dejavu_expanded">Expanded</string>
     <string name="dejavu_settings_unpinned_tabs">Unpinned tabs</string>
     <string name="dejavu_settings_all_actions">All actions</string>
     <string name="dejavu_settings_all_actions_summary">%1$d of %2$d shown when you select tabs</string>
@@ -260,13 +266,17 @@
 
     <!-- Home: sections and undo -->
     <string name="dejavu_clear_unpinned">Clear</string>
+    <string name="dejavu_sort_tabs">Sort tabs</string>
+    <string name="dejavu_sort_last_opened">Last opened</string>
+    <string name="dejavu_sort_last_used">Last used</string>
+    <string name="dejavu_sort_manual">Manual order</string>
     <string name="dejavu_undo">Undo</string>
     <plurals name="dejavu_tabs_closed">
         <item quantity="one">Tab closed</item>
         <item quantity="other">%1$d tabs closed</item>
     </plurals>
 
-    <!-- Home: the buttons next to a workspace's name -->
+    <!-- Home screen buttons beside the new private tab button -->
     <!-- Opens the link that was copied last in a new tab. -->
     <string name="dejavu_open_clipboard_link">Open link from clipboard</string>
     <!-- Reopens the tab closed last, in the workspace it was closed in. Pressed again, it reopens the one before. -->
@@ -884,7 +894,7 @@
     <string name="dejavu_tab_sleep_limit_hint">When one more tab wakes up, the tab you used longest ago goes to sleep.</string>
     <!-- Text of the screen shown after Dejavu crashed while starting. %1$s is the name of the app. -->
     <string name="dejavu_startup_crash_body">There was a problem opening %1$s. Reopen it to keep browsing.</string>
-    <!-- Feature tour: What's new in the settings. Each page shows one feature with a short animation, under the version that brought it. -->
+    <!-- What's new after an update and in Settings. Each chapter covers one version. -->
     <!-- Feature tour: which page is shown. %1$d is the page, %2$d is how many pages there are. -->
     <string name="dejavu_features_page">%1$d of %2$d</string>
     <!-- Feature tour: button that shows the next feature. -->
@@ -931,6 +941,19 @@
     <string name="dejavu_feature_settings_panes">See settings in two panes on tablets</string>
     <!-- Feature tour title, in the chapter of Dejavu 4.1: typing "@" and a few letters of a search engine's name, or the engine's keyword, before the search searches with that engine. "@" stays as it is. -->
     <string name="dejavu_feature_search_keywords">Search any engine with @ or a keyword</string>
+    <string name="dejavu_feature_site_shield">Tap the shield to check a site’s connection</string>
+    <string name="dejavu_feature_containers">Hold the page count to switch containers</string>
+    <string name="dejavu_feature_pull_search">Pull down on the home screen to search</string>
+    <string name="dejavu_feature_pinned_tabs">Collapse pinned tabs to count awake tabs</string>
+    <string name="dejavu_feature_sort_tabs">Sort tabs separately in each workspace</string>
+    <string name="dejavu_feature_private_tab">Open a private tab right from home</string>
+    <string name="dejavu_feature_browser_import">Import tabs from another browser</string>
+    <string name="dejavu_feature_translate">Translate a page in the new popup</string>
+    <string name="dejavu_feature_home_shortcut">Add a website to your phone’s home screen</string>
+    <string name="dejavu_feature_share_action">Spot share actions by their app icons</string>
+    <string name="dejavu_feature_backups">Pin a backup to keep it</string>
+    <string name="dejavu_feature_zen_restore">Restore workspaces from a Zen backup</string>
+    <string name="dejavu_feature_refresh_rate">Scroll at your screen’s highest refresh rate</string>
 
     <!-- Welcome pages: shown once when a fresh install of Dejavu starts, and again from About. Each page makes one choice, kept at once. Their Back, Next and Skip buttons use dejavu_back, dejavu_features_next and dejavu_features_skip. -->
     <!-- About entry that opens the welcome pages again. -->
@@ -1062,8 +1085,8 @@
     <string name="dejavu_protection_https_only_private">Private tabs open pages only over secure connections. In other tabs, someone on your network could read or change pages that are not secure.</string>
     <!-- Text under HTTPS-Only Mode when it is off. -->
     <string name="dejavu_protection_https_only_off">Turn on so pages open only over secure connections, which no one on your network can read or change.</string>
-    <string name="dejavu_dns_off_title">DNS over HTTPS is off</string>
-    <string name="dejavu_dns_off_message">This update turns off DNS over HTTPS because it can prevent sites from loading in some regions. Dejavu now uses your device’s DNS settings. You can turn DNS over HTTPS back on in Settings under Tracking protection.</string>
+    <string name="dejavu_dns_off_title">DNS over HTTPS is off by default</string>
+    <string name="dejavu_dns_off_message">DNS over HTTPS can prevent sites from loading in some regions. Updating to Dejavu 5.0 sets the browser to use your device’s DNS settings, even if you previously enabled DNS over HTTPS.\n\nYou can turn on DNS over HTTPS in Settings under Tracking protection.</string>
     <!-- Text under DNS over HTTPS when it is on. %1$s is the name of the secure DNS provider, like Quad9, or its address. -->
     <string name="dejavu_protection_doh_on">Dejavu looks up sites through %1$s over an encrypted connection, so your network and internet provider cannot see which sites you visit.</string>
     <!-- Text under DNS over HTTPS when it is off. -->
@@ -1075,9 +1098,9 @@
     <!-- Text under "Only use secure DNS" when it is off. -->
     <string name="dejavu_protection_doh_strict_off">Turn on so Dejavu tries other secure DNS providers before it falls back to your network\'s DNS, which can see the sites you visit.</string>
     <!-- Short message shown when the secure DNS provider could not be reached and Dejavu switched to another one for good. %1$s is the provider that failed, like Quad9 or its address; %2$s is the new one, like Mullvad or Cloudflare. -->
-    <string name="dejavu_secure_dns_switched">%1$s couldn’t be reached, so secure DNS now uses %2$s</string>
+    <string name="dejavu_secure_dns_switched">Secure DNS switched to %2$s. %1$s failed.</string>
     <!-- Short message shown when no secure DNS provider could be reached, so Dejavu turned secure DNS off and now uses the network's own DNS. It can be turned on again in the settings. -->
-    <string name="dejavu_secure_dns_off">No secure DNS provider could be reached, so secure DNS is off now</string>
+    <string name="dejavu_secure_dns_off">Secure DNS is off. No provider responded.</string>
     <!-- Choice of tracking content: in which tabs ads, videos and other content that track people are blocked. -->
     <string name="dejavu_protection_tracking_content">Block tracking content</string>
     <!-- Text under "Block tracking content" when it is on in all tabs. -->
@@ -1185,10 +1208,17 @@
     <string name="dejavu_tip_new_tab">Hold New Tab for a private tab, or a tab in a container.</string>
     <!-- Tip next to a tab on the home screen. "The line" is the line between the pinned tabs above it and the other tabs below it. -->
     <string name="dejavu_tip_pin">Hold a tab and drag it above the line to pin it, or below the line to unpin it.</string>
+    <string name="dejavu_tip_pin_new_tab">Hold a tab and drag it above the + row to pin it. Drag it below the row to unpin it.</string>
+    <string name="dejavu_tip_pull_to_search">Pull down at the top of your tabs. Release when the search icon fills to search in a new tab.</string>
+    <string name="dejavu_tip_sort_tabs">Tap here to sort unpinned tabs. Each workspace remembers its own order.</string>
+    <string name="dejavu_tip_fold_pins">Tap here to fold or unfold pinned tabs. When folded, the number shows how many are awake.</string>
+    <string name="dejavu_tip_media_player">Tap the title to return to the tab playing this media.</string>
+    <string name="dejavu_tip_suggestion_keys">Use the up and down arrow keys to choose a search suggestion. Press Enter to open it.</string>
     <!-- Tip next to the button that makes a new folder on the home screen. -->
     <string name="dejavu_tip_folder">Tap here to make a folder for pinned tabs. Drop tabs onto a folder to put them inside.</string>
     <!-- Tip next to the "Clear" button on the home screen, which closes the tabs below the line; holding it deletes the browsing data chosen in the settings. -->
     <string name="dejavu_tip_clear">Tap Clear to close the tabs below the line, or hold it to delete the browsing data you chose.</string>
+    <string name="dejavu_tip_clear_unpinned">Tap Clear to close unpinned tabs, or hold it to delete the browsing data you chose.</string>
     <!-- Tip next to a tab on the home screen. Essentials are the site icons at the top of the home screen. -->
     <string name="dejavu_tip_essential_add">Hold a tab and drag it to the top to make it an essential, shown in every workspace.</string>
     <!-- Tip next to an essential, one of the site icons at the top of the home screen. -->
@@ -1201,6 +1231,9 @@
     <string name="dejavu_tip_menu_up">Swipe this bar up to open the menu.</string>
     <!-- Tip next to the address bar above a web page; pulling it down opens the menu. -->
     <string name="dejavu_tip_menu_down">Pull the address bar down to open the menu.</string>
+    <string name="dejavu_tip_site_shield">Tap the shield to check the connection, see blocked trackers or change site permissions.</string>
+    <string name="dejavu_tip_translate">Tap here to translate this page or choose another language.</string>
+    <string name="dejavu_tip_share_app">Hold an app to add a button that shares to it in one tap from the More menu.</string>
     <!-- Tip next to the page count at the end of the address bar, a number in a ring that counts the pages Back goes through, in the color of the tab's container. Tapping it lists those pages; holding it moves the tab to another container. -->
     <string name="dejavu_tip_page_count_container">Tap the page count to go back to any page, or hold it to move the tab to another container.</string>
     <!-- Tip next to the "+" button of the tab bar above or below a web page; holding it opens a menu with a private tab and the containers. -->
@@ -1267,11 +1300,41 @@
     <string name="dejavu_tab_page_number">Page %1$d in this tab</string>
     <!-- Heading of the menu that tapping that number opens: the pages of the tab, newest first, to go back or forward to one. -->
     <string name="dejavu_tab_pages">Pages in this tab</string>
-    <!-- Entry of the Tabs, workspaces and containers settings, and title of the screen it opens, which moves tabs to and from Sidebery, a tab manager add-on for Firefox on computers. -->
+    <!-- Entry of the Tabs, workspaces and containers settings, and title of the screen it opens. -->
     <string name="dejavu_settings_tabs_import_export">Import and export tabs</string>
     <!-- Summary of that entry. "Sidebery" is the add-on's name and stays as it is. -->
-    <string name="dejavu_settings_tabs_import_export_summary">Move workspaces, folders and tabs to and from Sidebery</string>
-    <!-- Text at the top of that screen. "Panels" and "tab groups" are what Sidebery calls them. -->
+    <string name="dejavu_settings_tabs_import_export_summary">Import tabs from other browsers or move workspaces and tabs to and from Sidebery</string>
+    <string name="dejavu_browser_import">Import from another browser</string>
+    <string name="dejavu_browser_import_share">Import tabs to Dejavu</string>
+    <string name="dejavu_browser_import_hint">Choose a browser to transfer tabs. You can also paste links or open an HTML bookmarks file or a text list of links.</string>
+    <string name="dejavu_browser_import_none">No other browsers found on this device.</string>
+    <string name="dejavu_browser_import_from">Import from %1$s</string>
+    <string name="dejavu_browser_import_open">Open %1$s</string>
+    <string name="dejavu_browser_import_chromium">Open the tab switcher, tap the menu and choose Select tabs. Select the tabs you want, tap Share and choose “%1$s”.</string>
+    <string name="dejavu_browser_import_firefox">Open the tabs tray and touch and hold a tab. Select any other tabs you want, tap Share and choose “%1$s”.</string>
+    <string name="dejavu_browser_import_other">Select the tabs you want and share them to “%1$s”. If your browser only shares one page at a time, you can share each page separately.</string>
+    <string name="dejavu_browser_import_unavailable">Couldn’t open this browser. Try pasting your links instead.</string>
+    <string name="dejavu_browser_import_paste">Paste tab links</string>
+    <string name="dejavu_browser_import_file">Choose a file</string>
+    <string name="dejavu_browser_import_pins">Pinned tabs in %1$s</string>
+    <string name="dejavu_browser_import_hidden">Essentials are hidden on this phone. Turn on Show essentials in Settings to see them.</string>
+    <string name="dejavu_browser_import_replace">Importing removes the starter tabs and Essentials you haven’t changed. Your own tabs stay.</string>
+    <plurals name="dejavu_browser_import_overflow">
+        <item quantity="one">The first link goes to Essentials. The rest will be pinned in %2$s.</item>
+        <item quantity="other">The first %1$d links go to Essentials. The rest will be pinned in %2$s.</item>
+    </plurals>
+    <string name="dejavu_browser_import_clear">Deselect all</string>
+    <string name="dejavu_browser_import_empty">No web links found. Try copying tabs or choosing a bookmarks file.</string>
+    <string name="dejavu_browser_import_duplicate">These links are already in Essentials or pinned in this workspace.</string>
+    <string name="dejavu_browser_import_failed">Couldn’t read this file. Choose a bookmarks or text file up to 8 MB.</string>
+    <string name="dejavu_browser_import_no_picker">No file picker is available. Try pasting your links instead.</string>
+    <string name="dejavu_browser_import_workspace">Switch to an unlocked workspace on this phone to import tabs.</string>
+    <plurals name="dejavu_browser_import_done">
+        <item quantity="one">Imported %1$d tab</item>
+        <item quantity="other">Imported %1$d tabs</item>
+    </plurals>
+    <string name="dejavu_sidebery_heading" translatable="false">Sidebery</string>
+    <!-- "Panels" and "tab groups" are what Sidebery calls them. -->
     <string name="dejavu_sidebery_hint">Sidebery is a tab manager for Firefox on computers. Its panels are workspaces here, its tab groups are folders and its pinned tabs are essentials.</string>
     <!-- Button that saves the workspaces and tabs as a file Sidebery imports. -->
     <string name="dejavu_sidebery_export">Export to Sidebery</string>
@@ -1358,7 +1421,7 @@
     <string name="dejavu_sidebar_look_parts">What shows in the sidebar</string>
     <!-- Switch: shows the website icon on tab rows. -->
     <string name="dejavu_sidebar_look_site_icons">Site icons on tabs</string>
-    <!-- Switch: shows the row with the name of the workspace, with the new folder button. -->
+    <!-- Switch for the row with the workspace name and new workspace button. -->
     <string name="dejavu_sidebar_look_workspace_header">Workspace name row</string>
     <!-- Switch: shows the page buttons above the address field of the sidebar. -->
     <string name="dejavu_sidebar_look_page_controls">Page buttons</string>
@@ -1515,7 +1578,7 @@
     <!-- Short message once a share action is added from the share sheet. %1$s is its name, like WhatsApp. %2$s is where its settings are, like “Settings › Customize › Tab actions”, made of the names of those screens. -->
     <string name="dejavu_share_added">%1$s is now in the More menu. To move it or send straight to someone, go to %2$s.</string>
     <!-- Text at the top of the backup screen: what a backup holds. Essentials are the site icons at the top of the home screen, shown in every workspace. "about:config" is the page of Firefox's advanced settings and stays as it is. -->
-    <string name="dejavu_backup_hint_all">A backup holds every setting of Dejavu and Firefox, your about:config changes, site permissions, search engines and custom actions, and your workspaces with their pinned tabs, folders, essentials, open tabs, containers and wallpapers. Restore it on this phone or on another one.</string>
+    <string name="dejavu_backup_hint_all">A backup includes Dejavu and Firefox settings, about:config changes, site permissions, search engines, custom actions and extensions. It also saves your workspaces with their pinned tabs, folders, essentials, open tabs, containers and wallpapers. Extensions keep their own data on this phone.</string>
     <!-- Heading of the group of the backup screen about the backups Dejavu makes by itself. -->
     <string name="dejavu_backup_auto_header">Automatic backups</string>
     <!-- Switch of the backup screen: Dejavu backs up by itself. -->
@@ -1548,6 +1611,7 @@
     <string name="dejavu_backup_about_config">about:config changes</string>
     <!-- Text of the dialog that confirms restoring a backup, below the rows with what the file holds. -->
     <string name="dejavu_backup_restore_replaces_all">Restoring replaces the settings, workspaces, pinned tabs and essentials on this phone. Tabs open now stay open, and a backup of how things are now is saved first.</string>
+    <string name="dejavu_backup_restore_extensions">Install missing extensions from this backup and review their permissions. Only use backups you trust.</string>
     <!-- Last line of the dialog that confirms restoring a backup. -->
     <string name="dejavu_backup_restart_note">Dejavu restarts to finish restoring.</string>
     <!-- Read out by screen readers for the pin button at the end of a saved backup. A pinned backup is never deleted to make room for newer ones. -->

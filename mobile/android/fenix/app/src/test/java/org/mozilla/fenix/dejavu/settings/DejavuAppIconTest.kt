@@ -17,6 +17,11 @@ import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
 class DejavuAppIconTest {
+    @Test
+    fun `Customize offers only the black, yellow and blue icons`() {
+        assertEquals(listOf(DejavuAppIcon.BLACK, DejavuAppIcon.YELLOW, DejavuAppIcon.BLUE), DejavuAppIcon.choices)
+    }
+
     // Robolectric has no getActivityInfo with Android 13's flags yet.
     @Test
     @Config(sdk = [Build.VERSION_CODES.S_V2])

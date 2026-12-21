@@ -50,7 +50,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -141,7 +140,7 @@ private fun PageAddressBar(store: BrowserToolbarStore) {
     var menuOpen by remember { mutableStateOf(false) }
     val theme = shownPopupTheme()
     val actions = barActions(store, sides.layout)
-    val search = { origin.startSearch(store, sides.layout) }
+    val search = { origin.startSearch(store) }
     // Without an actions bar, swiping this bar opens the menu, which a tip shows.
     val opensMenu = !sides.layout.hasActionsBar
     val fromTop = sides.layout.menuFromTop
@@ -229,7 +228,7 @@ private fun DejavuSplitAddressBar(store: BrowserToolbarStore, split: ShownSplit)
     val turnTo = stringResource(R.string.dejavu_split_focus)
     val stacked = split.orientation == SplitOrientation.TOP_AND_BOTTOM
     val shown = tabs
-    val search = { origin.startSearch(store, sides.layout) }
+    val search = { origin.startSearch(store) }
     val dispatch: (BrowserToolbarEvent) -> Unit = { store.dispatch(it) }
 
     @Composable
@@ -551,11 +550,8 @@ private fun Modifier.barSurface(shape: Shape, color: Color): Modifier = composed
     clip(shape).background(color).border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = BORDER_ALPHA), shape)
 }
 
-/** Starts a search from the address bar; one below pages keeps the search screen there, right above the keyboard. */
-private fun PageOrigin.startSearch(store: BrowserToolbarStore, layout: BarsLayout) {
-    val click = onClick ?: return
-    if (layout.addressBarAtBottom) DejavuSearchStart.fromBottom()
-    store.dispatch(click)
+private fun PageOrigin.startSearch(store: BrowserToolbarStore) {
+    onClick?.let { store.dispatch(it) }
 }
 
 /**
@@ -652,6 +648,7 @@ private fun TranslateButton(translated: Boolean, onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(TRANSLATE_SIZE)
+            .tipTarget(Tip.TRANSLATE, TipGesture.Tap, enabled = !translated, drawsItself = true)
             .clip(CircleShape)
             .background(if (translated) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
             .clickable(onClickLabel = stringResource(R.string.dejavu_menu_translate)) {
@@ -670,39 +667,41 @@ private fun TranslateButton(translated: Boolean, onClick: () -> Unit) {
 }
 
 /**
- * [text], a page's title, in [color], with its [domain] in small letters below it unless the text already says it.
- * While the page is [loading], colors run through the domain's letters: those below the title, or those in it. They
- * are the colors chosen for the tab with [tabId], or the shown tab when `null`.
+ * [text], a page's title, in [color], with its [domain] in small letters below it unless the text is the domain
+ * itself. A title that only mentions the domain never takes its place, as the page chooses its title, and a long
+ * domain loses its start rather than its end, where the site's own name is. While the page is [loading], colors run
+ * through the domain's letters, in the colors chosen for the tab with [tabId], or the shown tab when `null`.
  */
 @Composable
 private fun TitleAndDomain(text: String, color: Color, domain: String?, loading: Boolean, tabId: String?) {
-    val inTitle = domain?.takeIf { text.contains(it, ignoreCase = true) }
-    val titleLayout = remember { arrayOfNulls<TextLayoutResult>(1) }
+    val isDomain = domain != null && isSameDomain(text, domain)
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
         fontWeight = FontWeight.Medium,
         color = color,
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        onTextLayout = { titleLayout[0] = it },
-        modifier = if (inTitle != null) {
-            Modifier.loadingColors(loading, tabId) { titleLayout[0]?.rangeOf(text, inTitle) }
-        } else {
-            Modifier
-        },
+        overflow = if (isDomain) TextOverflow.StartEllipsis else TextOverflow.Ellipsis,
+        modifier = if (isDomain) Modifier.loadingColors(loading, tabId) else Modifier,
     )
-    if (domain != null && inTitle == null) {
+    if (domain != null && !isDomain) {
         Text(
             text = domain,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            overflow = TextOverflow.StartEllipsis,
             modifier = Modifier.loadingColors(loading, tabId),
         )
     }
 }
+
+/** Whether [text] says nothing but [domain], with or without "www." before it. */
+internal fun isSameDomain(text: String, domain: String): Boolean =
+    text.trim().let { if (it.startsWith(WWW, ignoreCase = true)) it.substring(WWW.length) else it }
+        .equals(domain, ignoreCase = true)
+
+private const val WWW = "www."
 
 @Composable
 private fun LongPressMenu(

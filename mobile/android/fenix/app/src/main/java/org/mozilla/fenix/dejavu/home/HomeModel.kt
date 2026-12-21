@@ -190,20 +190,12 @@ val TabSessionState.isAwake: Boolean
     get() = engineState.engineSession != null
 
 /**
- * The open tabs as the home lists them. Two lists are equal when the home would draw them the same: same tabs with the
- * same address, title, icon, container and awake state, so load progress and other tab state changes leave it as it
- * is and the home does not recompose for them.
+ * The open tabs as the home lists them. Only changes that affect what the home shows cause it to recompose.
  */
 class HomeTabs(val tabs: List<TabSessionState>) {
-    override fun equals(other: Any?): Boolean =
-        other is HomeTabs && tabs.size == other.tabs.size &&
-            tabs.indices.all { sameForHome(tabs[it], other.tabs[it]) }
+    override fun equals(other: Any?): Boolean = other is HomeTabs && isSameOnHome(tabs, other.tabs)
 
     override fun hashCode(): Int = tabs.fold(tabs.size) { hash, tab -> hash * 31 + tab.id.hashCode() }
-
-    private fun sameForHome(a: TabSessionState, b: TabSessionState): Boolean =
-        a.id == b.id && a.content.url == b.content.url && a.content.title == b.content.title &&
-            a.content.icon == b.content.icon && a.contextId == b.contextId && a.isAwake == b.isAwake
 }
 
 /** The page's title, or the name of its site when the page has no title of its own. */
@@ -212,9 +204,8 @@ val TabSessionState.displayTitle: String
 
 /**
  * Whether [old] and [new] look the same on the home and in its rows, dialogs and actions: the same tabs in the same
- * order, with the same id, address, title, icon, container and awake state. Those are all the tab fields the home
- * reads; the rows of private tabs show their icon. Load progress, security and media change many times per page load
- * and are left out.
+ * order, with the same id, address, title, icon, container, sort times and awake state. Load progress, security
+ * and media change many times per page load and are left out.
  */
 fun isSameOnHome(old: List<TabSessionState>, new: List<TabSessionState>): Boolean =
     old === new || (old.size == new.size && old.indices.all { isSameOnHome(old[it], new[it]) })
@@ -222,6 +213,8 @@ fun isSameOnHome(old: List<TabSessionState>, new: List<TabSessionState>): Boolea
 private fun isSameOnHome(old: TabSessionState, new: TabSessionState): Boolean =
     old === new || (
         old.id == new.id &&
+            old.createdAt == new.createdAt &&
+            old.lastAccess == new.lastAccess &&
             old.content.url == new.content.url &&
             old.content.title == new.content.title &&
             old.content.icon === new.content.icon &&
@@ -266,6 +259,7 @@ internal val DeviceTabActions = setOf(
     TabAction.UNPIN,
     TabAction.BOOKMARK,
     TabAction.SHARE,
+    TabAction.WHATSAPP,
     TabAction.COPY_LINK,
     TabAction.DUPLICATE,
     TabAction.SPLIT_VIEW,
@@ -297,6 +291,7 @@ private fun TabAction.appliesToTargets(targets: ActionTargets): Boolean = when (
     TabAction.UNPIN -> targets.allPins.any { !it.essential }
     TabAction.SLEEP -> targets.awakeTabs.isNotEmpty()
     TabAction.BOOKMARK, TabAction.SHARE, TabAction.COPY_LINK -> targets.links.any { it.first.isNotBlank() }
+    TabAction.WHATSAPP -> targets.canShareExternally()
     TabAction.DUPLICATE -> targets.tabs.isNotEmpty() || targets.allPins.isNotEmpty()
     TabAction.RESET_PIN -> targets.changedPins.isNotEmpty() || targets.closedChangedPins.isNotEmpty()
     TabAction.REPLACE_PIN -> targets.changedPins.isNotEmpty()
@@ -320,8 +315,11 @@ private fun TabAction.appliesToTargets(targets: ActionTargets): Boolean = when (
 fun RowAction.appliesTo(targets: ActionTargets): Boolean = when (this) {
     is RowAction.BuiltIn -> action.appliesTo(targets)
     // A custom action sends pages to a server or shares them to an app, so it is not offered for private tabs.
-    is RowAction.Custom -> targets.tabs.none { it.content.private } && targets.links.any { it.first.isNotBlank() }
+    is RowAction.Custom -> targets.canShareExternally()
 }
+
+private fun ActionTargets.canShareExternally() =
+    openTabs.none { it.content.private } && links.any { it.first.isNotBlank() }
 
 /**
  * The buttons of one row: the user's choice, without the actions that do nothing for it. Closing cannot take away a

@@ -34,7 +34,11 @@ sealed interface RowAction {
          * and Close so they stay the last buttons.
          */
         fun all(customActions: List<CustomAction>): List<RowAction> {
-            val (last, first) = TabAction.ordered.partition { it == TabAction.DELETE || it == TabAction.CLOSE }
+            val hasWhatsApp = customActions.any {
+                it.share?.packageName == ShareTarget.WhatsApp.packageName && it.share.recipient == null
+            }
+            val builtIns = if (hasWhatsApp) TabAction.ordered - TabAction.WHATSAPP else TabAction.ordered
+            val (last, first) = builtIns.partition { it == TabAction.DELETE || it == TabAction.CLOSE }
             return first.map { BuiltIn(it) } + customActions.map { Custom(it) } + last.map { BuiltIn(it) }
         }
 

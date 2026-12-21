@@ -109,13 +109,7 @@ internal object StarterWorkspaces {
  */
 internal fun WorkspaceState.withoutStarters(): WorkspaceState {
     if (starters.isEmpty()) return this
-    val untouched = pins.filter { it.id in starters && it.updatedAt == it.createdAt }.map { it.id }.toSet()
-    val folders = pins.filter { it.isFolder && it.id in untouched && descendantIds(it.id).all(untouched::contains) }
-        .map { it.id }.toSet()
-    val keptPins = pins.filterNot { item ->
-        val gone = if (item.isFolder) item.id in folders else item.parentId == null || item.parentId in folders
-        item.id in untouched && gone
-    }
+    val keptPins = withoutStarterPins().pins
     val droppedWorkspaces = workspaces.filter { workspace ->
         workspace.id in starters && workspace.updatedAt == workspace.createdAt &&
             keptPins.none { it.workspaceId == workspace.id } && workspace.id !in assignments.values
@@ -127,4 +121,17 @@ internal fun WorkspaceState.withoutStarters(): WorkspaceState {
         activeWorkspaceId = activeWorkspaceId.takeIf { id -> kept.any { it.id == id } } ?: kept.first().id,
         starters = emptySet(),
     )
+}
+
+/** Importing tabs replaces just the untouched example pins and essentials, leaving Work for sync to handle. */
+internal fun WorkspaceState.withoutStarterPins(): WorkspaceState {
+    if (starters.isEmpty()) return this
+    val untouched = pins.filter { it.id in starters && it.updatedAt == it.createdAt }.map { it.id }.toSet()
+    val folders = pins.filter { it.isFolder && it.id in untouched && descendantIds(it.id).all(untouched::contains) }
+        .map { it.id }.toSet()
+    val keptPins = pins.filterNot { item ->
+        val gone = if (item.isFolder) item.id in folders else item.parentId == null || item.parentId in folders
+        item.id in untouched && gone
+    }
+    return copy(pins = keptPins, starters = starters.intersect(workspaces.map { it.id }))
 }

@@ -4,10 +4,14 @@
 
 package org.mozilla.fenix.translations
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -21,19 +25,19 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import mozilla.components.compose.base.button.FilledButton
 import mozilla.components.compose.base.modifier.animateRotation
 import mozilla.components.compose.base.theme.PreviewThemeProvider
 import mozilla.components.compose.base.theme.Theme
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.ui.DejavuFittedText
 import org.mozilla.fenix.theme.FirefoxTheme
 
 /** Animation duration in milliseconds. If it is set to a low number, the speed of the rotation will be higher. */
@@ -108,22 +112,23 @@ internal fun DownloadIndicator(
     contentDescription: String? = null,
     icon: Painter? = null,
 ) {
-    FilledButton(
-        text = text,
-        modifier =
-            modifier.then(
-                Modifier.clearAndSetSemantics {
-                        role = Role.Button
-                        contentDescription?.let { this.contentDescription = contentDescription }
-                    }
-                    .fillMaxWidth()
-            ),
-        icon = icon,
-        iconModifier =
-            Modifier.animateRotation(animate = true, durationMillis = ANIMATION_DURATION_MS)
-                .size(ButtonDefaults.IconSize),
-        onClick = {},
-    )
+    val colors = MaterialTheme.colorScheme
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .clearAndSetSemantics {
+                this.contentDescription = contentDescription ?: text
+                liveRegion = LiveRegionMode.Polite
+            }
+            .background(colors.primaryContainer, CircleShape)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    ) {
+        if (icon != null) {
+            DownloadIconIndicator(icon, modifier = Modifier.size(ButtonDefaults.IconSize), tint = colors.onPrimaryContainer)
+            Spacer(Modifier.width(8.dp))
+        }
+        DejavuFittedText(text, style = MaterialTheme.typography.labelLarge, color = colors.onPrimaryContainer)
+    }
 }
 
 @Preview

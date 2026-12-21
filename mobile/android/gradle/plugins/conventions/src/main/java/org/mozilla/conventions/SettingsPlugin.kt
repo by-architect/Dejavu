@@ -70,7 +70,6 @@ abstract class SettingsPlugin : Plugin<Settings> {
         initializeBuildMetrics(settings, configStartMs)
     }
 
-    @Suppress("UNCHECKED_CAST")
     private fun loadBuildConfig(settings: Settings) {
         val mozconfig = settings.gradle.extensions.extraProperties["mozconfig"] as Map<*, *>
         val topsrcdir = mozconfig["topsrcdir"] as String
@@ -84,8 +83,10 @@ abstract class SettingsPlugin : Plugin<Settings> {
         // .buildconfig.yml so inclusion is driven by project metadata rather than
         // name-prefix matching.
         val isAndroidLint = settings.startParameter.projectProperties.containsKey("android-lint")
+        val usesFirebase = File(topsrcdir, "mobile/android/fenix/app/proprietary.gradle").isFile
         val shouldIncludeProject = { name: String, _: ProjectConfig ->
-            isAndroidLint || rootDir.contains("android-components") || !name.startsWith("components:samples")
+            (usesFirebase || name != "components:lib-push-firebase") &&
+                (isAndroidLint || rootDir.contains("android-components") || !name.startsWith("components:samples"))
         }
 
         includeProjects(settings, buildConfig, baseDir, shouldIncludeProject)

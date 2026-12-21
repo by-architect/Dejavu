@@ -333,7 +333,7 @@ private fun WallpaperChoices(look: WelcomeLook) {
  */
 @Composable
 private fun BarsPage() {
-    val settings = dejavuSettings()
+    val settings = rememberWelcomeSettings()
     val fenix = components
     val layout by settings.barsLayout.collectAsState()
     val searchAtBottom by settings.homeSearchAtBottom.collectAsState()
@@ -681,7 +681,7 @@ private fun applyTheme(activity: Activity, components: Components, choice: Theme
 }
 
 @Composable
-private fun dejavuSettings(): DejavuSettings {
+private fun rememberWelcomeSettings(): DejavuSettings {
     val context = LocalContext.current
     val fenix = components
     return remember {

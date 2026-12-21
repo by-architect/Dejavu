@@ -54,8 +54,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -222,7 +226,16 @@ private fun WallpaperTile(
                 shape = shape,
             )
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = description },
+            // One choice with its name for screen readers: what the tile pictures would split it into parts.
+            .clearAndSetSemantics {
+                contentDescription = description
+                role = Role.RadioButton
+                this.selected = selected
+                this.onClick {
+                    onClick()
+                    true
+                }
+            },
     ) {
         content()
         if (importing) CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)

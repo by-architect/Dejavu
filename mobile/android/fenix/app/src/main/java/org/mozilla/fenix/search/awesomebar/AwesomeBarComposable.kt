@@ -215,7 +215,7 @@ class AwesomeBarComposable(
             if (state.shouldShowSearchSuggestions) {
                 Box(
                     modifier =
-                        modifier.background(searchScreenBackground()).fillMaxSize().pointerInput(
+                        modifier.background(searchScreenBackground()).fillMaxWidth().pointerInput(
                             WindowInsets.isImeVisible
                         ) {
                             detectTapGestures(

@@ -11,6 +11,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.mozilla.fenix.dejavu.actions.CustomAction
 import org.mozilla.fenix.dejavu.containers.ContainerColor
+import org.mozilla.fenix.dejavu.settings.DejavuAppIcon
 import org.mozilla.fenix.dejavu.sync.DejavuSyncSource
 import org.mozilla.fenix.dejavu.sync.string
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceSerializer
@@ -65,24 +66,27 @@ internal enum class BackupKind(val key: String) {
  *
  * @property appVersion The version of Dejavu that made it.
  * @property createdAt When it was made, in milliseconds.
- * @property kind Why it was made.
  * @property state The workspaces, pinned tabs, folders, essentials and split views, as they are saved on the phone.
- * @property tabs The open tabs that are not private.
+ * @param tabs The open tabs that are not private.
+ * @property containers The saved containers, excluding temporary ones.
  * @property wallpapers The wallpapers of the workspaces that have one, by workspace id.
  * @property settings The settings of every [PrefsStore], by [PrefsStore.id], as typed values by key.
  * @property customActions The custom actions, with any tokens they hold, or `null` when the file has none at all.
  * @property sync What the backup keeps of syncing workspaces, or `null` when the file has nothing of it.
+ * @property kind Why it was made.
  * @property geckoPrefs The prefs of about:config the user changed, see [GeckoPrefs], or `null` for none.
- * @property siteSettings What sites were allowed or denied, see [SiteSettings], or `null` for none.
+ * @param siteSettings What sites were allowed or denied, see [SiteSettings], or `null` for none.
  * @property searchEngines The search engines the user added, as the files Firefox keeps them in, by file name.
  * @property dataStores The settings Firefox keeps in DataStore files, as those files, by file name, see
  *   [BackupStores.isDataStoreBackedUp].
+ * @property extensions User extensions, with their packages in the same order in the zip.
+ * @property appIcon The launcher icon, restored only when requested.
  */
 internal class DejavuBackup(
     val appVersion: String,
     val createdAt: Long,
     val state: WorkspaceState,
-    val tabs: List<BackupTab>,
+    tabs: List<BackupTab>,
     val containers: List<BackupContainer>,
     val wallpapers: Map<String, WorkspaceWallpaper>,
     val settings: Map<String, Map<String, Any>>,
@@ -90,10 +94,20 @@ internal class DejavuBackup(
     val sync: BackupSync?,
     val kind: BackupKind = BackupKind.MANUAL,
     val geckoPrefs: Map<String, Any>? = null,
-    val siteSettings: SiteSettings? = null,
-    val searchEngines: Map<String, String> = emptyMap(),
-    val dataStores: Map<String, ByteArray> = emptyMap(),
+    siteSettings: SiteSettings? = null,
+    val searchEngines: Map<String, String>? = null,
+    val dataStores: Map<String, ByteArray>? = null,
+    val extensions: List<BackupExtension> = emptyList(),
+    val appIcon: DejavuAppIcon? = null,
 ) {
+    // Extension pages use a host generated for the original profile, including in older backups.
+    val tabs = tabs.filter {
+        it.url.isNotBlank() && !it.url.trimStart().startsWith("moz-extension:", ignoreCase = true)
+    }
+
+    // Temporary containers and their permissions expire together.
+    val siteSettings = siteSettings?.forContainers(containers)?.takeUnless { it.isEmpty }
+
     /** The user's own workspaces, without those showing the tabs of a device on the account, which sync brings. */
     val ownWorkspaceIds: Set<String>
         get() = state.workspaces.filter { it.device == null }.map { it.id }.toSet()
@@ -110,11 +124,12 @@ internal class DejavuBackup(
                 folders = state.pins.count { it.isFolder && it.workspaceId in own },
                 containers = containers.size,
                 tabs = tabs.count { it.id !in pinnedTabIds && it.workspaceId in own },
-                settings = settings.values.sumOf { it.size } + dataStores.size,
+                settings = settings.values.sumOf { it.size } + dataStores.orEmpty().size,
                 customActions = customActions?.size ?: 0,
                 geckoPrefs = geckoPrefs?.size ?: 0,
                 sitePermissions = (siteSettings?.sites?.size ?: 0) + (siteSettings?.gecko?.size ?: 0),
-                searchEngines = searchEngines.size,
+                searchEngines = searchEngines.orEmpty().size,
+                extensions = extensions.size,
             )
         }
 }
@@ -132,6 +147,7 @@ internal data class BackupSummary(
     val geckoPrefs: Int = 0,
     val sitePermissions: Int = 0,
     val searchEngines: Int = 0,
+    val extensions: Int = 0,
 )
 
 /** What reading a backup file found. */
@@ -163,6 +179,8 @@ internal sealed interface BackupRead {
  *   "geckoPrefs": { by name: { "type": "boolean" | "int" | "string", "value" } },
  *   "siteSettings": { "sites": [{ "origin", "camera", ... }], "gecko": [ permissions as GeckoView writes them ] },
  *   "searchEngines": [ the names of the files in the folder search-engines of the backup ],
+ *   "extensions": [{ "id", "version", "disabled" }],
+ *   "appIcon": "BLACK" | "YELLOW" | "BLUE",
  *   "dataStores": { by file name: the file, in base64 }
  * }
  * ```
@@ -220,21 +238,23 @@ internal object BackupJson {
         .putOpt("sync", backup.sync?.let(::syncJson))
         .putOpt("geckoPrefs", backup.geckoPrefs?.let(::typedMap))
         .putOpt("siteSettings", backup.siteSettings?.let(SiteSettingsJson::write))
-        .put("searchEngines", JSONArray(backup.searchEngines.keys.sorted()))
-        .put(
+        .put("extensions", JSONArray(backup.extensions.map { it.toJson() }))
+        .putOpt("appIcon", backup.appIcon?.name)
+        .putOpt("searchEngines", backup.searchEngines?.let { JSONArray(it.keys.sorted()) })
+        .putOpt(
             "dataStores",
-            JSONObject().apply {
-                backup.dataStores.toSortedMap().forEach { (name, bytes) ->
-                    put(name, Base64.encodeToString(bytes, Base64.NO_WRAP))
+            backup.dataStores?.let { files ->
+                JSONObject().apply {
+                    files.toSortedMap().forEach { (name, bytes) ->
+                        put(name, Base64.encodeToString(bytes, Base64.NO_WRAP))
+                    }
                 }
             },
         )
 
     /**
-     * Reads backup.json from [text]. Workspaces that cannot be read make it no backup, as do their absence; anything
-     * else that cannot be read is left out. The search engines' files are not in backup.json, see [BackupZip].
-     *
-     * @param defaultName The name of a workspace that has none.
+     * Reads backup.json from [text] with [searchEngines] from [BackupZip]. An incomplete file section must never be
+     * treated as an empty snapshot. Older workspaces use [now] for missing dates and [defaultName] for missing names.
      */
     @Suppress("ReturnCount")
     fun read(
@@ -253,7 +273,37 @@ internal object BackupJson {
         if (workspaces == null || workspaceCount == 0) return BackupRead.NotBackup
         val state = runCatching { WorkspaceSerializer.read(workspaces.toString(), defaultName, now) }.getOrNull()
         if (state == null || state.workspaces.none { it.device == null }) return BackupRead.NotBackup
-        val engineNames = root.optJSONArray("searchEngines").stringList().toSet()
+        return runCatching {
+            readSections(root, state, searchEngines)
+        }.getOrDefault(BackupRead.NotBackup)
+    }
+
+    private fun readSections(
+        root: JSONObject,
+        state: WorkspaceState,
+        searchEngines: Map<String, String>,
+    ): BackupRead {
+        val engines = if (root.has("searchEngines")) {
+            val names = root.getJSONArray("searchEngines")
+            val wanted = names.stringList().toSet()
+            require(wanted.size == names.length())
+            require(wanted.all { BackupStores.isSearchEngine(it) && !searchEngines[it].isNullOrBlank() })
+            searchEngines.filterKeys(wanted::contains)
+        } else {
+            null
+        }
+        val stores = if (root.has("dataStores")) {
+            requireNotNull(dataStoresOf(root.getJSONObject("dataStores")))
+        } else {
+            null
+        }
+        val customActions = if (root.has("customActions")) {
+            val actions = root.getJSONArray("customActions")
+            List(actions.length()) { requireNotNull(CustomAction.fromJson(actions.getJSONObject(it))) }
+        } else {
+            null
+        }
+        val extensions = ExtensionBackup.read(root) ?: return BackupRead.NotBackup
         return BackupRead.Found(
             DejavuBackup(
                 appVersion = root.optString("appVersion"),
@@ -263,20 +313,15 @@ internal object BackupJson {
                 tabs = root.optJSONArray("tabs").objectList().mapNotNull(::tabOf),
                 containers = root.optJSONArray("containers").objectList().mapNotNull(::containerOf),
                 wallpapers = readWallpapers(root.optJSONObject("wallpapers")?.toString()),
-                settings = root.optJSONObject("settings")?.let { stores ->
-                    stores.keys().asSequence().mapNotNull { store ->
-                        stores.optJSONObject(store)?.let { store to untypedMap(it) }
-                    }.toMap()
-                }.orEmpty(),
-                customActions = root.optJSONArray("customActions")?.let { actions ->
-                    actions.objectList().mapNotNull { CustomAction.fromJson(it) }
-                },
+                settings = settingsOf(root),
+                customActions = customActions,
                 sync = root.optJSONObject("sync")?.let(::syncOf),
-                geckoPrefs = root.optJSONObject("geckoPrefs")?.let(::untypedMap)
-                    ?.filterValues { it is Boolean || it is Int || it is String },
+                geckoPrefs = geckoPrefsOf(root),
                 siteSettings = root.optJSONObject("siteSettings")?.let(SiteSettingsJson::read),
-                searchEngines = searchEngines.filterKeys(engineNames::contains),
-                dataStores = root.optJSONObject("dataStores")?.let(::dataStoresOf).orEmpty(),
+                searchEngines = engines,
+                extensions = extensions,
+                appIcon = DejavuAppIcon.choices.firstOrNull { it.name == root.string("appIcon") },
+                dataStores = stores,
             ),
         )
     }
@@ -313,15 +358,17 @@ internal object BackupJson {
         else -> value.toString()
     }
 
-    private fun dataStoresOf(json: JSONObject): Map<String, ByteArray> =
-        json.keys().asSequence()
-            .filter { BackupZip.isPlainName(it) && BackupStores.isDataStoreBackedUp(it) }
-            .mapNotNull { name ->
-                runCatching { Base64.decode(json.getString(name), Base64.NO_WRAP) }.getOrNull()
-                    ?.takeIf { it.size <= BackupStores.MAX_DATA_STORE_SIZE }
-                    ?.let { name to it }
-            }
-            .toMap()
+    private fun dataStoresOf(json: JSONObject): Map<String, ByteArray>? = buildMap {
+        for (name in json.keys()) {
+            if (name in BackupStores.DATA_STORES_LEFT_OUT) continue
+            if (!BackupStores.isDataStoreBackedUp(name)) return null
+            val encoded = json.opt(name) as? String ?: return null
+            val bytes = runCatching { Base64.decode(encoded, Base64.NO_WRAP) }.getOrNull() ?: return null
+            if (bytes.size > BackupStores.MAX_DATA_STORE_SIZE) return null
+            if (Base64.encodeToString(bytes, Base64.NO_WRAP) != encoded) return null
+            put(name, bytes)
+        }
+    }
 
     private fun tabJson(tab: BackupTab) = JSONObject()
         .put("id", tab.id)
@@ -367,9 +414,21 @@ internal object BackupJson {
     private fun typedMap(values: Map<String, Any>): JSONObject =
         JSONObject().apply { values.toSortedMap().forEach { (key, value) -> putOpt(key, typed(value)) } }
 
+    private fun settingsOf(root: JSONObject): Map<String, Map<String, Any>> {
+        if (!root.has("settings")) return emptyMap()
+        val stores = root.getJSONObject("settings")
+        return stores.keys().asSequence().associateWith { store -> untypedMap(stores.getJSONObject(store)) }
+    }
+
+    private fun geckoPrefsOf(root: JSONObject): Map<String, Any>? {
+        if (!root.has("geckoPrefs")) return null
+        val prefs = untypedMap(root.getJSONObject("geckoPrefs"))
+        require(prefs.values.all { it is Boolean || it is Int || it is String })
+        return prefs
+    }
+
     private fun untypedMap(values: JSONObject): Map<String, Any> =
-        values.keys().asSequence().mapNotNull { key -> values.optJSONObject(key)?.let(::untyped)?.let { key to it } }
-            .toMap()
+        values.keys().asSequence().associateWith { key -> requireNotNull(untyped(values.getJSONObject(key))) }
 
     /** [value], a value of the preferences, with its type, so it is read back as the same type; `null` for others. */
     private fun typed(value: Any): JSONObject? = when (value) {
@@ -387,17 +446,16 @@ internal object BackupJson {
         val value = item.opt(VALUE)
         return when (item.optString(TYPE)) {
             BOOLEAN -> value as? Boolean
-            INT -> (value as? Number)?.toInt()
-            LONG -> (value as? Number)?.toLong()
-            FLOAT -> (value as? Number)?.toFloat()
+            INT -> (value as? Number)?.toString()?.toIntOrNull()
+            LONG -> (value as? Number)?.toString()?.toLongOrNull()
+            FLOAT -> (value as? Number)?.toFloat()?.takeIf { it.isFinite() }
             STRING -> value as? String
             STRINGS -> (value as? JSONArray)?.stringList()?.toSet()
             else -> null
         }
     }
 
-    private fun JSONArray?.stringList(): List<String> =
-        if (this == null) emptyList() else (0 until length()).mapNotNull { opt(it) as? String }
+    private fun JSONArray.stringList(): List<String> = List(length()) { requireNotNull(opt(it) as? String) }
 
     private const val BYTE_ORDER_MARK = "﻿"
 }

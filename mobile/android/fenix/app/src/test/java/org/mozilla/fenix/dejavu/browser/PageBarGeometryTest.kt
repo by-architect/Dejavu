@@ -9,6 +9,13 @@ import org.junit.Test
 
 class PageBarGeometryTest {
     @Test
+    fun `only a page behind the navigation buttons determines their contrast`() {
+        assertEquals(908, navigationSampleRow(1000, 24, 80, 1000))
+        assertEquals(null, navigationSampleRow(1000, 24, 80, 600))
+        assertEquals(null, navigationSampleRow(1000, 0, 80, 1000))
+    }
+
+    @Test
     fun `the whole top toolbar scrolls away but fixed footers stay above the navigation buttons`() {
         val heights = ScrollingToolbarHeights(top = 80, bottom = 72, navigationBar = 24)
 
@@ -32,6 +39,18 @@ class PageBarGeometryTest {
 
         assertEquals(48, heights.maxHeight)
         assertEquals(48, heights.scrollingBottom)
+    }
+
+    @Test
+    fun `the status bar keeps its room above the page while the bars below it scroll away`() {
+        val heights = ScrollingToolbarHeights(top = 80, bottom = 72, navigationBar = 24, statusBar = 30)
+
+        assertEquals(50, heights.top)
+        assertEquals(122, heights.maxHeight)
+
+        val statusBarOnly = ScrollingToolbarHeights(top = 30, bottom = 72, navigationBar = 24, statusBar = 30)
+        assertEquals(0, statusBarOnly.top)
+        assertEquals(72, statusBarOnly.maxHeight)
     }
 
     @Test

@@ -14,7 +14,7 @@ import mozilla.components.support.utils.ext.packageManagerCompatHelper
 import org.mozilla.fenix.R
 
 /**
- * Runs share actions, the [CustomAction]s with a [ShareTarget]. The target's app opens with the links of the tabs, one
+ * Runs share actions with a [ShareTarget]. The target's app opens with the links of the tabs, one
  * per line, ready to send: in a chat with the target's recipient in the apps that can open one, see [DirectShare], and
  * otherwise on the target's share screen.
  */
@@ -26,6 +26,10 @@ object ShareActionRunner {
      */
     fun run(context: Context, action: CustomAction, links: List<Pair<String, String>>): String? {
         val target = action.share ?: return null
+        return run(context, target, action.name, links)
+    }
+
+    fun run(context: Context, target: ShareTarget, name: String, links: List<Pair<String, String>>): String? {
         val pages = links.filter { it.first.isNotBlank() }
         if (pages.isEmpty()) return null
         val text = pages.joinToString("\n") { shareableUrl(it.first) }
@@ -37,8 +41,8 @@ object ShareActionRunner {
         return when {
             screen != null && start(context, screen) -> null
             !isInstalled(context, target.packageName) ->
-                context.getString(R.string.dejavu_share_action_not_installed, action.name)
-            else -> context.getString(R.string.dejavu_share_action_failed, action.name)
+                context.getString(R.string.dejavu_share_action_not_installed, name)
+            else -> context.getString(R.string.dejavu_share_action_failed, name)
         }
     }
 

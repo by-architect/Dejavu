@@ -1,6 +1,6 @@
 # Dejavu Privacy Policy
 
-Effective date: December 19, 2026
+Effective date: December 21, 2026
 
 Dejavu is a web browser for Android, built from Mozilla's open source Firefox code. It is an independent project,
 not made, endorsed or supported by Mozilla. This policy explains what happens to your data when you use it.
@@ -16,7 +16,17 @@ saved logins, addresses and cards, cookies and site data, downloads and settings
 
 You can delete this data in **Settings**, then **Delete browsing data**. Deleting your history also deletes what
 Dejavu keeps of the pages you visited: the workspace each page was opened in, which History can group pages by, and
-the page a closed pinned tab reopens on. Uninstalling Dejavu deletes all of it.
+the page a closed pinned tab reopens on. Uninstalling Dejavu deletes its internal storage. Downloads and backups
+you saved outside the app can remain.
+
+### Backups
+
+Dejavu saves automatic backups in the app or in a folder you choose. If you choose a cloud folder, its provider
+may upload and keep copies. Delete those files separately if you no longer want them.
+
+**Backup files are unencrypted.** They can contain page addresses, site permissions, browser preferences, custom
+action credentials and extension packages. Keep them private and restore only backups you trust. Restoring missing
+extensions is optional. Extension data and private browsing permissions stay on the original device.
 
 ## What we collect
 
@@ -34,14 +44,16 @@ one receives, and how to turn it off where you can.
 When you open a website, it receives what every browser sends: your IP address, the address of the page, the cookies
 it saved before and details about the browser. Each website has its own privacy policy.
 
-Dejavu's tracking protection blocks trackers, tracking content, email trackers, cryptominers and known fingerprinters in
-every tab, keeps each site's cookies apart from the others, deletes the data of trackers that send you through their
-sites on the way to another one, and removes tracking parameters from the links you open. In private tabs it also makes
-your phone harder for sites to recognize. Dejavu also tells websites that you do not want your data sold or shared
-(Global Privacy Control). You can change each of these in **Settings**, under **Privacy and security**, then **Tracking
-protection**, and if a site does not work, you can turn protection off for that site with the shield in the address bar.
+On a fresh install, **Block tracking content**, **Block cross-site cookies** and **Block suspected fingerprinters**
+are off in both normal and private tabs. This helps embedded content, sign-ins and payments work, but some trackers
+may load and sites may find it easier to recognize your phone. Updating Dejavu keeps your tracking settings.
 
-Dejavu connects only to the sites you open. It does not connect ahead to the site the address bar suggests while you
+By default, Dejavu keeps each site's cookies separate, blocks cryptominers and known fingerprinters, clears data from
+redirect trackers and removes tracking parameters from links. It also tells websites you do not want your data sold
+or shared (Global Privacy Control). You can change these options in **Settings** under **Privacy and security**, then
+**Tracking protection**, or turn protection off for one site with the shield in the address bar.
+
+Dejavu does not connect ahead to the site the address bar suggests while you
 type, to links from other apps before they open, or to links that pages mark to load ahead.
 
 Calls in websites, which use WebRTC, connect only through the site's relay servers, so neither the site nor the people
@@ -52,13 +64,17 @@ microphone can also see your addresses on your local network.
 
 ### Looking up website addresses (DNS over HTTPS)
 
-To open a website, Dejavu first looks up the address of its server. It does this over an encrypted connection to Quad9,
-a non-profit DNS service, so your network and internet provider cannot see or change which sites you look up. Quad9
-receives the names of the sites you look up. It describes how it handles data in the
-[Quad9 Privacy Policy](https://quad9.net/privacy/policy/). Dejavu uses Max Protection: when Quad9 cannot be reached,
-it warns you before it uses your network's DNS for a site. You can pick another provider, let Dejavu fall back to your
-network's DNS without a warning, or turn this off in **Settings**, under **Privacy and security**, then **Tracking
-protection**.
+Dejavu uses your device's DNS settings by default. The first time you open version 5.0 after updating, Dejavu
+switches its DNS over HTTPS setting off. Your network provider may see the names you look up, depending on your
+device settings. To use an encrypted connection to a DNS provider, open **Settings**, then **Tracking protection**
+and choose **DNS over HTTPS**. The selected provider receives the names you look up.
+
+If a lookup fails, Dejavu can check the provider by asking it about example.com. After two failed checks, Dejavu
+may contact detectportal.firefox.com to check the internet connection. If the internet works, Dejavu tries the
+remaining providers in order, starting after the current one in the list of Quad9, Mullvad and Cloudflare. After
+a custom provider it tries all three. It keeps the first one that responds. Increased Protection can use your
+device's DNS when a provider fails. If none of the remaining providers responds under Max Protection, Dejavu
+turns DNS over HTTPS off. It displays a message after switching providers or turning the setting off.
 
 ### Warnings for dangerous sites
 
@@ -87,8 +103,9 @@ that measure search result pages.
 
 ### Site icons
 
-Dejavu gets a site's icon from the site itself, when you open it. Until then, like for synced tabs you have not opened
-on your phone, it shows the first letter of the site's name.
+Dejavu may fetch missing icons for starter sites and for tabs you synced or imported before you open them on this
+device. For regular HTTPS tabs, it can request the site's home page without cookies and load an icon from the site
+or an icon host it links to. These requests reveal your IP address. Private tabs skip this background lookup.
 
 ### Buy me a coffee
 
@@ -136,7 +153,7 @@ it. Your account is handled by Mozilla, as described in the
 Finding, installing and updating add-ons uses Mozilla's add-ons site, addons.mozilla.org. Add-ons you install can
 read and change web pages as their permissions allow, and they have their own privacy policies.
 
-A fresh install of Dejavu adds uBlock Origin, an open source blocker of ads and trackers, from addons.mozilla.org. It
+By default, setup adds uBlock Origin, an open source blocker of ads and trackers, from addons.mozilla.org. It
 works on your device and downloads the lists of what it blocks from the websites of the people who make them. You can
 turn it off or remove it in **Extensions**.
 

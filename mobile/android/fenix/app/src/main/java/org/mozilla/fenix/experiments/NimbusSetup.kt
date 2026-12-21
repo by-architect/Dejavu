@@ -91,7 +91,6 @@ fun createNimbus(
             // Dejavu: Firefox's file of experiments and rollouts (res/raw/initial_experiments.json) is not applied.
             // Without a server Nimbus applied it at every start, so Mozilla's experiments ran in Dejavu.
             timeoutLoadingExperiment = TIME_OUT_LOADING_EXPERIMENT_FROM_DISK_MS
-            sharedPreferences = settings.preferences
             isFirstRun = isAppFirstRun
             featureManifest = FxNimbus
             onFetchCallback = {

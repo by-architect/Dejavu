@@ -841,6 +841,7 @@ internal fun SliderRow(
         Text(
             text = stringResource(label),
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.width(88.dp),
         )
         Slider(value = value, onValueChange = onChange, valueRange = range, modifier = Modifier.weight(1f))

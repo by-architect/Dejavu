@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.backup.AutoBackup
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.newDot
 import org.mozilla.fenix.dejavu.discover.rememberUnseenNewThings
@@ -209,20 +210,21 @@ class AppIconPreference @JvmOverloads constructor(context: Context, attrs: Attri
         val activity = LocalActivity.current
         var shown by remember { mutableStateOf(DejavuAppIcon.current(context)) }
         var asked by remember { mutableStateOf<DejavuAppIcon?>(null) }
-        // The new icons have the orange dot until Customize is left; Classic is the icon Dejavu had before.
-        val iconsNew = NewThing.APP_ICON in rememberUnseenNewThings()
+        // The new icons have the orange dot until Customize is left.
+        val unseen = rememberUnseenNewThings()
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            DejavuAppIcon.entries.forEach { icon ->
+            DejavuAppIcon.choices.forEach { icon ->
                 ChoiceCard(
                     label = stringResource(icon.label),
                     selected = icon == shown,
                     onClick = { if (icon != shown) asked = icon },
                     modifier = Modifier.weight(1f),
                 ) {
-                    AppIconPicture(icon, isNew = iconsNew && icon != DejavuAppIcon.CLASSIC)
+                    val feature = if (icon == DejavuAppIcon.BLACK) NewThing.BLACK_ICON else NewThing.APP_ICON
+                    AppIconPicture(icon, isNew = feature in unseen)
                 }
             }
         }
@@ -233,6 +235,7 @@ class AppIconPreference @JvmOverloads constructor(context: Context, attrs: Attri
                     asked = null
                     if (activity != null && DejavuAppIcon.change(activity, from = shown, to = icon)) {
                         shown = icon
+                        AutoBackup.requestBackup()
                     } else {
                         Toast.makeText(context, R.string.dejavu_app_icon_change_failed, Toast.LENGTH_LONG).show()
                     }
@@ -255,8 +258,6 @@ private fun AppIconPicture(icon: DejavuAppIcon, isNew: Boolean) {
 
 @Composable
 private fun ChangeAppIconDialog(onDismiss: () -> Unit, onChange: () -> Unit) {
-    val context = LocalContext.current
-    val removesShortcuts = remember { DejavuAppIcon.removesShortcuts(context) }
     DejavuDialog(
         title = stringResource(R.string.dejavu_app_icon_change_title),
         onDismissRequest = onDismiss,
@@ -269,13 +270,19 @@ private fun ChangeAppIconDialog(onDismiss: () -> Unit, onChange: () -> Unit) {
             )
         },
     ) {
-        val message = if (removesShortcuts) {
-            R.string.dejavu_app_icon_change_message_shortcuts
-        } else {
-            R.string.dejavu_app_icon_change_message
-        }
-        Text(stringResource(message, stringResource(R.string.app_name)))
+        Text(appIconChangeMessage())
     }
+}
+
+@Composable
+internal fun appIconChangeMessage(): String {
+    val context = LocalContext.current
+    val message = if (remember(context) { DejavuAppIcon.removesShortcuts(context) }) {
+        R.string.dejavu_app_icon_change_message_shortcuts
+    } else {
+        R.string.dejavu_app_icon_change_message
+    }
+    return stringResource(message, stringResource(R.string.app_name))
 }
 
 /** A choice of Customize: [picture] over its [label], on a card outlined in the accent color while [selected]. */

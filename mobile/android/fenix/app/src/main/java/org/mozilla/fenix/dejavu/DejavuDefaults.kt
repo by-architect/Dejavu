@@ -29,6 +29,8 @@ import mozilla.components.feature.search.ext.createSearchEngine
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.ADDITIONAL_BUNDLED_SEARCH_ENGINE_IDS
 import org.mozilla.fenix.dejavu.browser.ProtectionSettings
+import org.mozilla.fenix.dejavu.features.FeatureTour
+import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.onboarding.FenixOnboarding
@@ -44,7 +46,6 @@ internal object DejavuDefaults {
     private const val KEY_VERSION = "defaults_version"
     private const val VERSION = 12
     private const val DNS_OFF_VERSION = 12
-    private const val KEY_DNS_NOTICE = "dns_off_notice"
     private const val POCKET_STORIES_WORK_TAG = "mozilla.components.service.pocket.recommendations.refresh.work.tag"
     private const val POCKET_SPONSORED_WORK_TAG = "mozilla.components.service.pocket.sponsored.content.refresh.work.tag"
     private const val KEY_SEARCH_VERSION = "search_defaults_version"
@@ -116,9 +117,10 @@ internal object DejavuDefaults {
         val applied = prefs.getInt(KEY_VERSION, 0)
         if (applied >= VERSION) return
 
+        val freshInstall = applied == 0
         var stopStoryDownloads = false
         with(context.components.settings) {
-            if (applied < 1) {
+            if (freshInstall) {
                 // New tabs start from the Dejavu home screen instead of an about:home tab.
                 enableHomepageAsNewTab = false
                 toolbarExpandedShortcutKey = ShortcutType.HOMEPAGE.value
@@ -192,7 +194,7 @@ internal object DejavuDefaults {
                 File(context.filesDir, "minidumps").deleteRecursively()
             }
             if (applied < 10) {
-                useStrictTrackingProtection(context)
+                if (!freshInstall) useStrictTrackingProtection(context)
                 // Normal tabs tell websites not to sell or share the user's data too. Earlier versions saved it as off
                 // as soon as the tracking protection settings were opened.
                 shouldEnableGlobalPrivacyControl = true
@@ -200,7 +202,7 @@ internal object DejavuDefaults {
             if (applied < 11) {
                 // Dejavu's tracking protection settings show each protection on its own, kept in Firefox's custom
                 // level.
-                ProtectionSettings(context, this).takeOverTrackingProtection()
+                ProtectionSettings(context, this).takeOverTrackingProtection(freshInstall)
             }
             if (applied < DNS_OFF_VERSION) {
                 setDohSettingsMode(Engine.DohSettingsMode.OFF)
@@ -211,7 +213,7 @@ internal object DejavuDefaults {
         if (applied < 6) FenixOnboarding(context).finish()
         prefs.edit {
             putInt(KEY_VERSION, VERSION)
-            if (applied in 1 until DNS_OFF_VERSION) putBoolean(KEY_DNS_NOTICE, true)
+            if (applied == 0) putString(DejavuSettings.KEY_WHATS_NEW_SEEN, FeatureTour.CURRENT_VERSION)
         }
         if (stopStoryDownloads) {
             // Downloads scheduled by an earlier version keep running until they are cancelled. The first use of
@@ -235,13 +237,6 @@ internal object DejavuDefaults {
         listOf(context.components.settings.preferences, PreferenceManager.getDefaultSharedPreferences(context))
             .filter { it.getBoolean(key, false) }
             .forEach { it.edit { putBoolean(key, false) } }
-    }
-
-    fun takeDnsNotice(context: Context): Boolean {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        if (!prefs.getBoolean(KEY_DNS_NOTICE, false)) return false
-        prefs.edit { remove(KEY_DNS_NOTICE) }
-        return context.components.settings.getDohSettingsMode() == Engine.DohSettingsMode.OFF
     }
 
     /**
