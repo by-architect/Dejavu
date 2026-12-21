@@ -75,6 +75,7 @@ import org.mozilla.fenix.crashes.CrashReportingAppMiddleware
 import org.mozilla.fenix.crashes.SettingsCrashReportCache
 import org.mozilla.fenix.datastore.customizedBrowserMenuInfoDataStore
 import org.mozilla.fenix.datastore.pocketStoriesSelectedCategoriesDataStore
+import org.mozilla.fenix.dejavu.settings.SettingsSearch
 import org.mozilla.fenix.distributions.DefaultDistributionBrowserStoreProvider
 import org.mozilla.fenix.distributions.DefaultDistributionProviderChecker
 import org.mozilla.fenix.distributions.DefaultDistributionSettings
@@ -483,6 +484,10 @@ class Components(
     }
 
     private fun createSettingsIndexerExclusions(): Set<String> = buildSet {
+        if (!settings.openLinksInYoutubeFeatureEnabled) {
+            addAll(SettingsSearch.youtubeLinkOptions(context::getString).keys)
+        }
+
         if (!settings.isAutofillSupported) {
             add(context.getString(R.string.pref_key_passwords))
             add(context.getString(R.string.pref_key_credit_cards))

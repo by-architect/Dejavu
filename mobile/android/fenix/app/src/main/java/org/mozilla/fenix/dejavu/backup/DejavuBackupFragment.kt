@@ -4,6 +4,7 @@
 
 package org.mozilla.fenix.dejavu.backup
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.net.Uri
@@ -47,6 +48,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import java.io.InputStream
+import java.lang.ref.WeakReference
 import java.util.Calendar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -60,9 +62,11 @@ import org.mozilla.fenix.compose.list.SwitchListItem
 import org.mozilla.fenix.compose.list.TextListItem
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.rememberNewUntilExit
+import org.mozilla.fenix.dejavu.settings.DejavuAppIcon
 import org.mozilla.fenix.dejavu.settings.DejavuComposeFragment
 import org.mozilla.fenix.dejavu.settings.SettingsHeader
 import org.mozilla.fenix.dejavu.settings.SettingsHint
+import org.mozilla.fenix.dejavu.settings.appIconChangeMessage
 import org.mozilla.fenix.dejavu.settings.dejavuSettings
 import org.mozilla.fenix.dejavu.settings.settingsCard
 import org.mozilla.fenix.dejavu.sync.DejavuSync
@@ -127,7 +131,8 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
             if (uri != null) {
                 busy = true
                 scope.launch {
-                    val open = { checkNotNull(context.contentResolver.openInputStream(uri)) }
+                    val resolver = context.applicationContext.contentResolver
+                    val open = { checkNotNull(resolver.openInputStream(uri)) }
                     restoring = read(context, open)
                     busy = false
                 }
@@ -289,11 +294,15 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
             RestoreDialog(
                 backup = pending.backup,
                 syncsZen = syncStatus.syncsZen,
-                onRestore = {
+                onRestore = { installExtensions, icon ->
                     restoring = null
                     busy = true
+                    val host = WeakReference(activity)
                     context.runInApp(onEnd = { busy = false }, failed = R.string.dejavu_backup_restore_failed) { app ->
-                        DejavuBackups(app).restore(pending.open, pending.backup)
+                        DejavuBackups(app).restore(pending.open, pending.backup, installExtensions)
+                        if (icon != null && !withContext(Dispatchers.Main) { restoreAppIcon(host.get(), icon) }) {
+                            withContext(Dispatchers.IO) { AutoBackup.restored(app, complete = false) }
+                        }
                         withContext(Dispatchers.Main) { DejavuBackups.restart(app) }
                         null
                     }
@@ -322,6 +331,21 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
 
 /** A backup read from the file [open] opens, waiting for the user to restore it. */
 private class PendingRestore(val open: () -> InputStream, val backup: DejavuBackup)
+
+internal fun DejavuBackup.iconToOffer(context: Context): DejavuAppIcon? = runCatching {
+    appIcon?.takeIf {
+        it in DejavuAppIcon.choices && it != DejavuAppIcon.current(context) && it.drawable(context) != null
+    }
+}.getOrNull()
+
+internal fun restoreAppIcon(activity: Activity?, icon: DejavuAppIcon): Boolean {
+    if (activity == null || activity.isFinishing || activity.isDestroyed) return false
+    if (icon !in DejavuAppIcon.choices) return false
+    return runCatching {
+        val current = DejavuAppIcon.current(activity)
+        current == icon || (icon.drawable(activity) != null && DejavuAppIcon.change(activity, current, icon))
+    }.onFailure { Logger.warn("Restoring the app icon failed", it) }.getOrDefault(false)
+}
 
 /**
  * The workspaces of Zen's newest backup, or of the files of a Zen profile, and what they bring, waiting for the user to
@@ -458,9 +482,17 @@ private fun KeepDialog(keep: Int, onPick: (Int) -> Unit, onDismiss: () -> Unit) 
 
 /** What restoring [backup] brings back and replaces, for the user to confirm it. */
 @Composable
-private fun RestoreDialog(backup: DejavuBackup, syncsZen: Boolean, onRestore: () -> Unit, onDismiss: () -> Unit) {
+private fun RestoreDialog(
+    backup: DejavuBackup,
+    syncsZen: Boolean,
+    onRestore: (installExtensions: Boolean, icon: DejavuAppIcon?) -> Unit,
+    onDismiss: () -> Unit,
+) {
     val context = LocalContext.current
     val summary = remember(backup) { backup.summary }
+    var installExtensions by remember(backup) { mutableStateOf(false) }
+    val icon = remember(backup, context) { backup.iconToOffer(context) }
+    var changeIcon by remember(backup, icon) { mutableStateOf(false) }
     val date = remember(backup) { DateUtils.formatDateTime(context, backup.createdAt, DATE_FLAGS) }
     DejavuDialog(
         title = stringResource(R.string.dejavu_backup_restore),
@@ -470,7 +502,7 @@ private fun RestoreDialog(backup: DejavuBackup, syncsZen: Boolean, onRestore: ()
             DejavuDialogButton(text = stringResource(R.string.dejavu_cancel), onClick = onDismiss)
             DejavuDialogButton(
                 text = stringResource(R.string.dejavu_backup_restore_button),
-                onClick = onRestore,
+                onClick = { onRestore(installExtensions, icon.takeIf { changeIcon }) },
                 style = DejavuButtonStyle.Primary,
             )
         },
@@ -491,6 +523,22 @@ private fun RestoreDialog(backup: DejavuBackup, syncsZen: Boolean, onRestore: ()
                 R.string.preferences_search_engines to summary.searchEngines,
             ),
         )
+        if (summary.extensions > 0) {
+            RestoreSwitch(
+                label = stringResource(R.string.dejavu_extensions) + " (" + summary.extensions.toLocaleString() + ")",
+                description = stringResource(R.string.dejavu_backup_restore_extensions),
+                checked = installExtensions,
+                onChange = { installExtensions = it },
+            )
+        }
+        if (icon != null) {
+            RestoreSwitch(
+                label = stringResource(R.string.dejavu_settings_app_icon) + " (" + stringResource(icon.label) + ")",
+                description = appIconChangeMessage(),
+                checked = changeIcon,
+                onChange = { changeIcon = it },
+            )
+        }
         Note(stringResource(R.string.dejavu_backup_restore_replaces_all))
         if (syncsZen) Note(stringResource(R.string.dejavu_backup_sync_note))
         Note(stringResource(R.string.dejavu_backup_restart_note))
@@ -577,7 +625,12 @@ private fun ZenDialog(
             ),
         )
         if (summary.unpinnedTabs > 0) {
-            UnpinnedSwitch(count = summary.unpinnedTabs, checked = unpinned, onChange = { unpinned = it })
+            RestoreSwitch(
+                label = stringResource(R.string.dejavu_backup_zen_unpinned),
+                description = stringResource(R.string.dejavu_backup_zen_unpinned_count, summary.unpinnedTabs),
+                checked = unpinned,
+                onChange = { unpinned = it },
+            )
         }
         Note(stringResource(R.string.dejavu_backup_zen_choice))
         if (summary.leftOutContainers > 0) Note(stringResource(R.string.dejavu_backup_zen_containers_left_out))
@@ -585,9 +638,9 @@ private fun ZenDialog(
     }
 }
 
-/** Whether Zen's [count] unpinned tabs come along too. */
+/** Optional items on the restore confirmation. */
 @Composable
-private fun UnpinnedSwitch(count: Int, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun RestoreSwitch(label: String, description: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -597,12 +650,12 @@ private fun UnpinnedSwitch(count: Int, checked: Boolean, onChange: (Boolean) -> 
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = stringResource(R.string.dejavu_backup_zen_unpinned),
+                text = label,
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
-                text = stringResource(R.string.dejavu_backup_zen_unpinned_count, count),
+                text = description,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

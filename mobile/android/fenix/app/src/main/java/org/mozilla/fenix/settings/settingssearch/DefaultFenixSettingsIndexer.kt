@@ -56,12 +56,17 @@ class DefaultFenixSettingsIndexer(
             }
 
             val excluded = excludedPreferenceKeys()
+            val youtube = SettingsSearch.youtubeLinkOptions(context::getString)
             settings.set(
-                if (excluded.isEmpty()) {
-                    newSettings
-                } else {
-                    newSettings.filterNot { it.preferenceKey in excluded }
-                }
+                newSettings.filterNot { it.preferenceKey in excluded }.map { item ->
+                    val option = youtube[item.preferenceKey]
+                    if (option != null) {
+                        val label = context.getString(R.string.preferences_open_links_in_youtube)
+                        item.copy(title = "$label · ${context.getString(option)}")
+                    } else {
+                        item
+                    }
+                },
             )
         }
 
@@ -77,12 +82,13 @@ class DefaultFenixSettingsIndexer(
         val trimmedQuery = query.trim()
 
         return withContext(Dispatchers.Default) {
+            val matchingKeys = SettingsSearch.matchingKeys(trimmedQuery, context::getString)
             settings
                 .get()
                 .filter { item ->
                     item.title.contains(trimmedQuery, ignoreCase = true) ||
                         // Dejavu: other words for a setting, such as "freeze" for tab sleep, find it too.
-                        SettingsSearch.matches(item.preferenceKey, trimmedQuery, context::getString)
+                        item.preferenceKey in matchingKeys
                 }
                 .distinctBy { it.preferenceKey }
         }

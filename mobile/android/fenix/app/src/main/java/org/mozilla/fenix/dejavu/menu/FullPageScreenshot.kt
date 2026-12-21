@@ -25,6 +25,7 @@ import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.state.TabSessionState
@@ -40,6 +41,7 @@ import org.mozilla.fenix.snackbar.FenixSnackbarDelegate
 internal object FullPageScreenshot {
     private const val FOLDER = "Dejavu"
     private const val PERMISSION_KEY = "dejavu_screenshot_storage"
+    private const val PROGRESS_DELAY_MS = 500L
 
     // Only used on the main thread: while a page is being pictured, another tap does nothing.
     private var busy = false
@@ -59,10 +61,19 @@ internal object FullPageScreenshot {
         val engineView = SplitPanes.active?.engineViewOf(tab.id)
             ?: return tell(activity, R.string.dejavu_screenshot_failed, Toast.LENGTH_LONG)
         busy = true
-        tell(activity, R.string.dejavu_screenshot_saving, Toast.LENGTH_SHORT)
+        val saving = Toast.makeText(activity.applicationContext, R.string.dejavu_screenshot_saving, Toast.LENGTH_SHORT)
+        val progress = components.applicationScope.launch(Dispatchers.Main) {
+            delay(PROGRESS_DELAY_MS)
+            saving.show()
+        }
+        fun finish() {
+            progress.cancel()
+            saving.cancel()
+            busy = false
+        }
         engineView.captureFullPage { picture ->
             if (picture == null) {
-                busy = false
+                finish()
                 tell(activity, R.string.dejavu_screenshot_failed, Toast.LENGTH_LONG)
                 return@captureFullPage
             }
@@ -74,7 +85,7 @@ internal object FullPageScreenshot {
                         picture.recycle()
                     }
                 }
-                busy = false
+                finish()
                 if (uri == null) {
                     tell(activity, R.string.dejavu_screenshot_save_failed, Toast.LENGTH_LONG)
                 } else {

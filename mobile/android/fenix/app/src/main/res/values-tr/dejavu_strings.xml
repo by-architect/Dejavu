@@ -412,8 +412,8 @@
     <string name="dejavu_protection_managed">Bunu about:config\'de değiştirdiniz, bu yüzden oradan yönetiliyor. Burada değiştirmek için about:config\'de sıfırlayın.</string>
     <string name="dejavu_protection_links_on">Sitelerin bağlantılara eklediği fbclid gibi takip kısımları, sayfa açılmadan önce kaldırılır. Her şey çalışmaya devam eder.</string>
     <string name="dejavu_protection_doh_off">Ağınızın ve internet sağlayıcınızın hangi siteleri ziyaret ettiğinizi görememesi için açın.</string>
-    <string name="dejavu_dns_off_title">HTTPS üzerinden DNS kapatıldı</string>
-    <string name="dejavu_dns_off_message">HTTPS üzerinden DNS bazı bölgelerde sitelerin yüklenmesini engelleyebildiği için Dejavu 5.0 cihazınızın DNS ayarlarına geçti.\n\nAyarlar’daki İzlenme koruması bölümünden HTTPS üzerinden DNS’i tekrar açabilirsiniz.</string>
+    <string name="dejavu_dns_off_title">HTTPS üzerinden DNS varsayılan olarak kapalı</string>
+    <string name="dejavu_dns_off_message">HTTPS üzerinden DNS bazı bölgelerde sitelerin yüklenmesini engelleyebilir. Bu özelliği daha önce açmış olsanız bile Dejavu 5.0 güncellemesiyle tarayıcı cihazınızın DNS ayarlarını kullanmaya başlar.\n\nHTTPS üzerinden DNS’i Ayarlar’daki İzlenme koruması bölümünden açabilirsiniz.</string>
     <string name="dejavu_settings_tracking_protection_summary">Takip kodları, parmak izi toplama, güvenli bağlantılar ve daha fazlası</string>
     <string name="dejavu_protection_https_only_off">Sayfaların yalnızca güvenli bağlantılarla açılması için açın. Ağınızdaki hiç kimse bu bağlantıları okuyamaz veya değiştiremez.</string>
     <string name="dejavu_protection_fixes_off_summary">Sitelerin çalışması için gerekenler de dahil her takip kodu engellenir, bu yüzden bazı siteler bozulabilir.</string>
@@ -721,8 +721,8 @@
     <string name="dejavu_feature_backups">Saklamak istediğiniz yedeği sabitleyin</string>
     <string name="dejavu_feature_zen_restore">Çalışma alanlarını Zen yedeğinden geri yükleyin</string>
     <string name="dejavu_feature_refresh_rate">Ekranınızın en yüksek yenileme hızında kaydırın</string>
-    <string name="dejavu_secure_dns_switched">%1$s erişilemedi, güvenli DNS artık %2$s kullanıyor</string>
-    <string name="dejavu_secure_dns_off">Hiçbir güvenli DNS sağlayıcısına erişilemedi, güvenli DNS artık kapalı</string>
+    <string name="dejavu_secure_dns_switched">Güvenli DNS artık %2$s kullanıyor. %1$s yanıt vermedi.</string>
+    <string name="dejavu_secure_dns_off">Güvenli DNS kapandı. Hiçbir sağlayıcı yanıt vermedi.</string>
     <string name="dejavu_welcome_bars_tab_bar">Sekme çubuğu</string>
     <string name="dejavu_tab_bar_none">Sekme çubuğu yok</string>
     <string name="dejavu_tab_bar_none_summary">Sekmeler arasında geçiş yapmak için adres çubuğunu yana kaydırın.</string>
@@ -789,7 +789,7 @@
     <string name="dejavu_share_add_to_actions">Eylemlere ekle</string>
     <string name="dejavu_share_add_to_actions_text">Diğer menüsüne, bu uygulamayla tek dokunuşla paylaşan bir düğme ekleyin.</string>
     <string name="dejavu_share_added">%1$s artık Diğer menüsünde. Taşımak veya doğrudan birine göndermek için şuraya gidin: %2$s.</string>
-    <string name="dejavu_backup_hint_all">Bir yedek, Dejavu ve Firefox’un tüm ayarlarını, about:config değişikliklerinizi, site izinlerini, arama motorlarını ve özel eylemleri, ayrıca sabitlenmiş sekmeleri, klasörleri, temel siteleri, açık sekmeleri, kapsayıcıları ve duvar kâğıtlarıyla çalışma alanlarınızı tutar. Bu telefonda ya da başka birinde geri yükleyin.</string>
+    <string name="dejavu_backup_hint_all">Yedek, Dejavu ve Firefox ayarlarını, about:config değişikliklerinizi, site izinlerini, arama motorlarını, özel eylemleri ve eklentileri içerir. Çalışma alanlarınız da sabitlenmiş sekmeler, klasörler, temel siteler, açık sekmeler, kapsayıcılar ve duvar kâğıtlarıyla birlikte kaydedilir. Eklentilerin kendi verileri bu telefonda kalır.</string>
     <string name="dejavu_backup_auto_header">Otomatik yedekler</string>
     <string name="dejavu_backup_auto">Otomatik yedekle</string>
     <string name="dejavu_backup_auto_summary">Herhangi bir ayar değiştikten birkaç saniye sonra ve günde bir kez açık sekmelerinizle</string>
@@ -806,6 +806,7 @@
     <string name="dejavu_backup_file_header">Yedek dosyası</string>
     <string name="dejavu_backup_about_config">about:config değişiklikleri</string>
     <string name="dejavu_backup_restore_replaces_all">Geri yükleme bu telefondaki ayarların, çalışma alanlarının, sabitlenmiş sekmelerin ve temel sitelerin yerine geçer. Şu an açık sekmeler açık kalır ve önce mevcut durumun bir yedeği kaydedilir.</string>
+    <string name="dejavu_backup_restore_extensions">Bu yedekteki eksik eklentileri kurun ve izinlerini gözden geçirin. Yalnızca güvendiğiniz yedekleri kullanın.</string>
     <string name="dejavu_backup_restart_note">Geri yüklemeyi bitirmek için Dejavu yeniden başlar.</string>
     <string name="dejavu_media_mute">Sesi kapat</string>
     <string name="dejavu_media_unmute">Sesi aç</string>

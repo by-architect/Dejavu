@@ -58,13 +58,10 @@ private const val DARK_CLEAR = 0xFF2A2A2E.toInt()
  * Paints the space above the page in the color along its top edge while the address bar shows. The system bars'
  * icons turn dark over light pages and light over dark ones, each following the page behind it. While a search
  * screen covers the page, they follow the app's theme again, and so does all of it while a split view shows two pages
- * between bars that stay in place, or while the user turned [matchPageColor] off in Customize. What the engine fills
- * the part of the page it has not painted yet with, as the sidebar is resized and the page with it, takes the color
- * along the page's side, so that part shows as more of the page instead of a strip in the color of the theme.
+ * between bars that stay in place. With [matchPageColor] off, only the navigation buttons follow the page.
+ * When the sidebar resizes the page, the engine fills the unpainted area with the color along the page's side.
  *
- * @param behindPage The view whose background shows above the page.
- * @param matchPageColor Whether the bars take the color of the page at all, or keep the colors of the workspace.
- * @param restoreTheme Gives the status bar the icons of the app's theme back.
+ * [behindPage] shows above the page. [restoreTheme] restores the status bar icons of the app's theme.
  */
 internal class PageTint(
     private val window: Window,
@@ -85,37 +82,43 @@ internal class PageTint(
                 val searches = appStore.flow().map { it.searchState.isSearchActive }.distinctUntilChanged()
                 val splits = snapshotFlow { SplitScreen.shown?.tabIds }.distinctUntilChanged()
                 merge(pageChanges(browserStore), pageMoves(), searches, splits, matchPageColor).collectLatest {
-                    if (!matchPageColor.value) {
-                        untint()
-                        return@collectLatest
-                    }
-                    if (appStore.state.searchState.isSearchActive) {
-                        restoreTheme()
-                        return@collectLatest
-                    }
-                    val tab = browserStore.state.selectedTab ?: return@collectLatest
-                    if (SplitScreen.shown?.tabIds?.contains(tab.id) == true) {
-                        untint()
-                        return@collectLatest
-                    }
-                    // A tab shown again takes its color at once, before its page is pictured.
-                    rememberedColors[tab.id]?.let(::tint)
-                    if (!tab.content.firstContentfulPaint || window.isFullScreen) return@collectLatest
-                    // Waits for the page to settle, as scrolling and loading keep changing what is at its top, then
-                    // looks again every second while the page loads or its colors still change, as styles and add-ons
-                    // like Dark Reader may change them. Each look makes the engine draw a frame of the page for it.
-                    delay(SETTLE_MS)
-                    var seen = tintLike(tab.id)
-                    repeat(LATER_LOOKS) {
-                        delay(LATER_LOOK_MS)
-                        val now = tintLike(tab.id)
-                        if (now == seen && browserStore.state.selectedTab?.content?.loading != true) {
-                            return@collectLatest
-                        }
-                        seen = now
+                    val tab = browserStore.state.selectedTab
+                    when {
+                        appStore.state.searchState.isSearchActive -> restoreTheme()
+                        tab == null -> Unit
+                        SplitScreen.shown?.tabIds?.contains(tab.id) == true -> untint()
+                        else -> updatePage(browserStore, tab.id, tab.content.firstContentfulPaint)
                     }
                 }
             }
+        }
+    }
+
+    private suspend fun updatePage(browserStore: BrowserStore, tabId: String, painted: Boolean) {
+        // A tab shown again takes its color at once, before its page is pictured.
+        val match = matchPageColor.value
+        if (match) rememberedColors[tabId]?.let(::tint) else untint()
+        if (!painted || window.isFullScreen) return
+        if (match) {
+            watchColors(browserStore) { tintLike(tabId) }
+        } else {
+            watchColors(browserStore) { updateNavigationContrast() }
+        }
+    }
+
+    private suspend fun <T> watchColors(browserStore: BrowserStore, sample: suspend () -> T) {
+        // Waits for the page to settle, as scrolling and loading keep changing what is at its top, then
+        // looks again every second while the page loads or its colors still change, as styles and add-ons
+        // like Dark Reader may change them. Each look makes the engine draw a frame of the page for it.
+        delay(SETTLE_MS)
+        var seen = sample()
+        repeat(LATER_LOOKS) {
+            delay(LATER_LOOK_MS)
+            val now = sample()
+            if (now == seen && browserStore.state.selectedTab?.content?.loading != true) {
+                return
+            }
+            seen = now
         }
     }
 
@@ -151,6 +154,19 @@ internal class PageTint(
         awaitClose {
             (if (observer.isAlive) observer else view.viewTreeObserver).removeOnPreDrawListener(listener)
         }
+    }
+
+    // The navigation buttons still sit on the page when the toolbar keeps the workspace color.
+    private suspend fun updateNavigationContrast(): Boolean? {
+        val view = geckoView()?.takeIf { it.isAttachedToWindow } ?: return null
+        val height = view.navigationBarHeight
+        val top = IntArray(2).also(view::getLocationInWindow)[1]
+        val y = navigationSampleRow(view.rootView.height, height, top, view.height) ?: return null
+        val row = captureRow(view, y, EDGE_SAMPLES)?.valueOrNull() ?: return null
+        val light = isLight(row.topEdgeColor())
+        row.recycle()
+        WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = light
+        return light
     }
 
     /** Samples the page behind the bars and saves its colors for [tabId]. */

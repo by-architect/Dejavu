@@ -40,6 +40,7 @@ class SettingsCategoriesTest {
         assertEquals(SettingsCategory.CONTROLS, categories[R.string.pref_key_dejavu_more_menu])
         assertEquals(SettingsCategory.CONTROLS, categories[R.string.pref_key_dejavu_tab_actions])
         assertEquals(SettingsCategory.TABS, categories[R.string.pref_key_dejavu_tabs_workspaces])
+        assertEquals(SettingsCategory.TABS, categories[R.string.pref_key_dejavu_backup])
         assertEquals(SettingsCategory.SEARCH, categories[R.string.pref_key_dejavu_external_links])
         assertEquals(SettingsCategory.SEARCH, categories[R.string.pref_key_search_settings])
         assertEquals(SettingsCategory.PRIVACY, categories[R.string.pref_key_private_browsing])
@@ -57,6 +58,7 @@ class SettingsCategoriesTest {
     fun `a shortcut belongs to the category that shows it`() {
         SettingsCategories.shortcuts.forEach {
             assertEquals(it.category, SettingsCategories.categoryOfKey(testContext.getString(it.key), resolve))
+            assertEquals(it.category, SettingsCategories.categoryOfScreen(it.destination))
             assertTrue(it in SettingsCategories.shortcutsOf(it.category))
         }
         assertEquals(SettingsCategory.TABS, categoryOf(R.string.pref_key_dejavu_tab_sleep))

@@ -54,7 +54,7 @@ containers and pinned tabs show up on your phone too. Sync is the only thing the
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/by-architect/Dejavu"><img alt="Get it on Obtainium" src="docs/readme/badge-obtainium.png" height="80"></a>
 </p>
 
-Dejavu needs Android 8.0 or newer on a 64-bit phone, which almost every phone from recent years is. Passkeys and
+Dejavu needs Android 8.0 or newer on a phone that runs 64-bit ARM apps (arm64-v8a). Passkeys and
 security keys need Android 14 or newer: Dejavu signs in with them through Android's credential manager and the
 passkey app you use, like Google Password Manager, Proton Pass or Bitwarden. On older Android, Google's passkey service
 only serves the browsers on Google's own list, which Dejavu is not on.
@@ -175,8 +175,10 @@ last, or a private tab. Back takes you straight back to the app you came from.
 - **Sync with Zen and Firefox:** Your workspaces, with their colors and icons, containers, pinned tabs, essentials and
   folders stay the same in Zen on your computer and in Dejavu on your other devices. Unpinned tabs can sync too. Or
   follow Firefox: each of your computers and phones gets its own workspace, with its pinned tabs and tab groups.
-- **Backups:** Dejavu backs up every setting and workspace by itself, to a folder you pick if you like, and keeps the
-  newest backups plus the ones you pin. It also brings your workspaces in from the backup folder of Zen.
+- **Backups** save workspaces, regular tabs, portable Dejavu and Firefox settings, changes to `about:config` and
+  extension packages, including ones installed from files. You can restore missing extensions after reviewing their
+  permissions. Extension data stays on the original device. Dejavu keeps recent backups and the ones you pin, in the
+  app or a folder you choose. [Keep these files private](PRIVACY.md#backups). You can also import Zen backups.
 - **Tablets and keyboards:** On large screens, tabs, workspaces and the page controls can sit in a sidebar, search
   floats in the middle of the page and Settings opens in two panes. Keyboard shortcuts can be changed in Customize.
 - **Search keywords:** Type @ to pick a search engine, or give engines and bookmarks a keyword to reach them by typing
@@ -271,9 +273,8 @@ No members yet. Be the first: [join the crew](https://buymeacoffee.com/ByArchite
 
 ## Build from source
 
-This repository is a fork of Mozilla's Firefox repository, and Dejavu is developed separately from Mozilla. Since
-4.1, Dejavu is built on Firefox's releases instead of a Nightly build: Dejavu 4.1.0 runs Firefox 161.0, and Dejavu
-moves to each newer Firefox release so that Mozilla's fixes reach it. The Android app is in `mobile/android/fenix`,
+This repository is a fork of Mozilla's Firefox repository, and Dejavu is developed separately from Mozilla.
+Dejavu 5.0.0 uses Firefox 162.0.1. The Android app is in `mobile/android/fenix`,
 and Dejavu's own code is in the `org.mozilla.fenix.dejavu` package. The steps to build it and run it on a phone are in
 [CONTRIBUTING.md](CONTRIBUTING.md#build-dejavu).
 

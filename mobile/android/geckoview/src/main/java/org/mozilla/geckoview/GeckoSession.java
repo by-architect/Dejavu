@@ -7645,6 +7645,10 @@ public class GeckoSession {
       }
 
       private ContentPermission(final @NonNull GeckoBundle bundle) {
+        this(bundle, StorageController.retrieveUnsafeSessionContextId(bundle.getString("contextId")));
+      }
+
+      private ContentPermission(final @NonNull GeckoBundle bundle, final @Nullable String contextId) {
         this.uri = bundle.getString("uri");
         this.mPrincipal = bundle.getString("principal");
         this.privateMode = bundle.getBoolean("privateMode");
@@ -7666,8 +7670,7 @@ public class GeckoSession {
         }
 
         this.value = bundle.getInt("value");
-        this.contextId =
-            StorageController.retrieveUnsafeSessionContextId(bundle.getString("contextId"));
+        this.contextId = contextId;
       }
 
       /**
@@ -7681,7 +7684,9 @@ public class GeckoSession {
       public static @Nullable ContentPermission fromJson(final @NonNull JSONObject perm) {
         ContentPermission res = null;
         try {
-          res = new ContentPermission(GeckoBundle.fromJSONObject(perm));
+          // toJson() stores the decoded context ID, unlike messages from Gecko.
+          final GeckoBundle bundle = GeckoBundle.fromJSONObject(perm);
+          res = new ContentPermission(bundle, bundle.getString("contextId"));
         } catch (final JSONException e) {
           Log.w(LOGTAG, "Failed to create ContentPermission; invalid JSONObject.", e);
         }

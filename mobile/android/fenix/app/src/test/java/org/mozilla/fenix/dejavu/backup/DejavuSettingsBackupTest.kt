@@ -14,6 +14,8 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.dejavu.actions.ActionPlace
+import org.mozilla.fenix.dejavu.actions.CustomAction
+import org.mozilla.fenix.dejavu.actions.HttpMethod
 import org.mozilla.fenix.dejavu.actions.SwipeDirection
 import org.mozilla.fenix.dejavu.actions.TabAction
 import org.mozilla.fenix.dejavu.browser.BarsLayout
@@ -25,6 +27,7 @@ import org.mozilla.fenix.dejavu.history.HistoryGrouping
 import org.mozilla.fenix.dejavu.menu.AddressBarButtons
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.settings.SidebarLook
+import org.mozilla.fenix.dejavu.settings.TabSort
 import org.mozilla.fenix.dejavu.ui.AccentColor
 import org.mozilla.fenix.dejavu.ui.IconStyle
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceLockTime
@@ -87,6 +90,10 @@ class DejavuSettingsBackupTest {
             setLoadingColors(LoadingColorsChoice.entries.last())
             setLoadingCustomColors(listOf(0xFF112233.toInt(), 0xFF445566.toInt()))
             setEssentialsShown(false)
+            setEssentialNames(true)
+            setRowAction(ActionPlace.UNPINNED_ROWS, TabAction.CLOSE.key, enabled = false)
+            setTabSort("qa", TabSort.LAST_USED)
+            setPinsCollapsed("qa", true)
             setEssentialHidden("e1", hidden = true)
             setBarsLayout(BarsLayout.entries.last())
             setHomeSearchAtBottom(true)
@@ -111,6 +118,19 @@ class DejavuSettingsBackupTest {
 
         assertEquals(before - "customActions" - "welcomeSeen", after - "customActions" - "welcomeSeen")
         assertEquals(HistoryGrouping.FOLDER, newSettings().historyGrouping)
+        assertEquals(TabSort.LAST_USED, newSettings().tabSort("qa"))
+    }
+
+    @Test
+    fun `an empty action list clears both encrypted and legacy storage before restart`() {
+        val action = CustomAction("id", "Example", HttpMethod.GET, "https://example.org", emptyList(), "")
+        assertTrue(newSettings().replaceCustomActions(listOf(action)))
+        val restarted = newSettings()
+        assertEquals(listOf(action), restarted.customActions.value)
+        prefs.edit(commit = true) { putString("custom_actions", "[${action.toJson()}]") }
+        assertTrue(restarted.replaceCustomActions(emptyList()))
+        assertTrue(newSettings().customActions.value.isEmpty())
+        assertTrue(!prefs.contains("custom_actions"))
     }
 
     @Test

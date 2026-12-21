@@ -652,9 +652,19 @@ class DejavuSettings private constructor(context: Context) {
     }
 
     /** Replaces every custom action with [actions], like restoring a backup does. */
-    fun replaceCustomActions(actions: List<CustomAction>) {
-        _customActions.value = actions
-        writeCustomActions()
+    fun replaceCustomActions(actions: List<CustomAction>): Boolean {
+        val json = actions.takeIf { it.isNotEmpty() }?.let { JSONArray(it.map(CustomAction::toJson)).toString() }
+        val encrypted = runCatching { secrets.putStringAndCommit(KEY_CUSTOM_ACTIONS, json) }
+        if (encrypted.getOrNull() == false) return false
+        val fallback = if (encrypted.isFailure) {
+            if (json == null || !secrets.putStringAndCommit(KEY_CUSTOM_ACTIONS, null)) return false
+            json
+        } else {
+            null
+        }
+        val saved = prefs.edit().putString(KEY_CUSTOM_ACTIONS, fallback).commit()
+        if (saved) _customActions.value = actions
+        return saved
     }
 
     private fun readKeys(key: String, default: List<TabAction>): List<String> =

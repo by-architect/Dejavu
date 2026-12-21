@@ -5,11 +5,15 @@
 package org.mozilla.fenix.dejavu.backup
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.core.content.edit
+import io.mockk.every
+import io.mockk.mockk
 import java.io.File
 import mozilla.components.support.test.robolectric.testContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -86,6 +90,7 @@ class BackupStoresTest {
             "pref_key_doh_provider_uri",
             "pref_key_privacy_enable_global_privacy_control",
             "pref_key_show_search_suggestions",
+            "pref_key_should_show_custom_tab_extensions",
             "pref_key_telemetry",
             "pref_key_daily_usage_ping",
             "pref_key_experimentation_v2",
@@ -106,6 +111,32 @@ class BackupStoresTest {
             "pref_key_accessibility_font_scale",
             "pref_key_downloads_clean_up_files_automatically",
         ).forEach { assertFalse(it, BackupStores.isFenixDeviceKey(it)) }
+    }
+
+    @Test
+    fun `a failed write cannot be reported as restored`() {
+        val preferences = mockk<SharedPreferences>()
+        val editor = mockk<SharedPreferences.Editor>()
+        every { preferences.edit() } returns editor
+        every { preferences.all } returns mutableMapOf("old" to true)
+        every { editor.remove("old") } returns editor
+        every { editor.putBoolean("animations", false) } returns editor
+        every { editor.commit() } returns false
+
+        assertThrows(IllegalStateException::class.java) {
+            PrefsSnapshot.restore(BackupStores.DEJAVU, preferences, mapOf("animations" to false))
+        }
+    }
+
+    @Test
+    fun `an empty store resets user preferences and keeps device state`() {
+        val preferences = testContext.getSharedPreferences("empty_snapshot", Context.MODE_PRIVATE)
+        preferences.edit(commit = true) {
+            putBoolean("welcome_seen", true)
+            putBoolean("animations", false)
+        }
+        PrefsSnapshot.restore(BackupStores.DEJAVU, preferences, emptyMap())
+        assertEquals(mapOf("welcome_seen" to true), preferences.all)
     }
 
     @Test

@@ -587,7 +587,7 @@ tasks.register("updateBuiltInExtensionVersion", Copy) { task ->
     }
 }
 preBuild.dependsOn updateBuiltInExtensionVersion
-tasks.matching { it.name.startsWith("explodeAssetSource") }.configureEach { t ->
+tasks.matching { it.name.startsWith("explodeAssetSource") || it.name in ["detekt", "spotlessKotlin"] }.configureEach { t ->
     t.dependsOn(tasks.named("updateBuiltInExtensionVersion"))
 }
 

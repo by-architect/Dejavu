@@ -6,7 +6,6 @@ package org.mozilla.fenix.dejavu.backup
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.core.content.edit
 import org.mozilla.fenix.utils.Settings
 
 /**
@@ -102,14 +101,16 @@ internal object BackupStores {
 
     /** Whether the DataStore file [name] is in backups. */
     fun isDataStoreBackedUp(name: String): Boolean =
-        name !in DATA_STORES_LEFT_OUT && (name.endsWith(".preferences_pb") || name.endsWith(".pb"))
+        BackupZip.isPlainName(name) && name !in DATA_STORES_LEFT_OUT &&
+            (name.endsWith(".preferences_pb") || name.endsWith(".pb"))
+
+    fun isSearchEngine(name: String): Boolean = BackupZip.isPlainName(name) && name.endsWith(".xml")
 
     // Kept by DejavuDefaults, uBlock Origin, the welcome pages and Clear data for this install; custom actions are in
     // the encrypted preferences, which a backup holds on its own.
     private val DEJAVU_DEVICE_KEYS = setOf(
         "defaults_version",
         "dns_off_notice",
-        "collapsed_pins",
         "search_defaults_version",
         "ublock_origin",
         "welcome_seen",
@@ -137,6 +138,7 @@ internal object BackupStores {
     /** Whether [key], a key of Firefox's settings, belongs to this install rather than to the user. */
     fun isFenixDeviceKey(key: String): Boolean {
         val name = key.removePrefix("pref_key_")
+        if (name == "should_show_custom_tab_extensions") return false
         return FENIX_DEVICE_PATTERNS.any { it.containsMatchIn(name) }
     }
 }
@@ -157,10 +159,10 @@ internal object PrefsSnapshot {
      * once rather than later, as Dejavu restarts right after a restore. Values of other types are left out.
      */
     fun restore(store: PrefsStore, preferences: SharedPreferences, values: Map<String, Any>) {
-        preferences.edit(commit = true) {
-            preferences.all.keys.filterNot(store.isDeviceKey).forEach { remove(it) }
-            values.filterKeys { !store.isDeviceKey(it) }.forEach { (key, value) -> putValue(key, value) }
-        }
+        val editor = preferences.edit()
+        preferences.all.keys.filterNot(store.isDeviceKey).forEach { editor.remove(it) }
+        values.filterKeys { !store.isDeviceKey(it) }.forEach { (key, value) -> editor.putValue(key, value) }
+        check(editor.commit()) { "Could not restore ${store.id} preferences" }
     }
 
     private fun isBackedUp(value: Any): Boolean =

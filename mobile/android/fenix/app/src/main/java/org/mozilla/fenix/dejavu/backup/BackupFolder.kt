@@ -49,8 +49,8 @@ internal sealed interface BackupFolder {
     /** The backups of the folder that Dejavu made by itself, newest first. */
     fun list(): List<BackupFile>
 
-    /** A new file named [name] to write a backup to. */
-    fun create(name: String): OutputStream
+    /** Writes a new backup and removes just the new file if writing or closing it fails. */
+    suspend fun write(name: String, save: suspend (OutputStream) -> Unit)
 
     /** A folder inside Dejavu's own storage. */
     class Internal(private val dir: File) : BackupFolder {
@@ -64,14 +64,21 @@ internal sealed interface BackupFolder {
                         size = file.length(),
                         open = file::inputStream,
                         delete = file::delete,
-                        rename = { name -> isAutomaticName(name) && file.renameTo(File(dir, name)) },
+                        rename = { name ->
+                            val target = File(dir, name)
+                            isAutomaticName(name) && !target.exists() && file.renameTo(target)
+                        },
                     )
                 }
                 .sortedWith(NEWEST_FIRST)
 
-        override fun create(name: String): OutputStream {
+        override suspend fun write(name: String, save: suspend (OutputStream) -> Unit) {
             dir.mkdirs()
-            return File(dir, name).outputStream()
+            val file = File(dir, name)
+            check(file.createNewFile())
+            runCatching { file.outputStream().use { save(it) } }
+                .onFailure { file.delete() }
+                .getOrThrow()
         }
     }
 
@@ -144,10 +151,15 @@ internal sealed interface BackupFolder {
             return copied
         }
 
-        override fun create(name: String): OutputStream {
+        override suspend fun write(name: String, save: suspend (OutputStream) -> Unit) {
             val uri = DocumentsContract.createDocument(resolver, folderUri, BackupZip.MIME_TYPE, name)
                 ?: throw FileNotFoundException(name)
-            return resolver.openOutputStream(uri, "wt") ?: throw FileNotFoundException(uri.toString())
+            runCatching {
+                val output = resolver.openOutputStream(uri, "wt") ?: throw FileNotFoundException(uri.toString())
+                output.use { save(it) }
+            }.onFailure {
+                runCatching { DocumentsContract.deleteDocument(resolver, uri) }
+            }.getOrThrow()
         }
 
         /** What the file picker calls the folder, like Documents. */

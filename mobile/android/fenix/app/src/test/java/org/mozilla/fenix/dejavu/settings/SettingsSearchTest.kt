@@ -4,19 +4,83 @@
 
 package org.mozilla.fenix.dejavu.settings
 
+import kotlinx.coroutines.test.runTest
 import mozilla.components.support.test.robolectric.testContext
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.R
+import org.mozilla.fenix.settings.settingssearch.DefaultFenixSettingsIndexer
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 class SettingsSearchTest {
     private val resolve: (Int) -> String = testContext::getString
 
-    private fun finds(query: String, key: Int) = SettingsSearch.matches(testContext.getString(key), query, resolve)
+    private fun finds(query: String, key: Int) = resolve(key) in SettingsSearch.matchingKeys(query, resolve)
+
+    @Test
+    fun `link options follow YouTube visibility and identify the right setting`() = runTest {
+        val keys = SettingsSearch.youtubeLinkOptions(resolve).keys
+        var hidden = keys
+        val indexer = DefaultFenixSettingsIndexer(testContext, excludedPreferenceKeys = { hidden })
+        val ask = resolve(R.string.preferences_open_links_in_apps_ask)
+        indexer.indexAllSettings()
+        assertEquals(1, indexer.getSettingsWithQuery(ask).count { it.title == ask })
+        assertTrue(indexer.indexedSettings().none { it.preferenceKey in keys })
+
+        hidden = emptySet()
+        indexer.indexAllSettings()
+        val youtube = indexer.indexedSettings().filter { it.preferenceKey in keys }
+        assertEquals(keys, youtube.map { it.preferenceKey }.toSet())
+        val label = resolve(R.string.preferences_open_links_in_youtube)
+        for ((key, option) in listOf(
+            R.string.pref_key_open_links_in_youtube_always to R.string.preferences_open_links_in_apps_always,
+            R.string.pref_key_open_links_in_youtube_ask to R.string.preferences_open_links_in_apps_ask,
+            R.string.pref_key_open_links_in_youtube_never to R.string.preferences_open_links_in_apps_never,
+        )) {
+            val item = indexer.getSettingsWithQuery(resolve(option)).single { it.preferenceKey == resolve(key) }
+            assertEquals("$label · ${resolve(option)}", item.title)
+        }
+        assertEquals(2, indexer.getSettingsWithQuery(ask).map { it.title }.distinct().size)
+    }
+
+    @Test
+    fun `searching for backup opens Back up and restore directly`() = runTest {
+        val indexer = DefaultFenixSettingsIndexer(testContext)
+        indexer.indexAllSettings()
+
+        val key = resolve(R.string.pref_key_dejavu_backup)
+        for (query in listOf("backup", " Backups ", resolve(R.string.dejavu_settings_backup))) {
+            val item = indexer.getSettingsWithQuery(query).single { it.preferenceKey == key }
+            assertEquals(R.id.dejavu_backup_graph, SettingsSearch.screenFor(item, resolve))
+        }
+    }
+
+    @Test
+    fun `secure DNS searches open the replacement tracking protection screen`() = runTest {
+        val indexer = DefaultFenixSettingsIndexer(testContext)
+        indexer.indexAllSettings()
+
+        val key = resolve(R.string.pref_key_dejavu_tracking_protection)
+        for (query in listOf("DNS", "DoH", "DNS over HTTPS", "secure DNS", "HTTPS üzerinden DNS", "GÜVENLİ DNS")) {
+            val item = indexer.getSettingsWithQuery(query).single { it.preferenceKey == key }
+            assertEquals(R.id.dejavu_tracking_protection_graph, SettingsSearch.screenFor(item, resolve))
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "de")
+    fun `the translated DNS label finds tracking protection`() = runTest {
+        val indexer = DefaultFenixSettingsIndexer(testContext)
+        indexer.indexAllSettings()
+        val query = resolve(R.string.preference_doh_title)
+        val key = resolve(R.string.pref_key_dejavu_tracking_protection)
+        assertTrue(indexer.getSettingsWithQuery(query).any { it.preferenceKey == key })
+    }
 
     @Test
     fun `other words find the setting they stand for`() {

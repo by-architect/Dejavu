@@ -216,6 +216,11 @@
             android:name="accessPoint"
             android:defaultValue="None"
             app:argType="org.mozilla.fenix.tabstray.ui.AccessPoint" />
+        <argument
+            android:name="groupId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
     </action>
     <action
         android:id="@+id/action_global_savedLoginsAuthFragment"

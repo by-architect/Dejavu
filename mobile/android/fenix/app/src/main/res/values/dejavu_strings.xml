@@ -1085,8 +1085,8 @@
     <string name="dejavu_protection_https_only_private">Private tabs open pages only over secure connections. In other tabs, someone on your network could read or change pages that are not secure.</string>
     <!-- Text under HTTPS-Only Mode when it is off. -->
     <string name="dejavu_protection_https_only_off">Turn on so pages open only over secure connections, which no one on your network can read or change.</string>
-    <string name="dejavu_dns_off_title">DNS over HTTPS was turned off</string>
-    <string name="dejavu_dns_off_message">DNS over HTTPS can prevent sites from loading in some regions, so Dejavu 5.0 switched to your device’s DNS settings.\n\nYou can turn DNS over HTTPS back on in Settings under Tracking protection.</string>
+    <string name="dejavu_dns_off_title">DNS over HTTPS is off by default</string>
+    <string name="dejavu_dns_off_message">DNS over HTTPS can prevent sites from loading in some regions. Updating to Dejavu 5.0 sets the browser to use your device’s DNS settings, even if you previously enabled DNS over HTTPS.\n\nYou can turn on DNS over HTTPS in Settings under Tracking protection.</string>
     <!-- Text under DNS over HTTPS when it is on. %1$s is the name of the secure DNS provider, like Quad9, or its address. -->
     <string name="dejavu_protection_doh_on">Dejavu looks up sites through %1$s over an encrypted connection, so your network and internet provider cannot see which sites you visit.</string>
     <!-- Text under DNS over HTTPS when it is off. -->
@@ -1098,9 +1098,9 @@
     <!-- Text under "Only use secure DNS" when it is off. -->
     <string name="dejavu_protection_doh_strict_off">Turn on so Dejavu tries other secure DNS providers before it falls back to your network\'s DNS, which can see the sites you visit.</string>
     <!-- Short message shown when the secure DNS provider could not be reached and Dejavu switched to another one for good. %1$s is the provider that failed, like Quad9 or its address; %2$s is the new one, like Mullvad or Cloudflare. -->
-    <string name="dejavu_secure_dns_switched">%1$s couldn’t be reached, so secure DNS now uses %2$s</string>
+    <string name="dejavu_secure_dns_switched">Secure DNS switched to %2$s. %1$s failed.</string>
     <!-- Short message shown when no secure DNS provider could be reached, so Dejavu turned secure DNS off and now uses the network's own DNS. It can be turned on again in the settings. -->
-    <string name="dejavu_secure_dns_off">No secure DNS provider could be reached, so secure DNS is off now</string>
+    <string name="dejavu_secure_dns_off">Secure DNS is off. No provider responded.</string>
     <!-- Choice of tracking content: in which tabs ads, videos and other content that track people are blocked. -->
     <string name="dejavu_protection_tracking_content">Block tracking content</string>
     <!-- Text under "Block tracking content" when it is on in all tabs. -->
@@ -1578,7 +1578,7 @@
     <!-- Short message once a share action is added from the share sheet. %1$s is its name, like WhatsApp. %2$s is where its settings are, like “Settings › Customize › Tab actions”, made of the names of those screens. -->
     <string name="dejavu_share_added">%1$s is now in the More menu. To move it or send straight to someone, go to %2$s.</string>
     <!-- Text at the top of the backup screen: what a backup holds. Essentials are the site icons at the top of the home screen, shown in every workspace. "about:config" is the page of Firefox's advanced settings and stays as it is. -->
-    <string name="dejavu_backup_hint_all">A backup holds every setting of Dejavu and Firefox, your about:config changes, site permissions, search engines and custom actions, and your workspaces with their pinned tabs, folders, essentials, open tabs, containers and wallpapers. Restore it on this phone or on another one.</string>
+    <string name="dejavu_backup_hint_all">A backup includes Dejavu and Firefox settings, about:config changes, site permissions, search engines, custom actions and extensions. It also saves your workspaces with their pinned tabs, folders, essentials, open tabs, containers and wallpapers. Extensions keep their own data on this phone.</string>
     <!-- Heading of the group of the backup screen about the backups Dejavu makes by itself. -->
     <string name="dejavu_backup_auto_header">Automatic backups</string>
     <!-- Switch of the backup screen: Dejavu backs up by itself. -->
@@ -1611,6 +1611,7 @@
     <string name="dejavu_backup_about_config">about:config changes</string>
     <!-- Text of the dialog that confirms restoring a backup, below the rows with what the file holds. -->
     <string name="dejavu_backup_restore_replaces_all">Restoring replaces the settings, workspaces, pinned tabs and essentials on this phone. Tabs open now stay open, and a backup of how things are now is saved first.</string>
+    <string name="dejavu_backup_restore_extensions">Install missing extensions from this backup and review their permissions. Only use backups you trust.</string>
     <!-- Last line of the dialog that confirms restoring a backup. -->
     <string name="dejavu_backup_restart_note">Dejavu restarts to finish restoring.</string>
     <!-- Read out by screen readers for the pin button at the end of a saved backup. A pinned backup is never deleted to make room for newer ones. -->

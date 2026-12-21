@@ -173,6 +173,52 @@ class GeckoPrefsTest {
     }
 
     @Test
+    fun `push settings restore without copying a device identifier`() {
+        makeProfile(
+            "user_pref(\"dom.push.enabled\", false);\n" +
+                "user_pref(\"dom.push.connection.enabled\", false);\n" +
+                "user_pref(\"dom.push.userAgentID\", \"source\");\n",
+        )
+        val saved = GeckoPrefs.read(testContext)
+        assertEquals(mapOf("dom.push.enabled" to false, "dom.push.connection.enabled" to false), saved)
+
+        makeProfile("user_pref(\"dom.push.userAgentID\", \"destination\");\n")
+        GeckoPrefs.restoreAtNextStart(testContext, saved)
+        GeckoPrefs.applyPending(testContext)
+        assertEquals(saved, GeckoPrefs.read(testContext))
+        val prefs = PrefsJs.parse(File(profile, "prefs.js").readText())
+        assertEquals("destination", prefs["dom.push.userAgentID"])
+    }
+
+    @Test
+    fun `a failed write keeps the current preferences and retries at the next start`() {
+        makeProfile("user_pref(\"javascript.enabled\", true);\n")
+        val blocked = File(profile, "prefs.js.part")
+        assertTrue(blocked.mkdir())
+        GeckoPrefs.restoreAtNextStart(testContext, mapOf("javascript.enabled" to false))
+        GeckoPrefs.applyPending(testContext)
+        assertEquals(true, GeckoPrefs.read(testContext)["javascript.enabled"])
+
+        assertTrue(blocked.delete())
+        GeckoPrefs.applyPending(testContext)
+        assertEquals(false, GeckoPrefs.read(testContext)["javascript.enabled"])
+    }
+
+    @Test
+    fun `a failed rename never deletes the destination or consumes the pending restore`() {
+        makeProfile(null)
+        val blocked = File(profile, "prefs.js")
+        assertTrue(blocked.mkdir())
+        GeckoPrefs.restoreAtNextStart(testContext, mapOf("javascript.enabled" to false))
+        GeckoPrefs.applyPending(testContext)
+        assertTrue(blocked.isDirectory)
+
+        assertTrue(blocked.delete())
+        GeckoPrefs.applyPending(testContext)
+        assertEquals(false, GeckoPrefs.read(testContext)["javascript.enabled"])
+    }
+
+    @Test
     fun `restored prefs go into prefs js at the next start`() {
         makeProfile(
             "user_pref(\"app.update.lastUpdateTime.a\", 1);\n" +

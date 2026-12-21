@@ -171,6 +171,7 @@ internal enum class NewThing(
             R.string.pref_key_dejavu_whats_new to setOf(WHATS_NEW),
             R.string.pref_key_customize to CUSTOMIZE,
             R.string.pref_key_dejavu_tabs_workspaces to TABS_WORKSPACE_ENTRIES.map { it.second }.toSet(),
+            R.string.pref_key_dejavu_backup to setOf(BACKUP),
             R.string.pref_key_dejavu_external_links to setOf(EXTERNAL_LINK_ASK),
             R.string.pref_key_search_settings to setOf(STARTPAGE),
             R.string.pref_key_dejavu_workspace_lock to setOf(WORKSPACE_LOCK),

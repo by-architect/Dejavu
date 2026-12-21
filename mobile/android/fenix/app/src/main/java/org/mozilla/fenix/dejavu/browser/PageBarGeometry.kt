@@ -16,3 +16,6 @@ internal class ScrollingToolbarHeights(val top: Int, bottom: Int, navigationBar:
 /** The page row behind the middle of the navigation bar, or the nearest visible row. */
 internal fun navigationBarRow(windowHeight: Int, navigationBar: Int, pageTop: Int, pageHeight: Int): Int =
     (windowHeight - navigationBar / 2 - pageTop).coerceIn(0, (pageHeight - 1).coerceAtLeast(0))
+
+internal fun navigationSampleRow(windowHeight: Int, navigationBar: Int, pageTop: Int, pageHeight: Int): Int? =
+    (windowHeight - navigationBar / 2 - pageTop).takeIf { navigationBar > 0 && it in 0 until pageHeight }
