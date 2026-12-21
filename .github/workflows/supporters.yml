@@ -1,5 +1,5 @@
 # Updates the README with public members and one-time supporters, once a month or by hand from
-# the Actions tab. The new list arrives as a pull request on the `supporters` branch, so no name goes public without a
+# the Actions tab. The new list arrives as a pull request on the `supporters` branch, so no avatar goes public without a
 # review. The repository is too big to check out for one file, so the README is read and written through the API.
 
 name: Supporters
@@ -48,6 +48,6 @@ jobs:
             -f message="Update the supporters list" -f content="$(base64 -w0 < "$RUNNER_TEMP/README.new.md")" > /dev/null
           if [ -z "$(gh pr list -R "$GITHUB_REPOSITORY" --head supporters --state open --json number --jq '.[].number')" ]; then
             gh pr create -R "$GITHUB_REPOSITORY" --base main --head supporters --title "Update the supporters list" \
-              --body "Updates the README with public names of active Buy Me a Coffee members and one-time supporters. Check the names, then merge."
+              --body "Updates the README with public avatars of active Buy Me a Coffee members and one-time supporters. Check the images, then merge."
           fi
           echo "The new list is in the supporters pull request."

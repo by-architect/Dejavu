@@ -73,18 +73,18 @@ each time it loads. Keep the text and GIFs together in the same change.
 1. Put each GIF under `docs/readme/features/v<version>/gifs/`, optionally in a topic folder.
    Use a version like `v5.0` or `v5.0.1` and lowercase letters, digits and hyphens for topic and GIF names.
 2. In `README.md`, add the newest version first between `<!-- features:start -->` and `<!-- features:end -->`.
-   Move the two `open` attributes to the new version and its first feature.
+   Put the version and title in an `h3` inside the summary. Leave all versions and features collapsed.
 3. Use an `h3` for each topic and a nested `details` for each feature. Keep the title in `strong`, the short
    explanation in `span`, the steps in `p` and a description of the recording in `alt`.
    Keep each summary and image tag on its own line. The site shows features in README order.
 
 ```html
-<details open>
-<summary><strong>v5.0</strong> · Preview</summary>
+<details>
+<summary><h3>v5.0 · Preview</h3></summary>
 
 <h3>Tabs and search</h3>
 
-<details open>
+<details>
 <summary><strong>Private tab</strong> · <span>Start a private search from Home.</span></summary>
 <p>Tap the glasses next to the new tab button. Check that Private is selected before typing.</p>
 <img src="docs/readme/features/v5.0/gifs/tabs-and-search/dejavu-private-tab.gif" alt="Opening search in Private mode" width="260" loading="lazy">
