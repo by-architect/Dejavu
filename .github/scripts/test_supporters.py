@@ -12,9 +12,10 @@ def payment(name, **fields):
     return {"support_visibility": 1, "supporter_name": name, **fields}
 
 
-def avatar(number):
+def sponsor(number, name):
     return (
-        f'<img src="{BASE}/{number}.png" alt="Sponsor avatar" width="48" height="48">'
+        f'<p><img src="{BASE}/{number}.png" alt="Sponsor avatar" width="48" height="48" align="middle">'
+        f"&nbsp; <strong>{name}</strong></p>"
     )
 
 
@@ -27,10 +28,10 @@ def public_page(*items, page=1, more=False):
 
 
 class SupportersTest(unittest.TestCase):
-    def test_members_come_first_and_only_avatars_appear_once(self):
+    def test_members_come_first_and_each_public_name_appears_once(self):
         member = {
             "message_visibility": 1,
-            "payer_name": "Sam",
+            "payer_name": "Billing name",
             "subscription_coffee_price": "3",
             "subscription_id": 1,
         }
@@ -51,13 +52,23 @@ class SupportersTest(unittest.TestCase):
             payment("  RENÉE  ", support_id=3, support_created_on="2026-12-01"),
             payment("sam", support_id=4),
         ]
-        avatars = {("subscription_id", str(i)): f"{BASE}/{i}.png" for i in range(1, 4)}
-        avatars.update({
-            ("support_id", str(i)): f"{BASE}/{i + 3}.png" for i in range(1, 5)
-        })
+        profiles = {
+            ("subscription_id", "1"): ("Sam", f"{BASE}/1.png"),
+            ("subscription_id", "2"): ("Jo", f"{BASE}/2.png"),
+            ("subscription_id", "3"): ("Private", f"{BASE}/3.png"),
+            ("support_id", "1"): ("Ana", f"{BASE}/4.png"),
+            ("support_id", "2"): ("Renée", f"{BASE}/5.png"),
+            ("support_id", "3"): ("RENÉE", f"{BASE}/6.png"),
+            ("support_id", "4"): ("sam", f"{BASE}/7.png"),
+        }
         self.assertEqual(
-            supporters.section(members, gifts, avatars),
-            "\n".join(avatar(i) for i in [2, 1, 5, 4]),
+            supporters.section(members, gifts, profiles),
+            "\n".join([
+                sponsor(2, "Jo"),
+                sponsor(1, "Sam"),
+                sponsor(5, "Renée"),
+                sponsor(4, "Ana"),
+            ]),
         )
 
     def test_only_public_supporters_with_avatars(self):
@@ -74,9 +85,9 @@ class SupportersTest(unittest.TestCase):
         ]
         for gift in gifts:
             gift["support_id"] = 1
-        avatars = {("support_id", "1"): f"{BASE}/1.png"}
+        profiles = {("support_id", "1"): ("Alex & <Pat>", f"{BASE}/1.png")}
         gifts.append(payment("Missing picture", support_id=2))
-        self.assertEqual(supporters.section([], gifts, avatars), "")
+        self.assertEqual(supporters.section([], gifts, profiles), "")
         gifts.append(
             payment(
                 "**Alex**",
@@ -85,7 +96,10 @@ class SupportersTest(unittest.TestCase):
                 payer_email="private@example.com",
             )
         )
-        self.assertEqual(supporters.section([], gifts, avatars), avatar(1))
+        self.assertEqual(
+            supporters.section([], gifts, profiles),
+            sponsor(1, "Alex &amp; &lt;Pat&gt;"),
+        )
 
     @patch.dict("os.environ", BMC_TOKEN="test")
     def run_update(self, pages):
@@ -106,6 +120,7 @@ class SupportersTest(unittest.TestCase):
     def test_no_members_and_multiple_pages_of_gifts(self):
         first = {
             "support_id": 1,
+            "supporter_name": "Ada",
             "support_visibility": 1,
             "msg_hidden": 0,
             "profile_picture_url": f"{BASE}/1.png",
@@ -113,7 +128,13 @@ class SupportersTest(unittest.TestCase):
         updated = self.run_update([
             public_page(first, more=True),
             public_page(
-                dict(first, support_id=2, profile_picture_url=f"{BASE}/2.png"), page=2
+                dict(
+                    first,
+                    support_id=2,
+                    supporter_name="Bo",
+                    profile_picture_url=f"{BASE}/2.png",
+                ),
+                page=2,
             ),
             {"error": "No subscriptions"},
             {
@@ -124,12 +145,13 @@ class SupportersTest(unittest.TestCase):
         ])
         self.assertEqual(
             updated,
-            f"Before\n{supporters.START}\n{avatar(1)}\n{avatar(2)}\n{supporters.END}\nAfter\n",
+            f"Before\n{supporters.START}\n{sponsor(1, 'Ada')}\n{sponsor(2, 'Bo')}\n{supporters.END}\nAfter\n",
         )
 
-    def test_ignore_hidden_and_unsafe_images(self):
+    def test_ignore_hidden_profiles_unsafe_images_and_private_names(self):
         member = {
             "subscription_id": 7,
+            "supporter_name": "  L  R  ",
             "support_visibility": 1,
             "msg_hidden": 0,
             "profile_picture_url": f"{BASE}/7.png",
@@ -138,6 +160,9 @@ class SupportersTest(unittest.TestCase):
             member,
             dict(member, subscription_id=8, msg_hidden=1),
             dict(member, subscription_id=9, support_visibility=0),
+            dict(member, subscription_id=12, supporter_name=None, payer_name="Private"),
+            dict(member, subscription_id=13, supporter_name="Someone"),
+            dict(member, subscription_id=14, supporter_name="Private@example.com"),
             dict(
                 member,
                 subscription_id=10,
@@ -153,7 +178,8 @@ class SupportersTest(unittest.TestCase):
             "urllib.request.urlopen", return_value=io.StringIO(json.dumps(page))
         ):
             self.assertEqual(
-                supporters.public_avatars(), {("subscription_id", "7"): f"{BASE}/7.png"}
+                supporters.public_profiles(),
+                {("subscription_id", "7"): ("L R", f"{BASE}/7.png")},
             )
 
     def test_incomplete_page_does_not_publish_partial_avatars(self):

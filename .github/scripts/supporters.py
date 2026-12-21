@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Writes public Buy Me a Coffee avatars to Dejavu's README.
+"""Writes public Buy Me a Coffee avatars and display names to Dejavu's README.
 
 Usage: supporters.py < README.md > README.new.md
-Matches active memberships and gifts from the authenticated API to public profile pictures by ID.
+Matches active memberships and gifts from the authenticated API to public profiles by ID.
 Memberships are grouped by level. A year costs ten months. One-time gifts count across all months.
 """
 
+import html
 import json
 import os
 import re
@@ -55,8 +56,15 @@ def records(endpoint, **params):
         params["page"] = number
 
 
-def public_avatars():
-    avatars = {}
+def display_name(value):
+    name = " ".join(unicodedata.normalize("NFC", value or "").split())
+    if "@" in name or name.casefold() in {"anonymous", "someone"}:
+        return ""
+    return name
+
+
+def public_profiles():
+    profiles = {}
     number = 1
     while True:
         url = f"{COFFEES}?web=1&page={number}&per_page=10"
@@ -68,6 +76,9 @@ def public_avatars():
                 continue
             if item.get("msg_hidden") not in (0, "0"):
                 continue
+            name = display_name(item.get("supporter_name"))
+            if not name:
+                continue
             image = item.get("profile_picture_url") or ""
             if not re.fullmatch(
                 r"https://cdn\.buymeacoffee\.com/uploads/profile_pictures/[\w./@-]+",
@@ -76,9 +87,9 @@ def public_avatars():
                 continue
             for field in ("subscription_id", "support_id"):
                 if item.get(field):
-                    avatars.setdefault((field, str(item[field])), image)
+                    profiles.setdefault((field, str(item[field])), (name, image))
         if not page["links"]["next"]:
-            return avatars
+            return profiles
         if not page["data"]:
             raise ValueError("Incomplete public Buy Me a Coffee page")
         number += 1
@@ -94,22 +105,23 @@ def level(member):
     return next((name for name, price in LEVELS if monthly >= price - 0.05), None)
 
 
-def section(members, payments, avatars):
+def section(members, payments, profiles):
     groups = {name: [] for name, _ in LEVELS}
     groups[ONE_TIME] = []
     seen = set()
 
     def add(group, record, name_field, id_field):
-        display_name = record.get(name_field) or ""
-        name = unicodedata.normalize("NFC", display_name).strip().casefold()
-        if not name or "@" in name or name in {"anonymous", "someone"} or name in seen:
+        profile = profiles.get((id_field, str(record.get(id_field))))
+        if not profile or not display_name(record.get(name_field)):
             return
-        image = avatars.get((id_field, str(record.get(id_field))))
-        if image:
-            groups[group].append(
-                f'<img src="{image}" alt="Sponsor avatar" width="48" height="48">'
-            )
-            seen.add(name)
+        name, image = profile
+        if name.casefold() in seen:
+            return
+        groups[group].append(
+            f'<p><img src="{image}" alt="Sponsor avatar" width="48" height="48" align="middle">'
+            f"&nbsp; <strong>{html.escape(name)}</strong></p>"
+        )
+        seen.add(name.casefold())
 
     for member in sorted(members, key=lambda m: m.get("subscription_created_on") or ""):
         # message_visibility 1 means the member made their support public.
@@ -129,7 +141,7 @@ def section(members, payments, avatars):
             continue
         add(ONE_TIME, payment, "supporter_name", "support_id")
 
-    return "\n".join(image for group in groups.values() for image in group)
+    return "\n".join(row for group in groups.values() for row in group)
 
 
 def main():
@@ -138,12 +150,12 @@ def main():
         sys.exit("The README has no supporters markers.")
     before, rest = readme.split(START, 1)
     after = rest.split(END, 1)[1]
-    images = section(
+    rows = section(
         records("subscriptions", status="active"),
         records("supporters", page=1),
-        public_avatars(),
+        public_profiles(),
     )
-    sys.stdout.write(f"{before}{START}\n{images}\n{END}{after}")
+    sys.stdout.write(f"{before}{START}\n{rows}\n{END}{after}")
 
 
 if __name__ == "__main__":
