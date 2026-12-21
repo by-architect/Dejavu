@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://keepandroidopen.org/">
+    <img src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fkeepandroidopen.org%2F&amp;query=%2F%2Fspan%5B%40class%3D%22countdown-number%22%5D&amp;label=Keep%20Android%20Open&amp;prefix=Days%20left%20%C2%B7%20&amp;style=for-the-badge&amp;logo=android&amp;logoColor=3DDC84&amp;labelColor=152421&amp;color=076341" alt="Keep Android Open — days left on the campaign countdown" width="420">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://play.google.com/store/apps/details?id=com.byarchitect.dejavu"><img alt="Google Play" src="https://img.shields.io/badge/Google%20Play-Dejavu-F2B84B?logo=googleplay&logoColor=white"></a>
   <a href="mailto:byarchitect@disroot.org?subject=Dejavu%20for%20iOS"><img alt="iOS: help wanted" src="https://img.shields.io/badge/iOS-help%20wanted-5A452A?logo=apple&logoColor=white"></a>
   <a href="LICENSE"><img alt="License: MPL 2.0" src="https://img.shields.io/badge/license-MPL%202.0-5A452A"></a>
