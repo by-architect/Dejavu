@@ -42,6 +42,18 @@ class PageBarGeometryTest {
     }
 
     @Test
+    fun `the status bar keeps its room above the page while the bars below it scroll away`() {
+        val heights = ScrollingToolbarHeights(top = 80, bottom = 72, navigationBar = 24, statusBar = 30)
+
+        assertEquals(50, heights.top)
+        assertEquals(122, heights.maxHeight)
+
+        val statusBarOnly = ScrollingToolbarHeights(top = 30, bottom = 72, navigationBar = 24, statusBar = 30)
+        assertEquals(0, statusBarOnly.top)
+        assertEquals(72, statusBarOnly.maxHeight)
+    }
+
+    @Test
     fun `the sample follows the page behind the navigation bar as the top toolbar moves`() {
         assertEquals(908, navigationBarRow(windowHeight = 1000, navigationBar = 24, pageTop = 80, pageHeight = 1000))
         assertEquals(988, navigationBarRow(windowHeight = 1000, navigationBar = 24, pageTop = 0, pageHeight = 1000))

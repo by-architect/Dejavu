@@ -58,7 +58,10 @@ is unencrypted.
 ## Automatic backups
 
 `AutoBackup` backs up by itself a few seconds after any of those settings changes, and once a day with the open tabs.
-It keeps the newest backups (10 unless the user chose otherwise) in a folder inside Dejavu, or in a folder the user
+An automatic backup replaces the one made earlier in the same hour, as it holds that one's changes too, so a burst of
+changes leaves one backup instead of pushing older ones out (`AutoBackup.prunable`); one made with Back up now, whose
+name ends with `-now`, is not replaced that way. It keeps the newest backups (10
+unless the user chose otherwise) in a folder inside Dejavu, or in a folder the user
 picked, which stays when Dejavu is uninstalled. A backup the user pinned stays besides those and is not counted with
 them; the pin is `-pinned` at the end of its file name (`BackupZip.isPinnedName`), so it stays with the file. Nothing
 is written when the settings are the same as in the last backup (`BackupJson.fingerprint`). Restoring first saves a

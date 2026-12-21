@@ -290,7 +290,10 @@ internal object AutoBackup {
         val lastAt = prefs.getLong(KEY_LAST_AT, 0L)
         val unchanged = fingerprint == prefs.getString(KEY_LAST_FINGERPRINT, null)
         if (!force && unchanged && backup.createdAt - lastAt < DAY_MS) return true
-        val name = availableName(BackupZip.name(backup.createdAt, kind), list(context))
+        // The one the user asked for with Back up now is marked, so a later one in the same hour does not replace it.
+        val made = BackupZip.name(backup.createdAt, kind)
+        val asked = force && kind == BackupKind.AUTO
+        val name = availableName(if (asked) made.removeSuffix(".zip") + ASKED_MARK + ".zip" else made, list(context))
         val wanted = folder(context)
         val saved = backupAttempt {
             wanted.write(name) { backups.write(it, backup) }
@@ -332,11 +335,36 @@ internal object AutoBackup {
         }
     }
 
-    /** Deletes the oldest automatic backups of [folder] that are not pinned, so only the newest [keep] of them stay. */
+    /** Deletes the automatic backups of [folder] that [prunable] picks. */
     @VisibleForTesting
     internal fun prune(folder: BackupFolder, keep: Int) {
-        folder.list().filterNot { it.pinned }.drop(keep.coerceAtLeast(1)).forEach { it.delete() }
+        prunable(folder.list(), keep).forEach { it.delete() }
     }
+
+    /**
+     * The backups of [files], newest first, that are not kept: an automatic backup made by itself in the same hour as
+     * a newer one, which already holds its changes, so a burst of changes leaves one backup instead of pushing older
+     * ones out, and then all but the newest [keep]. Pinned backups always stay, and one made with Back up now is not
+     * replaced within its hour.
+     */
+    @VisibleForTesting
+    internal fun prunable(files: List<BackupFile>, keep: Int): List<BackupFile> {
+        val hours = mutableSetOf<String>()
+        val (counted, sameHour) = files.filterNot { it.pinned }.partition { file ->
+            val hour = HOUR_OF_AUTO_BACKUP.find(file.name)?.groupValues?.get(1)
+            val asked = ASKED_NAME.containsMatchIn(file.name)
+            hour == null || file.kind != BackupKind.AUTO || asked || hours.add(hour)
+        }
+        return sameHour + counted.drop(keep.coerceAtLeast(1))
+    }
+
+    // The hour an automatic backup was made in, from its name, see BackupZip.name.
+    private val HOUR_OF_AUTO_BACKUP = Regex("^dejavu-auto-(\\d{4}-\\d{2}-\\d{2}-\\d{2})\\d{4}")
+
+    // The end of the name of a backup made with Back up now, before ".zip", and of its other names: renamed when it
+    // took the name of another one made the same second, see availableName, and pinned.
+    private const val ASKED_MARK = "-now"
+    private val ASKED_NAME = Regex("$ASKED_MARK(-\\d+)?(-pinned)?\\.zip$")
 
     private fun internalFolder(context: Context) = BackupFolder.Internal(File(context.filesDir, INTERNAL_FOLDER))
 

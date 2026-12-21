@@ -22,6 +22,15 @@ class MediaPlayerBarTest {
         MediaSessionState(controller = mockk(relaxed = true), playbackState = state, timestamp = timestamp)
 
     @Test
+    fun `media playing on past its end started over, and the time runs on from the start`() {
+        assertEquals(12.0, shownPosition(12.0, duration = 20.0), 0.001)
+        assertEquals(20.0, shownPosition(20.3, duration = 20.0), 0.001)
+        assertEquals(3.0, shownPosition(23.0, duration = 20.0), 0.001)
+        assertEquals(5.0, shownPosition(65.0, duration = 20.0), 0.001)
+        assertEquals(0.0, shownPosition(-2.0, duration = 20.0), 0.001)
+    }
+
+    @Test
     fun `times show as the clock does`() {
         assertEquals("0:00", formatMediaTime(0.0))
         assertEquals("0:07", formatMediaTime(7.9))

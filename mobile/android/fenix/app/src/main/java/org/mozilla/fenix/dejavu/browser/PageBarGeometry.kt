@@ -5,12 +5,15 @@
 package org.mozilla.fenix.dejavu.browser
 
 /**
- * The top toolbar scrolls away with its status bar padding. Gecko keeps fixed footers above the navigation
- * buttons by including their height in [maxHeight] even when there is no bottom toolbar.
+ * The bars that scroll away above and below the page. The [statusBar] keeps its room above the page, so the page
+ * never slides under the status icons: of the [top] bars, which take that room too, only the part below it scrolls
+ * away. Gecko keeps fixed footers above the navigation buttons by including their height in [maxHeight] even when
+ * there is no bottom toolbar.
  */
-internal class ScrollingToolbarHeights(val top: Int, bottom: Int, navigationBar: Int) {
+internal class ScrollingToolbarHeights(top: Int, bottom: Int, navigationBar: Int, statusBar: Int = 0) {
+    val top = (top - statusBar).coerceAtLeast(0)
     val scrollingBottom = (bottom - navigationBar).coerceAtLeast(0)
-    val maxHeight = top + scrollingBottom + navigationBar
+    val maxHeight = this.top + scrollingBottom + navigationBar
 }
 
 /** The page row behind the middle of the navigation bar, or the nearest visible row. */

@@ -18,13 +18,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TileMode
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
-import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
@@ -55,16 +52,14 @@ private val LightColors = listOf(
 /**
  * While a page is [loading], colors run through the letters this draws, in place of a loading bar: a band of Dejavu's
  * gold and the colors around it sweeps along, resting after a few seconds, and the letters fade back to their own color
- * once the page is in. With animations off, the colors stand still while the page loads. With [range], only the
- * letters between the two ends it gives, in pixels from the start, take the colors. In Customize, the band can take
- * the colors of the workspace of the tab with [tabId], or of the shown tab when `null`, or colors of the user's own
- * instead, see [loadingGradient].
+ * once the page is in. With animations off, the colors stand still while the page loads. In Customize, the band can
+ * take the colors of the workspace of the tab with [tabId], or of the shown tab when `null`, or colors of the user's
+ * own instead, see [loadingGradient].
  */
 @Composable
 internal fun Modifier.loadingColors(
     loading: Boolean,
     tabId: String? = null,
-    range: (() -> ClosedFloatingPointRange<Float>?)? = null,
 ): Modifier {
     val shown = remember { mutableFloatStateOf(if (loading) 1f else 0f) }
     val sweep = remember { mutableFloatStateOf(0f) }
@@ -115,22 +110,7 @@ internal fun Modifier.loadingColors(
                     end = Offset(start, size.height * SLANT),
                     tileMode = TileMode.Repeated,
                 )
-                val letters = if (range == null) 0f..size.width else range() ?: return@onDrawWithContent
-                clipRect(left = letters.start, right = letters.endInclusive) {
-                    drawRect(brush, alpha = alpha, blendMode = BlendMode.SrcAtop)
-                }
+                drawRect(brush, alpha = alpha, blendMode = BlendMode.SrcAtop)
             }
         }
-}
-
-/** Where [part] of [text] shows in [this] layout, in pixels from the start, as far as it shows; `null` if not. */
-internal fun TextLayoutResult.rangeOf(text: String, part: String): ClosedFloatingPointRange<Float>? {
-    val from = text.indexOf(part, ignoreCase = true).takeIf { it >= 0 } ?: return null
-    val to = from + part.length
-    if (from >= layoutInput.text.length) return null
-    val first = getHorizontalPosition(from, usePrimaryDirection = true)
-    val last = getHorizontalPosition(to.coerceAtMost(layoutInput.text.length), usePrimaryDirection = true)
-    val left = min(first, last).coerceIn(0f, size.width.toFloat())
-    val right = max(first, last).coerceIn(0f, size.width.toFloat())
-    return (left..right).takeIf { right > left }
 }
