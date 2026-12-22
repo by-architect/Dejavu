@@ -41,21 +41,29 @@ sealed interface PinPlacement {
  * Keeps workspaces, pinned tabs, folders and tab assignments, and persists them in [SharedPreferences].
  */
 @Suppress("TooManyFunctions")
-class WorkspaceRepository private constructor(context: Context) {
-    private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+class WorkspaceRepository private constructor(
+    private val prefs: SharedPreferences?,
+    private val defaultName: String,
+    initial: WorkspaceState? = null,
+) {
+    private constructor(context: Context) : this(
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE),
+        context.getString(R.string.dejavu_workspace_default_name),
+    )
 
     /** Whether workspaces saved by an earlier start were found, unlike on a fresh install or after clearing data. */
-    val foundSavedState = prefs.contains(KEY_STATE)
+    val foundSavedState = prefs?.contains(KEY_STATE) == true
 
-    private val defaultName = context.getString(R.string.dejavu_workspace_default_name)
     private val _state = MutableStateFlow(
-        WorkspaceSerializer.read(prefs.getString(KEY_STATE, null), defaultName, System.currentTimeMillis()),
+        initial ?: WorkspaceSerializer.read(prefs?.getString(KEY_STATE, null), defaultName, System.currentTimeMillis()),
     )
 
     val state: StateFlow<WorkspaceState> = _state.asStateFlow()
 
     /** Saves the workspaces as they are, so that the ones a fresh Dejavu starts with keep their ids. */
-    fun save() = prefs.edit { putString(KEY_STATE, WorkspaceSerializer.write(_state.value)) }
+    fun save() {
+        prefs?.edit { putString(KEY_STATE, WorkspaceSerializer.write(_state.value)) }
+    }
 
     /**
      * Gives a fresh install the examples it starts with, see [StarterWorkspaces]: the Work workspace named [workName],
@@ -63,7 +71,7 @@ class WorkspaceRepository private constructor(context: Context) {
      * the one workspace, untouched and without pinned tabs. Saved at once.
      */
     fun giveStarters(workName: String, folderName: String) {
-        if (prefs.getBoolean(KEY_STARTERS_GIVEN, false)) return
+        if (prefs == null || prefs.getBoolean(KEY_STARTERS_GIVEN, false)) return
         prefs.edit { putBoolean(KEY_STARTERS_GIVEN, true) }
         val now = now()
         mutate(saveNow = true) { state ->
@@ -727,7 +735,7 @@ class WorkspaceRepository private constructor(context: Context) {
     private fun mutate(saveNow: Boolean = false, transform: (WorkspaceState) -> WorkspaceState) {
         var changed: WorkspaceState? = null
         _state.update { old -> transform(old).also { if (it != old) changed = it } }
-        changed?.let { prefs.edit(commit = saveNow) { putString(KEY_STATE, WorkspaceSerializer.write(it)) } }
+        changed?.let { prefs?.edit(commit = saveNow) { putString(KEY_STATE, WorkspaceSerializer.write(it)) } }
     }
 
     private fun now() = System.currentTimeMillis()
@@ -737,6 +745,9 @@ class WorkspaceRepository private constructor(context: Context) {
     private fun newId() = UUID.randomUUID().toString()
 
     companion object {
+        /** A detached copy for previewing edits without writing to the browser. */
+        internal fun preview(state: WorkspaceState) = WorkspaceRepository(null, "", state)
+
         // Kept from before the rename to Dejavu, so saved data still loads.
         private const val PREFS_NAME = "kaizen_workspaces"
         private const val KEY_STATE = "state"

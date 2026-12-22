@@ -118,6 +118,7 @@ import org.mozilla.fenix.dejavu.actions.forSplitWays
 import org.mozilla.fenix.dejavu.actions.icon
 import org.mozilla.fenix.dejavu.actions.label
 import org.mozilla.fenix.dejavu.actions.shareTarget
+import org.mozilla.fenix.dejavu.ai.AiChatDialog
 import org.mozilla.fenix.dejavu.browser.ClearData
 import org.mozilla.fenix.dejavu.browser.SplitSpace
 import org.mozilla.fenix.dejavu.browser.awaitSteadyFrames
@@ -338,6 +339,8 @@ fun DejavuHome(
         }
     }
     SecureWindowWhile(privatePageShown)
+    var aiChat by remember { mutableStateOf(false) }
+    if (aiChat) AiChatDialog { aiChat = false }
     val currentWorkspace = state.workspaces.getOrNull(pagerState.currentPage) ?: state.workspaces.last()
     val tabsById = remember(tabs) { tabs.associateBy { it.id } }
     val openTabIds = tabsById.keys
@@ -741,6 +744,7 @@ fun DejavuHome(
                     if (!isSidebar) {
                         TopBar(
                             interactor = interactor,
+                            onAiClick = if (currentHidden || onPrivatePage) null else ({ aiChat = true }),
                             onSearchClick = if (currentHidden) {
                                 { unhide(pagerState.currentPage, then = search) }
                             } else {
@@ -1064,7 +1068,11 @@ fun DejavuHome(
 }
 
 @Composable
-private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) {
+private fun TopBar(
+    interactor: DejavuHomeInteractor,
+    onAiClick: (() -> Unit)?,
+    onSearchClick: () -> Unit,
+) {
     val shades = LocalHomeShades.current
     val configuration = LocalConfiguration.current
     val hardwareKeyboard = configuration.keyboard == Configuration.KEYBOARD_QWERTY &&
@@ -1107,6 +1115,13 @@ private fun TopBar(interactor: DejavuHomeInteractor, onSearchClick: () -> Unit) 
             )
         }
 
+        if (onAiClick != null) {
+            BarIconButton(
+                icon = R.drawable.mozac_ic_sparkle_24,
+                contentDescription = stringResource(R.string.dejavu_ai_title),
+                onClick = onAiClick,
+            )
+        }
         BarIconButton(
             icon = R.drawable.dejavu_ic_settings_24,
             contentDescription = stringResource(R.string.dejavu_settings),

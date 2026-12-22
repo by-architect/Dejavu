@@ -170,6 +170,29 @@ last, or a private tab. Back takes you straight back to the app you came from.
 - **Split view:** Open a link in split view to see two pages at once, or preview a page without leaving the one you
   are reading.
 
+### Organize tabs with AI
+
+Tap the sparkle beside the home search field and choose **Add a provider**. Enter a model and an API key for
+OpenAI, Claude, Gemini, GitHub Models or OpenRouter. You can also point the assistant at CLIProxyAPI, Ollama,
+AnythingLLM, LM Studio or an OpenAI-compatible server. For a server running on a computer, use its local network
+address in the full chat URL. For AnythingLLM, enter the workspace slug as the model. **Test connection** sends a
+short test message without tab details. GitHub Models and compatible HTTPS servers with OAuth device authorization
+can use a registered client ID. For a proxy that manages account sign-in, complete sign-in at the proxy.
+
+Try “Put my shopping tabs in a folder in Work” or “Close tabs I haven’t used for 30 days.” Review the proposed
+changes before tapping **Back up and apply**. WhatsApp opens a draft for you to send. See
+[what your provider receives](PRIVACY.md#ai-assistant-optional) before using a service.
+
+You can also change tab sorting, sleep and closing rules, workspace colors, menus, buttons, swipes, the sidebar
+and the toolbar. The assistant uses a list of supported settings with known restore values. It cannot change
+credentials, extensions, site permissions, custom actions or the backup system.
+
+Open **AI backups** from the chat history button or the backup settings. The newest ten approved requests have
+their own recovery points, even when automatic backups are off. Choose one to see the request and changes.
+Restoring replaces the managed tabs, workspaces, containers and supported settings with their earlier versions.
+Newer changes to those items will be lost. Reopened tabs recover their addresses without unsaved form data or
+back and forward history.
+
 ### And more
 
 - **Sync with Zen and Firefox:** Your workspaces, with their colors and icons, containers, pinned tabs, essentials and

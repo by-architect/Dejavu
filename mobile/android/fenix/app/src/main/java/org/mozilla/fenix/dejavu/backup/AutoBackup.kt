@@ -169,6 +169,11 @@ internal object AutoBackup {
     suspend fun backUpBeforeRestore(context: Context): Boolean =
         backUp(context.applicationContext, BackupKind.BEFORE_RESTORE, force = true)
 
+    suspend fun <T> withAiBackup(block: suspend () -> T): T = mutex.withLock {
+        check(!paused)
+        block()
+    }
+
     fun resumeAfterFailedRestart() {
         paused = false
     }

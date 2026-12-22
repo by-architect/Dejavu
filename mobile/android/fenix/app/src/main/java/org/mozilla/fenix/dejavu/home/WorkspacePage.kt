@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -322,7 +323,7 @@ internal fun WorkspacePage(
     val otherTabs = remember(tabs, pinnedTabIds) { tabs.filterNot { it.id in pinnedTabIds } }
     val splitTabIds = remember(state.splits) { state.splits.flatMap { it.tabIds }.toSet() }
     val settings = DejavuSettings.get(LocalContext.current)
-    var sort by remember(workspace.id) { mutableStateOf(settings.tabSort(workspace.id)) }
+    val sort by remember(workspace.id) { settings.observeTabSort(workspace.id) }.collectAsState()
     val lines = remember(otherTabs, state, sort) { tabLines(otherTabs, state, sort) }
     // The tip about split views points at the second tab, to drop onto the first one, while no tabs are split.
     val showsSplitTip = SplitSpace.supported(LocalConfiguration.current).isNotEmpty() && splitTabIds.isEmpty() &&
@@ -635,10 +636,7 @@ internal fun WorkspacePage(
                     canOpenClipboard = hasClipboardLink,
                     callbacks = callbacks,
                     sort = sort,
-                    onSort = {
-                        sort = it
-                        settings.setTabSort(workspace.id, it)
-                    },
+                    onSort = { settings.setTabSort(workspace.id, it) },
                     clear = clear,
                     motions = motions,
                     dataPour = dataPour,

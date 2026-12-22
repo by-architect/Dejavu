@@ -6,6 +6,7 @@ package org.mozilla.fenix.dejavu.settings
 
 import android.content.Context
 import androidx.core.content.edit
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -510,6 +511,11 @@ class DejavuSettings private constructor(context: Context) {
         prefs.edit { putString(KEY_COLLAPSED_PINS, updated.joinToString(",")) }
     }
 
+    private val tabSorts = ConcurrentHashMap<String, MutableStateFlow<TabSort>>()
+
+    internal fun observeTabSort(workspaceId: String): StateFlow<TabSort> =
+        tabSorts.getOrPut(workspaceId) { MutableStateFlow(tabSort(workspaceId)) }
+
     internal fun tabSort(workspaceId: String): TabSort {
         val key = prefs.getString(KEY_TAB_SORT + workspaceId, null)
         return TabSort.entries.firstOrNull { it.key == key } ?: TabSort.MANUAL
@@ -517,6 +523,7 @@ class DejavuSettings private constructor(context: Context) {
 
     internal fun setTabSort(workspaceId: String, sort: TabSort) {
         prefs.edit { putString(KEY_TAB_SORT + workspaceId, sort.key) }
+        tabSorts[workspaceId]?.value = sort
     }
 
     /** Hides the essential [pinId] on this phone, or shows it again. */

@@ -60,6 +60,7 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.compose.list.SwitchListItem
 import org.mozilla.fenix.compose.list.TextListItem
+import org.mozilla.fenix.dejavu.ai.AiBackupDialog
 import org.mozilla.fenix.dejavu.discover.NewThing
 import org.mozilla.fenix.dejavu.discover.rememberNewUntilExit
 import org.mozilla.fenix.dejavu.settings.DejavuAppIcon
@@ -92,6 +93,7 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
         val syncStatus by DejavuSync.status.collectAsState()
         val auto by AutoBackup.status.collectAsState()
         var busy by remember { mutableStateOf(false) }
+        var aiBackups by remember { mutableStateOf(false) }
         var confirmingBackup by remember { mutableStateOf(false) }
         var choosingKeep by remember { mutableStateOf(false) }
         var restoring by remember { mutableStateOf<PendingRestore?>(null) }
@@ -209,6 +211,15 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
                 )
             }
 
+            TextListItem(
+                label = stringResource(R.string.dejavu_ai_backups),
+                description = stringResource(R.string.dejavu_ai_keep),
+                maxDescriptionLines = Int.MAX_VALUE,
+                enabled = !busy,
+                modifier = Modifier.padding(top = 8.dp).settingsCard(index = 0, count = 1),
+                onClick = { aiBackups = true },
+            )
+
             saved?.takeIf { it.isNotEmpty() }?.let { files ->
                 SettingsHeader(stringResource(R.string.dejavu_backup_saved_list))
                 files.forEachIndexed { index, file ->
@@ -271,6 +282,9 @@ class DejavuBackupFragment : DejavuComposeFragment(R.string.dejavu_settings_back
             }
         }
 
+        if (aiBackups) {
+            AiBackupDialog(onClose = { aiBackups = false }, onRestored = { aiBackups = false })
+        }
         if (confirmingBackup) {
             PrivateBackupDialog(
                 onBackUp = {

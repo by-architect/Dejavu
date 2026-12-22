@@ -78,6 +78,7 @@ internal object BackupStores {
     /** Preferences files of Dejavu a backup leaves out, as they belong to this phone. */
     val LEFT_OUT: Map<String, String> = mapOf(
         AutoBackup.PREFS_NAME to "where and how often this phone backs up",
+        "dejavu_ai" to "AI connections and credentials protected by this device",
         "dejavu_data_start" to "when this install started, for the tour of new features",
         "dejavu_share_offers" to "which apps this phone already offered as share actions",
     )

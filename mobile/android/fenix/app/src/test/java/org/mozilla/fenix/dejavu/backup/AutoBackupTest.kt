@@ -153,6 +153,7 @@ class AutoBackupTest {
         assertTrue(BackupFolder.isAutomaticName("dejavu-auto-2026-12-12-153005.zip"))
         assertTrue(BackupFolder.isAutomaticName("dejavu-before-restore-2026-12-12-153005.zip"))
         assertFalse(BackupFolder.isAutomaticName("dejavu-backup-2026-12-12.zip"))
+        assertFalse(BackupFolder.isAutomaticName("dejavu-ai-2026-12-12-153005.zip"))
         assertFalse(BackupFolder.isAutomaticName("holiday.jpg"))
     }
 

@@ -34,7 +34,7 @@ internal class BackupFile(
 ) {
     /** Why it was made, as its name tells. */
     val kind: BackupKind?
-        get() = BackupKind.entries.firstOrNull { it != BackupKind.MANUAL && name.startsWith("dejavu-${it.key}-") }
+        get() = BackupKind.entries.firstOrNull { it.automatic && name.startsWith("dejavu-${it.key}-") }
 
     /** Whether the user pinned it, see [BackupZip.isPinnedName]. */
     val pinned: Boolean
@@ -185,7 +185,7 @@ internal sealed interface BackupFolder {
 
         /** Whether [name] is the name of a backup Dejavu made by itself, see [BackupZip.name]. */
         fun isAutomaticName(name: String): Boolean =
-            BackupKind.entries.any { it != BackupKind.MANUAL && name.startsWith("dejavu-${it.key}-") } &&
+            BackupKind.entries.any { it.automatic && name.startsWith("dejavu-${it.key}-") } &&
                 name.endsWith(".zip")
     }
 }

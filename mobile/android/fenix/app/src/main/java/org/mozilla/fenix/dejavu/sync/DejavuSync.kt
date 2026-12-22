@@ -440,6 +440,8 @@ object DejavuSync {
         syncNow()
     }
 
+    internal suspend fun <T> withWorkspaceEdits(edit: suspend () -> T): T = mutex.withLock { edit() }
+
     /**
      * Runs [replace], which replaces this device's workspaces all at once, like restoring a backup, while no sync runs,
      * then syncs. The next sync with Zen starts over, like after choosing Zen again: it merges what Zen has with what

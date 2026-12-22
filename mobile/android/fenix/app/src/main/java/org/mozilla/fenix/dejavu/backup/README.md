@@ -64,3 +64,20 @@ them; the pin is `-pinned` at the end of its file name (`BackupZip.isPinnedName`
 is written when the settings are the same as in the last backup (`BackupJson.fingerprint`). Restoring first saves a
 backup of how things are (`BackupKind.BEFORE_RESTORE`), then Dejavu restarts so every setting is read anew; the prefs of
 about:config go into `prefs.js` at that start, before Gecko reads it (`GeckoPrefs.applyPending`).
+
+## AI recovery points
+
+The assistant can propose a batch of edits. `AiPreview` works on a detached workspace repository with no
+preferences. Its only output is a proposal for review. The single operation that applies the batch is
+`AiOrganizer.apply`. It holds the sync and automatic backup locks and calls `AiHistory.run` before publishing.
+There is no model command for backup, restore or deletion.
+
+Keep every new editable value in `AiSnapshot` and implement its inverse through the same browser operations.
+The settings catalog in `aiOptions` restricts both the proposed values and the ones that can be restored.
+AI recovery points use `BackupJson` for the managed sections, with a separate version for the assistant.
+They stay in the app’s no-backup directory. The editor verifies a saved copy by reading it back and comparing
+it to the reviewed state. A pending entry remains available if applying stops midway. Ten entries are kept
+independently of the automatic schedule, folder, deduplication and pinning.
+
+Only the AI backup screen can request this point-in-time restore. It first makes the ordinary safety copy.
+Imported ZIP files continue to use the ordinary merge rules, even if a file claims to be an AI backup.

@@ -27,6 +27,8 @@ internal data class BackupTab(
     val title: String,
     val contextId: String?,
     val workspaceId: String,
+    val lastAccess: Long = 0,
+    val createdAt: Long = 0,
 )
 
 /** A container of a backup. Temporary containers are left out. */
@@ -51,9 +53,13 @@ internal enum class BackupKind(val key: String) {
     /** Made by itself after settings changed, see [AutoBackup]. */
     AUTO("auto"),
 
+    AI("ai"),
+
     /** Made by itself just before a restore, so the restore can be taken back. */
     BEFORE_RESTORE("before-restore"),
     ;
+
+    val automatic: Boolean get() = this == AUTO || this == BEFORE_RESTORE
 
     companion object {
         fun fromKey(key: String?): BackupKind = entries.firstOrNull { it.key == key } ?: MANUAL
@@ -376,12 +382,17 @@ internal object BackupJson {
         .put("title", tab.title)
         .putOpt("contextId", tab.contextId)
         .put("workspaceId", tab.workspaceId)
+        .putOpt("lastAccess", tab.lastAccess.takeIf { it > 0 })
+        .putOpt("createdAt", tab.createdAt.takeIf { it > 0 })
 
     private fun tabOf(item: JSONObject): BackupTab? {
         val id = item.text("id") ?: return null
         val url = item.text("url") ?: return null
         val workspaceId = item.text("workspaceId") ?: return null
-        return BackupTab(id, url, item.string("title").orEmpty(), item.text("contextId"), workspaceId)
+        return BackupTab(
+            id, url, item.string("title").orEmpty(), item.text("contextId"), workspaceId,
+            item.optLong("lastAccess"), item.optLong("createdAt"),
+        )
     }
 
     private fun containerJson(container: BackupContainer) = JSONObject()

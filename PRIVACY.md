@@ -1,6 +1,6 @@
 # Dejavu Privacy Policy
 
-Effective date: December 21, 2026
+Effective date: December 22, 2026
 
 Dejavu is a web browser for Android, built from Mozilla's open source Firefox code. It is an independent project,
 not made, endorsed or supported by Mozilla. This policy explains what happens to your data when you use it.
@@ -27,6 +27,11 @@ may upload and keep copies. Delete those files separately if you no longer want 
 **Backup files are unencrypted.** They can contain page addresses, site permissions, browser preferences, custom
 action credentials and extension packages. Keep them private and restore only backups you trust. Restoring missing
 extensions is optional. Extension data and private browsing permissions stay on the original device.
+
+The optional AI assistant saves the last ten recovery points in separate, app-private storage on this phone.
+Each contains the request, a description of the changes, workspace and pin records, regular web tab addresses,
+containers and supported settings. These files have no additional encryption. Open **AI backups** to delete
+individual copies. They are excluded from Android backup and from exported Dejavu archives.
 
 ## What we collect
 
@@ -129,6 +134,23 @@ whether it is still valid, which shows that company the site you open.
 When you translate a page, Dejavu downloads the language models it needs from Mozilla's Remote Settings service. The
 page is translated on your device and is not sent anywhere.
 
+### AI assistant (optional)
+
+You choose the service. The assistant contacts it when you test a connection, sign in or send a request.
+A connection test sends a short test message and no tab information. Signing in uses the authorization service
+you configure. Android protects saved keys and access tokens on this device. The chat service receives the
+credential for its connection. Local HTTP connections are unencrypted. Use HTTPS across untrusted networks.
+
+When you send a request, your provider receives your message, up to six previous exchanges, titles and site names
+of regular web tabs and pins, their grouping, relative activity, workspace and container information, and supported
+setting values. Titles, names and prompts can themselves contain private information. The assistant excludes
+private tabs, temporary containers, locked workspaces and workspaces that show other devices. It does not send
+page bodies, cookies or saved passwords. The provider’s own policies govern what it retains.
+
+You review changes before applying them. Approved changes can sync like manual changes. When you approve a
+WhatsApp draft, WhatsApp receives the selected links and any chosen phone number. You decide whether to send.
+Removing a connection deletes the credential from Dejavu. You can also revoke access at the provider.
+
 ### Mozilla account and sync (optional)
 
 If you sign in with a Mozilla account, Firefox Sync keeps your data the same on your devices. To sign you in, Dejavu
@@ -188,8 +210,8 @@ checks it for updates.
 
 ## Deleting your account and data
 
-Dejavu's developers keep no account or data of yours, so there is nothing to delete on our side. The only account you
-can use in Dejavu is a Mozilla account, which Mozilla keeps. To delete it:
+Dejavu's developers keep no account or data of yours, so there is nothing to delete on our side. For an AI service, contact
+the provider to manage your account and requests. Follow these steps to delete a Mozilla account.
 
 1. In Dejavu, open **Settings** and tap your account at the top.
 2. Tap **Manage account**. Your Mozilla account settings open.
