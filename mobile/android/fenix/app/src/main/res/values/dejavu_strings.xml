@@ -1677,6 +1677,8 @@
     <string name="dejavu_ai_saved">Saved connections</string>
     <string name="dejavu_ai_connect">Add a provider</string>
     <string name="dejavu_ai_endpoint">Full chat endpoint</string>
+    <string name="dejavu_ai_proxy_endpoint">Server or chat address</string>
+    <string name="dejavu_ai_proxy_note">CLIProxyAPI adds /v1/chat/completions to a server address. Use HTTPS for a hostname or enter a local IP address for HTTP.</string>
     <string name="dejavu_ai_url_note">Enter the complete request URL. For AnythingLLM, use the workspace slug as the model. For a server on another device, replace 127.0.0.1 with its network address.</string>
     <string name="dejavu_ai_local_warning">HTTP is unencrypted. Use it only on a trusted local network.</string>
     <string name="dejavu_ai_model">Model ID</string>

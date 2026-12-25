@@ -135,8 +135,11 @@ internal fun AiConnectionEditor(
             }
         }
         if (provider.editable) {
-            Field(R.string.dejavu_ai_endpoint, profile.endpoint, !busy) { edit(profile.changeEndpoint(it.trim())) }
-            Text(stringResource(R.string.dejavu_ai_url_note), style = MaterialTheme.typography.bodySmall)
+            val proxy = provider == AiProvider.PROXY
+            val label = if (proxy) R.string.dejavu_ai_proxy_endpoint else R.string.dejavu_ai_endpoint
+            val note = if (proxy) R.string.dejavu_ai_proxy_note else R.string.dejavu_ai_url_note
+            Field(label, profile.endpoint, !busy) { edit(profile.changeEndpoint(it.trim())) }
+            Text(stringResource(note), style = MaterialTheme.typography.bodySmall)
             if (profile.endpoint.startsWith("http://")) {
                 Text(stringResource(R.string.dejavu_ai_local_warning), color = MaterialTheme.colorScheme.error)
             }

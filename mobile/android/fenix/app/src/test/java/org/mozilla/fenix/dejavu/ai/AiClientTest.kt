@@ -57,6 +57,24 @@ class AiClientTest {
     }
 
     @Test
+    fun `CLIProxyAPI accepts a server address or version root and preserves custom paths`() = runBlocking {
+        val fake = FakeClient("""{"choices":[{"message":{"content":"OK"}}]}""")
+        val server = "http://192.168.0.10:8317"
+        val connection = AiConnection(AiProvider.PROXY, model = "test", key = "sample")
+        for (suffix in listOf("", "/", "/v1", "/v1/", "/v1/chat/completions")) {
+            AiClient(fake).test(connection.copy(endpoint = server + suffix))
+            assertEquals("$server/v1/chat/completions", fake.last.url)
+        }
+        val custom = "https://example.org/custom/chat"
+        AiClient(fake).test(connection.copy(endpoint = custom))
+        assertEquals(custom, fake.last.url)
+        for (url in listOf("http://example.org", "http://local-proxy:8317/", "$server?secret=bad")) {
+            assertTrue(runCatching { AiClient(fake).test(connection.copy(endpoint = url)) }.isFailure)
+            assertEquals(custom, fake.last.url)
+        }
+    }
+
+    @Test
     fun `Claude uses Messages and its own auth headers`() = runBlocking {
         val fake = FakeClient("""{"content":[{"type":"text","text":"OK"}]}""")
         val answer = AiClient(fake).request(AiConnection(AiProvider.CLAUDE, key = "sample"), "rules", "ask")

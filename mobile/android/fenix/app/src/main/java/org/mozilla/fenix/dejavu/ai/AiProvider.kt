@@ -47,6 +47,16 @@ internal data class AiConnection(
 ) {
     override fun toString() = provider.label
 
+    val chatEndpoint: String
+        get() {
+            if (provider != AiProvider.PROXY) return endpoint
+            return when (URI(endpoint).rawPath) {
+                "", "/" -> endpoint.trimEnd('/') + "/v1/chat/completions"
+                "/v1", "/v1/" -> endpoint.trimEnd('/') + "/chat/completions"
+                else -> endpoint
+            }
+        }
+
     fun validate() {
         require(provider.editable || endpoint == provider.endpoint)
         require(validEndpoint(endpoint))

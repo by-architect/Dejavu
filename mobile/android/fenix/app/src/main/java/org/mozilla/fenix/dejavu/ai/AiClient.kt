@@ -69,7 +69,7 @@ internal class AiClient(
         }
         messages.put(JSONObject().put("role", "user").put("content", user))
         body.put("messages", messages)
-        val response = post(connection.endpoint, body.toString(), headers)
+        val response = post(connection.chatEndpoint, body.toString(), headers)
         return when (connection.provider) {
             AiProvider.CLAUDE -> {
                 val content = response.getJSONArray("content")

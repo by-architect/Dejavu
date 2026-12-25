@@ -862,6 +862,8 @@
     <string name="dejavu_ai_saved">Kayıtlı bağlantılar</string>
     <string name="dejavu_ai_connect">Sağlayıcı ekle</string>
     <string name="dejavu_ai_endpoint">Tam sohbet adresi</string>
+    <string name="dejavu_ai_proxy_endpoint">Sunucu veya sohbet adresi</string>
+    <string name="dejavu_ai_proxy_note">CLIProxyAPI için sunucu adresine /v1/chat/completions eklenir. Sunucu adı için HTTPS, HTTP için yerel bir IP adresi kullanın.</string>
     <string name="dejavu_ai_url_note">Tam istek adresini girin. AnythingLLM için model olarak çalışma alanının kısa adını kullanın. Başka bir cihazdaki sunucu için 127.0.0.1 yerine ağ adresini yazın.</string>
     <string name="dejavu_ai_local_warning">HTTP şifrelenmez. Yalnızca güvenilir yerel ağlarda kullanın.</string>
     <string name="dejavu_ai_model">Model kimliği</string>
