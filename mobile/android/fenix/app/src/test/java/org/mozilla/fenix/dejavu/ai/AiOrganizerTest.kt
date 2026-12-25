@@ -83,6 +83,37 @@ class AiOrganizerTest {
     }
 
     @Test
+    fun `empty folder proposals accept explicit empty lists without changing any tabs`() {
+        val plan = requireNotNull(
+            preview(
+                """[{"op":"createFolder","workspace":"w0","name":"Travel","tabs":[],"items":[]}]""",
+            ),
+        )
+        assertTrue(before.state.pins.isEmpty())
+        assertEquals(before.tabs, plan.after.tabs)
+        assertEquals("Travel", plan.after.state.pins.single().title)
+        assertTrue(plan.after.state.pins.single().isFolder)
+        assertEquals(before, plan.before.forRestore(plan.after))
+    }
+
+    @Test
+    fun `grouping tabs across workspaces requires only one folder action`() {
+        val work = Workspace("work", "Work", createdAt = 1, updatedAt = 1)
+        val snapshot = before.copy(state = state.copy(workspaces = state.workspaces + work))
+        val plan = requireNotNull(
+            preview(
+                """[{"op":"createFolder","workspace":"w1","name":"Shopping","tabs":["t0","t2"],"items":[]}]""",
+                snapshot,
+            ),
+        )
+        val folder = plan.after.state.pins.single { it.isFolder }
+        assertEquals("work", folder.workspaceId)
+        assertEquals(2, plan.after.state.pins.count { it.parentId == folder.id })
+        assertEquals(listOf("work", "home", "work"), plan.after.tabs.map { it.workspaceId })
+        assertEquals(snapshot, snapshot.forRestore(plan.after))
+    }
+
+    @Test
     fun `failed or lossy writes cannot reach the publisher`() = runBlocking {
         var published = false
         val failed = AiHistory(folder.newFile())
@@ -220,6 +251,10 @@ class AiOrganizerTest {
             """{"op":"disableBackup"}""",
             """{"op":"closeUnused","days":1,"except":"shopping"}""",
             """{"op":"close","tabs":["t99"]}""",
+            """{"op":"close","tabs":[]}""",
+            """{"op":"move","workspace":"w0","tabs":[]}""",
+            """{"op":"createFolder","workspace":"w0","name":"Test","items":["p99"]}""",
+            """{"op":"createWorkspace","name":"Reading","container":"w0"}""",
             """{"op":"open","workspace":"w0","url":"javascript:alert(1)"}""",
             """{"op":"deleteWorkspace","workspace":"w0"}""",
         )) {

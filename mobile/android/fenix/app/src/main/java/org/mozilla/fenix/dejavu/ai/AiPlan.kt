@@ -87,9 +87,10 @@ internal class AiPreview(private val browser: AiContext, private val string: (In
         map[key] = id
     }
 
-    private fun JSONObject.ids(key: String, refs: Map<String, String>): List<String> {
+    private fun JSONObject.ids(key: String, refs: Map<String, String>, allowEmpty: Boolean = false): List<String> {
         if (!has(key)) return emptyList()
         val array = getJSONArray(key)
+        if (allowEmpty && array.length() == 0) return emptyList()
         require(array.length() in 1..refs.size)
         return List(array.length()) { refs.getValue(array.get(it) as String) }.also { require(it.distinct() == it) }
     }
@@ -218,13 +219,14 @@ internal class AiPreview(private val browser: AiContext, private val string: (In
 
     private fun move(op: String, a: JSONObject): String {
         val space = a.workspace()
-        val moving = a.ids("tabs", tabs).map(::page)
-        val pinned = checkedItems(a.ids("items", items)) + moving.mapNotNull { state.pinOf(it.id)?.id }
+        val creating = op == "createFolder"
+        val moving = a.ids("tabs", tabs, allowEmpty = creating).map(::page)
+        val selectedItems = checkedItems(a.ids("items", items, allowEmpty = creating))
+        val pinned = selectedItems + moving.mapNotNull { state.pinOf(it.id)?.id }
         val names = (moving.map(::label) + pinned.map { pin(it).title }).distinct().joinToString()
         val parent = if (a.has("folder")) pin(items.getValue(a.text("folder"))) else null
         require(parent == null || (parent.isFolder && parent.workspaceId == space.id))
         val destination = space.name + (parent?.let { " / ${it.title}" } ?: "")
-        val creating = op == "createFolder"
         val depth = state.folderDepth(parent?.id) + if (creating) 1 else 0
         require(depth <= MAX_FOLDER_DEPTH)
         for (id in pinned) {
