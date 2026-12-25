@@ -14,23 +14,44 @@ import org.mozilla.fenix.R
 class FeatureTourTest {
     @Test
     fun `5_0 opens with the DNS explanation and then shows animated features`() {
-        val latest = FeatureTour.Releases.last()
-        val first = latest.features.first()
+        val features = FeatureTour.Releases.single { it.version == "5.0" }.features
+        val first = features.first()
 
-        assertEquals("5.0", latest.version)
         assertEquals(R.string.dejavu_dns_off_title, first.title)
         assertEquals(R.string.dejavu_dns_off_message, first.message)
         assertNull(first.animation)
-        assertTrue(latest.features.size > 1)
-        assertTrue(latest.features.drop(1).all { it.animation != null && it.message == null })
+        assertTrue(features.size > 1)
+        assertTrue(features.drop(1).all { it.animation != null && it.message == null })
+    }
+
+    @Test
+    fun `5_0_1 shows one text page listing the changes`() {
+        val latest = FeatureTour.Releases.last()
+        val page = latest.features.single()
+
+        assertEquals("5.0.1", latest.version)
+        assertEquals(R.string.dejavu_feature_whats_changed, page.title)
+        assertNull(page.animation)
+        assertEquals(
+            listOf(
+                R.string.dejavu_change_search_apps,
+                R.string.dejavu_change_split_search,
+                R.string.dejavu_change_site_notifications,
+                R.string.dejavu_change_coffee_supporters,
+                R.string.dejavu_change_coffee_goal,
+            ),
+            page.changes,
+        )
     }
 
     @Test
     fun `only an unseen chapter opens automatically`() {
         assertTrue(FeatureTour.isDue(null))
         assertTrue(FeatureTour.isDue("4.2.0"))
-        assertFalse(FeatureTour.isDue("5.0"))
+        assertTrue(FeatureTour.isDue("5.0"))
+        assertTrue(FeatureTour.isDue("5.0.0"))
         assertFalse(FeatureTour.isDue("5.0.1"))
+        assertFalse(FeatureTour.isDue("5.1"))
     }
 
     @Test

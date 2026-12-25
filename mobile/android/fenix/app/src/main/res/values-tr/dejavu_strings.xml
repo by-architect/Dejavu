@@ -725,6 +725,12 @@
     <string name="dejavu_feature_backups">Saklamak istediğiniz yedeği sabitleyin</string>
     <string name="dejavu_feature_zen_restore">Çalışma alanlarını Zen yedeğinden geri yükleyin</string>
     <string name="dejavu_feature_refresh_rate">Ekranınızın en yüksek yenileme hızında kaydırın</string>
+    <string name="dejavu_feature_whats_changed">Neler değişti?</string>
+    <string name="dejavu_change_search_apps">Dejavu artık arama yaparken başka bir uygulamaya geçmek isteyip istemediğinizi sormaz.</string>
+    <string name="dejavu_change_split_search">Bölünmüş görünümde sayfalar artık arama kutusunu ve önerileri kapatmaz.</string>
+    <string name="dejavu_change_site_notifications">İzin verdiğiniz sitelerden bildirim alabilirsiniz.</string>
+    <string name="dejavu_change_coffee_supporters">“Bana bir kahve ısmarlayın” bölümünde bu ayın destekçilerini herkese açık adları ve avatarlarıyla görebilirsiniz.</string>
+    <string name="dejavu_change_coffee_goal">Aylık kahve hedefi artık 50 dolar.</string>
     <string name="dejavu_secure_dns_switched">Güvenli DNS artık %2$s kullanıyor. %1$s yanıt vermedi.</string>
     <string name="dejavu_secure_dns_off">Güvenli DNS kapandı. Hiçbir sağlayıcı yanıt vermedi.</string>
     <string name="dejavu_welcome_bars_tab_bar">Sekme çubuğu</string>

@@ -958,6 +958,12 @@
     <string name="dejavu_feature_backups">Pin a backup to keep it</string>
     <string name="dejavu_feature_zen_restore">Restore workspaces from a Zen backup</string>
     <string name="dejavu_feature_refresh_rate">Scroll at your screen’s highest refresh rate</string>
+    <string name="dejavu_feature_whats_changed">What’s changed</string>
+    <string name="dejavu_change_search_apps">Search results open in Dejavu without asking you to switch apps.</string>
+    <string name="dejavu_change_split_search">The search box and suggestions stay visible in split view.</string>
+    <string name="dejavu_change_site_notifications">Websites can send you notifications with your permission.</string>
+    <string name="dejavu_change_coffee_supporters">“Buy me a coffee” shows this month’s public supporters by name and avatar.</string>
+    <string name="dejavu_change_coffee_goal">The monthly coffee goal is now $50.</string>
 
     <!-- Welcome pages: shown once when a fresh install of Dejavu starts, and again from About. Each page makes one choice, kept at once. Their Back, Next and Skip buttons use dejavu_back, dejavu_features_next and dejavu_features_skip. -->
     <!-- About entry that opens the welcome pages again. -->
