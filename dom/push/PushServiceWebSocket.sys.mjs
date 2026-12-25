@@ -321,7 +321,7 @@ export var PushServiceWebSocket = {
     this._mainPushService = mainPushService;
     this._serverURI = serverURI;
     // Filled in at connect() time
-    this._broadcastListeners = null;
+    this._broadcastListeners = {};
 
     // Override the default WebSocket factory function. The returned object
     // must be null or satisfy the nsIWebSocketChannel interface. Used by

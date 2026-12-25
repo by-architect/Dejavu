@@ -163,6 +163,7 @@ object SettingsCategories {
      * A screen the table does not name stays under the category it was opened from.
      */
     private val screens: Map<Int, SettingsCategory> = mapOf(
+        R.id.dejavuCoffeeFragment to SettingsCategory.SYSTEM,
         R.id.dejavu_tabs_workspaces_graph to SettingsCategory.TABS,
         R.id.tabsSettingsFragment to SettingsCategory.TABS,
         R.id.dejavu_tab_sleep_graph to SettingsCategory.TABS,
@@ -189,6 +190,7 @@ object SettingsCategories {
 
     // Settings of the main screen that only open a screen of Dejavu, which a search goes to without the detour.
     private val directScreens: List<Pair<Int, Int>> = listOf(
+        R.string.pref_key_dejavu_coffee to R.id.dejavuCoffeeFragment,
         R.string.pref_key_dejavu_tabs_workspaces to R.id.dejavu_tabs_workspaces_graph,
         R.string.pref_key_customize to R.id.customizationFragment,
         R.string.pref_key_dejavu_passwords_language to R.id.dejavu_passwords_language_graph,

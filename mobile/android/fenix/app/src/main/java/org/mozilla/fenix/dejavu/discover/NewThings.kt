@@ -131,7 +131,7 @@ internal enum class NewThing(
     ADD_WORKSPACE("add_workspace", "5.0", inSettings = false),
 
     /** The latest chapter of What's new in Settings. */
-    WHATS_NEW("whats_new_5_0", FeatureTour.CURRENT_VERSION),
+    WHATS_NEW("whats_new_${FeatureTour.CURRENT_VERSION.replace('.', '_')}", FeatureTour.CURRENT_VERSION),
     ;
 
     companion object {

@@ -74,7 +74,7 @@ class NewThingsTest {
 
     @Test
     fun `a fresh install has nothing new, whatever the screen`() {
-        listOf("5.0.0", "5.0.1").forEach { start ->
+        listOf("5.0.1", "5.1").forEach { start ->
             NewThing.entries.forEach {
                 assertFalse("${it.name} is new from $start", it.cameWithUpdate(start, largeScreen = true))
                 assertFalse("${it.name} is new from $start", it.cameWithUpdate(start, largeScreen = false))
@@ -171,6 +171,10 @@ class NewThingsTest {
         val newest = FeatureTour.Releases.last().version
 
         assertEquals(newest, NewThing.WHATS_NEW.version)
+        assertEquals(
+            listOf(NewThing.WHATS_NEW),
+            NewThing.entries.filter { it.cameWithUpdate("5.0.0", largeScreen = true) },
+        )
         assertEquals(setOf(NewThing.WHATS_NEW), NewThing.ledToBy(R.string.pref_key_dejavu_whats_new))
     }
 

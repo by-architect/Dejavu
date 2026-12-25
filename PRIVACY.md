@@ -109,10 +109,14 @@ or an icon host it links to. These requests reveal your IP address. Private tabs
 
 ### Buy me a coffee
 
-When the **Buy me a coffee** row is visible in **Settings**, Dejavu asks GitHub for the month and the total donated
-toward the $100 goal. It checks again every 15 minutes while the row stays on screen. GitHub receives the request
-without cookies, browsing history or an account identifier. The public file contains no supporter details.
-Tapping the row opens Buy Me a Coffee in the browser.
+When the **Buy me a coffee** row or its page is visible in **Settings**, Dejavu asks GitHub for the current month,
+the total donated toward the $50 goal and public supporter names. It checks again every 15 minutes. GitHub receives
+the request without cookies, browsing history or an account identifier.
+
+The public file on GitHub includes only display names from public contributions. Previous versions can remain in
+GitHub’s history. Private contributions count toward the total without a name. Messages, billing details and email
+addresses stay out of the file. Dejavu creates avatars from initials on your device. The **Buy me a coffee** button
+opens ByArchitect’s Buy Me a Coffee page in the browser.
 
 ### Security updates of the browser engine
 
@@ -174,10 +178,17 @@ Mozilla's lists of crashes it would like reports of either.
 Dejavu downloads no studies or experiments from Mozilla and takes part in none, also not in the few that come built
 into Firefox's code.
 
+### Website notifications
+
+When you allow a website to send push notifications and it subscribes, Dejavu connects to Mozilla's push service.
+Mozilla sees your IP address and a delivery identifier. Message contents are encrypted between the website and your
+browser. Dejavu can receive messages while Android keeps it running and reconnects when you open it again. You can
+revoke a site's permission in **Site settings**.
+
 ### What Dejavu does not connect to
 
-Dejavu does not look up your country or location to pick search engines, does not use push messaging services, and
-shows no sponsored shortcuts or sponsored stories, which it does not download either. It does not test your connection
+Dejavu does not look up your country or location to pick search engines and shows no sponsored shortcuts or sponsored
+stories, which it does not download either. It does not test your connection
 with Mozilla's servers, as Firefox does when it starts and when your network changes, and it shows emoji with a font
 that comes with the app, so it does not ask Google Play Services for one.
 

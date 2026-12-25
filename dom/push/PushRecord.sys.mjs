@@ -122,6 +122,15 @@ PushRecord.prototype = {
    *  The time is expressed in milliseconds since Epoch.
    */
   async getLastVisit() {
+    if (prefs.getBoolPref("useWebSocket", false)) {
+      // GeckoView has no Places history query. Only a matching open tab refreshes the quota.
+      for (let window of Services.wm.getEnumerator("navigator:geckoview")) {
+        if (window.browser?.contentPrincipal?.equals(this.principal)) {
+          return Date.now();
+        }
+      }
+      return this.ctime;
+    }
     if (!this.quotaApplies() || this.isTabOpen()) {
       // If the registration isn't subject to quota, or the user already
       // has the site open, skip expensive database queries.

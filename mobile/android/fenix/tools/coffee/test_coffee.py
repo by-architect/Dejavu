@@ -26,34 +26,96 @@ def coffee(identifier, **changes):
     }
 
 
+def run_snapshot(fetch, output):
+    with patch.multiple(
+        "sys",
+        argv=["coffee.py", "--snapshot"],
+        stdin=io.StringIO("test-key\n"),
+        stdout=output,
+    ):
+        with patch.multiple(
+            "coffee", current_month=lambda: "2026-12", fetch_page=fetch
+        ):
+            main()
+
+
 class CoffeeTest(unittest.TestCase):
-    def test_snapshot_writes_only_the_month_and_total(self):
+    def test_snapshot_writes_only_the_month_total_and_public_names(self):
         page = {
             "current_page": 1,
             "last_page": 1,
-            "data": [coffee(1, supporter_name="Private", support_note="Private")],
+            "data": [
+                coffee(1, supporter_name="Private", support_note="Private"),
+                coffee(
+                    2,
+                    supporter_name="Ada",
+                    support_visibility=1,
+                    support_hidden=0,
+                    support_note="Public message",
+                    payer_email="ada@example.org",
+                    payer_name="Billing name",
+                ),
+            ],
         }
-        with (
-            patch("sys.argv", ["coffee.py", "--snapshot"]),
-            patch("sys.stdin", io.StringIO("test-key\n")),
-            patch("sys.stdout", new_callable=io.StringIO) as output,
-            patch("coffee.current_month", return_value="2026-12"),
-            patch("coffee.fetch_page", return_value=page) as fetch,
-        ):
-            main()
-            fetch.assert_called_once_with("test-key", 1)
-            self.assertEqual(json.loads(output.getvalue()), {"month": "2026-12", "usdCents": 500})
+        output = io.StringIO()
+        fetch = Mock(return_value=page)
+        run_snapshot(fetch, output)
+        fetch.assert_called_once_with("test-key", 1)
+        self.assertEqual(
+            json.loads(output.getvalue()),
+            {"month": "2026-12", "usdCents": 1000, "supporters": ["Ada"]},
+        )
+
+    def test_only_public_names_for_this_month_once_across_pages(self):
+        def public(identifier, name, **changes):
+            fields = {
+                "support_visibility": "1",
+                "support_hidden": "0",
+                "supporter_name": name,
+            }
+            return coffee(identifier, **{**fields, **changes})
+
+        pages = {
+            1: [
+                public(1, "  Zoë  "),
+                public(2, "hidden", support_hidden=1),
+                public(3, "private", support_visibility="0"),
+                public(4, "Someone"),
+                public(5, "anonymous"),
+                public(6, "private@example.com"),
+                public(7, "refunded", is_refunded=1),
+            ],
+            2: [
+                public(1, "duplicate"),
+                public(8, "zoë"),
+                public(9, "last month", support_created_on="2026-12-01T00:30:00+02:00"),
+                public(10, "next month", support_created_on="2027-01-01T00:00:00Z"),
+                public(11, "李\n明", support_currency="EUR"),
+                public(12, None, payer_name="Never use the billing name"),
+            ],
+        }
+        snapshot = monthly_goal(
+            "2026-12",
+            lambda number: {
+                "current_page": number,
+                "last_page": 2,
+                "data": pages[number],
+            },
+        )
+        self.assertEqual(
+            snapshot,
+            {"month": "2026-12", "usdCents": 4000, "supporters": ["Zoë", "李 明"]},
+        )
+
+    def test_no_supporters_is_a_valid_empty_month(self):
+        goal = monthly_goal("2026-12", lambda _: {"error": "No supporters"})
+        self.assertEqual(goal, {"month": "2026-12", "usdCents": 0, "supporters": []})
 
     def test_failed_snapshot_writes_nothing(self):
-        with (
-            patch("sys.argv", ["coffee.py", "--snapshot"]),
-            patch("sys.stdin", io.StringIO("test-key\n")),
-            patch("sys.stdout", new_callable=io.StringIO) as output,
-            patch("coffee.fetch_page", side_effect=OSError("offline")),
-        ):
-            with self.assertRaises(SystemExit):
-                main()
-            self.assertEqual(output.getvalue(), "")
+        output = io.StringIO()
+        with self.assertRaises(SystemExit):
+            run_snapshot(Mock(side_effect=OSError("offline")), output)
+        self.assertEqual(output.getvalue(), "")
 
     def test_only_this_month_in_dollars_without_refunds_or_supporter_details(self):
         payments = [
@@ -63,17 +125,24 @@ class CoffeeTest(unittest.TestCase):
             coffee(4, is_refunded=1),
             coffee(5, refunded_at="2026-12-12 18:15:00"),
             coffee(6, support_currency="EUR"),
-            coffee(7, support_created_on="2026-12-31 23:59:59", support_coffee_price="0.10"),
+            coffee(
+                7, support_created_on="2026-12-31 23:59:59", support_coffee_price="0.10"
+            ),
         ]
         page = {"data": payments, "current_page": 1, "last_page": 1}
         self.assertEqual(
-            monthly_goal("2026-12", lambda _: page), {"month": "2026-12", "usdCents": 520}
+            monthly_goal("2026-12", lambda _: page),
+            {"month": "2026-12", "usdCents": 520, "supporters": []},
         )
         self.assertEqual(monthly_goal("2027-01", lambda _: page)["usdCents"], 0)
 
     def test_all_pages_count_once_even_when_they_overlap_and_exceed_the_goal(self):
         pages = {
-            1: {"data": [coffee(1, support_coffees=21)], "current_page": 1, "last_page": 2},
+            1: {
+                "data": [coffee(1, support_coffees=21)],
+                "current_page": 1,
+                "last_page": 2,
+            },
             2: {"data": [coffee(1), coffee(2)], "current_page": 2, "last_page": 2},
         }
         self.assertEqual(monthly_goal("2026-12", pages.get)["usdCents"], 5750)
@@ -89,16 +158,24 @@ class CoffeeTest(unittest.TestCase):
     def test_local_service_refreshes_without_exposing_payments(self):
         now = datetime.now(timezone.utc)
         payment = coffee(1, support_created_on=now.isoformat(), support_note="private")
-        fetch = Mock(return_value={"current_page": 1, "last_page": 1, "data": [payment]})
+        fetch = Mock(
+            return_value={"current_page": 1, "last_page": 1, "data": [payment]}
+        )
         with CoffeeServer(("127.0.0.1", 0), fetch) as server:
             thread = Thread(target=server.serve_forever)
             thread.start()
-            url = "http://%s:%d/coffee.json" % server.server_address
+            host, port = server.server_address
+            url = f"http://{host}:{port}/coffee.json"
             try:
                 for _ in range(2):
                     with urlopen(url, timeout=2) as response:
                         self.assertEqual(
-                            json.load(response), {"month": now.strftime("%Y-%m"), "usdCents": 500}
+                            json.load(response),
+                            {
+                                "month": now.strftime("%Y-%m"),
+                                "usdCents": 500,
+                                "supporters": [],
+                            },
                         )
                 fetch.assert_called_once_with(1)
                 server.expires = 0

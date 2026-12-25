@@ -5,7 +5,7 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
-    branches: [main, v5.0.0]
+    branches: [main, 5.0.1, v5.0.1]
     paths:
       - .github/workflows/coffee-goal.yml
       - mobile/android/fenix/tools/coffee/coffee.py
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Get the monthly total
+      - name: Get the monthly total and public supporter names
         env:
           BMC_TOKEN: ${{ secrets.BMC_TOKEN }}
         run: |
@@ -30,7 +30,7 @@ jobs:
             -o "$RUNNER_TEMP/coffee.py"
           python3 "$RUNNER_TEMP/coffee.py" --snapshot <<< "$BMC_TOKEN" > "$RUNNER_TEMP/coffee.json"
 
-      - name: Publish only the month and total on the coffee-goal branch
+      - name: Publish the month, total and public names on the coffee-goal branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -43,12 +43,12 @@ jobs:
           if [ -n "$previous" ]; then
             old_tree=$(gh api "$api/commits/$previous" --jq .tree.sha)
             if [ "$tree" = "$old_tree" ]; then
-              echo "The monthly total is unchanged."
+              echo "The monthly coffee data is unchanged."
               exit 0
             fi
             parents=(-f "parents[]=$previous")
           fi
-          commit=$(gh api "$api/commits" -f message="Update the monthly coffee total" -f tree="$tree" "${parents[@]}" --jq .sha)
+          commit=$(gh api "$api/commits" -f message="Update monthly coffee data" -f tree="$tree" "${parents[@]}" --jq .sha)
           if [ -n "$previous" ]; then
             gh api -X PATCH "$api/$ref" -f sha="$commit" --silent
           else

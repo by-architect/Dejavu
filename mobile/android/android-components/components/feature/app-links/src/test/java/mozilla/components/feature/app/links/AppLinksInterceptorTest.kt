@@ -105,6 +105,79 @@ class AppLinksInterceptorTest {
     }
 
     @Test
+    fun `a search and its mobile redirect stay in the browser but a result link may open an app`() {
+        val tab =
+            TabSessionState(
+                id = "search",
+                content = ContentState(url = webUrl, searchTerms = "music", private = true),
+                engineState = EngineState(engineSession = mockEngineSession),
+            )
+        val interceptor =
+            AppLinksInterceptor(
+                context = mockContext,
+                launchInApp = { true },
+                useCases = mockUseCases,
+                store = BrowserStore(BrowserState(tabs = listOf(tab))),
+            )
+
+        fun request(direct: Boolean = false, redirect: Boolean = false, tap: Boolean = false) =
+            interceptor.onLoadRequest(
+                engineSession = mockEngineSession,
+                uri = webUrlWithAppLink,
+                lastUri = webUrl,
+                hasUserGesture = tap,
+                isSameDomain = false,
+                isRedirect = redirect,
+                isDirectNavigation = direct,
+                isSubframeRequest = false,
+            )
+
+        assertNull(request(direct = true))
+        assertNull(request(redirect = true))
+        verify(mockGetRedirect, times(0)).invoke(webUrlWithAppLink)
+        assertIs<RequestInterceptor.InterceptionResponse.AppIntent>(request(tap = true))
+    }
+
+    @Test
+    fun `a pending search only affects navigation in its own tab`() {
+        val searchTab =
+            TabSessionState(
+                id = "search",
+                content = ContentState(url = webUrl, isSearch = true),
+                engineState = EngineState(engineSession = mockEngineSession),
+            )
+        val otherSession = mock<EngineSession>()
+        val otherTab =
+            TabSessionState(
+                id = "other",
+                content = ContentState(url = webUrl),
+                engineState = EngineState(engineSession = otherSession),
+            )
+        val interceptor =
+            AppLinksInterceptor(
+                context = mockContext,
+                launchInApp = { true },
+                useCases = mockUseCases,
+                store = BrowserStore(BrowserState(tabs = listOf(searchTab, otherTab), selectedTabId = searchTab.id)),
+            )
+
+        fun navigate(session: EngineSession) =
+            interceptor.onLoadRequest(
+                engineSession = session,
+                uri = webUrlWithAppLink,
+                lastUri = null,
+                hasUserGesture = false,
+                isSameDomain = false,
+                isRedirect = false,
+                isDirectNavigation = true,
+                isSubframeRequest = false,
+            )
+
+        assertNull(navigate(mockEngineSession))
+        assertIs<RequestInterceptor.InterceptionResponse.AppIntent>(navigate(otherSession))
+    }
+
+    @Test
     fun `request is intercepted by user clicking on a link`() {
         val response =
             appLinksInterceptor.onLoadRequest(

@@ -136,6 +136,11 @@ private data class PaneTarget(
     val paneFirst: Boolean,
 )
 
+/** Keep both pages and their temporary covers below the toolbar, which expands to show search. */
+internal fun CoordinatorLayout.addSplitLayer(view: View, above: View) {
+    addView(view, indexOfChild(above) + 1, CoordinatorLayout.LayoutParams(0, 0))
+}
+
 /**
  * A page can only be shown by one view at a time, so the pane must let go of a tab before the browser shows it, and
  * wait for the browser to let go of the tab it showed before. [SplitViewMiddleware] tells the pane about such changes
@@ -313,8 +318,8 @@ internal class SplitPaneFeature(
             }
         }
         val newPane = SplitPane(context, engineView, onPageTapped = ::focusPane)
-        browserLayout.addView(newPane, CoordinatorLayout.LayoutParams(0, 0))
-        browserLayout.addView(line, CoordinatorLayout.LayoutParams(0, 0))
+        browserLayout.addSplitLayer(newPane, above = swipeRefresh)
+        browserLayout.addSplitLayer(line, above = newPane)
         pane = newPane
         divider = line
         takeLayout()
@@ -406,12 +411,13 @@ internal class SplitPaneFeature(
     }
 
     private fun showCover(picture: Bitmap, area: PixelRect) {
+        val pane = pane ?: return
         val view = ImageView(browserLayout.context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
             setImageBitmap(picture)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
-        browserLayout.addView(view, CoordinatorLayout.LayoutParams(area.width, area.height))
+        browserLayout.addSplitLayer(view, above = pane)
         place(view, area)
         covers += view
     }
