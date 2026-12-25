@@ -92,10 +92,17 @@ class AppLinksInterceptor(
         val tabSessionState = store?.state?.findTabOrCustomTab(engineSession)
         val isIntentionalNavigation = hasUserGesture || isAllowedRedirect || isDirectNavigation
         val isSameDomainNavigation = isSameDomain(lastUri, uri)
+        // Dejavu #353: keep the search and its automatic redirects in this tab until the user follows a link.
+        val isWebSearch =
+            !isSubframeRequest &&
+                (isDirectNavigation || (isRedirect && !hasUserGesture)) &&
+                encodedUri.isHttpOrHttps &&
+                tabSessionState?.content?.let { it.isSearch || it.searchTerms.isNotEmpty() } == true
 
         val doNotIntercept =
             when {
                 uriScheme == null -> true
+                isWebSearch -> true
                 // A subframe request not triggered by the user and not in allow list should not go to
                 // an external app.
                 (!hasUserGesture && isSubframeRequest && !isSubframeAllowed(uriScheme)) -> true
