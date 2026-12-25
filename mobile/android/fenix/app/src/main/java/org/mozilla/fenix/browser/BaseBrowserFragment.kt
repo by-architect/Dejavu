@@ -49,7 +49,6 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
-import androidx.preference.PreferenceManager
 import com.google.android.material.R as materialR
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar.LENGTH_LONG
@@ -254,13 +253,13 @@ import org.mozilla.fenix.dejavu.browser.statusBarHeight
 import org.mozilla.fenix.dejavu.shortcuts.KeyboardShortcuts
 import org.mozilla.fenix.dejavu.ui.DejavuViewPopups
 import org.mozilla.fenix.downloads.DownloadService
+import org.mozilla.fenix.downloads.ExternalDownloaders
 import org.mozilla.fenix.downloads.RenameAndChangeLocationDialogFragment
 import org.mozilla.fenix.downloads.dialog.createDownloadAppDialog
 import org.mozilla.fenix.ext.accessibilityManager
 import org.mozilla.fenix.ext.breadcrumb
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.getBottomToolbarHeight
-import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.ext.getTopToolbarHeight
 import org.mozilla.fenix.ext.hideToolbar
 import org.mozilla.fenix.ext.isLargeWindow
@@ -779,6 +778,7 @@ abstract class BaseBrowserFragment :
                 },
             )
 
+        val externalDownloaders = ExternalDownloaders(context.applicationContext)
         val downloadFeature =
             DownloadsFeature(
                 context.applicationContext,
@@ -794,13 +794,8 @@ abstract class BaseBrowserFragment :
                         DownloadService::class,
                         notificationsDelegate = context.components.notificationsDelegate,
                     ),
-                shouldForwardToThirdParties = {
-                    PreferenceManager.getDefaultSharedPreferences(context)
-                        .getBoolean(
-                            context.getPreferenceKey(R.string.pref_key_external_download_manager),
-                            false,
-                        )
-                },
+                shouldForwardToThirdParties = externalDownloaders::isEnabled,
+                preferredDownloader = externalDownloaders::preferredApp,
                 promptsStyling =
                     DownloadsFeature.PromptsStyling(
                         gravity = Gravity.BOTTOM,
@@ -926,6 +921,7 @@ abstract class BaseBrowserFragment :
                                     context = context,
                                     downloaderApps = downloaderApps.value,
                                     onAppSelected = onAppSelected.value,
+                                    onCancel = negativeActionCallback.value,
                                     onDismiss = {
                                         downloadDialog = null
                                         context.components.analytics.crashReporter.recordCrashBreadcrumb(

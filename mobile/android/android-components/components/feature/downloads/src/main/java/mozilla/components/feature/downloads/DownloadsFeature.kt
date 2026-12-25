@@ -100,6 +100,7 @@ import mozilla.components.support.utils.ext.packageManagerCompatHelper
  *   be dismissed.
  * @property shouldForwardToThirdParties Indicates if downloads should be forward to third party apps, if there are
  *   multiple apps a chooser dialog will shown.
+ * @property preferredDownloader Selects a compatible app to use without asking, or null to keep the usual prompts.
  * @property customFirstPartyDownloadDialog An optional delegate for showing a dialog for a download that will be
  *   processed by the current application.
  * @property customThirdPartyDownloadDialog An optional delegate for showing a dialog for a download that can be
@@ -136,6 +137,7 @@ class DownloadsFeature(
         null,
     private val fileHasNotEnoughStorageDialog: ((Filename) -> Unit) = {},
     private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
+    private val preferredDownloader: (List<DownloaderApp>) -> DownloaderApp? = { null },
 ) : LifecycleAwareFeature, PermissionsFeature {
 
     private val logger = Logger("DownloadsFeature")
@@ -216,11 +218,15 @@ class DownloadsFeature(
     /** Notifies the [DownloadManager] that a new download must be processed. */
     @VisibleForTesting
     internal fun processDownload(tab: SessionState, download: DownloadState): Boolean {
-        val apps = getDownloaderApps(applicationContext, download)
-        // We only show the dialog If we have multiple apps that can handle the download.
-        val shouldShowAppDownloaderDialog = shouldForwardToThirdParties() && apps.size > 1
+        val apps = if (shouldForwardToThirdParties()) getDownloaderApps(applicationContext, download) else emptyList()
+        if (apps.isNotEmpty()) {
+            preferredDownloader(apps)?.let {
+                onDownloaderAppSelected(it, tab, download)
+                return false
+            }
+        }
 
-        return if (shouldShowAppDownloaderDialog) {
+        return if (apps.size > 1) {
             when (customThirdPartyDownloadDialog) {
                 null -> showAppDownloaderDialog(tab, download, apps)
                 else ->
@@ -488,38 +494,8 @@ class DownloadsFeature(
 
     /** Find all apps that can perform a download, including this app. */
     @VisibleForTesting
-    internal fun getDownloaderApps(context: Context, download: DownloadState): List<DownloaderApp> {
-        val packageManager = context.packageManagerCompatHelper
-
-        val browsers =
-            Browsers.findResolvers(context, packageManager, includeThisApp = true).associateBy {
-                it.activityInfo.identifier
-            }
-
-        val thisApp =
-            browsers.values
-                .firstOrNull { it.activityInfo.packageName == context.packageName }
-                ?.toDownloaderApp(context, download)
-
-        // Check for data URL that can cause a TransactionTooLargeException when querying for apps
-        // See https://github.com/mozilla-mobile/android-components/issues/9665
-        if (download.url.startsWith("data:")) {
-            return listOfNotNull(thisApp)
-        }
-
-        val apps =
-            Browsers.findResolvers(
-                context,
-                packageManager,
-                includeThisApp = false,
-                url = download.url,
-                contentType = download.contentType,
-            )
-        // Remove browsers and returns only the apps that can perform a download plus this app.
-        return apps
-            .filter { !browsers.contains(it.activityInfo.identifier) }
-            .map { it.toDownloaderApp(context, download) } + listOfNotNull(thisApp)
-    }
+    internal fun getDownloaderApps(context: Context, download: DownloadState): List<DownloaderApp> =
+        findDownloaders(context, download.url, download.contentType).map { it.toDownloaderApp(context, download) }
 
     @VisibleForTesting
     internal fun dismissAllDownloadDialogs() {
@@ -527,9 +503,6 @@ class DownloadsFeature(
         findPreviousAppDownloaderDialogFragment()?.dismiss()
         dismissCustomFirstPartyDownloadDialog.invoke()
     }
-
-    private val ActivityInfo.identifier: String
-        get() = packageName + name
 
     @VisibleForTesting
     internal fun DownloaderApp.toIntent(): Intent {
@@ -562,6 +535,25 @@ class DownloadsFeature(
         }
     }
 }
+
+/** Find activities that can handle this download, including the current browser. */
+fun findDownloaders(context: Context, url: String, contentType: String?): List<ResolveInfo> {
+    val packageManager = context.packageManagerCompatHelper
+    val browsers = Browsers.findResolvers(context, packageManager).associateBy { it.activityInfo.identifier }
+    val thisApp = browsers.values.firstOrNull { it.activityInfo.packageName == context.packageName }
+
+    // Check for data URL that can cause a TransactionTooLargeException when querying for apps
+    // See https://github.com/mozilla-mobile/android-components/issues/9665
+    if (url.startsWith("data:")) {
+        return listOfNotNull(thisApp)
+    }
+
+    val apps = Browsers.findResolvers(context, packageManager, url, includeThisApp = false, contentType = contentType)
+    return apps.filterNot { it.activityInfo.identifier in browsers } + listOfNotNull(thisApp)
+}
+
+private val ActivityInfo.identifier: String
+    get() = packageName + name
 
 @VisibleForTesting
 internal fun ResolveInfo.toDownloaderApp(context: Context, download: DownloadState): DownloaderApp {

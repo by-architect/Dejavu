@@ -684,6 +684,7 @@ class DownloadsFeatureTest {
                         downloadManager = downloadManager,
                         downloadFileUtils = FakeDownloadFileUtils(),
                         shouldForwardToThirdParties = { false },
+                        preferredDownloader = { error("Disabled forwarding must ignore the saved downloader") },
                         mainDispatcher = testDispatcher,
                     )
                 )
@@ -694,6 +695,34 @@ class DownloadsFeatureTest {
             feature.processDownload(tab, download)
 
             verify(feature, never()).showAppDownloaderDialog(any(), any(), any(), any())
+        }
+
+    @Test
+    fun `a preferred downloader receives the current request without a chooser`() =
+        runTest(testDispatcher) {
+            val tab = createTab("https://www.mozilla.org", id = "test-tab")
+            val download = DownloadState(url = "https://www.mozilla.org/file.txt", sessionId = tab.id)
+            val apps = listOf(mock<DownloaderApp>(), mock<DownloaderApp>())
+            val feature =
+                spy(
+                    DownloadsFeature(
+                        testContext,
+                        store,
+                        DownloadsUseCases(store, mock()),
+                        downloadManager = mock(),
+                        downloadFileUtils = FakeDownloadFileUtils(),
+                        shouldForwardToThirdParties = { true },
+                        preferredDownloader = { it.last() },
+                        customThirdPartyDownloadDialog = { _, _, _ -> error("Unexpected chooser") },
+                        mainDispatcher = testDispatcher,
+                    )
+                )
+            doReturn(apps).`when`(feature).getDownloaderApps(testContext, download)
+            doNothing().`when`(feature).onDownloaderAppSelected(apps.last(), tab, download)
+
+            feature.processDownload(tab, download)
+
+            verify(feature).onDownloaderAppSelected(apps.last(), tab, download)
         }
 
     @Test

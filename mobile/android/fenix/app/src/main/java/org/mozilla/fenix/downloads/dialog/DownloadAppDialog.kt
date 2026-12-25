@@ -46,6 +46,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
  * @param context The [Context] in which the dialog should be shown.
  * @param downloaderApps A list of [DownloaderApp] objects representing the available applications to choose from.
  * @param onAppSelected A lambda function that will be invoked when the user selects an application.
+ * @param onCancel Cancels the pending download when the user closes the picker without choosing an app.
  * @param onDismiss A lambda function that will be invoked when the dialog is dismissed for any reason.
  * @return The created [AlertDialog] instance, ready to be shown via `dialog.show()`.
  */
@@ -53,6 +54,7 @@ internal fun createDownloadAppDialog(
     context: Context,
     downloaderApps: List<DownloaderApp>,
     onAppSelected: (DownloaderApp) -> Unit,
+    onCancel: () -> Unit,
     onDismiss: () -> Unit,
 ): AlertDialog {
     lateinit var dialog: AlertDialog
@@ -77,6 +79,7 @@ internal fun createDownloadAppDialog(
         MaterialAlertDialogBuilder(context)
             .setTitle(context.getString(R.string.download_app_dialog_title))
             .setView(composeView)
+            .setOnCancelListener { onCancel() }
             .setOnDismissListener {
                 onDismiss.invoke()
             }

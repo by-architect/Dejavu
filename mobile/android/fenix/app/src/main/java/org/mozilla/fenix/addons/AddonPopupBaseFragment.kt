@@ -12,7 +12,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.preference.PreferenceManager
 import com.google.android.material.R as materialR
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import mozilla.components.browser.state.action.ContentAction
@@ -45,10 +44,10 @@ import mozilla.components.support.utils.ext.pixelSizeFor
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.downloads.DownloadService
+import org.mozilla.fenix.downloads.ExternalDownloaders
 import org.mozilla.fenix.downloads.RenameAndChangeLocationDialogFragment
 import org.mozilla.fenix.downloads.dialog.createDownloadAppDialog
 import org.mozilla.fenix.ext.components
-import org.mozilla.fenix.ext.getPreferenceKey
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.nimbus.FxNimbus
 import org.mozilla.fenix.settings.downloads.DownloadLocationManager
@@ -118,6 +117,7 @@ abstract class AddonPopupBaseFragment :
                             .defaultLocation
                     },
                 )
+            val externalDownloaders = ExternalDownloaders(requireContext().applicationContext)
             val downloadFeature =
                 DownloadsFeature(
                     requireContext().applicationContext,
@@ -133,13 +133,8 @@ abstract class AddonPopupBaseFragment :
                             DownloadService::class,
                             notificationsDelegate = requireContext().components.notificationsDelegate,
                         ),
-                    shouldForwardToThirdParties = {
-                        PreferenceManager.getDefaultSharedPreferences(requireContext())
-                            .getBoolean(
-                                requireContext().getPreferenceKey(R.string.pref_key_external_download_manager),
-                                false,
-                            )
-                    },
+                    shouldForwardToThirdParties = externalDownloaders::isEnabled,
+                    preferredDownloader = externalDownloaders::preferredApp,
                     promptsStyling =
                         DownloadsFeature.PromptsStyling(
                             gravity = Gravity.BOTTOM,
@@ -201,6 +196,7 @@ abstract class AddonPopupBaseFragment :
                                         context = requireContext(),
                                         downloaderApps = downloaderApps.value,
                                         onAppSelected = onAppSelected.value,
+                                        onCancel = negativeActionCallback.value,
                                         onDismiss = {
                                             downloadDialog = null
                                             requireContext()

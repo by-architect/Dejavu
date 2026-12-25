@@ -13,13 +13,19 @@ import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.VisibleForTesting
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.navArgs
+import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import mozilla.components.support.base.log.logger.Logger
 import mozilla.components.support.ktx.kotlin.ifNullOrEmpty
 import org.mozilla.fenix.R
+import org.mozilla.fenix.downloads.ExternalDownloaders
 import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.ext.showToolbar
@@ -106,8 +112,24 @@ class DownloadsSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPadded
         super.onResume()
         showToolbar(getString(R.string.preferences_downloads_2))
         updateDownloadsLocationSummary()
+        updateExternalDownloaders()
         args.preferenceToScrollTo?.let {
             scrollToPreferenceWithHighlight(it)
+        }
+    }
+
+    private fun updateExternalDownloaders() {
+        val preference = findPreference<ListPreference>(getString(R.string.pref_key_external_downloader_app)) ?: return
+        val downloaders = ExternalDownloaders(requireContext().applicationContext)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val apps = withContext(Dispatchers.IO) { downloaders.installedApps() }
+            val choices = listOf("" to getString(R.string.dejavu_external_links_ask)) + apps
+            preference.entries = choices.map { it.second }.toTypedArray()
+            preference.entryValues = choices.map { it.first }.toTypedArray()
+            if (preference.value !in preference.entryValues) {
+                preference.value = ""
+            }
+            preference.isVisible = true
         }
     }
 
