@@ -241,6 +241,32 @@ class AutoBackupTest {
     }
 
     @Test
+    fun `a burst of changes leaves one backup an hour instead of pushing older ones out`() {
+        val dir = folder.newFolder("backups")
+        file(dir, "dejavu-auto-2026-12-18-090000.zip")
+        file(dir, "dejavu-auto-2026-12-19-210000.zip")
+        (10..19).forEach { minute -> file(dir, "dejavu-auto-2026-12-20-23${minute}00.zip") }
+        file(dir, "dejavu-auto-2026-12-20-231500-1.zip")
+        file(dir, "dejavu-auto-2026-12-20-230500-pinned.zip")
+        file(dir, "dejavu-auto-2026-12-20-231230-now.zip")
+        file(dir, "dejavu-before-restore-2026-12-20-231000.zip")
+
+        AutoBackup.prune(BackupFolder.Internal(dir), keep = 10)
+
+        assertEquals(
+            listOf(
+                "dejavu-auto-2026-12-18-090000.zip",
+                "dejavu-auto-2026-12-19-210000.zip",
+                "dejavu-auto-2026-12-20-230500-pinned.zip",
+                "dejavu-auto-2026-12-20-231230-now.zip",
+                "dejavu-auto-2026-12-20-231900.zip",
+                "dejavu-before-restore-2026-12-20-231000.zip",
+            ),
+            dir.list()!!.sorted(),
+        )
+    }
+
+    @Test
     fun `pinned backups stay and are not counted with the ones kept`() {
         val dir = folder.newFolder("backups")
         (1..7).forEach { day -> file(dir, "dejavu-auto-2026-12-0$day-120000.zip") }

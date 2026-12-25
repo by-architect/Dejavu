@@ -31,6 +31,8 @@ import org.mozilla.fenix.components.IntentProcessorType
 import org.mozilla.fenix.components.getType
 import org.mozilla.fenix.dejavu.ExternalLinkAsk
 import org.mozilla.fenix.dejavu.browser.HtmlFileIntentProcessor
+import org.mozilla.fenix.dejavu.shortcuts.WebsiteShortcuts
+import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isIntentInternal
 import org.mozilla.fenix.perf.MarkersActivityLifecycleCallbacks
@@ -102,6 +104,21 @@ class IntentReceiverActivity : Activity() {
         }
 
         addReferrerInformation(intent)
+
+        // Dejavu: an address another app cannot open here, like javascript:, only left an empty tab behind.
+        val fromDejavu = intent.getStringExtra(EXTRA_ACTIVITY_REFERRER_PACKAGE) == packageName
+        if (!fromDejavu && ExternalLinkAsk.opensNothing(intent, BuildConfig.DEEP_LINK_SCHEME)) {
+            finish()
+            return
+        }
+
+        // Dejavu: a website shortcut of the home screen opens where it was made, without asking.
+        if (!private && WebsiteShortcuts.isShortcut(intent)) {
+            val workspaces = components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {
+                WorkspaceRepository.get(this).state.value
+            }
+            WebsiteShortcuts.openWhereMade(intent, workspaces)
+        }
 
         // Dejavu: a link from another app may first ask where it opens. The home screen asks, then opens it.
         val asks = components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {

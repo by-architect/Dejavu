@@ -91,6 +91,8 @@ class SettingsCategoriesTest {
     fun `a search for a setting with a screen of its own opens that screen`() {
         val screen = { key: Int -> SettingsCategories.screenOfKey(testContext.getString(key), resolve) }
 
+        assertEquals(R.id.dejavuCoffeeFragment, screen(R.string.pref_key_dejavu_coffee))
+        assertEquals(SettingsCategory.SYSTEM, SettingsCategories.categoryOfScreen(R.id.dejavuCoffeeFragment))
         assertEquals(R.id.dejavu_tab_sleep_graph, screen(R.string.pref_key_dejavu_tab_sleep))
         assertEquals(R.id.dejavu_tabs_workspaces_graph, screen(R.string.pref_key_dejavu_tabs_workspaces))
         assertNull(screen(R.string.pref_key_addons))

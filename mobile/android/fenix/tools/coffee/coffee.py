@@ -2,11 +2,12 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-"""Write ByArchitect's monthly coffee total for GitHub or serve it over USB."""
+"""Write the monthly coffee total and public display names for GitHub or serve them over USB."""
 
 import json
 import sys
 import time
+import unicodedata
 from datetime import datetime, timezone
 from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -34,32 +35,64 @@ def current_month():
     return datetime.now(timezone.utc).strftime("%Y-%m")
 
 
+def public_name(payment):
+    if payment.get("support_visibility") not in (1, "1"):
+        return None
+    if payment.get("support_hidden") not in (0, "0"):
+        return None
+    name = payment.get("supporter_name")
+    if not isinstance(name, str) or "@" in name or "://" in name:
+        return None
+    name = unicodedata.normalize("NFC", " ".join(name.split()))
+    name = "".join(c for c in name if unicodedata.category(c)[0] != "C").strip()
+    if not name or name.casefold() in {"anonymous", "someone"}:
+        return None
+    return name[:60]
+
+
 def monthly_goal(month, fetch):
     cents = 0
     seen = set()
+    supporters = {}
     number = 1
     while True:
         page = fetch(number)
+        if number == 1 and page.get("error") == "No supporters":
+            break
         if page["current_page"] != number or not isinstance(page["data"], list):
             raise ValueError("Invalid coffee page")
         for payment in page["data"]:
-            created = datetime.fromisoformat(payment["support_created_on"])
+            created = datetime.fromisoformat(
+                payment["support_created_on"].replace("Z", "+00:00")
+            )
+            if created.tzinfo is not None:
+                created = created.astimezone(timezone.utc)
             if created.strftime("%Y-%m") != month:
                 continue
-            if payment.get("is_refunded") not in (None, 0, "0") or payment.get("refunded_at"):
+            if payment.get("is_refunded") not in (None, 0, "0") or payment.get(
+                "refunded_at"
+            ):
                 continue
-            if payment["support_currency"] != "USD" or payment["support_id"] in seen:
+            if payment["support_id"] in seen:
                 continue
             seen.add(payment["support_id"])
-            amount = Decimal(payment["support_coffee_price"]) * payment["support_coffees"] * 100
+            amount = (
+                Decimal(payment["support_coffee_price"])
+                * payment["support_coffees"]
+                * 100
+            )
             if not amount.is_finite() or amount < 0 or amount != int(amount):
                 raise ValueError("Invalid coffee amount")
-            cents += int(amount)
+            if payment["support_currency"] == "USD":
+                cents += int(amount)
+            if amount > 0 and (name := public_name(payment)):
+                supporters.setdefault(name.casefold(), name)
         if number == page["last_page"]:
-            return {"month": month, "usdCents": cents}
+            break
         if number > page["last_page"] or not page["data"]:
             raise ValueError("Incomplete coffee page")
         number += 1
+    return {"month": month, "usdCents": cents, "supporters": list(supporters.values())}
 
 
 class CoffeeServer(HTTPServer):
@@ -71,7 +104,11 @@ class CoffeeServer(HTTPServer):
 
     def current_goal(self):
         month = current_month()
-        if not self.goal or self.goal["month"] != month or time.monotonic() >= self.expires:
+        if (
+            not self.goal
+            or self.goal["month"] != month
+            or time.monotonic() >= self.expires
+        ):
             self.goal = monthly_goal(month, self.fetch)
             self.expires = time.monotonic() + 60
         return self.goal
@@ -81,7 +118,8 @@ class CoffeeHandler(BaseHTTPRequestHandler):
     timeout = 5
 
     def do_GET(self):
-        if self.path != "/coffee.json" or self.headers.get("Host") != "%s:%d" % self.server.server_address:
+        host, port = self.server.server_address
+        if self.path != "/coffee.json" or self.headers.get("Host") != f"{host}:{port}":
             self.send_error(404)
             return
         try:

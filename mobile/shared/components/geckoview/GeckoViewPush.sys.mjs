@@ -10,6 +10,7 @@ const lazy = {};
 
 ChromeUtils.defineESModuleGetters(lazy, {
   PushCrypto: "moz-src:///dom/push/PushCrypto.sys.mjs",
+  Service: "moz-src:///dom/push/PushComponents.sys.mjs",
 });
 
 // Observer notification topics for push messages and subscription status
@@ -49,6 +50,9 @@ function scopeWithAttrs(scope, attrs) {
 
 export class PushService {
   constructor() {
+    if (Services.prefs.getBoolPref("dom.push.useWebSocket", false)) {
+      return new lazy.Service();
+    }
     this.wrappedJSObject = this;
   }
 

@@ -2013,12 +2013,14 @@ abstract class BaseBrowserFragment :
         val (statusBarRoom, navigationBarRoom) = systemBarRoomOfPage()
 
         if (isToolbarDynamic(context) && webAppToolbarShouldBeVisible) {
-            val heights = ScrollingToolbarHeights(topToolbarHeight, bottomToolbarHeight, navigationBarRoom)
+            val heights =
+                ScrollingToolbarHeights(topToolbarHeight, bottomToolbarHeight, navigationBarRoom, statusBarRoom)
             getEngineView().setDynamicToolbarMaxHeight(heights.maxHeight)
 
+            // Dejavu: the page starts below the status bar, which keeps its room while the bars scroll away.
             val swipeRefreshParams = getSwipeRefreshLayout().layoutParams as CoordinatorLayout.LayoutParams
-            if (swipeRefreshParams.topMargin != 0 || swipeRefreshParams.bottomMargin != 0) {
-                swipeRefreshParams.topMargin = 0
+            if (swipeRefreshParams.topMargin != statusBarRoom || swipeRefreshParams.bottomMargin != 0) {
+                swipeRefreshParams.topMargin = statusBarRoom
                 swipeRefreshParams.bottomMargin = 0
                 getSwipeRefreshLayout().requestLayout()
             }
@@ -2427,10 +2429,12 @@ abstract class BaseBrowserFragment :
         context?.also {
             if (isToolbarDynamic(it)) {
                 if (!requireComponents.core.geckoRuntime.isInteractiveWidgetDefaultResizesVisual) {
+                    val (statusBarRoom, navigationBarRoom) = systemBarRoomOfPage()
                     val heights = ScrollingToolbarHeights(
                         toolbarHeights.first,
                         toolbarHeights.second,
-                        systemBarRoomOfPage().second,
+                        navigationBarRoom,
+                        statusBarRoom,
                     )
                     getEngineView().setDynamicToolbarMaxHeight(heights.maxHeight)
                 }
@@ -2459,8 +2463,8 @@ abstract class BaseBrowserFragment :
     }
 
     /**
-     * The top toolbar includes the space below the status bar. The page slides behind the status icons as the
-     * toolbar scrolls away. With the address bar at the bottom, see [roomAbovePages].
+     * The top toolbar includes the space below the status bar, which stays above the page as the toolbar scrolls away,
+     * see [ScrollingToolbarHeights]. With the address bar at the bottom, see [roomAbovePages].
      */
     private fun topToolbarHeightAbovePage(): Int {
         val toolbarHeight = getTopToolbarHeight(includeTabStripIfAvailable = customTabSessionId == null)

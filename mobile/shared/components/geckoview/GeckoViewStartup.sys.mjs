@@ -421,6 +421,16 @@ export class GeckoViewStartup {
 
         InitLater(() => this.#keepSecurityStateFresh());
 
+        if (Services.prefs.getBoolPref("dom.push.useWebSocket", false)) {
+          // Install the parent message listeners before any page asks for a subscription.
+          const push = Cc["@mozilla.org/push/Service;1"].getService(
+            Ci.nsIPushService
+          );
+          if (Services.prefs.getBoolPref("dom.push.enabled")) {
+            push.wrappedJSObject.ensureReady().catch(console.error);
+          }
+        }
+
         Services.obs.notifyObservers(null, "geckoview-startup-complete");
         break;
       }

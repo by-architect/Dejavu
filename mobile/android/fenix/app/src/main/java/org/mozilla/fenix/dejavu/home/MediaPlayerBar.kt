@@ -398,12 +398,22 @@ private fun rememberPosition(tabId: String, state: MediaSessionState, duration: 
     LaunchedEffect(tabId, state.positionState, duration, playing) {
         do {
             val now = MediaClock.positionOf(tabId) ?: state.positionState.position
-            position.doubleValue = if (duration != null) now.coerceIn(0.0, duration) else now
+            position.doubleValue = if (duration != null) shownPosition(now, duration) else now
             if (playing) withFrameMillis { }
         } while (playing)
     }
     return position
 }
+
+/**
+ * Where media [duration] seconds long is shown to be when [position] says where it would be. Media still playing well
+ * past its end started over, as looping media does without the page telling, so the time runs on from the start.
+ */
+internal fun shownPosition(position: Double, duration: Double): Double =
+    if (position > duration + LOOP_SLACK_SECONDS) position % duration else position.coerceIn(0.0, duration)
+
+// Media that ends stops playing within this, so only media that started over plays on past it.
+private const val LOOP_SLACK_SECONDS = 0.5
 
 @Composable
 private fun PlayerButton(@DrawableRes icon: Int, description: String, onClick: () -> Unit, small: Boolean = false) {

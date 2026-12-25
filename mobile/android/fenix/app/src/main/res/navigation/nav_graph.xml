@@ -26,6 +26,11 @@
     <include app:graph="@navigation/dejavu_welcome_graph" />
     <include app:graph="@navigation/dejavu_shortcuts_graph" />
 
+    <fragment
+        android:id="@+id/dejavuCoffeeFragment"
+        android:name="org.mozilla.fenix.dejavu.settings.DejavuCoffeeFragment"
+        android:label="@string/dejavu_coffee_title" />
+
     <action
         android:id="@+id/action_startup_home"
         app:destination="@id/homeFragment"

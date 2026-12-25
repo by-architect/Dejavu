@@ -33,6 +33,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -105,16 +106,19 @@ class DejavuExternalLinkFragment : DialogFragment() {
                         ?: workspaces.firstOrNull()?.id
 
                     CompositionLocalProvider(LocalPopupTheme provides workspacePopupTheme(state.activeWorkspaceId)) {
-                        ExternalLinkChooser(
-                            link = link,
-                            workspaces = workspaces,
-                            containers = records.orEmpty().filterNot { it.showsAsTemporary },
-                            startWorkspaceId = startWorkspace,
-                            startPlace = settings.externalLinkContainer.value?.let(LinkPlace::Pick)
-                                ?: LinkPlace.Default,
-                            onOpen = ::open,
-                            onCancel = ::cancel,
-                        )
+                        // Each link waiting after this one starts again from the choices of the settings.
+                        key(pending) {
+                            ExternalLinkChooser(
+                                link = link,
+                                workspaces = workspaces,
+                                containers = records.orEmpty().filterNot { it.showsAsTemporary },
+                                startWorkspaceId = startWorkspace,
+                                startPlace = settings.externalLinkContainer.value?.let(LinkPlace::Pick)
+                                    ?: LinkPlace.Default,
+                                onOpen = ::open,
+                                onCancel = ::cancel,
+                            )
+                        }
                     }
                 }
             }
@@ -133,16 +137,22 @@ class DejavuExternalLinkFragment : DialogFragment() {
         ExternalLinkAsk.take()
     }
 
+    override fun onDestroy() {
+        // Back, a tap outside or anything else that closes the dialog while links wait asks about the next one.
+        val host = activity
+        super.onDestroy()
+        ExternalLinkAsk.dialogGone(this, host)
+    }
+
+    // The dialog stays for the next link waiting, and closes once none waits, see the LaunchedEffect above.
     private fun cancel() {
         ExternalLinkAsk.take()
-        dismissAllowingStateLoss()
     }
 
     /** Opens the waiting link in [workspaceId], in the container or private tab of [place]. */
     private fun open(workspaceId: String?, place: LinkPlace) {
         val intent = ExternalLinkAsk.take()
         val activity = activity as? HomeActivity
-        dismissAllowingStateLoss()
         if (intent == null || activity == null) return
         val processors = requireComponents.intentProcessors
         val processor = if (place == LinkPlace.Private) {

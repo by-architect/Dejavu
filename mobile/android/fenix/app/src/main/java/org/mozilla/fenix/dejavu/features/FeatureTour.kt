@@ -69,6 +69,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -105,6 +106,7 @@ import org.mozilla.fenix.theme.FirefoxTheme
  *   for the first step, Settings, which is left out so long paths fit.
  * @property whereIcon The icon in front of [where].
  * @property message The explanation on a text page.
+ * @property changes The bullet points on a release notes page.
  */
 enum class DejavuFeature(
     @param:StringRes val title: Int,
@@ -112,6 +114,7 @@ enum class DejavuFeature(
     val where: List<Int> = emptyList(),
     @param:DrawableRes val whereIcon: Int = R.drawable.dejavu_ic_settings_24,
     @param:StringRes val message: Int? = null,
+    val changes: List<Int> = emptyList(),
 ) {
     SLEEP(
         R.string.dejavu_feature_sleep,
@@ -224,6 +227,18 @@ enum class DejavuFeature(
         R.raw.dejavu_feature_refresh_rate,
         listOf(R.string.preferences_customize, R.string.dejavu_settings_animations),
     ),
+    CHANGES_5_0_1(
+        R.string.dejavu_feature_whats_changed,
+        animation = null,
+        changes =
+            listOf(
+                R.string.dejavu_change_search_apps,
+                R.string.dejavu_change_split_search,
+                R.string.dejavu_change_site_notifications,
+                R.string.dejavu_change_coffee_supporters,
+                R.string.dejavu_change_coffee_goal,
+            ),
+    ),
 }
 
 /**
@@ -236,7 +251,7 @@ data class TourChapter(val version: String, val features: List<DejavuFeature>)
 
 /** What's new shows the latest chapter after an update and the full tour in Settings. */
 object FeatureTour {
-    const val CURRENT_VERSION = "5.0"
+    const val CURRENT_VERSION = "5.0.1"
 
     /** What each version brought, oldest first. */
     val Releases = listOf(
@@ -279,7 +294,7 @@ object FeatureTour {
             ),
         ),
         TourChapter(
-            version = CURRENT_VERSION,
+            version = "5.0",
             features = listOf(
                 DejavuFeature.DNS_OFF,
                 DejavuFeature.SITE_SHIELD,
@@ -297,6 +312,7 @@ object FeatureTour {
                 DejavuFeature.REFRESH_RATE,
             ),
         ),
+        TourChapter(version = CURRENT_VERSION, features = listOf(DejavuFeature.CHANGES_5_0_1)),
     )
 
     internal fun isDue(lastSeen: String?): Boolean = lastSeen == null || compareVersions(lastSeen, CURRENT_VERSION) < 0
@@ -459,12 +475,14 @@ fun FeatureTourCard(
                     }
                 }
             }
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = stringResource(R.string.dejavu_features_page, chapterPage + 1, chapterSize),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (chapterSize > 1) {
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.dejavu_features_page, chapterPage + 1, chapterSize),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
         HorizontalPager(
             state = pagerState,
@@ -476,7 +494,11 @@ fun FeatureTourCard(
                 animationHeight = animationHeight,
             )
         }
-        PageDots(count = chapterSize, current = chapterPage)
+        if (chapterSize > 1) {
+            PageDots(count = chapterSize, current = chapterPage)
+        } else {
+            Spacer(Modifier.height(16.dp))
+        }
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
@@ -552,6 +574,15 @@ private fun FeaturePage(feature: DejavuFeature, playing: Boolean, animationHeigh
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            )
+        }
+        feature.changes.forEach { change ->
+            val text = stringResource(change)
+            Text(
+                text = buildAnnotatedString { withBulletList { withBulletListItem { append(text) } } },
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
             )
         }
         feature.animation?.let { animation ->
