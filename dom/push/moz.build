@@ -18,13 +18,8 @@ MOZ_SRC_FILES += [
     "PushDB.sys.mjs",
     "PushRecord.sys.mjs",
     "PushService.sys.mjs",
+    "PushServiceWebSocket.sys.mjs",
 ]
-
-if CONFIG["MOZ_BUILD_APP"] != "mobile/android":
-    # Everything but GeckoView.
-    MOZ_SRC_FILES += [
-        "PushServiceWebSocket.sys.mjs",
-    ]
 
 XPCOM_MANIFESTS += [
     "components.conf",

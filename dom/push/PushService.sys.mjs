@@ -259,6 +259,15 @@ export var PushService = {
       this._service.disconnect();
     }
 
+    // On Android a first subscribe request opens the socket. A lookup alone stays local.
+    if (
+      prefs.getBoolPref("useWebSocket", false) &&
+      !(await this.getAllUnexpired()).length
+    ) {
+      this._setState(PUSH_SERVICE_RUNNING);
+      return;
+    }
+
     let broadcastListeners = await lazy.pushBroadcastService.getListeners();
 
     // In principle, a listener could be added to the

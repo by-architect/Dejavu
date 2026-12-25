@@ -174,10 +174,17 @@ Mozilla's lists of crashes it would like reports of either.
 Dejavu downloads no studies or experiments from Mozilla and takes part in none, also not in the few that come built
 into Firefox's code.
 
+### Website notifications
+
+When you allow a website to send push notifications and it subscribes, Dejavu connects to Mozilla's push service.
+Mozilla sees your IP address and a delivery identifier. Message contents are encrypted between the website and your
+browser. Dejavu can receive messages while Android keeps it running and reconnects when you open it again. You can
+revoke a site's permission in **Site settings**.
+
 ### What Dejavu does not connect to
 
-Dejavu does not look up your country or location to pick search engines, does not use push messaging services, and
-shows no sponsored shortcuts or sponsored stories, which it does not download either. It does not test your connection
+Dejavu does not look up your country or location to pick search engines and shows no sponsored shortcuts or sponsored
+stories, which it does not download either. It does not test your connection
 with Mozilla's servers, as Firefox does when it starts and when your network changes, and it shows emoji with a font
 that comes with the app, so it does not ask Google Play Services for one.
 
