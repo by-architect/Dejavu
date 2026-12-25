@@ -9,6 +9,8 @@ import android.graphics.Bitmap
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.view.children
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -48,6 +50,24 @@ class SearchBackdropTest {
         shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
         SearchBackdrop.page.value?.let(SearchBackdrop::clear)
         (page.parent as? ViewGroup)?.removeView(page)
+    }
+
+    @Test
+    fun `a split and its focus change previews stay behind the expanded search toolbar`() {
+        val layout = CoordinatorLayout(page.context)
+        val main = View(page.context)
+        val search = View(page.context)
+        layout.addView(main)
+        layout.addView(search)
+
+        val pane = View(page.context)
+        val divider = View(page.context)
+        val preview = View(page.context)
+        layout.addSplitLayer(pane, above = main)
+        layout.addSplitLayer(divider, above = pane)
+        layout.addSplitLayer(preview, above = pane)
+
+        assertEquals(listOf(main, pane, preview, divider, search), layout.children.toList())
     }
 
     @Test
