@@ -50,24 +50,35 @@ class CoffeeGoalViewTest {
                     return Response(request.url, 200, MutableHeaders(), Response.Body(json.byteInputStream()))
                 }
             }
-        assertEquals(2500, fetchCoffeeCents(client, month))
-        assertNull(fetchCoffeeCents(client, month.plusMonths(1)))
+        assertEquals(CoffeeMonth(month, 2500), fetchCoffeeMonth(client, month))
+        assertNull(fetchCoffeeMonth(client, month.plusMonths(1)))
+    }
+
+    private fun fetch(json: String?, status: Int = 200): CoffeeMonth? {
+        val client =
+            object : Client() {
+                override fun fetch(request: Request): Response {
+                    if (json == null) throw IOException("offline")
+                    return Response(request.url, status, MutableHeaders(), Response.Body(json.byteInputStream()))
+                }
+            }
+        return fetchCoffeeMonth(client, month)
+    }
+
+    @Test
+    fun `only public names are read and an empty list is different from an old snapshot`() {
+        val data =
+            """{"month":"2026-12","usdCents":3000,"supporters":[" Ada ","ada","Emre",null,
+            {"support_note":"message"},"","private@example.org"],"support_note":"never show"}"""
+        assertEquals(CoffeeMonth(month, 3000, listOf("Ada", "Emre")), fetch(data))
+        assertEquals(emptyList<String>(), fetch("""{"month":"2026-12","usdCents":0,"supporters":[]}""")?.supporters)
+        assertNull(fetch("""{"month":"2026-11","usdCents":100,"supporters":["Old"]}"""))
     }
 
     @Test
     fun `unavailable and invalid totals are distinct from a month with no coffees`() {
-        fun fetch(json: String?, status: Int = 200): Int? {
-            val client =
-                object : Client() {
-                    override fun fetch(request: Request): Response {
-                        if (json == null) throw IOException("offline")
-                        return Response(request.url, status, MutableHeaders(), Response.Body(json.byteInputStream()))
-                    }
-                }
-            return fetchCoffeeCents(client, month)
-        }
         val empty = """{"month":"2026-12","usdCents":0}"""
-        assertEquals(0, fetch(empty))
+        assertEquals(CoffeeMonth(month, 0), fetch(empty))
         assertNull(fetch(null))
         assertNull(fetch("404: Not Found", 404))
         assertNull(fetch(empty, 503))
@@ -84,54 +95,54 @@ class CoffeeGoalViewTest {
         val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
         val amount = row.findViewById<TextView>(R.id.coffee_amount)
         assertEquals(View.VISIBLE, bar.visibility)
-        assertTrue(amount.text.endsWith("goal · $100"))
-        assertEquals(10_000, bar.max)
+        assertTrue(amount.text.endsWith("goal · $50"))
+        assertEquals(5_000, bar.max)
         assertEquals(0, bar.progress)
 
         val goal = bar.parent as CoffeeGoalView
         goal.show(month, null)
-        assertEquals("December goal · $100\nDonation total unavailable", amount.text.toString())
+        assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
         assertEquals(View.VISIBLE, bar.visibility)
 
         goal.show(month, 0)
-        assertEquals("December · $0 / $100", amount.text.toString())
+        assertEquals("December · $0 / $50", amount.text.toString())
         assertEquals(0, bar.progress)
     }
 
     @Test
-    fun `the bar stops at one hundred dollars and the amount keeps counting`() {
+    fun `the bar stops at fifty dollars and the amount keeps counting`() {
         val context = ContextThemeWrapper(testContext, R.style.NormalTheme)
         val row = LayoutInflater.from(context).inflate(R.layout.dejavu_preference_coffee, null)
         val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
         val amount = row.findViewById<TextView>(R.id.coffee_amount)
         val goal = bar.parent as CoffeeGoalView
-        goal.show(month, 5_000)
-        assertEquals("December · $50 / $100", amount.text.toString())
+        goal.show(month, 3_000)
+        assertEquals("December · $30 / $50", amount.text.toString())
         assertEquals(View.VISIBLE, bar.visibility)
-        assertEquals(10_000, bar.max)
-        assertEquals(5_000, bar.progress)
+        assertEquals(5_000, bar.max)
+        assertEquals(3_000, bar.progress)
         assertNull(bar.foreground)
 
-        goal.show(month, 10_000)
-        assertEquals("December · $100 / $100", amount.text.toString())
-        assertEquals(10_000, bar.progress)
+        goal.show(month, 5_000)
+        assertEquals("December · $50 / $50", amount.text.toString())
+        assertEquals(5_000, bar.progress)
         val rainbow = bar.foreground
         assertNotNull(rainbow)
 
-        goal.show(month, 10_525)
-        assertEquals("December · $105.25 / $100", amount.text.toString())
-        assertEquals(10_000, bar.progress)
+        goal.show(month, 5_550)
+        assertEquals("December · $55.50 / $50", amount.text.toString())
+        assertEquals(5_000, bar.progress)
         assertSame(rainbow, bar.foreground)
 
-        goal.show(month, 9_999)
-        assertEquals("December · $99.99 / $100", amount.text.toString())
-        assertEquals(9_999, bar.progress)
+        goal.show(month, 4_999)
+        assertEquals("December · $49.99 / $50", amount.text.toString())
+        assertEquals(4_999, bar.progress)
         assertNull(bar.foreground)
-        goal.show(month, 10_000)
+        goal.show(month, 5_000)
         goal.show(month, null)
         assertNull(bar.foreground)
         assertEquals(View.VISIBLE, bar.visibility)
-        assertEquals("December goal · $100\nDonation total unavailable", amount.text.toString())
+        assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
         assertEquals(0, bar.progress)
     }
 }

@@ -44,8 +44,7 @@
             android:key="@string/pref_key_dejavu_coffee"
             android:layout="@layout/dejavu_preference_coffee"
             android:summary="@string/dejavu_settings_coffee_summary"
-            android:title="@string/dejavu_settings_coffee"
-            app:widgetLayout="@layout/preference_widget_external_link" />
+            android:title="@string/dejavu_settings_coffee" />
     </androidx.preference.PreferenceCategory>
 
     <!-- Dejavu: the account section is shown before signing in too, its sign in button telling what workspace sync

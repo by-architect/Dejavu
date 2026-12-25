@@ -33,9 +33,9 @@ import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import mozilla.components.concept.fetch.Client
 import mozilla.components.concept.fetch.Request
 import mozilla.components.concept.fetch.Response
@@ -46,7 +46,7 @@ import org.mozilla.fenix.dejavu.DejavuLinks
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
 import org.mozilla.fenix.ext.components
 
-private const val GOAL_CENTS = 10_000
+internal const val GOAL_CENTS = 5_000
 private const val FILL_MS = 850L
 private const val SWEEP_MS = 4_000L
 private val REFRESH_MS = TimeUnit.MINUTES.toMillis(15)
@@ -70,13 +70,7 @@ internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLay
         refresh =
             owner.lifecycleScope.launch {
                 owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                    val client = context.components.core.client
-                    while (isActive) {
-                        val month = YearMonth.now(ZoneOffset.UTC)
-                        val cents = withContext(Dispatchers.IO) { fetchCoffeeCents(client, month) }
-                        show(month, cents)
-                        delay(REFRESH_MS)
-                    }
+                    coffeeMonths(context.components.core.client).collect { show(it.month, it.usdCents) }
                 }
             }
     }
@@ -89,23 +83,7 @@ internal class CoffeeGoalView(context: Context, attrs: AttributeSet) : LinearLay
 
     internal fun show(month: YearMonth, cents: Int?, loading: Boolean = false) {
         val amount = findViewById<TextView>(R.id.coffee_amount)
-        val locale = resources.configuration.locales[0]
-        val dollars =
-            NumberFormat.getCurrencyInstance(locale).apply {
-                currency = Currency.getInstance("USD")
-                minimumFractionDigits = 0
-                maximumFractionDigits = 2
-            }
-        val monthName = month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
-        val goal = dollars.format(BigDecimal.valueOf(GOAL_CENTS.toLong(), 2))
-        amount.text =
-            if (cents == null) {
-                val target = resources.getString(R.string.dejavu_coffee_goal, monthName, goal)
-                if (loading) target else "$target\n${resources.getString(R.string.dejavu_coffee_total_unavailable)}"
-            } else {
-                val raised = dollars.format(BigDecimal.valueOf(cents.toLong(), 2))
-                resources.getString(R.string.dejavu_coffee_progress, monthName, raised, goal)
-            }
+        amount.text = context.coffeeProgress(month, cents, loading)
         val target = (cents ?: 0).coerceIn(0, GOAL_CENTS)
         fill?.cancel()
         if (target > bar.progress && bar.isShown && DejavuMotion.animates) {
@@ -161,7 +139,37 @@ private class CoffeeRainbow(private val bar: ProgressBar) : PaintDrawable() {
     }
 }
 
-internal fun fetchCoffeeCents(client: Client, month: YearMonth): Int? {
+internal fun Context.coffeeProgress(month: YearMonth, cents: Int?, loading: Boolean = false): String {
+    val locale = resources.configuration.locales[0]
+    val dollars =
+        NumberFormat.getCurrencyInstance(locale).apply {
+            currency = Currency.getInstance("USD")
+            minimumFractionDigits = 0
+            maximumFractionDigits = 2
+        }
+    val monthName = month.month.getDisplayName(TextStyle.FULL_STANDALONE, locale)
+    val goal = dollars.format(BigDecimal.valueOf(GOAL_CENTS.toLong(), 2))
+    if (cents == null) {
+        val target = getString(R.string.dejavu_coffee_goal, monthName, goal)
+        return if (loading) target else "$target\n${getString(R.string.dejavu_coffee_total_unavailable)}"
+    }
+    if (cents % 100 != 0) dollars.minimumFractionDigits = 2
+    val raised = dollars.format(BigDecimal.valueOf(cents.toLong(), 2))
+    return getString(R.string.dejavu_coffee_progress, monthName, raised, goal)
+}
+
+internal data class CoffeeMonth(val month: YearMonth, val usdCents: Int? = null, val supporters: List<String>? = null)
+
+internal fun coffeeMonths(client: Client) = flow {
+    while (true) {
+        val month = YearMonth.now(ZoneOffset.UTC)
+        emit(fetchCoffeeMonth(client, month) ?: CoffeeMonth(month))
+        delay(REFRESH_MS)
+    }
+}
+    .flowOn(Dispatchers.IO)
+
+internal fun fetchCoffeeMonth(client: Client, month: YearMonth): CoffeeMonth? {
     val request =
         Request(
             url = DejavuLinks.COFFEE_GOAL,
@@ -177,7 +185,16 @@ internal fun fetchCoffeeCents(client: Client, month: YearMonth): Int? {
             if (response.status != Response.SUCCESS) return null
             val goal = JSONObject(response.body.string())
             if (goal.optString("month") != month.toString()) return null
-            (goal.opt("usdCents") as? Int)?.takeIf { it >= 0 }
+            val cents = (goal.opt("usdCents") as? Int)?.takeIf { it >= 0 } ?: return null
+            val supporters =
+                goal.optJSONArray("supporters")?.let { names ->
+                    (0 until names.length())
+                        .mapNotNull { index ->
+                            (names.opt(index) as? String)?.trim()?.takeIf { it.isNotEmpty() && '@' !in it }
+                        }
+                        .distinctBy { it.lowercase() }
+                }
+            CoffeeMonth(month, cents, supporters)
         }
     } catch (_: IOException) {
         null

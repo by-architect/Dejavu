@@ -424,8 +424,7 @@ class SettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragment 
                 }
 
                 resources.getString(R.string.pref_key_dejavu_coffee) -> {
-                    openDejavuPage(DejavuLinks.BUY_ME_A_COFFEE)
-                    null
+                    ActionOnlyNavDirections(R.id.dejavuCoffeeFragment)
                 }
 
                 /* Top level account preferences.

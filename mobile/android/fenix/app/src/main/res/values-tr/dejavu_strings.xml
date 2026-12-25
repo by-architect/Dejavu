@@ -346,6 +346,10 @@
     <string name="dejavu_settings_coffee_summary">Dejavu\'da reklam yok. Beğendiyseniz bir kahve onun büyümesine yardımcı olur.</string>
     <string name="dejavu_coffee_goal">%1$s hedefi · %2$s</string>
     <string name="dejavu_coffee_total_unavailable">Bağış toplamı alınamadı</string>
+    <string name="dejavu_coffee_title">Dejavu’yu destekleyin</string>
+    <string name="dejavu_coffee_supporters">Bu ay destek verenler</string>
+    <string name="dejavu_coffee_empty">Bu ay henüz adını paylaşan destekçi yok.</string>
+    <string name="dejavu_coffee_unavailable">Bu ayın destekçileri yüklenemedi.</string>
     <string name="dejavu_settings_safe_browsing">Google Güvenli Tarama</string>
     <string name="dejavu_back">Geri</string>
     <string name="dejavu_sync_start_title">Birleştirilsin mi, sıfırdan mı başlansın?</string>
