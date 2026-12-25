@@ -128,7 +128,7 @@ internal class AiOrganizer(context: Context) {
                 new == null || new.url != old.url || new.contextId != old.contextId
             }.map { it.id }
             val opening = after.tabs.filter { it.id !in source || it.id in closing }
-            if (closing.isNotEmpty()) store.dispatch(TabListAction.RemoveTabsAction(closing)).join()
+            if (closing.isNotEmpty()) store.dispatch(TabListAction.RemoveTabsAction(closing))
             opening.forEach { repository.expectTab(it.id) }
             if (opening.isNotEmpty()) {
                 store.dispatch(
@@ -144,21 +144,21 @@ internal class AiOrganizer(context: Context) {
                             )
                         },
                     ),
-                ).join()
+                )
             }
             repository.update { after.state to Unit }
             val order = store.state.normalTabs.map { it.id }.filter { it in desired }.toMutableList()
             check(order.toSet() == desired.keys)
             after.tabs.forEachIndexed { index, page ->
                 if (order[index] != page.id) {
-                    store.dispatch(TabListAction.MoveTabsAction(listOf(page.id), order[index], false)).join()
+                    store.dispatch(TabListAction.MoveTabsAction(listOf(page.id), order[index], false))
                     order.remove(page.id)
                     order.add(index, page.id)
                 }
             }
             after.selected?.let {
                 if (it != store.state.selectedTabId && it in desired) {
-                    store.dispatch(TabListAction.SelectTabAction(it)).join()
+                    store.dispatch(TabListAction.SelectTabAction(it))
                 }
             }
             changes.forEach { (key, value) -> choices.getValue(key).change(value) }
