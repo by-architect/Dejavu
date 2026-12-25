@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.Canvas as ComposeCanvas
 object DejavuViewPopups {
     /** The colors popups over the shown tab take on, or `null` for none. */
     fun currentTheme(context: Context): WorkspaceTheme? {
+        if (context.hasBlackSurface) return null
         val tab = context.components.core.store.state.selectedTab?.takeUnless { it.content.private } ?: return null
         val wallpapers = context.components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {
             WorkspaceWallpapers.get(context)

@@ -36,6 +36,7 @@ import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.EngineView
 import mozilla.components.lib.state.ext.flow
 import org.mozilla.fenix.components.AppStore
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 import org.mozilla.geckoview.GeckoView
 import org.mozilla.geckoview.captureColumn
 import org.mozilla.geckoview.captureRow
@@ -74,6 +75,7 @@ internal class PageTint(
     private var clearedTo: Int? = null
     private var untintedEngine: Drawable? = null
     private val untinted = behindPage.background
+    private val blackSurface = window.context.hasBlackSurface
 
     /** Follows the page of the selected tab of [browserStore] while [owner] is resumed. */
     fun start(owner: LifecycleOwner, browserStore: BrowserStore, appStore: AppStore) {
@@ -96,7 +98,7 @@ internal class PageTint(
 
     private suspend fun updatePage(browserStore: BrowserStore, tabId: String, painted: Boolean) {
         // A tab shown again takes its color at once, before its page is pictured.
-        val match = matchPageColor.value
+        val match = matchPageColor.value && !blackSurface
         if (match) rememberedColors[tabId]?.let(::tint) else untint()
         if (!painted || window.isFullScreen) return
         if (match) {

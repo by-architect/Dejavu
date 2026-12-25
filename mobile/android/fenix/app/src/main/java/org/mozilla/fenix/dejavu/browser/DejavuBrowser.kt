@@ -7,6 +7,7 @@ package org.mozilla.fenix.dejavu.browser
 import android.content.Context
 import android.content.pm.ActivityInfo
 import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
@@ -37,6 +38,7 @@ import org.mozilla.fenix.dejavu.home.titleOf
 import org.mozilla.fenix.dejavu.menu.DejavuMenu
 import org.mozilla.fenix.dejavu.menu.MoreMenuSwipe
 import org.mozilla.fenix.dejavu.menu.runActionsBarEntry
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 import org.mozilla.fenix.dejavu.workspaces.SplitOrientation
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
 import org.mozilla.fenix.ext.components
@@ -53,13 +55,18 @@ object DejavuToolbar {
 
     val showTabCounter: Boolean = false
 
-    /** Colors of a translucent toolbar and address bar, so the page shows through them. */
-    fun glass(scheme: ColorScheme): ColorScheme = scheme.copy(
-        surface = scheme.surface.copy(alpha = GLASS_BAR_ALPHA),
-        surfaceContainerHighest = scheme.onSurface.copy(alpha = GLASS_FIELD_ALPHA),
-    )
+    internal fun barColor(scheme: ColorScheme): Color =
+        if (scheme.hasBlackSurface) scheme.surface else scheme.surface.copy(alpha = GLASS_BAR_ALPHA)
 
-    internal const val GLASS_BAR_ALPHA = 0.84f
+    /** The page shows through the bars except on a pure black background. */
+    fun glass(scheme: ColorScheme): ColorScheme =
+        scheme.copy(
+            surface = barColor(scheme),
+            surfaceContainerHigh = if (scheme.hasBlackSurface) scheme.surface else scheme.surfaceContainerHigh,
+            surfaceContainerHighest = scheme.onSurface.copy(alpha = GLASS_FIELD_ALPHA),
+        )
+
+    private const val GLASS_BAR_ALPHA = 0.84f
     private const val GLASS_FIELD_ALPHA = 0.09f
 
     /**

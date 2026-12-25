@@ -4,6 +4,8 @@
 
 package org.mozilla.fenix.dejavu.settings
 
+import android.app.Activity
+import android.graphics.Bitmap
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment
@@ -14,17 +16,28 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.BrowserFragment
 import org.mozilla.fenix.dejavu.welcome.DejavuWelcomeFragment
 import org.mozilla.fenix.home.HomeFragment
 import org.mozilla.fenix.library.history.HistoryFragment
 import org.mozilla.fenix.settings.SettingsFragment
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class PageBackdropTest {
     private val black = 0xFF000000.toInt()
     private val white = 0xFFFFFFFF.toInt()
+
+    @Test
+    fun `pure black discards the picture of the screen under settings`() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        activity.setTheme(R.style.OledTheme)
+        PageBackdrop.opensOver(Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888))
+        PageBackdrop.show(activity, overHome = true) { error("Unexpected backdrop") }
+        assertFalse(PageBackdrop.isShown(activity.window))
+    }
 
     @Test
     fun `a picture of one color stays that color`() {

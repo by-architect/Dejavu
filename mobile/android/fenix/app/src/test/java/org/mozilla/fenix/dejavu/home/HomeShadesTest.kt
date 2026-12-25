@@ -49,6 +49,18 @@ class HomeShadesTest {
     }
 
     @Test
+    fun `the OLED workspace and pinned area stay pure black with distinct controls`() {
+        val shades = shades(Color.Black, Color.Black, Color(0xFFD1D1D1))
+        val panel = shades.workspace.compositeOver(Color.Black)
+        assertEquals(Color.Black, panel)
+        assertEquals(Color.Black, shades.pinned.compositeOver(panel))
+        val control = shades.control.compositeOver(panel)
+        assertTrue(control.luminance() > 0f)
+        assertTrue(shades.active.compositeOver(panel).luminance() > control.luminance())
+        assertReadable(shades.label, control)
+    }
+
+    @Test
     fun `dark controls stay lighter than the wallpaper and the pins stay darker than the workspace`() {
         val shades = shades(dark, dark, light)
         val panel = shades.workspace.compositeOver(dark)

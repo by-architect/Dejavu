@@ -4,12 +4,16 @@
 
 package org.mozilla.fenix.dejavu.ui
 
+import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import androidx.core.content.ContextCompat
+import com.google.android.material.R as materialR
+import com.google.android.material.color.MaterialColors
 import mozilla.components.compose.base.theme.AcornColors
 import mozilla.components.compose.base.theme.AcornGradient
 import mozilla.components.compose.base.theme.AcornGradientScheme
@@ -21,6 +25,21 @@ import mozilla.components.compose.base.theme.lightAcornGradientScheme
 import mozilla.components.compose.base.theme.lightColorPalette
 import mozilla.components.compose.base.theme.oledColorPalette
 import mozilla.components.compose.base.utils.ColorStop
+import org.mozilla.fenix.R
+
+internal val Context.browserSurfaceColor: Int
+    get() =
+        MaterialColors.getColor(
+            this,
+            materialR.attr.colorSurface,
+            ContextCompat.getColor(this, R.color.fx_mobile_surface),
+        )
+
+internal val Context.hasBlackSurface: Boolean
+    get() = browserSurfaceColor == android.graphics.Color.BLACK
+
+internal val ColorScheme.hasBlackSurface: Boolean
+    get() = surface == Color.Black
 
 /**
  * Dejavu's neutral look: dark grays in the dark themes and light ones in the light theme, with a near white or near

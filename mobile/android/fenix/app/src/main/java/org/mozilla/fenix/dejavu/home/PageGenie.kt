@@ -37,7 +37,6 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.util.lerp
 import androidx.core.animation.doOnEnd
-import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.doOnLayout
 import androidx.fragment.app.Fragment
@@ -51,6 +50,7 @@ import kotlin.math.roundToInt
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.settings.PageBackdrop
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
+import org.mozilla.fenix.dejavu.ui.browserSurfaceColor
 
 private const val OPEN_MS = 520L
 private const val CLOSE_MS = 480L
@@ -246,7 +246,7 @@ internal fun Modifier.genieButton(button: PageGenie.Button): Modifier =
 @SuppressLint("ViewConstructor")
 internal class GenieView(context: Context, val button: PageGenie.Button, private val opening: Boolean) : View(context) {
     /** The color of pages, for a page without a picture. */
-    val surface = ContextCompat.getColor(context, R.color.fx_mobile_surface)
+    val surface = context.browserSurfaceColor
     private val plain = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).apply { eraseColor(surface) }
     private val verts = FloatArray((MESH_COLUMNS + 1) * (MESH_ROWS + 1) * 2)
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)

@@ -11,14 +11,14 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.core.content.ContextCompat
 import androidx.core.view.children
 import java.lang.ref.WeakReference
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import mozilla.components.concept.engine.EngineView
-import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
+import org.mozilla.fenix.dejavu.ui.browserSurfaceColor
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 import org.mozilla.geckoview.GeckoResult
 import org.mozilla.geckoview.GeckoView
 
@@ -38,13 +38,14 @@ internal class PageShot(val bitmap: ImageBitmap, val offset: Offset, val tabId: 
  * The color that showed above a page whose top edge is [edgeColor]: that color, as the bars take it on, or the app's
  * own while the user turned matching the page color off in Customize, see [PageTint].
  */
-internal fun Context.colorAbovePage(edgeColor: Int): Color = Color(
-    if (DejavuSettings.peek()?.matchPageColor?.value == false) {
-        ContextCompat.getColor(this, R.color.fx_mobile_surface)
+internal fun Context.colorAbovePage(edgeColor: Int): Color {
+    val surface = browserSurfaceColor
+    return if (surface == android.graphics.Color.BLACK || DejavuSettings.peek()?.matchPageColor?.value == false) {
+        Color(surface)
     } else {
-        edgeColor
-    },
-)
+        Color(edgeColor)
+    }
+}
 
 /** Pictures of the page shown in the browser, for the screens that open over it or take its place. */
 internal object PagePictures {
@@ -59,6 +60,9 @@ internal object PagePictures {
     /** The view showing the page, while it is on screen. */
     val shownView: View?
         get() = engineView?.get()?.asView()?.takeIf { it.isAttachedToWindow }
+
+    val canShowBackdrop: Boolean
+        get() = shownView?.context?.hasBlackSurface == false
 
     /** The GeckoView drawing the page, while it is on screen. */
     val shownGeckoView: GeckoView?

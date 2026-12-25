@@ -174,6 +174,23 @@ class WelcomeTest {
     }
 
     @Test
+    fun `the welcome theme picker remembers pure black separately from dark`() {
+        val settings = Settings(testContext)
+        assertTrue(ThemeChoice.OLED in ThemeChoice.available)
+        ThemeChoice.OLED.applyTo(settings)
+        assertEquals(ThemeChoice.OLED, ThemeChoice.of(settings))
+        assertFalse(settings.shouldUseDarkTheme)
+        assertFalse(settings.shouldFollowDeviceTheme)
+
+        for (choice in listOf(ThemeChoice.DARK, ThemeChoice.LIGHT, ThemeChoice.DEVICE)) {
+            ThemeChoice.OLED.applyTo(settings)
+            choice.applyTo(settings)
+            assertEquals(choice, ThemeChoice.of(settings))
+            assertFalse(settings.shouldUseOledTheme)
+        }
+    }
+
+    @Test
     fun `the tab bar choice shows the tab bar above or below pages, or hides it and keeps its place`() {
         val settings = Settings(testContext)
 

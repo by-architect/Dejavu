@@ -28,8 +28,6 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.findFragment
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.R as materialR
-import com.google.android.material.color.MaterialColors
 import java.lang.ref.WeakReference
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -41,6 +39,8 @@ import org.mozilla.fenix.addons.WebExtensionActionPopupFragment
 import org.mozilla.fenix.browser.BaseBrowserFragment
 import org.mozilla.fenix.dejavu.browser.PagePictures
 import org.mozilla.fenix.dejavu.home.pictureWindow
+import org.mozilla.fenix.dejavu.ui.browserSurfaceColor
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 import org.mozilla.fenix.dejavu.welcome.DejavuWelcomeFragment
 import org.mozilla.fenix.home.HomeFragment
 import org.mozilla.fenix.onboarding.OnboardingFragment
@@ -108,7 +108,7 @@ internal object PageBackdrop {
      * at once when the page cannot be pictured.
      */
     fun openOverPage(tabId: String, open: () -> Unit) {
-        if (PagePictures.isCapturing) {
+        if (PagePictures.isCapturing || !PagePictures.canShowBackdrop) {
             open()
             return
         }
@@ -135,6 +135,11 @@ internal object PageBackdrop {
      * home screen ([overHome]) without a picture pictures it now, while it still shows.
      */
     fun show(activity: Activity, overHome: Boolean, shown: () -> Unit) {
+        if (activity.hasBlackSurface) {
+            next = null
+            hide(activity.window, keep = false)
+            return
+        }
         wanted = true
         val window = activity.window
         val draw = next?.takeIf { SystemClock.elapsedRealtime() - nextAt < FRESH_MS }
@@ -185,12 +190,13 @@ internal object PageBackdrop {
      * Whether the Compose screen in [view] is part of a full-screen page, so its background lets the backdrop show
      * through.
      */
-    fun showsThrough(view: View): Boolean = runCatching { isPage(view.findFragment()) }.getOrDefault(false)
+    fun showsThrough(view: View): Boolean =
+        runCatching { isPage(view.findFragment()) }.getOrDefault(false) && !view.context.hasBlackSurface
 
     private fun apply(window: Window): Boolean {
         val picture = picture ?: return false
         if (shownIn?.get() === window && shownPicture === picture) return true
-        val surface = MaterialColors.getColor(window.context, materialR.attr.colorSurface, 0)
+        val surface = window.context.browserSurfaceColor
         val veil = ColorUtils.setAlphaComponent(surface, (PAGE_SCRIM_ALPHA * MAX_ALPHA).roundToInt())
         window.setBackgroundDrawable(BackdropDrawable(picture, veil))
         shownIn = WeakReference(window)

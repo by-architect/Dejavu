@@ -64,13 +64,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
-import androidx.core.content.ContextCompat
 import androidx.core.view.drawToBitmap
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -86,6 +84,7 @@ import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.menu.DejavuActionsBar
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
+import org.mozilla.fenix.dejavu.ui.browserSurfaceColor
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.theme.FirefoxTheme
 import org.mozilla.fenix.utils.Settings
@@ -364,9 +363,9 @@ internal object TabZoom {
         val shown = remember { Animatable(1f) }
         var row by remember { mutableStateOf((current as? Zoom.In)?.row) }
         var origin by remember { mutableStateOf(Offset.Zero) }
-        val placeholder = colorResource(R.color.fx_mobile_surface)
         val leftBars = (current as? Zoom.Out)?.bars.orEmpty()
         val context = LocalContext.current
+        val placeholder = Color(context.browserSurfaceColor)
         LaunchedEffect(current) {
             when (current) {
                 is Zoom.In -> {
@@ -603,7 +602,7 @@ private fun joined(content: ViewGroup, shot: PageShot, other: Bitmap, place: Pix
     val bottom = maxOf(shot.offset.y + shot.bitmap.height, place.bottom.toFloat())
     val bitmap = Bitmap.createBitmap(content.width, (bottom - top).roundToInt(), Bitmap.Config.ARGB_8888)
     BitmapCanvas(bitmap).apply {
-        drawColor(ContextCompat.getColor(content.context, R.color.fx_mobile_surface))
+        drawColor(content.context.browserSurfaceColor)
         drawBitmap(shot.bitmap.asAndroidBitmap(), shot.offset.x - origin[0], shot.offset.y - top, null)
         val left = (place.left - origin[0]).toFloat()
         drawBitmap(other, null, RectF(left, place.top - top, left + place.width, place.bottom - top), null)

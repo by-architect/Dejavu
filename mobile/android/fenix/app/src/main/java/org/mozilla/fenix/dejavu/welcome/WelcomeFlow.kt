@@ -83,6 +83,7 @@ import org.mozilla.fenix.dejavu.ui.DejavuDialogButton
 import org.mozilla.fenix.dejavu.ui.DejavuMotion
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
 import org.mozilla.fenix.dejavu.ui.glass
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 import org.mozilla.fenix.dejavu.ui.iconPainter
 import org.mozilla.fenix.dejavu.ui.popupThemeOf
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
@@ -130,11 +131,12 @@ internal fun WelcomeFlow(page: Int, onPage: (Int) -> Unit, onDone: (signIn: Bool
     val isLast = shown == pages.lastIndex
     val next = { if (isLast) onDone(false) else onPage(shown + 1) }
 
-    // The pages show in the look of the wallpaper picked, as the home screen does, whatever the app's theme.
-    SystemBarIconsOver(look?.wallpaper)
-    WallpaperTheme(look?.wallpaper) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            WelcomeBackdrop(theme = look?.theme ?: workspace?.theme, wallpaper = look?.wallpaper)
+    val showLook = !MaterialTheme.colorScheme.hasBlackSurface || pages[shown] == WelcomePage.LOOK
+    val wallpaper = look?.wallpaper.takeIf { showLook }
+    SystemBarIconsOver(wallpaper)
+    WallpaperTheme(wallpaper) {
+        Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+            if (showLook) WelcomeBackdrop(theme = look?.theme ?: workspace?.theme, wallpaper = wallpaper)
             Column(modifier = Modifier.fillMaxSize().systemBarsPadding()) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -171,7 +173,7 @@ internal fun WelcomeFlow(page: Int, onPage: (Int) -> Unit, onDone: (signIn: Bool
                                 .padding(horizontal = PAGE_MARGIN, vertical = 12.dp),
                         ) {
                             // Dialogs opened from the pages take on the colors of the wallpaper picked.
-                            CompositionLocalProvider(LocalPopupTheme provides popupThemeOf(look?.wallpaper)) {
+                            CompositionLocalProvider(LocalPopupTheme provides popupThemeOf(wallpaper)) {
                                 WelcomePageContent(page = pages[index], look = look, onSignIn = { onDone(true) })
                             }
                         }

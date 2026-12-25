@@ -26,6 +26,7 @@ import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.browser.tabstrip.TabSidebarLayout
 import org.mozilla.fenix.dejavu.home.drawWorkspaceTheme
 import org.mozilla.fenix.dejavu.home.rememberGrainBrush
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 import org.mozilla.fenix.dejavu.ui.popupThemeOf
 import org.mozilla.fenix.dejavu.ui.workspacePopupTheme
 import org.mozilla.fenix.dejavu.workspaces.WorkspaceRepository
@@ -73,6 +74,7 @@ private fun themedWorkspaceId(tabId: String?): String? {
  */
 @Composable
 internal fun shownSidebarTheme(withOwnGradient: Boolean = true): WorkspaceTheme? {
+    if (MaterialTheme.colorScheme.hasBlackSurface) return null
     val popup = shownPopupTheme()
     val context = LocalContext.current
     val tabId by context.components.core.store.observeAsComposableState { state ->

@@ -359,9 +359,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     }
 
     private fun bindDarkestTheme() {
-        val settings = requireComponents.settings
         radioDarkestTheme = requirePreference(R.string.pref_key_oled_theme)
-        radioDarkestTheme.isVisible = settings.enableOledTheme
         radioDarkestTheme.onClickListener {
             AppTheme.oledThemeSelected.record(AppTheme.OledThemeSelectedExtra("SETTINGS"))
             setNewTheme(AppCompatDelegate.MODE_NIGHT_YES, useOledTheme = true)
@@ -378,7 +376,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     }
 
     private fun setNewTheme(mode: Int, useOledTheme: Boolean = false) {
-        // Avoid recreating the activity if the selected theme is already applied. Dark and Darkest both use
+        // Avoid recreating the activity if the selected theme is already applied. Dark and OLED both use
         // MODE_NIGHT_YES, so switching between them leaves the night mode unchanged.
         if (AppCompatDelegate.getDefaultNightMode() == mode && isOledThemeApplied == useOledTheme) return
 
@@ -493,7 +491,9 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
     private fun setupMatchPageColorSwitch() {
         val dejavuSettings = dejavuSettings()
         requirePreference<SwitchPreferenceCompat>(R.string.pref_key_dejavu_match_page_color).apply {
-            isChecked = dejavuSettings.matchPageColor.value
+            isEnabled = !isOledThemeApplied
+            isChecked = isEnabled && dejavuSettings.matchPageColor.value
+            if (isOledThemeApplied) setSummary(R.string.preference_oled_theme)
             onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
                 dejavuSettings.setMatchPageColor(newValue == true)
                 true

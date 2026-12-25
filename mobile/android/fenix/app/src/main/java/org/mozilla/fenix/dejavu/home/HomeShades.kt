@@ -45,7 +45,8 @@ internal fun homeShades(base: Color, surface: Color, text: Color, secondary: Col
     val candidate = worstPatch.copy(alpha = WORKSPACE_TINT).compositeOver(base)
     val highlight = worstPatch.copy(alpha = ACTIVE_TINT).compositeOver(candidate)
     val tint = if (contrast(text, highlight) >= MIN_CONTRAST) worstPatch else opposite
-    val fill = tint.copy(alpha = WORKSPACE_TINT)
+    val pureBlack = surface == Color.Black && base == Color.Black
+    val fill = if (pureBlack) Color.Transparent else tint.copy(alpha = WORKSPACE_TINT)
     val workspace = opaqueEnough(surface.copy(alpha = 0f)) {
         contrast(text, it.compositeOver(fill).compositeOver(base)) >= PANEL_CONTRAST
     }.compositeOver(fill)

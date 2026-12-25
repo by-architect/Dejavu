@@ -83,10 +83,23 @@ class SettingsSearchTest {
     }
 
     @Test
+    fun `searching for pure black opens the OLED choice in Customize`() = runTest {
+        val indexer = DefaultFenixSettingsIndexer(testContext)
+        indexer.indexAllSettings()
+
+        for (query in listOf("oled", " AMOLED ", "pure black", "black", "darkest")) {
+            val results = indexer.getSettingsWithQuery(query)
+            val item = results.single { it.preferenceKey == resolve(R.string.pref_key_oled_theme) }
+            assertEquals(R.id.customizationFragment, SettingsSearch.screenFor(item, resolve))
+            assertFalse(results.any { it.preferenceKey == resolve(R.string.pref_key_light_theme) })
+        }
+    }
+
+    @Test
     fun `other words find the setting they stand for`() {
         assertTrue(finds("freeze", R.string.pref_key_dejavu_tab_sleep))
         assertTrue(finds("arc", R.string.pref_key_dejavu_tabs_workspaces))
-        assertTrue(finds("oled", R.string.pref_key_light_theme))
+        assertTrue(finds("night", R.string.pref_key_light_theme))
         assertTrue(finds("Brave", R.string.pref_key_dejavu_tabs_import_export))
         assertTrue(finds("Chrome", R.string.pref_key_dejavu_tabs_import_export))
         assertTrue(finds("Firefox", R.string.pref_key_dejavu_tabs_import_export))

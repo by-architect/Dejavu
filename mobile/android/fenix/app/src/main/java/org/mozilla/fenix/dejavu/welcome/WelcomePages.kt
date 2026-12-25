@@ -440,7 +440,7 @@ private fun RowScope.ChoiceText(@StringRes title: Int, @StringRes summary: Int?)
     }
 }
 
-/** Light or dark, or as the phone is, each drawn in its colors. Picking one recreates the screen in it. */
+/** Each theme drawn in its colors. Picking one recreates the screen in it. */
 @Composable
 private fun ThemePage() {
     val activity = LocalActivity.current
@@ -451,9 +451,8 @@ private fun ThemePage() {
         title = R.string.dejavu_welcome_theme_title,
         text = R.string.dejavu_welcome_theme_text,
     )
-    // As tall as the tallest, whose name takes two lines.
     Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max).rise(FIRST_CHOICE),
     ) {
         ThemeChoice.available.forEach { choice ->
@@ -470,30 +469,27 @@ private fun ThemePage() {
 /** [choice] drawn as the home screen in its colors, half and half for following the phone, with its name below. */
 @Composable
 private fun ThemeOption(choice: ThemeChoice, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val light = sketchColors(Theme.Light)
-    val dark = sketchColors(Theme.Dark)
     val shape = RoundedCornerShape(20.dp)
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier
-            .glass(glass, shape)
-            .border(2.dp, if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .padding(12.dp),
+        modifier =
+            modifier
+                .glass(glass, shape)
+                .border(2.dp, if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, shape)
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .padding(horizontal = 6.dp, vertical = 12.dp),
     ) {
-        when (choice) {
-            ThemeChoice.LIGHT -> PhoneSketch(light, highlighted = selected, modifier = Modifier.fillMaxWidth()) {
-                drawHome(false, it)
-            }
-            ThemeChoice.DARK -> PhoneSketch(dark, highlighted = selected, modifier = Modifier.fillMaxWidth()) {
-                drawHome(false, it)
-            }
-            ThemeChoice.DEVICE -> SplitPhoneSketch(
-                light = light,
-                dark = dark,
+        if (choice.theme == null) {
+            SplitPhoneSketch(
+                light = sketchColors(Theme.Light),
+                dark = sketchColors(Theme.Dark),
                 highlighted = selected,
                 modifier = Modifier.fillMaxWidth(),
             )
+        } else {
+            PhoneSketch(sketchColors(choice.theme), highlighted = selected, modifier = Modifier.fillMaxWidth()) {
+                drawHome(false, it)
+            }
         }
         Spacer(Modifier.height(10.dp))
         WordFittedText(
@@ -642,38 +638,45 @@ private fun SyncPage(onSignIn: () -> Unit) {
     }
 }
 
-/** The look Dejavu takes: the phone's, or always light or always dark. */
-internal enum class ThemeChoice(@param:StringRes val label: Int, val mode: Int) {
-    DEVICE(R.string.preference_follow_device_theme, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM),
-    LIGHT(R.string.preference_light_theme, AppCompatDelegate.MODE_NIGHT_NO),
-    DARK(R.string.preference_dark_theme, AppCompatDelegate.MODE_NIGHT_YES),
-    ;
+/** The look Dejavu takes, following the phone when [theme] is null. */
+internal enum class ThemeChoice(@param:StringRes val label: Int, val mode: Int, val theme: Theme?) {
+    DEVICE(R.string.preference_follow_device_theme, AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM, null),
+    LIGHT(R.string.preference_light_theme, AppCompatDelegate.MODE_NIGHT_NO, Theme.Light),
+    DARK(R.string.preference_dark_theme, AppCompatDelegate.MODE_NIGHT_YES, Theme.Dark),
+    OLED(R.string.preference_oled_theme, AppCompatDelegate.MODE_NIGHT_YES, Theme.Oled);
+
+    fun applyTo(settings: Settings) {
+        settings.shouldUseLightTheme = this == LIGHT
+        settings.shouldUseDarkTheme = this == DARK
+        settings.shouldUseOledTheme = this == OLED
+        settings.shouldFollowDeviceTheme = this == DEVICE
+    }
 
     companion object {
         /** The choice [settings] hold, as the theme settings show it. */
-        fun of(settings: Settings): ThemeChoice = when {
-            settings.shouldUseLightTheme -> LIGHT
-            settings.shouldUseDarkTheme || settings.shouldUseOledTheme -> DARK
-            else -> DEVICE
-        }
+        fun of(settings: Settings): ThemeChoice =
+            when {
+                settings.shouldUseLightTheme -> LIGHT
+                settings.shouldUseOledTheme -> OLED
+                settings.shouldUseDarkTheme -> DARK
+                else -> DEVICE
+            }
 
         /** The choices this phone has: following it needs Android 9. */
         val available: List<ThemeChoice>
-            get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) entries else listOf(LIGHT, DARK)
+            get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) entries else listOf(LIGHT, DARK, OLED)
     }
 }
 
 /** Gives Dejavu the look of [choice], as the theme settings do, which recreates [activity]. */
 private fun applyTheme(activity: Activity, components: Components, choice: ThemeChoice) {
     val settings = components.settings
-    settings.shouldUseLightTheme = choice == ThemeChoice.LIGHT
-    settings.shouldUseDarkTheme = choice == ThemeChoice.DARK
-    settings.shouldUseOledTheme = false
-    settings.shouldFollowDeviceTheme = choice == ThemeChoice.DEVICE
+    val wasOled = settings.shouldUseOledTheme
+    choice.applyTo(settings)
     settings.preferences.edit {
         putBoolean(activity.getPreferenceKey(R.string.pref_key_auto_battery_theme), false)
     }
-    if (AppCompatDelegate.getDefaultNightMode() == choice.mode) return
+    if (AppCompatDelegate.getDefaultNightMode() == choice.mode && wasOled == settings.shouldUseOledTheme) return
     AppCompatDelegate.setDefaultNightMode(choice.mode)
     activity.recreate()
     components.core.engine.settings.preferredColorScheme = components.core.getPreferredColorScheme()

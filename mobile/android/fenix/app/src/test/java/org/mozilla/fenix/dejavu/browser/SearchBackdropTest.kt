@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.ui.graphics.Color
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.children
 import io.mockk.every
@@ -18,10 +19,13 @@ import java.util.concurrent.TimeUnit
 import mozilla.components.concept.engine.EngineView
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.settings.PageBackdrop
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
@@ -68,6 +72,19 @@ class SearchBackdropTest {
         layout.addSplitLayer(preview, above = pane)
 
         assertEquals(listOf(main, pane, preview, divider, search), layout.children.toList())
+    }
+
+    @Test
+    fun `pure black opens search and settings without taking a picture of the page`() {
+        page.context.setTheme(R.style.OledTheme)
+
+        SearchBackdrop.capturePage("tab") { opened++ }
+        PageBackdrop.openOverPage("tab") { opened++ }
+
+        assertEquals(2, opened)
+        assertFalse(picture.isCaptured)
+        assertNull(SearchBackdrop.page.value)
+        assertEquals(Color.Black, page.context.colorAbovePage(android.graphics.Color.WHITE))
     }
 
     @Test

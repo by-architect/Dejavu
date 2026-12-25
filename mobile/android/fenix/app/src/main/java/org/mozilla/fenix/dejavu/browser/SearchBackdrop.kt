@@ -32,6 +32,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import org.mozilla.fenix.dejavu.ui.hasBlackSurface
 
 private val SEARCH_BLUR_RADIUS = 12.dp
 private const val SEARCH_SCRIM_ALPHA = 0.32f
@@ -54,7 +55,7 @@ internal object SearchBackdrop {
      * asked for while a picture is being taken is not opened twice.
      */
     fun capturePage(tabId: String?, open: () -> Unit) {
-        if (tabId == null || !isSearchScreenSeeThrough) {
+        if (tabId == null || !DejavuToolbar.enabled || !canBlurBehindSearch || !PagePictures.canShowBackdrop) {
             _page.value = null
             open()
             return
@@ -78,6 +79,10 @@ internal object SearchBackdrop {
  */
 @Composable
 internal fun SearchPageBackdrop(active: Boolean, modifier: Modifier = Modifier) {
+    if (MaterialTheme.colorScheme.hasBlackSurface) {
+        if (active) Canvas(modifier = modifier) { drawRect(Color.Black) }
+        return
+    }
     val shot by SearchBackdrop.page.collectAsState()
     val progress = remember { Animatable(0f) }
     // Whether the search screen opened, and the page it showed; the picture comes before the search screen opens.
@@ -130,6 +135,9 @@ internal fun SearchPageBackdrop(active: Boolean, modifier: Modifier = Modifier) 
 /** Blurs and dims what this draws while a search screen is open over it ([active]), where Android can blur. */
 @Composable
 internal fun Modifier.blurBehindSearch(active: Boolean): Modifier {
+    if (MaterialTheme.colorScheme.hasBlackSurface) {
+        return if (active) drawWithContent { drawRect(Color.Black) } else this
+    }
     val progress = remember { Animatable(0f) }
     LaunchedEffect(active) {
         if (active) {
@@ -150,7 +158,7 @@ internal fun Modifier.blurBehindSearch(active: Boolean): Modifier {
 
 /** Whether the search screens are see-through, showing what lies behind them blurred. */
 val isSearchScreenSeeThrough: Boolean
-    get() = DejavuToolbar.enabled && canBlurBehindSearch
+    @Composable get() = DejavuToolbar.enabled && canBlurBehindSearch && !MaterialTheme.colorScheme.hasBlackSurface
 
 /** The background of what a search screen shows: see-through where what lies behind it is blurred, else [opaque]. */
 @Composable

@@ -102,7 +102,7 @@ fun DejavuActionsBar(onEvent: (BrowserToolbarEvent) -> Unit, tabId: String? = nu
     var asking by remember { mutableStateOf<TabAction?>(null) }
     val unseen = rememberUnseenNewThings()
     val theme = shownPopupTheme(tabId)
-    val glass = MaterialTheme.colorScheme.surface.copy(alpha = DejavuToolbar.GLASS_BAR_ALPHA)
+    val glass = DejavuToolbar.barColor(MaterialTheme.colorScheme)
 
     Box(
         modifier = Modifier
@@ -113,9 +113,9 @@ fun DejavuActionsBar(onEvent: (BrowserToolbarEvent) -> Unit, tabId: String? = nu
             .height(BAR_HEIGHT)
             .tipTarget(Tip.PAGE_MENU, TipGesture.Swipe(dy = -MENU_SWIPE), enabled = tabId == null, drawsItself = true)
             .clip(BAR_SHAPE)
-            // The page shows through the bar, as it does through the address bar.
+            // The page shows through both bars unless the theme keeps them black.
             .then(if (theme == null) Modifier.background(glass) else Modifier)
-            .workspaceTheme(theme, baseAlpha = DejavuToolbar.GLASS_BAR_ALPHA)
+            .workspaceTheme(theme, baseAlpha = glass.alpha)
             .border(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = BORDER_ALPHA), BAR_SHAPE),
     ) {
         val buttons = entries.forSplitWays(state.splitWays, state.isSplit).map { entry ->

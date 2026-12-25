@@ -125,6 +125,7 @@ fun popupThemeOf(wallpaper: WorkspaceWallpaper?): WorkspaceTheme? =
 /** [popupThemeOf] the wallpaper of workspace [workspaceId], or none for no workspace. */
 @Composable
 fun workspacePopupTheme(workspaceId: String?): WorkspaceTheme? {
+    if (MaterialTheme.colorScheme.hasBlackSurface) return null
     val context = LocalContext.current
     val store = remember(context) {
         context.components.strictMode.allowViolation(StrictMode::allowThreadDiskReads) {
@@ -520,4 +521,3 @@ private const val MIN_TEXT_SCALE = 0.75f
 /** How much smaller the texts of buttons in a row get before the buttons go on lines of their own. */
 private const val MIN_ROW_SCALE = 0.8f
 private val ITEM_INSET = 6.dp
-

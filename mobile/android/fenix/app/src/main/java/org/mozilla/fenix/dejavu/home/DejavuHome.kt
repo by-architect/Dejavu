@@ -105,6 +105,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import mozilla.components.browser.state.state.ContainerState
 import mozilla.components.browser.state.state.TabSessionState
+import mozilla.components.compose.base.theme.Theme
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.appstate.AppAction.PrivateBrowsingLockAction
@@ -370,12 +371,18 @@ fun DejavuHome(
         )
     }
     val grain = rememberGrainBrush()
+    val appTheme = getThemeProvider().provideTheme()
+    val shownWallpapers = if (appTheme == Theme.Oled) emptyMap() else wallpapers
 
     fun themeAt(page: Int): WorkspaceTheme? =
-        if (page == privateIndex) privateWorkspaceTheme else state.workspaces.getOrNull(page)?.theme
+        when {
+            page == privateIndex -> privateWorkspaceTheme
+            appTheme == Theme.Oled -> null
+            else -> state.workspaces.getOrNull(page)?.theme
+        }
 
     fun wallpaperAt(page: Int): WorkspaceWallpaper? =
-        if (page == privateIndex) null else state.workspaces.getOrNull(page)?.let { wallpapers[it.id] }
+        if (page == privateIndex) null else state.workspaces.getOrNull(page)?.let { shownWallpapers[it.id] }
 
     // Private browsing keeps its own colors. Dejavu: in the sidebar, the gradient stands in for a missing wallpaper.
     fun popupThemeAt(page: Int): WorkspaceTheme? =
@@ -390,10 +397,10 @@ fun DejavuHome(
 
     // Wallpapers show sharp under a veil of their own colors, which keeps the text over them easy to read, in the look
     // picked for them whatever the app's theme.
-    val appTheme = getThemeProvider().provideTheme()
-    val veils = remember(wallpapers, appTheme) {
-        wallpapers.mapValues { (_, wallpaper) -> veilOf(wallpaper, appTheme) }
-    }
+    val veils =
+        remember(shownWallpapers, appTheme) {
+            shownWallpapers.mapValues { (_, wallpaper) -> veilOf(wallpaper, appTheme) }
+        }
 
     fun veilAt(page: Int): Veil? =
         if (page == privateIndex) null else state.workspaces.getOrNull(page)?.let { veils[it.id] }
@@ -691,7 +698,7 @@ fun DejavuHome(
                 .then(if (isSidebar) Modifier.onPlaced { windowOrigin = it.positionInWindow() } else Modifier)
                 .background(surface),
         ) {
-            if (wallpapers.isNotEmpty()) WallpaperLayers(pagerState, ::wallpaperAt)
+            if (shownWallpapers.isNotEmpty()) WallpaperLayers(pagerState, ::wallpaperAt)
             // The theme over the plain background, or the veil over a wallpaper.
             Box(
                 modifier = Modifier

@@ -34,7 +34,8 @@ object SettingsSearch {
         listOf("freeze", "sleep", "suspend", "discard", "memory", "ram", "hibernate") to
             listOf(R.string.pref_key_dejavu_tab_sleep),
         listOf("container") to listOf(R.string.pref_key_dejavu_containers),
-        listOf("dark", "light", "night", "oled", "amoled", "appearance") to listOf(R.string.pref_key_light_theme),
+        listOf("dark", "light", "night", "appearance") to listOf(R.string.pref_key_light_theme),
+        listOf("oled", "amoled", "pure black", "black", "darkest") to listOf(R.string.pref_key_oled_theme),
         listOf("bottom", "top", "fullscreen", "statusbar", "navigation") to listOf(R.string.pref_key_dejavu_bars),
         listOf("actions", "buttons") to listOf(R.string.pref_key_dejavu_tab_actions),
         listOf("overflow", "toolbar") to listOf(R.string.pref_key_dejavu_more_menu),
