@@ -1,0 +1,1134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1098" viewBox="0 0 1000 1098" role="img" aria-label="Dejavu roadmap board">
+<style>
+text { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #1f2328; }
+.page { fill: #ffffff; } .column { fill: #f6f8fa; stroke: #d1d9e0; } .card { fill: #ffffff; stroke: #d1d9e0; }
+.muted { fill: #59636e; } .title { font-size: 20px; font-weight: 600; }
+.name { font-size: 14px; font-weight: 600; } .count { font-size: 12px; } .text { font-size: 13px; }
+.number { font-size: 11px; } .tag { font-size: 11px; font-weight: 600; }
+.waiting { fill: #eaeef2; } .waiting-text { fill: #59636e; }
+.working { fill: #fff1c2; } .working-text { fill: #7d4e00; }
+.done { fill: #dafbe1; } .done-text { fill: #1a7f37; }
+@media (prefers-color-scheme: dark) {
+  text { fill: #f0f6fc; } .page { fill: #0d1117; } .column { fill: #151b23; stroke: #3d444d; }
+  .card { fill: #0d1117; stroke: #3d444d; } .muted { fill: #9198a1; }
+  .waiting { fill: #262c36; } .waiting-text { fill: #9198a1; }
+  .working { fill: #3b2e10; } .working-text { fill: #e3b341; }
+  .done { fill: #12301c; } .done-text { fill: #3fb950; }
+}
+</style>
+<rect class="page" width="1000" height="1098" rx="12"/>
+<text class="title" x="16" y="34">Dejavu Roadmap</text>
+<text class="muted count" x="16" y="54">What is done, what is being worked on and what comes next. Updated 2026-12-26.</text>
+<rect class="column" x="16.0" y="64" width="32.5" height="661" rx="10"/>
+<text class="name" x="28.0" y="89">v5.0.1</text>
+<text class="muted count" x="36.5" y="89" text-anchor="end">6</text>
+<rect class="card" x="24.0" y="104" width="16.5" height="80" rx="8"/>
+<text class="text" x="34.0" y="126">[BUG] google search</text>
+<text class="text" x="34.0" y="143">request new tab</text>
+<text class="muted number" x="34.0" y="168">#353</text>
+<rect class="done" x="-4.3" y="154" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="13.1" y="168" text-anchor="middle">Done</text>
+<rect class="card" x="24.0" y="192" width="16.5" height="97" rx="8"/>
+<text class="text" x="34.0" y="214">[BUG] Firefox sync:</text>
+<text class="text" x="34.0" y="231">workspaces appear for</text>
+<text class="text" x="34.0" y="248">old devices that…</text>
+<text class="muted number" x="34.0" y="273">#196</text>
+<rect class="done" x="-4.3" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="13.1" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="24.0" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="34.0" y="319">[BUG] Zen sync:</text>
+<text class="text" x="34.0" y="336">unpinning a tab in Zen</text>
+<text class="text" x="34.0" y="353">leaves it pinned on…</text>
+<text class="muted number" x="34.0" y="378">#198</text>
+<rect class="done" x="-4.3" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="13.1" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="24.0" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="34.0" y="424">[BUG] Zen sync: a</text>
+<text class="text" x="34.0" y="441">newer workspace rename</text>
+<text class="text" x="34.0" y="458">on the phone is…</text>
+<text class="muted number" x="34.0" y="483">#199</text>
+<rect class="done" x="-4.3" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="13.1" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="24.0" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="34.0" y="529">[BUG] Push</text>
+<text class="text" x="34.0" y="546">notifications don&#x27;t</text>
+<text class="text" x="34.0" y="563">work</text>
+<text class="muted number" x="34.0" y="588">#357</text>
+<rect class="done" x="-4.3" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="13.1" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="24.0" y="612" width="16.5" height="97" rx="8"/>
+<text class="text" x="34.0" y="634">[BUG] tablet : split</text>
+<text class="text" x="34.0" y="651">screen: search is</text>
+<text class="text" x="34.0" y="668">broken</text>
+<text class="muted number" x="34.0" y="693">#386</text>
+<rect class="done" x="-4.3" y="679" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="13.1" y="693" text-anchor="middle">Done</text>
+<rect class="column" x="58.5" y="64" width="32.5" height="258" rx="10"/>
+<text class="name" x="70.5" y="89">v5.1.0</text>
+<text class="muted count" x="79.0" y="89" text-anchor="end">2</text>
+<rect class="card" x="66.5" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="76.5" y="126">[FEATURE REQUEST] Add</text>
+<text class="text" x="76.5" y="143">a pure black theme for</text>
+<text class="text" x="76.5" y="160">OLED and AMOLED…</text>
+<text class="muted number" x="76.5" y="185">#206</text>
+<rect class="card" x="66.5" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="76.5" y="231">[FEATURE REQUEST] Pick</text>
+<text class="text" x="76.5" y="248">a default external</text>
+<text class="text" x="76.5" y="265">downloader app instea…</text>
+<text class="muted number" x="76.5" y="290">#322</text>
+<rect class="column" x="101.0" y="64" width="32.5" height="984" rx="10"/>
+<text class="name" x="113.0" y="89">v6.0</text>
+<text class="muted count" x="121.6" y="89" text-anchor="end">12</text>
+<rect class="card" x="109.0" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="126">[FEATURE REQUEST] Tab</text>
+<text class="text" x="119.0" y="143">Bar design / behavior</text>
+<text class="text" x="119.0" y="160">/ Issues</text>
+<text class="muted number" x="119.0" y="185">#320</text>
+<rect class="card" x="109.0" y="209" width="16.5" height="80" rx="8"/>
+<text class="text" x="119.0" y="231">[FEATURE REQUEST] Home</text>
+<text class="text" x="119.0" y="248">page redesigner system</text>
+<text class="muted number" x="119.0" y="273">#288</text>
+<rect class="waiting" x="62.2" y="259" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="88.9" y="273" text-anchor="middle">Waiting</text>
+<rect class="card" x="109.0" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="319">[FEATURE REQUEST]</text>
+<text class="text" x="119.0" y="336">Favicon maintains its</text>
+<text class="text" x="119.0" y="353">original shape</text>
+<text class="muted number" x="119.0" y="378">#335</text>
+<rect class="card" x="109.0" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="424">Ultimate download</text>
+<text class="text" x="119.0" y="441">filtering including</text>
+<text class="text" x="119.0" y="458">workspace and…</text>
+<text class="muted number" x="119.0" y="483">#334</text>
+<rect class="card" x="109.0" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="529">[FEATURE REQUEST]</text>
+<text class="text" x="119.0" y="546">Optional tab grid view</text>
+<text class="text" x="119.0" y="563">with page thumbnails</text>
+<text class="muted number" x="119.0" y="588">#332</text>
+<rect class="card" x="109.0" y="612" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="634">Add support for Realme</text>
+<text class="text" x="119.0" y="651">UI / ColorOS native</text>
+<text class="text" x="119.0" y="668">drag-and-drop sharing</text>
+<text class="muted number" x="119.0" y="693">#324</text>
+<rect class="card" x="109.0" y="717" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="739">[FEATURE REQUEST] Add</text>
+<text class="text" x="119.0" y="756">Chrome-style full-page</text>
+<text class="text" x="119.0" y="773">layout zoom</text>
+<text class="muted number" x="119.0" y="798">#323</text>
+<rect class="card" x="109.0" y="822" width="16.5" height="80" rx="8"/>
+<text class="text" x="119.0" y="844">Save as app, WPA</text>
+<text class="text" x="119.0" y="861">system, shortcut etc.</text>
+<text class="muted number" x="119.0" y="886">#309</text>
+<rect class="card" x="109.0" y="910" width="16.5" height="97" rx="8"/>
+<text class="text" x="119.0" y="932">[FEATURE REQUEST]</text>
+<text class="text" x="119.0" y="949">Cookies per container</text>
+<text class="text" x="119.0" y="966">management</text>
+<text class="muted number" x="119.0" y="991">#252</text>
+<text class="muted count" x="119.0" y="1028">and 3 more</text>
+<rect class="column" x="143.6" y="64" width="32.5" height="366" rx="10"/>
+<text class="name" x="155.6" y="89">Bugs</text>
+<text class="muted count" x="164.1" y="89" text-anchor="end">4</text>
+<rect class="card" x="151.6" y="104" width="16.5" height="63" rx="8"/>
+<text class="text" x="161.6" y="126">Bug report</text>
+<text class="muted number" x="161.6" y="151">#124</text>
+<rect class="waiting" x="104.7" y="137" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="131.4" y="151" text-anchor="middle">Waiting</text>
+<rect class="card" x="151.6" y="175" width="16.5" height="63" rx="8"/>
+<text class="text" x="161.6" y="197">Bug report</text>
+<text class="muted number" x="161.6" y="222">#234</text>
+<rect class="waiting" x="104.7" y="208" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="131.4" y="222" text-anchor="middle">Waiting</text>
+<rect class="card" x="151.6" y="246" width="16.5" height="97" rx="8"/>
+<text class="text" x="161.6" y="268">check all bars</text>
+<text class="text" x="161.6" y="285">collucion situations</text>
+<text class="text" x="161.6" y="302">with system bars</text>
+<text class="muted number" x="161.6" y="327">#331</text>
+<rect class="card" x="151.6" y="351" width="16.5" height="63" rx="8"/>
+<text class="text" x="161.6" y="373">Bug report</text>
+<text class="muted number" x="161.6" y="398">#384</text>
+<rect class="waiting" x="104.7" y="384" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="131.4" y="398" text-anchor="middle">Waiting</text>
+<rect class="column" x="186.1" y="64" width="32.5" height="763" rx="10"/>
+<text class="name" x="198.1" y="89">Features</text>
+<text class="muted count" x="206.6" y="89" text-anchor="end">38</text>
+<rect class="card" x="194.1" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="204.1" y="126">clear button hold</text>
+<text class="text" x="204.1" y="143">action selectable:</text>
+<text class="text" x="204.1" y="160">clear cookies,…</text>
+<text class="muted number" x="204.1" y="185">#251</text>
+<rect class="card" x="194.1" y="209" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="231">Feature request</text>
+<text class="muted number" x="204.1" y="256">#317</text>
+<rect class="card" x="194.1" y="280" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="302">Feature request</text>
+<text class="muted number" x="204.1" y="327">#83</text>
+<rect class="waiting" x="147.2" y="313" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="173.9" y="327" text-anchor="middle">Waiting</text>
+<rect class="card" x="194.1" y="351" width="16.5" height="80" rx="8"/>
+<text class="text" x="204.1" y="373">[FEATURE REQUEST]</text>
+<text class="text" x="204.1" y="390">Brave sync support</text>
+<text class="muted number" x="204.1" y="415">#84</text>
+<rect class="card" x="194.1" y="439" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="461">Feature request</text>
+<text class="muted number" x="204.1" y="486">#210</text>
+<rect class="waiting" x="147.2" y="472" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="173.9" y="486" text-anchor="middle">Waiting</text>
+<rect class="card" x="194.1" y="510" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="532">Feature request</text>
+<text class="muted number" x="204.1" y="557">#219</text>
+<rect class="waiting" x="147.2" y="543" width="53.4" height="20" rx="10"/>
+<text class="tag waiting-text" x="173.9" y="557" text-anchor="middle">Waiting</text>
+<rect class="card" x="194.1" y="581" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="603">Feature request</text>
+<text class="muted number" x="204.1" y="628">#349</text>
+<rect class="card" x="194.1" y="652" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="674">Feature request</text>
+<text class="muted number" x="204.1" y="699">#352</text>
+<rect class="card" x="194.1" y="723" width="16.5" height="63" rx="8"/>
+<text class="text" x="204.1" y="745">Feature request</text>
+<text class="muted number" x="204.1" y="770">#351</text>
+<text class="muted count" x="204.1" y="807">and 29 more</text>
+<rect class="column" x="228.6" y="64" width="32.5" height="916" rx="10"/>
+<text class="name" x="240.6" y="89">v5.0</text>
+<text class="muted count" x="249.1" y="89" text-anchor="end">26</text>
+<rect class="card" x="236.6" y="104" width="16.5" height="63" rx="8"/>
+<text class="text" x="246.6" y="126">Sort tabs action</text>
+<text class="muted number" x="246.6" y="151">#326</text>
+<rect class="done" x="208.3" y="137" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="151" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="175" width="16.5" height="63" rx="8"/>
+<text class="text" x="246.6" y="197">Start page</text>
+<text class="muted number" x="246.6" y="222">#297</text>
+<rect class="done" x="208.3" y="208" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="222" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="246" width="16.5" height="63" rx="8"/>
+<text class="text" x="246.6" y="268">Improve desktop mode</text>
+<text class="muted number" x="246.6" y="293">#295</text>
+<rect class="done" x="208.3" y="279" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="293" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="317" width="16.5" height="97" rx="8"/>
+<text class="text" x="246.6" y="339">Add option when a link</text>
+<text class="text" x="246.6" y="356">direct to dejavu, show</text>
+<text class="text" x="246.6" y="373">selection of workspac…</text>
+<text class="muted number" x="246.6" y="398">#38</text>
+<rect class="done" x="208.3" y="384" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="398" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="422" width="16.5" height="97" rx="8"/>
+<text class="text" x="246.6" y="444">Backup/Restore locally</text>
+<text class="text" x="246.6" y="461">for dejavu spesific</text>
+<text class="text" x="246.6" y="478">settings and zen…</text>
+<text class="muted number" x="246.6" y="503">#36</text>
+<rect class="done" x="208.3" y="489" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="503" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="527" width="16.5" height="97" rx="8"/>
+<text class="text" x="246.6" y="549">[FEATURE REQUEST] Able</text>
+<text class="text" x="246.6" y="566">to add action as quick</text>
+<text class="text" x="246.6" y="583">share, like share tab…</text>
+<text class="muted number" x="246.6" y="608">#97</text>
+<rect class="done" x="208.3" y="594" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="608" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="632" width="16.5" height="97" rx="8"/>
+<text class="text" x="246.6" y="654">[FEATURE REQUEST] Mini</text>
+<text class="text" x="246.6" y="671">player and media</text>
+<text class="text" x="246.6" y="688">controller on home…</text>
+<text class="muted number" x="246.6" y="713">#119</text>
+<rect class="done" x="208.3" y="699" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="713" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="737" width="16.5" height="97" rx="8"/>
+<text class="text" x="246.6" y="759">[DESIGN] Rounded</text>
+<text class="text" x="246.6" y="776">snackbars, like the</text>
+<text class="text" x="246.6" y="793">popups</text>
+<text class="muted number" x="246.6" y="818">#285</text>
+<rect class="done" x="208.3" y="804" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="818" text-anchor="middle">Done</text>
+<rect class="card" x="236.6" y="842" width="16.5" height="97" rx="8"/>
+<text class="text" x="246.6" y="864">[FEATURE] Navigate</text>
+<text class="text" x="246.6" y="881">address bar</text>
+<text class="text" x="246.6" y="898">suggestions with a…</text>
+<text class="muted number" x="246.6" y="923">#302</text>
+<rect class="done" x="208.3" y="909" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="225.7" y="923" text-anchor="middle">Done</text>
+<text class="muted count" x="246.6" y="960">and 17 more</text>
+<rect class="column" x="271.1" y="64" width="32.5" height="967" rx="10"/>
+<text class="name" x="283.1" y="89">v4.2.0</text>
+<text class="muted count" x="291.7" y="89" text-anchor="end">10</text>
+<rect class="card" x="279.1" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="126">[FEATURE REQUEST] Open</text>
+<text class="text" x="289.1" y="143">link via other app</text>
+<text class="text" x="289.1" y="160">with Dejavu</text>
+<text class="muted number" x="289.1" y="185">#305</text>
+<rect class="done" x="250.9" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="231">[FEATURE REQUEST]</text>
+<text class="text" x="289.1" y="248">Swipe actions and</text>
+<text class="text" x="289.1" y="265">translation</text>
+<text class="muted number" x="289.1" y="290">#279</text>
+<rect class="done" x="250.9" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="336">[FEATURE] A switch to</text>
+<text class="text" x="289.1" y="353">stop the bars from</text>
+<text class="text" x="289.1" y="370">taking the page color</text>
+<text class="muted number" x="289.1" y="395">#286</text>
+<rect class="done" x="250.9" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="419" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="441">[FEATURE] Add a choice</text>
+<text class="text" x="289.1" y="458">of colors for the</text>
+<text class="text" x="289.1" y="475">loading domain:…</text>
+<text class="muted number" x="289.1" y="500">#281</text>
+<rect class="done" x="250.9" y="486" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="500" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="524" width="16.5" height="80" rx="8"/>
+<text class="text" x="289.1" y="546">Autoload nonloaded</text>
+<text class="text" x="289.1" y="563">icons</text>
+<text class="muted number" x="289.1" y="588">#310</text>
+<rect class="done" x="250.9" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="612" width="16.5" height="63" rx="8"/>
+<text class="text" x="289.1" y="634">Html opener dejavu</text>
+<text class="muted number" x="289.1" y="659">#311</text>
+<rect class="done" x="250.9" y="645" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="659" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="683" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="705">Fix Safe Browsing</text>
+<text class="text" x="289.1" y="722">phishing table in</text>
+<text class="text" x="289.1" y="739">non-MOZILLA_OFFICIAL…</text>
+<text class="muted number" x="289.1" y="764">#301</text>
+<rect class="done" x="250.9" y="750" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="764" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="788" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="810">[FIX] Mouse: move the</text>
+<text class="text" x="289.1" y="827">address pill to the</text>
+<text class="text" x="289.1" y="844">opposite corner when…</text>
+<text class="muted number" x="289.1" y="869">#300</text>
+<rect class="done" x="250.9" y="855" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="869" text-anchor="middle">Done</text>
+<rect class="card" x="279.1" y="893" width="16.5" height="97" rx="8"/>
+<text class="text" x="289.1" y="915">[BUG] During Setup</text>
+<text class="text" x="289.1" y="932">&quot;Only use Secure DNS&quot;</text>
+<text class="text" x="289.1" y="949">blocks…</text>
+<text class="muted number" x="289.1" y="974">#319</text>
+<rect class="done" x="250.9" y="960" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="268.3" y="974" text-anchor="middle">Done</text>
+<text class="muted count" x="289.1" y="1011">and 1 more</text>
+<rect class="column" x="313.7" y="64" width="32.5" height="1018" rx="10"/>
+<text class="name" x="325.7" y="89">v4.1</text>
+<text class="muted count" x="334.2" y="89" text-anchor="end">11</text>
+<rect class="card" x="321.7" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="126">[FEATURE] Add search</text>
+<text class="text" x="331.7" y="143">keywords for engines</text>
+<text class="text" x="331.7" y="160">and bookmarks, and…</text>
+<text class="muted number" x="331.7" y="185">#263</text>
+<rect class="done" x="293.4" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="231">[FEATURE] Docked tab</text>
+<text class="text" x="331.7" y="248">sidebar on large</text>
+<text class="text" x="331.7" y="265">screens, with its…</text>
+<text class="muted number" x="331.7" y="290">#293</text>
+<rect class="done" x="293.4" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="336">[FEATURE] Floating</text>
+<text class="text" x="331.7" y="353">search pill on</text>
+<text class="text" x="331.7" y="370">tablets, with @ to…</text>
+<text class="muted number" x="331.7" y="395">#292</text>
+<rect class="done" x="293.4" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="419" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="441">[FEATURE] Settings in</text>
+<text class="text" x="331.7" y="458">two panes on tablets,</text>
+<text class="text" x="331.7" y="475">with categories and…</text>
+<text class="muted number" x="331.7" y="500">#287</text>
+<rect class="done" x="293.4" y="486" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="500" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="524" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="546">[FEATURE] Add</text>
+<text class="text" x="331.7" y="563">remappable keyboard</text>
+<text class="text" x="331.7" y="580">shortcuts for hardwar…</text>
+<text class="muted number" x="331.7" y="605">#265</text>
+<rect class="done" x="293.4" y="591" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="605" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="629" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="651">[FIX] Do not start</text>
+<text class="text" x="331.7" y="668">:crashhelper when no</text>
+<text class="text" x="331.7" y="685">crash handler is…</text>
+<text class="muted number" x="331.7" y="710">#303</text>
+<rect class="done" x="293.4" y="696" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="710" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="734" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="756">[BUG] Old Interface</text>
+<text class="text" x="331.7" y="773">appears while</text>
+<text class="text" x="331.7" y="790">switching between tabs</text>
+<text class="muted number" x="331.7" y="815">#304</text>
+<rect class="done" x="293.4" y="801" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="815" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="839" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="861">[BUG] Zen Sync</text>
+<text class="text" x="331.7" y="878">restored my most</text>
+<text class="text" x="331.7" y="895">recently closed tabs</text>
+<text class="muted number" x="331.7" y="920">#308</text>
+<rect class="done" x="293.4" y="906" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="920" text-anchor="middle">Done</text>
+<rect class="card" x="321.7" y="944" width="16.5" height="97" rx="8"/>
+<text class="text" x="331.7" y="966">[BUG] Google tasks,</text>
+<text class="text" x="331.7" y="983">calendar etc. opens in</text>
+<text class="text" x="331.7" y="1000">desktop mode without…</text>
+<text class="muted number" x="331.7" y="1025">#312</text>
+<rect class="done" x="293.4" y="1011" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="310.8" y="1025" text-anchor="middle">Done</text>
+<text class="muted count" x="331.7" y="1062">and 2 more</text>
+<rect class="column" x="356.2" y="64" width="32.5" height="967" rx="10"/>
+<text class="name" x="368.2" y="89">4.0.X</text>
+<text class="muted count" x="376.7" y="89" text-anchor="end">11</text>
+<rect class="card" x="364.2" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="374.2" y="126">[PRIVACY] The private</text>
+<text class="text" x="374.2" y="143">browsing settings are</text>
+<text class="text" x="374.2" y="160">hidden</text>
+<text class="muted number" x="374.2" y="185">#178</text>
+<rect class="done" x="335.9" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="374.2" y="231">[FEATURE REQUEST]</text>
+<text class="text" x="374.2" y="248">Custom Icon Pack</text>
+<text class="text" x="374.2" y="265">Selection</text>
+<text class="muted number" x="374.2" y="290">#233</text>
+<rect class="done" x="335.9" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="314" width="16.5" height="80" rx="8"/>
+<text class="text" x="374.2" y="336">[FEATURE REQUEST] Lock</text>
+<text class="text" x="374.2" y="353">workspace</text>
+<text class="muted number" x="374.2" y="378">#98</text>
+<rect class="done" x="335.9" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="374.2" y="424">Dont save history on</text>
+<text class="text" x="374.2" y="441">spesific workspaces</text>
+<text class="text" x="374.2" y="458">option by workspace</text>
+<text class="muted number" x="374.2" y="483">#60</text>
+<rect class="done" x="335.9" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="507" width="16.5" height="80" rx="8"/>
+<text class="text" x="374.2" y="529">[FEATURE REQUEST]</text>
+<text class="text" x="374.2" y="546">dynamic theme</text>
+<text class="muted number" x="374.2" y="571">#218</text>
+<rect class="done" x="335.9" y="557" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="571" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="595" width="16.5" height="80" rx="8"/>
+<text class="text" x="374.2" y="617">[FEATURE REQUEST] Hide</text>
+<text class="text" x="374.2" y="634">essentials</text>
+<text class="muted number" x="374.2" y="659">#278</text>
+<rect class="done" x="335.9" y="645" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="659" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="683" width="16.5" height="97" rx="8"/>
+<text class="text" x="374.2" y="705">[FEATURE] Add a full</text>
+<text class="text" x="374.2" y="722">page screenshot action</text>
+<text class="text" x="374.2" y="739">to the More menu</text>
+<text class="muted number" x="374.2" y="764">#268</text>
+<rect class="done" x="335.9" y="750" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="764" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="788" width="16.5" height="97" rx="8"/>
+<text class="text" x="374.2" y="810">[FEATURE REQUEST] - A</text>
+<text class="text" x="374.2" y="827">dedicated fullscreen</text>
+<text class="text" x="374.2" y="844">view that hides…</text>
+<text class="muted number" x="374.2" y="869">#277</text>
+<rect class="done" x="335.9" y="855" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="869" text-anchor="middle">Done</text>
+<rect class="card" x="364.2" y="893" width="16.5" height="97" rx="8"/>
+<text class="text" x="374.2" y="915">[FEATURE REQUEST] Add</text>
+<text class="text" x="374.2" y="932">an option to disable</text>
+<text class="text" x="374.2" y="949">UI animations</text>
+<text class="muted number" x="374.2" y="974">#294</text>
+<rect class="done" x="335.9" y="960" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="353.3" y="974" text-anchor="middle">Done</text>
+<text class="muted count" x="374.2" y="1011">and 2 more</text>
+<rect class="column" x="398.7" y="64" width="32.5" height="346" rx="10"/>
+<text class="name" x="410.7" y="89">3.2.0</text>
+<text class="muted count" x="419.2" y="89" text-anchor="end">3</text>
+<rect class="card" x="406.7" y="104" width="16.5" height="80" rx="8"/>
+<text class="text" x="416.7" y="126">Show how many link</text>
+<text class="text" x="416.7" y="143">visited in one tab</text>
+<text class="muted number" x="416.7" y="168">#35</text>
+<rect class="done" x="378.4" y="154" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="395.8" y="168" text-anchor="middle">Done</text>
+<rect class="card" x="406.7" y="192" width="16.5" height="97" rx="8"/>
+<text class="text" x="416.7" y="214">[FEATURE] Add a</text>
+<text class="text" x="416.7" y="231">restore closed tab</text>
+<text class="text" x="416.7" y="248">action to the More…</text>
+<text class="muted number" x="416.7" y="273">#266</text>
+<rect class="done" x="378.4" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="395.8" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="406.7" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="416.7" y="319">[FEATURE REQUEST]</text>
+<text class="text" x="416.7" y="336">integration with</text>
+<text class="text" x="416.7" y="353">sidebery</text>
+<text class="muted number" x="416.7" y="378">#280</text>
+<rect class="done" x="378.4" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="395.8" y="378" text-anchor="middle">Done</text>
+<rect class="column" x="441.2" y="64" width="32.5" height="539" rx="10"/>
+<text class="name" x="453.2" y="89">v3.1.1</text>
+<text class="muted count" x="461.7" y="89" text-anchor="end">5</text>
+<rect class="card" x="449.2" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="459.2" y="126">[FIX] Hidden status</text>
+<text class="text" x="459.2" y="143">and navigation bars no</text>
+<text class="text" x="459.2" y="160">longer leave a gap</text>
+<text class="muted number" x="459.2" y="185">#282</text>
+<rect class="done" x="420.9" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="438.3" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="449.2" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="459.2" y="231">[FIX] Customize &gt;</text>
+<text class="text" x="459.2" y="248">Bars: summaries clear</text>
+<text class="text" x="459.2" y="265">of the card edge,…</text>
+<text class="muted number" x="459.2" y="290">#283</text>
+<rect class="done" x="420.9" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="438.3" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="449.2" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="459.2" y="336">[FIX] Long tab strip</text>
+<text class="text" x="459.2" y="353">titles fade out</text>
+<text class="text" x="459.2" y="370">instead of being cut…</text>
+<text class="muted number" x="459.2" y="395">#284</text>
+<rect class="done" x="420.9" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="438.3" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="449.2" y="419" width="16.5" height="80" rx="8"/>
+<text class="text" x="459.2" y="441">[BUG] Screen rotation</text>
+<text class="text" x="459.2" y="458">problem</text>
+<text class="muted number" x="459.2" y="483">#290</text>
+<rect class="done" x="420.9" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="438.3" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="449.2" y="507" width="16.5" height="80" rx="8"/>
+<text class="text" x="459.2" y="529">chip focus in search</text>
+<text class="text" x="459.2" y="546">focused screen</text>
+<text class="muted number" x="459.2" y="571">#291</text>
+<rect class="done" x="420.9" y="557" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="438.3" y="571" text-anchor="middle">Done</text>
+<rect class="column" x="483.7" y="64" width="32.5" height="556" rx="10"/>
+<text class="name" x="495.7" y="89">v3.1.0</text>
+<text class="muted count" x="504.3" y="89" text-anchor="end">5</text>
+<rect class="card" x="491.7" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="501.7" y="126">[SECURITY] Remote</text>
+<text class="text" x="501.7" y="143">debugging over USB</text>
+<text class="text" x="501.7" y="160">stays on across…</text>
+<text class="muted number" x="501.7" y="185">#171</text>
+<rect class="done" x="463.5" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="480.9" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="491.7" y="209" width="16.5" height="80" rx="8"/>
+<text class="text" x="501.7" y="231">[BUG] Reader view</text>
+<text class="text" x="501.7" y="248">settings?</text>
+<text class="muted number" x="501.7" y="273">#275</text>
+<rect class="done" x="463.5" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="480.9" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="491.7" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="501.7" y="319">[FIX] Keep containers</text>
+<text class="text" x="501.7" y="336">of recently closed</text>
+<text class="text" x="501.7" y="353">tabs, show still…</text>
+<text class="muted number" x="501.7" y="378">#264</text>
+<rect class="done" x="463.5" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="480.9" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="491.7" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="501.7" y="424">[BUG] Click Home go to</text>
+<text class="text" x="501.7" y="441">bottom of web lists</text>
+<text class="text" x="501.7" y="458">instead of go to…</text>
+<text class="muted number" x="501.7" y="483">#276</text>
+<rect class="done" x="463.5" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="480.9" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="491.7" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="501.7" y="529">[FEATURE] Add mouse</text>
+<text class="text" x="501.7" y="546">support: middle-click</text>
+<text class="text" x="501.7" y="563">opens a link in a…</text>
+<text class="muted number" x="501.7" y="588">#269</text>
+<rect class="done" x="463.5" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="480.9" y="588" text-anchor="middle">Done</text>
+<rect class="column" x="526.3" y="64" width="32.5" height="967" rx="10"/>
+<text class="name" x="538.3" y="89">v3.0.0</text>
+<text class="muted count" x="546.8" y="89" text-anchor="end">71</text>
+<rect class="card" x="534.3" y="104" width="16.5" height="80" rx="8"/>
+<text class="text" x="544.3" y="126">[FEATURE REQUEST]</text>
+<text class="text" x="544.3" y="143">Bookmark export</text>
+<text class="muted number" x="544.3" y="168">#82</text>
+<rect class="done" x="506.0" y="154" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="168" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="192" width="16.5" height="97" rx="8"/>
+<text class="text" x="544.3" y="214">Warn in some</text>
+<text class="text" x="544.3" y="231">workspaces that</text>
+<text class="text" x="544.3" y="248">workspace is limited…</text>
+<text class="muted number" x="544.3" y="273">#187</text>
+<rect class="done" x="506.0" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="544.3" y="319">[FEATURE REQUEST]</text>
+<text class="text" x="544.3" y="336">Handle Screen using</text>
+<text class="text" x="544.3" y="353">screen size, use…</text>
+<text class="muted number" x="544.3" y="378">#118</text>
+<rect class="done" x="506.0" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="544.3" y="424">[FEATURE REQUEST]</text>
+<text class="text" x="544.3" y="441">Vertical split view</text>
+<text class="text" x="544.3" y="458">for big screens</text>
+<text class="muted number" x="544.3" y="483">#99</text>
+<rect class="done" x="506.0" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="544.3" y="529">[SECURITY] Three</text>
+<text class="text" x="544.3" y="546">security problems from</text>
+<text class="text" x="544.3" y="563">the review wait in…</text>
+<text class="muted number" x="544.3" y="588">#184</text>
+<rect class="done" x="506.0" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="612" width="16.5" height="80" rx="8"/>
+<text class="text" x="544.3" y="634">custom color for</text>
+<text class="text" x="544.3" y="651">workspaces</text>
+<text class="muted number" x="544.3" y="676">#62</text>
+<rect class="done" x="506.0" y="662" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="676" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="700" width="16.5" height="97" rx="8"/>
+<text class="text" x="544.3" y="722">[FEATURE REQUEST] New</text>
+<text class="text" x="544.3" y="739">Tab Page</text>
+<text class="text" x="544.3" y="756">Wallpaper/Background</text>
+<text class="muted number" x="544.3" y="781">#79</text>
+<rect class="done" x="506.0" y="767" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="781" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="805" width="16.5" height="97" rx="8"/>
+<text class="text" x="544.3" y="827">[FEATURE REQUEST]</text>
+<text class="text" x="544.3" y="844">Installing process</text>
+<text class="text" x="544.3" y="861">show on home screen</text>
+<text class="muted number" x="544.3" y="886">#112</text>
+<rect class="done" x="506.0" y="872" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="886" text-anchor="middle">Done</text>
+<rect class="card" x="534.3" y="910" width="16.5" height="80" rx="8"/>
+<text class="text" x="544.3" y="932">[FEATURE REQUEST]</text>
+<text class="text" x="544.3" y="949">Animations And fluency</text>
+<text class="muted number" x="544.3" y="974">#114</text>
+<rect class="done" x="506.0" y="960" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="523.4" y="974" text-anchor="middle">Done</text>
+<text class="muted count" x="544.3" y="1011">and 62 more</text>
+<rect class="column" x="568.8" y="64" width="32.5" height="1018" rx="10"/>
+<text class="name" x="580.8" y="89">v2.3.3 (Firefox)</text>
+<text class="muted count" x="589.3" y="89" text-anchor="end">25</text>
+<rect class="card" x="576.8" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="126">[PRIVACY] Normal tabs</text>
+<text class="text" x="586.8" y="143">get only Standard</text>
+<text class="text" x="586.8" y="160">tracking protection</text>
+<text class="muted number" x="586.8" y="185">#144</text>
+<rect class="done" x="548.5" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="231">[PRIVACY] Dejavu still</text>
+<text class="text" x="586.8" y="248">takes part in</text>
+<text class="text" x="586.8" y="265">Mozilla&#x27;s bundled…</text>
+<text class="muted number" x="586.8" y="290">#145</text>
+<rect class="done" x="548.5" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="336">[PRIVACY] Mozilla can</text>
+<text class="text" x="586.8" y="353">still change Dejavu&#x27;s</text>
+<text class="text" x="586.8" y="370">search engines…</text>
+<text class="muted number" x="586.8" y="395">#146</text>
+<rect class="done" x="548.5" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="419" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="441">[PRIVACY] Icons of</text>
+<text class="text" x="586.8" y="458">about 2,000 popular</text>
+<text class="text" x="586.8" y="475">sites are downloaded…</text>
+<text class="muted number" x="586.8" y="500">#161</text>
+<rect class="done" x="548.5" y="486" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="500" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="524" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="546">[PRIVACY] Connection</text>
+<text class="text" x="586.8" y="563">checks go out in plain</text>
+<text class="text" x="586.8" y="580">text, outside secure…</text>
+<text class="muted number" x="586.8" y="605">#164</text>
+<rect class="done" x="548.5" y="591" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="605" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="629" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="651">[PRIVACY] WebRTC can</text>
+<text class="text" x="586.8" y="668">reveal the real and</text>
+<text class="text" x="586.8" y="685">local IP addresses</text>
+<text class="muted number" x="586.8" y="710">#166</text>
+<rect class="done" x="548.5" y="696" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="710" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="734" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="756">[PRIVACY] Global</text>
+<text class="text" x="586.8" y="773">Privacy Control is off</text>
+<text class="text" x="586.8" y="790">in normal tabs</text>
+<text class="muted number" x="586.8" y="815">#167</text>
+<rect class="done" x="548.5" y="801" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="815" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="839" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="861">[PRIVACY] Speculative</text>
+<text class="text" x="586.8" y="878">connections and</text>
+<text class="text" x="586.8" y="895">prefetching reach…</text>
+<text class="muted number" x="586.8" y="920">#168</text>
+<rect class="done" x="548.5" y="906" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="920" text-anchor="middle">Done</text>
+<rect class="card" x="576.8" y="944" width="16.5" height="97" rx="8"/>
+<text class="text" x="586.8" y="966">[PRIVACY] Location can</text>
+<text class="text" x="586.8" y="983">come from Google&#x27;s</text>
+<text class="text" x="586.8" y="1000">network location…</text>
+<text class="muted number" x="586.8" y="1025">#173</text>
+<rect class="done" x="548.5" y="1011" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="565.9" y="1025" text-anchor="middle">Done</text>
+<text class="muted count" x="586.8" y="1062">and 16 more</text>
+<rect class="column" x="611.3" y="64" width="32.5" height="1001" rx="10"/>
+<text class="name" x="623.3" y="89">v2.3.2</text>
+<text class="muted count" x="631.8" y="89" text-anchor="end">37</text>
+<rect class="card" x="619.3" y="104" width="16.5" height="80" rx="8"/>
+<text class="text" x="629.3" y="126">[FEATURE REQUEST] DNS</text>
+<text class="text" x="629.3" y="143">over https</text>
+<text class="muted number" x="629.3" y="168">#115</text>
+<rect class="done" x="591.0" y="154" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="168" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="192" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="214">[SECURITY] There is no</text>
+<text class="text" x="629.3" y="231">way to take in Firefox</text>
+<text class="text" x="629.3" y="248">updates, while the…</text>
+<text class="muted number" x="629.3" y="273">#130</text>
+<rect class="done" x="591.0" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="319">[SECURITY] The</text>
+<text class="text" x="629.3" y="336">recommended F-Droid</text>
+<text class="text" x="629.3" y="353">repository serves the…</text>
+<text class="muted number" x="629.3" y="378">#134</text>
+<rect class="done" x="591.0" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="424">[PRIVACY] Private tab</text>
+<text class="text" x="629.3" y="441">titles show in</text>
+<text class="text" x="629.3" y="458">screenshots and the…</text>
+<text class="muted number" x="629.3" y="483">#135</text>
+<rect class="done" x="591.0" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="529">[PRIVACY] A search</text>
+<text class="text" x="629.3" y="546">started with the</text>
+<text class="text" x="629.3" y="563">Private chip is saved…</text>
+<text class="muted number" x="629.3" y="588">#136</text>
+<rect class="done" x="591.0" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="612" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="634">[PRIVACY] Icons of</text>
+<text class="text" x="629.3" y="651">private tabs are</text>
+<text class="text" x="629.3" y="668">loaded as normal…</text>
+<text class="muted number" x="629.3" y="693">#137</text>
+<rect class="done" x="591.0" y="679" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="693" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="717" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="739">[PRIVACY] Unpinned</text>
+<text class="text" x="629.3" y="756">tabs sync by default,</text>
+<text class="text" x="629.3" y="773">unlike Zen and unlike…</text>
+<text class="muted number" x="629.3" y="798">#138</text>
+<rect class="done" x="591.0" y="784" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="798" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="822" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="844">[SECURITY] Deleting</text>
+<text class="text" x="629.3" y="861">browsing data on the</text>
+<text class="text" x="629.3" y="878">phone closes the same…</text>
+<text class="muted number" x="629.3" y="903">#139</text>
+<rect class="done" x="591.0" y="889" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="903" text-anchor="middle">Done</text>
+<rect class="card" x="619.3" y="927" width="16.5" height="97" rx="8"/>
+<text class="text" x="629.3" y="949">[SECURITY] The Mozilla</text>
+<text class="text" x="629.3" y="966">account login and sync</text>
+<text class="text" x="629.3" y="983">keys are saved withou…</text>
+<text class="muted number" x="629.3" y="1008">#140</text>
+<rect class="done" x="591.0" y="994" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="608.4" y="1008" text-anchor="middle">Done</text>
+<text class="muted count" x="629.3" y="1045">and 28 more</text>
+<rect class="column" x="653.8" y="64" width="32.5" height="749" rx="10"/>
+<text class="name" x="665.8" y="89">v2.3.1</text>
+<text class="muted count" x="674.3" y="89" text-anchor="end">7</text>
+<rect class="card" x="661.8" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="671.8" y="126">[FEATURE REQUEST]</text>
+<text class="text" x="671.8" y="143">Enable the</text>
+<text class="text" x="671.8" y="160">about:config menu</text>
+<text class="muted number" x="671.8" y="185">#80</text>
+<rect class="done" x="633.5" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="661.8" y="209" width="16.5" height="80" rx="8"/>
+<text class="text" x="671.8" y="231">close safe browsing</text>
+<text class="text" x="671.8" y="248">option for privacy</text>
+<text class="muted number" x="671.8" y="273">#59</text>
+<rect class="done" x="633.5" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="661.8" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="671.8" y="319">[FEATURE REQUEST]</text>
+<text class="text" x="671.8" y="336">Enable Ublock origin</text>
+<text class="text" x="671.8" y="353">by default</text>
+<text class="muted number" x="671.8" y="378">#116</text>
+<rect class="done" x="633.5" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="661.8" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="671.8" y="424">Move &quot;sync</text>
+<text class="text" x="671.8" y="441">workspaces&quot;, &quot;include</text>
+<text class="text" x="671.8" y="458">unpinned tabs&quot; under…</text>
+<text class="muted number" x="671.8" y="483">#121</text>
+<rect class="done" x="633.5" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="661.8" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="671.8" y="529">if there are</text>
+<text class="text" x="671.8" y="546">workspaces and tabs</text>
+<text class="text" x="671.8" y="563">added before start to…</text>
+<text class="muted number" x="671.8" y="588">#122</text>
+<rect class="done" x="633.5" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="661.8" y="612" width="16.5" height="97" rx="8"/>
+<text class="text" x="671.8" y="634">Tab Bar display will</text>
+<text class="text" x="671.8" y="651">show current folder or</text>
+<text class="text" x="671.8" y="668">current unpinned tabs…</text>
+<text class="muted number" x="671.8" y="693">#125</text>
+<rect class="done" x="633.5" y="679" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="693" text-anchor="middle">Done</text>
+<rect class="card" x="661.8" y="717" width="16.5" height="80" rx="8"/>
+<text class="text" x="671.8" y="739">[BUG] Horizontal mode</text>
+<text class="text" x="671.8" y="756">problem</text>
+<text class="muted number" x="671.8" y="781">#185</text>
+<rect class="done" x="633.5" y="767" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="650.9" y="781" text-anchor="middle">Done</text>
+<rect class="column" x="696.3" y="64" width="32.5" height="950" rx="10"/>
+<text class="name" x="708.3" y="89">v2.3</text>
+<text class="muted count" x="716.9" y="89" text-anchor="end">11</text>
+<rect class="card" x="704.3" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="714.3" y="126">[BUG] if a folder</text>
+<text class="text" x="714.3" y="143">selected, select</text>
+<text class="text" x="714.3" y="160">everything under that…</text>
+<text class="muted number" x="714.3" y="185">#120</text>
+<rect class="done" x="676.1" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="209" width="16.5" height="80" rx="8"/>
+<text class="text" x="714.3" y="231">reopen last closed tab</text>
+<text class="text" x="714.3" y="248">button on home page</text>
+<text class="muted number" x="714.3" y="273">#58</text>
+<rect class="done" x="676.1" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="297" width="16.5" height="80" rx="8"/>
+<text class="text" x="714.3" y="319">[FEATURE REQUEST] Open</text>
+<text class="text" x="714.3" y="336">link in clipboard</text>
+<text class="muted number" x="714.3" y="361">#81</text>
+<rect class="done" x="676.1" y="347" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="361" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="385" width="16.5" height="97" rx="8"/>
+<text class="text" x="714.3" y="407">[FEATURE REQUEST] Move</text>
+<text class="text" x="714.3" y="424">left/right between</text>
+<text class="text" x="714.3" y="441">workspaces option for…</text>
+<text class="muted number" x="714.3" y="466">#85</text>
+<rect class="done" x="676.1" y="452" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="466" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="490" width="16.5" height="97" rx="8"/>
+<text class="text" x="714.3" y="512">The clipboard button</text>
+<text class="text" x="714.3" y="529">is off while the</text>
+<text class="text" x="714.3" y="546">clipboard holds no…</text>
+<text class="muted number" x="714.3" y="571">#100</text>
+<rect class="done" x="676.1" y="557" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="571" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="595" width="16.5" height="97" rx="8"/>
+<text class="text" x="714.3" y="617">Chips above the</text>
+<text class="text" x="714.3" y="634">address bar pick the</text>
+<text class="text" x="714.3" y="651">container and the…</text>
+<text class="muted number" x="714.3" y="676">#101</text>
+<rect class="done" x="676.1" y="662" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="676" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="700" width="16.5" height="97" rx="8"/>
+<text class="text" x="714.3" y="722">Search bar text keeps</text>
+<text class="text" x="714.3" y="739">off the left edge and</text>
+<text class="text" x="714.3" y="756">stays above the…</text>
+<text class="muted number" x="714.3" y="781">#108</text>
+<rect class="done" x="676.1" y="767" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="781" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="805" width="16.5" height="97" rx="8"/>
+<text class="text" x="714.3" y="827">Drag tabs to other</text>
+<text class="text" x="714.3" y="844">workspaces through</text>
+<text class="text" x="714.3" y="861">strips at the sides,…</text>
+<text class="muted number" x="714.3" y="886">#109</text>
+<rect class="done" x="676.1" y="872" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="886" text-anchor="middle">Done</text>
+<rect class="card" x="704.3" y="910" width="16.5" height="63" rx="8"/>
+<text class="text" x="714.3" y="932">publish test</text>
+<text class="muted number" x="714.3" y="957">#110</text>
+<rect class="done" x="676.1" y="943" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="693.5" y="957" text-anchor="middle">Done</text>
+<text class="muted count" x="714.3" y="994">and 2 more</text>
+<rect class="column" x="738.9" y="64" width="32.5" height="1018" rx="10"/>
+<text class="name" x="750.9" y="89">v2.1.0</text>
+<text class="muted count" x="759.4" y="89" text-anchor="end">17</text>
+<rect class="card" x="746.9" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="126">Essentials of a row</text>
+<text class="text" x="756.9" y="143">that is not full</text>
+<text class="text" x="756.9" y="160">spread evenly over th…</text>
+<text class="muted number" x="756.9" y="185">#86</text>
+<rect class="done" x="718.6" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="231">Split view is offered</text>
+<text class="text" x="756.9" y="248">only when exactly two</text>
+<text class="text" x="756.9" y="265">tabs are selected</text>
+<text class="muted number" x="756.9" y="290">#87</text>
+<rect class="done" x="718.6" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="336">Drop a tab on another</text>
+<text class="text" x="756.9" y="353">tab to split them, and</text>
+<text class="text" x="756.9" y="370">split tabs share one…</text>
+<text class="muted number" x="756.9" y="395">#88</text>
+<rect class="done" x="718.6" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="419" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="441">No empty strip under</text>
+<text class="text" x="756.9" y="458">Default download</text>
+<text class="text" x="756.9" y="475">location in Download…</text>
+<text class="muted number" x="756.9" y="500">#89</text>
+<rect class="done" x="718.6" y="486" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="500" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="524" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="546">What&#x27;s new counts</text>
+<text class="text" x="756.9" y="563">every page of the</text>
+<text class="text" x="756.9" y="580">tour, not only the…</text>
+<text class="muted number" x="756.9" y="605">#90</text>
+<rect class="done" x="718.6" y="591" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="605" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="629" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="651">Room between the</text>
+<text class="text" x="756.9" y="668">workspace icons and</text>
+<text class="text" x="756.9" y="685">the buttons next to…</text>
+<text class="muted number" x="756.9" y="710">#91</text>
+<rect class="done" x="718.6" y="696" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="710" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="734" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="756">Reset to pinned URL</text>
+<text class="text" x="756.9" y="773">gets its own icon, so</text>
+<text class="text" x="756.9" y="790">it no longer looks…</text>
+<text class="muted number" x="756.9" y="815">#92</text>
+<rect class="done" x="718.6" y="801" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="815" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="839" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="861">New action: Replace</text>
+<text class="text" x="756.9" y="878">pinned URL with</text>
+<text class="text" x="756.9" y="895">current</text>
+<text class="muted number" x="756.9" y="920">#93</text>
+<rect class="done" x="718.6" y="906" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="920" text-anchor="middle">Done</text>
+<rect class="card" x="746.9" y="944" width="16.5" height="97" rx="8"/>
+<text class="text" x="756.9" y="966">Black snackbars and</text>
+<text class="text" x="756.9" y="983">tooltips in the dark</text>
+<text class="text" x="756.9" y="1000">themes</text>
+<text class="muted number" x="756.9" y="1025">#94</text>
+<rect class="done" x="718.6" y="1011" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="736.0" y="1025" text-anchor="middle">Done</text>
+<text class="muted count" x="756.9" y="1062">and 8 more</text>
+<rect class="column" x="781.4" y="64" width="32.5" height="329" rx="10"/>
+<text class="name" x="793.4" y="89">v2.0.0</text>
+<text class="muted count" x="801.9" y="89" text-anchor="end">3</text>
+<rect class="card" x="789.4" y="104" width="16.5" height="80" rx="8"/>
+<text class="text" x="799.4" y="126">[BUG] Large Release</text>
+<text class="text" x="799.4" y="143">Size Problem</text>
+<text class="muted number" x="799.4" y="168">#76</text>
+<rect class="done" x="761.1" y="154" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="778.5" y="168" text-anchor="middle">Done</text>
+<rect class="card" x="789.4" y="192" width="16.5" height="80" rx="8"/>
+<text class="text" x="799.4" y="214">[BUG] Too Much Ram</text>
+<text class="text" x="799.4" y="231">Usage Reported</text>
+<text class="muted number" x="799.4" y="256">#78</text>
+<rect class="done" x="761.1" y="242" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="778.5" y="256" text-anchor="middle">Done</text>
+<rect class="card" x="789.4" y="280" width="16.5" height="97" rx="8"/>
+<text class="text" x="799.4" y="302">[FEATURE REQUEST]</text>
+<text class="text" x="799.4" y="319">Firefox Full Sync</text>
+<text class="text" x="799.4" y="336">Support</text>
+<text class="muted number" x="799.4" y="361">#77</text>
+<rect class="column" x="823.9" y="64" width="32.5" height="153" rx="10"/>
+<text class="name" x="835.9" y="89">1.6.1</text>
+<text class="muted count" x="844.4" y="89" text-anchor="end">1</text>
+<rect class="card" x="831.9" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="841.9" y="126">Essentials per</text>
+<text class="text" x="841.9" y="143">container turns itself</text>
+<text class="text" x="841.9" y="160">on when synced…</text>
+<text class="muted number" x="841.9" y="185">#75</text>
+<rect class="done" x="803.6" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="821.0" y="185" text-anchor="middle">Done</text>
+<rect class="column" x="866.4" y="64" width="32.5" height="820" rx="10"/>
+<text class="name" x="878.4" y="89">1.6.0</text>
+<text class="muted count" x="887.0" y="89" text-anchor="end">8</text>
+<rect class="card" x="874.4" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="884.4" y="126">[BUG] Essential</text>
+<text class="text" x="884.4" y="143">sorting when added new</text>
+<text class="text" x="884.4" y="160">via sync, shows…</text>
+<text class="muted number" x="884.4" y="185">#68</text>
+<rect class="done" x="846.2" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="884.4" y="231">default first</text>
+<text class="text" x="884.4" y="248">workspace background</text>
+<text class="text" x="884.4" y="265">color change</text>
+<text class="muted number" x="884.4" y="290">#63</text>
+<rect class="done" x="846.2" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="884.4" y="336">change colors of</text>
+<text class="text" x="884.4" y="353">popups background that</text>
+<text class="text" x="884.4" y="370">follows wrokspace…</text>
+<text class="muted number" x="884.4" y="395">#64</text>
+<rect class="done" x="846.2" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="419" width="16.5" height="80" rx="8"/>
+<text class="text" x="884.4" y="441">folder sleep button as</text>
+<text class="text" x="884.4" y="458">default</text>
+<text class="muted number" x="884.4" y="483">#65</text>
+<rect class="done" x="846.2" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="507" width="16.5" height="63" rx="8"/>
+<text class="text" x="884.4" y="529">New Features Screen</text>
+<text class="muted number" x="884.4" y="554">#69</text>
+<rect class="done" x="846.2" y="540" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="554" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="578" width="16.5" height="97" rx="8"/>
+<text class="text" x="884.4" y="600">Sleeping a folder</text>
+<text class="text" x="884.4" y="617">keeps the close</text>
+<text class="text" x="884.4" y="634">buttons on its tabs</text>
+<text class="muted number" x="884.4" y="659">#71</text>
+<rect class="done" x="846.2" y="645" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="659" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="683" width="16.5" height="80" rx="8"/>
+<text class="text" x="884.4" y="705">No internet page shows</text>
+<text class="text" x="884.4" y="722">Firefox&#x27;s picture</text>
+<text class="muted number" x="884.4" y="747">#72</text>
+<rect class="done" x="846.2" y="733" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="747" text-anchor="middle">Done</text>
+<rect class="card" x="874.4" y="771" width="16.5" height="97" rx="8"/>
+<text class="text" x="884.4" y="793">Firefox Suggest</text>
+<text class="text" x="884.4" y="810">settings say Dejavu</text>
+<text class="text" x="884.4" y="827">instead of Firefox</text>
+<text class="muted number" x="884.4" y="852">#73</text>
+<rect class="done" x="846.2" y="838" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="863.6" y="852" text-anchor="middle">Done</text>
+<rect class="column" x="909.0" y="64" width="32.5" height="950" rx="10"/>
+<text class="name" x="921.0" y="89">v1.5.0</text>
+<text class="muted count" x="929.5" y="89" text-anchor="end">23</text>
+<rect class="card" x="917.0" y="104" width="16.5" height="97" rx="8"/>
+<text class="text" x="927.0" y="126">Dejavu&#x27;s own style for</text>
+<text class="text" x="927.0" y="143">dialogs, menus and</text>
+<text class="text" x="927.0" y="160">text fields</text>
+<text class="muted number" x="927.0" y="185">#45</text>
+<rect class="done" x="888.7" y="171" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="185" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="209" width="16.5" height="97" rx="8"/>
+<text class="text" x="927.0" y="231">Show a globe for tabs</text>
+<text class="text" x="927.0" y="248">whose site icon is not</text>
+<text class="text" x="927.0" y="265">known yet</text>
+<text class="muted number" x="927.0" y="290">#37</text>
+<rect class="done" x="888.7" y="276" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="290" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="314" width="16.5" height="97" rx="8"/>
+<text class="text" x="927.0" y="336">Show how many tabs are</text>
+<text class="text" x="927.0" y="353">open inside a closed</text>
+<text class="text" x="927.0" y="370">folder</text>
+<text class="muted number" x="927.0" y="395">#34</text>
+<rect class="done" x="888.7" y="381" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="395" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="419" width="16.5" height="97" rx="8"/>
+<text class="text" x="927.0" y="441">Remember the page a</text>
+<text class="text" x="927.0" y="458">pinned tab was on when</text>
+<text class="text" x="927.0" y="475">its tab closes</text>
+<text class="muted number" x="927.0" y="500">#33</text>
+<rect class="done" x="888.7" y="486" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="500" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="524" width="16.5" height="80" rx="8"/>
+<text class="text" x="927.0" y="546">Close a tab when Back</text>
+<text class="text" x="927.0" y="563">has no page left</text>
+<text class="muted number" x="927.0" y="588">#31</text>
+<rect class="done" x="888.7" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="612" width="16.5" height="97" rx="8"/>
+<text class="text" x="927.0" y="634">One list for every</text>
+<text class="text" x="927.0" y="651">action with its own</text>
+<text class="text" x="927.0" y="668">places</text>
+<text class="muted number" x="927.0" y="693">#32</text>
+<rect class="done" x="888.7" y="679" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="693" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="717" width="16.5" height="80" rx="8"/>
+<text class="text" x="927.0" y="739">Keep folders the way</text>
+<text class="text" x="927.0" y="756">you left them</text>
+<text class="muted number" x="927.0" y="781">#30</text>
+<rect class="done" x="888.7" y="767" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="781" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="805" width="16.5" height="97" rx="8"/>
+<text class="text" x="927.0" y="827">Show essentials three</text>
+<text class="text" x="927.0" y="844">per row, each half as</text>
+<text class="text" x="927.0" y="861">tall as it is wide</text>
+<text class="muted number" x="927.0" y="886">#39</text>
+<rect class="done" x="888.7" y="872" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="886" text-anchor="middle">Done</text>
+<rect class="card" x="917.0" y="910" width="16.5" height="63" rx="8"/>
+<text class="text" x="927.0" y="932">Themed system bars</text>
+<text class="muted number" x="927.0" y="957">#41</text>
+<rect class="done" x="888.7" y="943" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="906.1" y="957" text-anchor="middle">Done</text>
+<text class="muted count" x="927.0" y="994">and 14 more</text>
+<rect class="column" x="951.5" y="64" width="32.5" height="1001" rx="10"/>
+<text class="name" x="963.5" y="89">v1.0.0</text>
+<text class="muted count" x="972.0" y="89" text-anchor="end">27</text>
+<rect class="card" x="959.5" y="104" width="16.5" height="80" rx="8"/>
+<text class="text" x="969.5" y="126">Add Kaizen workspace</text>
+<text class="text" x="969.5" y="143">home screen</text>
+<text class="muted number" x="969.5" y="168">#1</text>
+<rect class="done" x="931.2" y="154" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="168" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="192" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="214">Add top bar, pinned</text>
+<text class="text" x="969.5" y="231">tabs and tab actions</text>
+<text class="text" x="969.5" y="248">to Kaizen home</text>
+<text class="muted number" x="969.5" y="273">#2</text>
+<rect class="done" x="931.2" y="259" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="273" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="297" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="319">Add folders, tab</text>
+<text class="text" x="969.5" y="336">actions, selection</text>
+<text class="text" x="969.5" y="353">mode and containers t…</text>
+<text class="muted number" x="969.5" y="378">#3</text>
+<rect class="done" x="931.2" y="364" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="378" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="402" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="424">Add drag and drop,</text>
+<text class="text" x="969.5" y="441">custom tab actions,</text>
+<text class="text" x="969.5" y="458">container removal…</text>
+<text class="muted number" x="969.5" y="483">#4</text>
+<rect class="done" x="931.2" y="469" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="483" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="507" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="529">Add essentials, folder</text>
+<text class="text" x="969.5" y="546">selection, pinned tab</text>
+<text class="text" x="969.5" y="563">reset and custom…</text>
+<text class="muted number" x="969.5" y="588">#5</text>
+<rect class="done" x="931.2" y="574" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="588" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="612" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="634">Split tab action</text>
+<text class="text" x="969.5" y="651">settings into three</text>
+<text class="text" x="969.5" y="668">lists and add changin…</text>
+<text class="muted number" x="969.5" y="693">#6</text>
+<rect class="done" x="931.2" y="679" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="693" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="717" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="739">Add split view,</text>
+<text class="text" x="969.5" y="756">workspace icons and</text>
+<text class="text" x="969.5" y="773">themes, workspace…</text>
+<text class="muted number" x="969.5" y="798">#7</text>
+<rect class="done" x="931.2" y="784" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="798" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="822" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="844">Add temporary</text>
+<text class="text" x="969.5" y="861">containers, a private</text>
+<text class="text" x="969.5" y="878">workspace, a…</text>
+<text class="muted number" x="969.5" y="903">#8</text>
+<rect class="done" x="931.2" y="889" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="903" text-anchor="middle">Done</text>
+<rect class="card" x="959.5" y="927" width="16.5" height="97" rx="8"/>
+<text class="text" x="969.5" y="949">Add an actions bar</text>
+<text class="text" x="969.5" y="966">below pages, a golden</text>
+<text class="text" x="969.5" y="983">yellow theme, page…</text>
+<text class="muted number" x="969.5" y="1008">#9</text>
+<rect class="done" x="931.2" y="994" width="34.8" height="20" rx="10"/>
+<text class="tag done-text" x="948.6" y="1008" text-anchor="middle">Done</text>
+<text class="muted count" x="969.5" y="1045">and 18 more</text>
+</svg>
