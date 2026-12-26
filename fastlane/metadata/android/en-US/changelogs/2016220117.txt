@@ -1,0 +1,6 @@
+- [FIX] Keep search above both pages in split view
+- [FIX] Receive website push notifications on Android
+- [FIX] Keep searches in Dejavu
+- [FEATURE] Show this month’s coffee supporters and set a $50 goal
+- [FEATURE] List the 5.0.1 changes in What’s new
+- [FEATURE] Light up the coffee bar from $25 and make it livelier every $5
