@@ -4,7 +4,6 @@
    - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="?android:attr/selectableItemBackground"
@@ -47,16 +46,11 @@
             android:layout_marginTop="8dp"
             android:textAppearance="?android:attr/textAppearanceListItemSecondary" />
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
-            android:id="@+id/coffee_progress"
+        <include
+            layout="@layout/dejavu_coffee_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:importantForAccessibility="no"
-            app:indicatorColor="?attr/colorPrimary"
-            app:indicatorDirectionLinear="startToEnd"
-            app:trackCornerRadius="3dp"
-            app:trackThickness="6dp" />
+            android:layout_marginTop="8dp" />
     </org.mozilla.fenix.dejavu.settings.CoffeeGoalView>
 
     <LinearLayout
