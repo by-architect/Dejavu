@@ -1,17 +1,21 @@
-# Updates the README with public members and one-time supporters, once a month or by hand from
-# the Actions tab. Names and avatars are reviewed in a pull request on the `supporters` branch.
+# Keeps the README's Sponsors list on main in step with public members and one-time supporters: every hour, when this
+# workflow or its script changes on main, or by hand from the Actions tab. Main only gets a commit when the list changes.
 # The repository is too big to check out for one file, so the README is read and written through the API.
 
 name: Supporters
 
 on:
   schedule:
-    - cron: "23 6 1 * *"
+    - cron: "41 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/supporters.yml
+      - .github/scripts/supporters.py
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: supporters
@@ -20,6 +24,7 @@ jobs:
   update:
     if: github.repository == 'by-architect/Dejavu'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Write the new list
         env:
@@ -28,10 +33,11 @@ jobs:
         run: |
           curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/.github/scripts/supporters.py" \
             -o "$RUNNER_TEMP/supporters.py"
-          gh api "repos/$GITHUB_REPOSITORY/contents/README.md?ref=main" --jq .content | base64 -d > "$RUNNER_TEMP/README.md"
+          gh api "repos/$GITHUB_REPOSITORY/contents/README.md?ref=main" > "$RUNNER_TEMP/readme.json"
+          jq -r .content "$RUNNER_TEMP/readme.json" | base64 -d > "$RUNNER_TEMP/README.md"
           python3 "$RUNNER_TEMP/supporters.py" < "$RUNNER_TEMP/README.md" > "$RUNNER_TEMP/README.new.md"
 
-      - name: Open a pull request
+      - name: Put it in the README on main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -39,15 +45,9 @@ jobs:
             echo "The supporters list has not changed."
             exit 0
           fi
-          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
-          # Start the branch again from main each time, so the pull request only ever holds the latest list.
-          gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/supporters" -f sha="$main" -F force=true > /dev/null 2>&1 \
-            || gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/heads/supporters -f sha="$main" > /dev/null
-          readme=$(gh api "repos/$GITHUB_REPOSITORY/contents/README.md?ref=supporters" --jq .sha)
-          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" -f branch=supporters -f sha="$readme" \
-            -f message="Update the supporters list" -f content="$(base64 -w0 < "$RUNNER_TEMP/README.new.md")" > /dev/null
-          if [ -z "$(gh pr list -R "$GITHUB_REPOSITORY" --head supporters --state open --json number --jq '.[].number')" ]; then
-            gh pr create -R "$GITHUB_REPOSITORY" --base main --head supporters --title "Update the supporters list" \
-              --body "Updates the README with public names and avatars of active Buy Me a Coffee members and one-time supporters. Check each name and image before merging."
-          fi
-          echo "The new list is in the supporters pull request."
+          base64 -w0 < "$RUNNER_TEMP/README.new.md" > "$RUNNER_TEMP/README.new.b64"
+          # The sha of the README read above makes GitHub refuse the write if the README on main changed in between.
+          jq -n --rawfile content "$RUNNER_TEMP/README.new.b64" --arg sha "$(jq -r .sha "$RUNNER_TEMP/readme.json")" \
+            '{message: "Update the supporters list", branch: "main", sha: $sha, content: $content}' > "$RUNNER_TEMP/update.json"
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/README.md" --input "$RUNNER_TEMP/update.json" --silent
+          echo "Updated the supporters list in the README."
