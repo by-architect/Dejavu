@@ -45,7 +45,7 @@ class CoffeeTest(unittest.TestCase):
             "current_page": 1,
             "last_page": 1,
             "data": [
-                coffee(1, supporter_name="Private", support_note="Private"),
+                coffee(1, supporter_name="Private", support_visibility=1),
                 coffee(
                     2,
                     supporter_name="Ada",
@@ -55,6 +55,13 @@ class CoffeeTest(unittest.TestCase):
                     payer_email="ada@example.org",
                     payer_name="Billing name",
                 ),
+                coffee(
+                    3,
+                    supporter_name="Sam",
+                    support_visibility=0,
+                    support_hidden=0,
+                    support_note="Private message",
+                ),
             ],
         }
         output = io.StringIO()
@@ -63,7 +70,7 @@ class CoffeeTest(unittest.TestCase):
         fetch.assert_called_once_with("test-key", 1)
         self.assertEqual(
             json.loads(output.getvalue()),
-            {"month": "2026-12", "usdCents": 1000, "supporters": ["Ada"]},
+            {"month": "2026-12", "usdCents": 1500, "supporters": ["Ada", "Sam"]},
         )
 
     def test_only_public_names_for_this_month_once_across_pages(self):
@@ -79,7 +86,7 @@ class CoffeeTest(unittest.TestCase):
             1: [
                 public(1, "  Zoë  "),
                 public(2, "hidden", support_hidden=1),
-                public(3, "private", support_visibility="0"),
+                public(3, "private", support_visibility="0", support_hidden="1"),
                 public(4, "Someone"),
                 public(5, "anonymous"),
                 public(6, "private@example.com"),
@@ -90,7 +97,7 @@ class CoffeeTest(unittest.TestCase):
                 public(8, "zoë"),
                 public(9, "last month", support_created_on="2026-12-01T00:30:00+02:00"),
                 public(10, "next month", support_created_on="2027-01-01T00:00:00Z"),
-                public(11, "李\n明", support_currency="EUR"),
+                public(11, "李\n明", support_currency="EUR", support_visibility="0"),
                 public(12, None, payer_name="Never use the billing name"),
             ],
         }
