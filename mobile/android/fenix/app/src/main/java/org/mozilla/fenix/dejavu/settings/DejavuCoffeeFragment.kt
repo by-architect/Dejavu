@@ -41,6 +41,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.fragment.findNavController
@@ -100,9 +101,10 @@ private fun CoffeePage(month: CoffeeMonth?, retry: () -> Unit, donate: () -> Uni
                     )
                     month.usdCents?.let { cents ->
                         Spacer(Modifier.height(8.dp))
-                        LinearProgressIndicator(
-                            progress = { (cents.toFloat() / GOAL_CENTS).coerceAtMost(1f) },
-                            modifier = Modifier.fillMaxWidth().height(6.dp),
+                        AndroidView(
+                            factory = ::coffeeBar,
+                            modifier = Modifier.fillMaxWidth(),
+                            update = { it.showCoffee(cents) },
                         )
                     }
                 }

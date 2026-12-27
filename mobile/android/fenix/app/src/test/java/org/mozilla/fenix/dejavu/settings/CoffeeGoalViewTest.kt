@@ -121,28 +121,68 @@ class CoffeeGoalViewTest {
         assertEquals(View.VISIBLE, bar.visibility)
         assertEquals(5_000, bar.max)
         assertEquals(3_000, bar.progress)
-        assertNull(bar.foreground)
 
         goal.show(month, 5_000)
         assertEquals("December · $50 / $50", amount.text.toString())
         assertEquals(5_000, bar.progress)
-        val rainbow = bar.foreground
-        assertNotNull(rainbow)
 
         goal.show(month, 5_550)
         assertEquals("December · $55.50 / $50", amount.text.toString())
         assertEquals(5_000, bar.progress)
-        assertSame(rainbow, bar.foreground)
 
         goal.show(month, 4_999)
         assertEquals("December · $49.99 / $50", amount.text.toString())
         assertEquals(4_999, bar.progress)
-        assertNull(bar.foreground)
-        goal.show(month, 5_000)
         goal.show(month, null)
-        assertNull(bar.foreground)
         assertEquals(View.VISIBLE, bar.visibility)
         assertEquals("December goal · $50\nDonation total unavailable", amount.text.toString())
         assertEquals(0, bar.progress)
+    }
+
+    @Test
+    fun `the bar turns colorful at twenty five dollars and keeps its colors up to the goal`() {
+        val context = ContextThemeWrapper(testContext, R.style.NormalTheme)
+        val row = LayoutInflater.from(context).inflate(R.layout.dejavu_preference_coffee, null)
+        val bar = row.findViewById<ProgressBar>(R.id.coffee_progress)
+        val goal = bar.parent as CoffeeGoalView
+        goal.show(month, 2_499)
+        assertNull(bar.foreground)
+
+        goal.show(month, 2_500)
+        val rainbow = bar.foreground
+        assertNotNull(rainbow)
+        for (cents in listOf(3_000, 4_999, 5_000, 5_550)) {
+            goal.show(month, cents)
+            assertSame(rainbow, bar.foreground)
+        }
+
+        goal.show(month, 2_499)
+        assertNull(bar.foreground)
+        goal.show(month, 4_000)
+        goal.show(month, null)
+        assertNull(bar.foreground)
+    }
+
+    @Test
+    fun `the colors grow livelier with every five dollars from twenty five to the goal`() {
+        val cents = listOf(0, 2_499, 2_500, 2_999, 3_000, 3_500, 4_000, 4_500, 4_999, 5_000, 12_000)
+        assertEquals(listOf(0, 0, 1, 1, 2, 3, 4, 5, 5, 6, 6), cents.map(::coffeeLevel))
+    }
+
+    @Test
+    fun `the supporter page bar fills and lights up like the Settings row`() {
+        val bar = coffeeBar(ContextThemeWrapper(testContext, R.style.NormalTheme))
+        assertEquals(5_000, bar.max)
+        assertEquals(View.IMPORTANT_FOR_ACCESSIBILITY_NO, bar.importantForAccessibility)
+
+        bar.showCoffee(2_000)
+        assertEquals(2_000, bar.progress)
+        assertNull(bar.foreground)
+
+        bar.showCoffee(2_500)
+        assertNotNull(bar.foreground)
+        bar.showCoffee(9_000)
+        assertEquals(5_000, bar.progress)
+        assertNotNull(bar.foreground)
     }
 }
