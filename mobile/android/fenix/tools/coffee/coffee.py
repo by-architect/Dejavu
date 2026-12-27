@@ -36,8 +36,7 @@ def current_month():
 
 
 def public_name(payment):
-    if payment.get("support_visibility") not in (1, "1"):
-        return None
+    # Buy Me a Coffee's support_visibility controls only the message.
     if payment.get("support_hidden") not in (0, "0"):
         return None
     name = payment.get("supporter_name")
