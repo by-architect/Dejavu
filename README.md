@@ -553,6 +553,7 @@ Search for **Dejavu Test** in F-Droid and tap **Install**.
 <p><img src="https://cdn.buymeacoffee.com/uploads/profile_pictures/default/v2/FAC799/LR.png" alt="Sponsor avatar" width="48" height="48" align="middle">&nbsp; <strong>L R</strong></p>
 <p><img src="https://cdn.buymeacoffee.com/uploads/profile_pictures/default/v2/B6CDBD/WO.png" alt="Sponsor avatar" width="48" height="48" align="middle">&nbsp; <strong>Wolfe</strong></p>
 <p><img src="https://cdn.buymeacoffee.com/uploads/profile_pictures/default/v2/B6CDBD/NI.png" alt="Sponsor avatar" width="48" height="48" align="middle">&nbsp; <strong>Nick</strong></p>
+<p><img src="https://cdn.buymeacoffee.com/uploads/profile_pictures/default/v2/FAC799/CH.png" alt="Sponsor avatar" width="48" height="48" align="middle">&nbsp; <strong>Chad</strong></p>
 <!-- supporters:end -->
 
 <a href="https://buymeacoffee.com/ByArchitect"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="160"></a>
