@@ -198,24 +198,30 @@ class BrowserPage(composeRule: AndroidComposeTestRule<HomeActivityIntentTestRule
         return this
     }
 
-    // Reload-based recovery for the page-load auto-prompt path, where reloading the page re-triggers
-    // the sheet. The menu-opened path (isPageLoadTranslationsPromptEnabled = false) must NOT use this:
-    // a reload there dismisses the sheet with no way to bring it back -- call
-    // verifyTranslationSheetIsDisplayed() directly instead.
-    fun verifyTranslationSheetWithReload(url: String, attempts: Int = 3): BrowserPage {
+    fun verifyTranslationOfferWithReload(url: String, attempts: Int = 3): BrowserPage {
         for (attempt in 1..attempts) {
             try {
-                return verifyTranslationSheetIsDisplayed()
+                mozVerify(BrowserPageSelectors.TRANSLATION_OFFER_TITLE, timeout = waitingTimeLong)
+                mozVerify(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
+                mozVerify(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
+                mozVerifyElementAbsent(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_FROM)
+                return this
             } catch (e: AssertionError) {
                 if (attempt == attempts) throw e
                 Log.i(
                     "BrowserPage",
-                    "verifyTranslationSheetWithReload: translation sheet absent on attempt $attempt, reloading",
+                    "verifyTranslationOfferWithReload: translation bar absent on attempt $attempt, reloading",
                 )
                 navigateToPage(url, forceNavigation = true)
             }
         }
         return this
+    }
+
+    fun expandTranslationOffer(url: String): BrowserPage {
+        verifyTranslationOfferWithReload(url)
+        mozClick(BrowserPageSelectors.TRANSLATION_OFFER_TITLE)
+        return verifyTranslationSheetIsDisplayed()
     }
 
     fun translatePageFromSheet(attempts: Int = 3): BrowserPage {

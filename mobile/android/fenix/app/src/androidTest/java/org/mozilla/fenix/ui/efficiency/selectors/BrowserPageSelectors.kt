@@ -234,6 +234,13 @@ object BrowserPageSelectors : SelectorContainer {
             description = "Snackbar message '$text' (Compose)",
         )
 
+    val TRANSLATION_OFFER_TITLE =
+        Selector(
+            strategy = SelectorStrategy.COMPOSE_BY_TEXT,
+            value = getStringResource(R.string.translations_bottom_sheet_title),
+            description = "Open translation options from the offer bar",
+        )
+
     val TRANSLATION_DIALOG_CLOSE =
         Selector(
             strategy = SelectorStrategy.COMPOSE_BY_CONTENT_DESCRIPTION,

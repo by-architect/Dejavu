@@ -6,8 +6,29 @@ package org.mozilla.fenix.dejavu.browser
 
 import android.net.Uri
 import java.util.Collections
-import mozilla.components.browser.state.state.SessionState
+import mozilla.components.browser.state.selector.selectedTab
+import mozilla.components.browser.state.state.BrowserState
+import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.TranslationsBrowserState
+
+internal data class TranslationOffer(val tabId: String, val url: String) {
+    fun isCurrent(state: BrowserState): Boolean {
+        val tab = state.selectedTab ?: return false
+        return tab.id == tabId && tab.content.url == url && tab.allowsTranslationOffer(state.translationEngine)
+    }
+}
+
+private fun TabSessionState.allowsTranslationOffer(engine: TranslationsBrowserState): Boolean {
+    if (engine.isEngineSupported != true || !engine.isTranslationsEnabled || engine.offerTranslation == false) {
+        return false
+    }
+    if (readerState.active || translationsState.isTranslated || translationsState.translationError != null) return false
+    val settings = translationsState.pageSettings ?: return true
+    return settings.alwaysOfferPopup != false &&
+        settings.neverTranslateSite != true &&
+        settings.neverTranslateLanguage != true &&
+        settings.alwaysTranslateLanguage != true
+}
 
 /**
  * Offers to translate a site in a language the user does not read, once for each site while Dejavu runs. Firefox only
@@ -25,25 +46,24 @@ object TranslationOffers {
     private val askedSites: MutableSet<String> = Collections.synchronizedSet(HashSet())
 
     /** What to do for [tab], given the browser's translations state [engine]. */
-    fun stepFor(tab: SessionState, engine: TranslationsBrowserState): Step {
+    fun stepFor(tab: TabSessionState, engine: TranslationsBrowserState): Step {
         val translations = tab.translationsState
         val site = siteOf(tab) ?: return Step.NONE
-        val waiting = !translations.isExpectedTranslate || translations.isTranslated ||
-            translations.isTranslateProcessing || translations.translationError != null
-        if (waiting || engine.offerTranslation == false || site in offeredSites) return Step.NONE
-        val settings = translations.pageSettings
-            ?: return if (askedSites.add(site)) Step.FETCH_SETTINGS else Step.NONE
-        val refused = settings.alwaysOfferPopup == false || settings.neverTranslateSite == true ||
-            settings.neverTranslateLanguage == true || settings.alwaysTranslateLanguage == true
-        if (refused) return Step.NONE
-        offeredSites.add(site)
-        return Step.OFFER
+        if (!translations.isExpectedTranslate || translations.isTranslateProcessing || site in offeredSites) {
+            return Step.NONE
+        }
+        if (!tab.allowsTranslationOffer(engine)) return Step.NONE
+        if (translations.pageSettings == null) {
+            return if (askedSites.add(site)) Step.FETCH_SETTINGS else Step.NONE
+        }
+        return if (offeredSites.add(site)) Step.OFFER else Step.NONE
     }
 
-    /** Firefox offered to translate [tab] itself, which counts as the offer for its site. */
-    fun offered(tab: SessionState) {
-        siteOf(tab)?.let(offeredSites::add)
-    }
+    /** Whether Firefox's offer for [tab] is the first one for its site. */
+    fun acceptEngineOffer(tab: TabSessionState, engine: TranslationsBrowserState): Boolean =
+        !tab.translationsState.isTranslateProcessing &&
+            tab.allowsTranslationOffer(engine) &&
+            (siteOf(tab)?.let(offeredSites::add) ?: true)
 
-    private fun siteOf(tab: SessionState): String? = runCatching { Uri.parse(tab.content.url).host }.getOrNull()
+    private fun siteOf(tab: TabSessionState): String? = runCatching { Uri.parse(tab.content.url).host }.getOrNull()
 }

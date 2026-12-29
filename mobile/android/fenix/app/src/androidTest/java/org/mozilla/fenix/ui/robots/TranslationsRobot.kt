@@ -30,6 +30,24 @@ import org.mozilla.fenix.helpers.TestHelper.waitUntilSnackbarGone
 class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
 
     @OptIn(ExperimentalTestApi::class)
+    fun verifyTranslationOffer() {
+        val title = getStringResource(R.string.translations_bottom_sheet_title)
+        composeTestRule.waitUntilAtLeastOneExists(hasText(title), waitingTimeLong)
+        composeTestRule
+            .onNodeWithText(getStringResource(R.string.translations_bottom_sheet_positive_button))
+            .assertIsDisplayed()
+        composeTestRule
+            .onNodeWithText(getStringResource(R.string.translations_bottom_sheet_translate_from))
+            .assertDoesNotExist()
+    }
+
+    fun expandTranslationOffer() {
+        verifyTranslationOffer()
+        composeTestRule.onNodeWithText(getStringResource(R.string.translations_bottom_sheet_title)).performClick()
+        verifyTranslationSheetIsDisplayed(isDisplayed = true)
+    }
+
+    @OptIn(ExperimentalTestApi::class)
     fun verifyTranslationSheetIsDisplayed(isDisplayed: Boolean) {
         Log.i(
             TAG,
@@ -56,6 +74,11 @@ class TranslationsRobot(private val composeTestRule: ComposeTestRule) {
             }
         } else {
             composeTestRule.onNodeWithText("Translate to").assertIsNotDisplayed()
+            composeTestRule
+                .onNodeWithContentDescription(
+                    getStringResource(R.string.translation_option_bottom_sheet_close_content_description)
+                )
+                .assertIsNotDisplayed()
         }
         Log.i(TAG, "verifyTranslationSheetIsDisplayed: Verified the Translations sheet is displayed $isDisplayed.")
     }

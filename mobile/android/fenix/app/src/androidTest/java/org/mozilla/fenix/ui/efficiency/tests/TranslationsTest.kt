@@ -33,9 +33,9 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(url)
-            .verifyTranslationSheetWithReload(url)
-            .mozClickIfPresent(BrowserPageSelectors.TRANSLATION_SHEET_NOT_NOW_BUTTON)
-            .mozWaitUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET_NOT_NOW_BUTTON, TestAssetHelper.waitingTimeLong)
+            .verifyTranslationOfferWithReload(url)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
+            .mozWaitUntilAbsent(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE, TestAssetHelper.waitingTimeLong)
         on.browserPage
             .openMainMenu()
             .mozClick(MainMenuSelectors.MORE_BUTTON)
@@ -57,7 +57,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(url)
-            .verifyTranslationSheetWithReload(url)
+            .expandTranslationOffer(url)
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozClick(TranslationsSelectors.TRANSLATION_SETTINGS_BUTTON)
             .mozClick(SettingsTranslationSelectors.DOWNLOAD_LANGUAGES_BUTTON)
@@ -85,7 +85,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(firstUrl)
-            .verifyTranslationSheetWithReload(firstUrl)
+            .expandTranslationOffer(firstUrl)
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozClick(TranslationsSelectors.NEVER_TRANSLATE_LANGUAGE(LANGUAGE_TO_NEVER_TRANSLATE))
             .mozVerify(TranslationsSelectors.NEVER_TRANSLATE_DESCRIPTION)
@@ -139,8 +139,8 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(url)
-            .verifyTranslationSheetWithReload(url)
-            .mozClickIfPresent(BrowserPageSelectors.TRANSLATION_SHEET_NOT_NOW_BUTTON)
+            .verifyTranslationOfferWithReload(url)
+            .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
         on.browserPage
             .openMainMenu()
             .mozClick(MainMenuSelectors.MORE_BUTTON)
@@ -167,7 +167,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .openMainMenu()
             .mozClick(MainMenuSelectors.MORE_BUTTON)
             .mozClick(MainMenuSelectors.TRANSLATE_BUTTON)
-        on.browserPage.verifyTranslationSheetWithReload(customTabPage.url.toString())
+        on.browserPage.verifyTranslationSheetIsDisplayed()
     }
 
     private companion object {
@@ -186,7 +186,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(testPage.url.toString())
-            .verifyTranslationSheetWithReload(testPage.url.toString())
+            .expandTranslationOffer(testPage.url.toString())
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozClick(TranslationsSelectors.ALWAYS_TRANSLATE_LANGUAGE("French"))
             .mozClick(TranslationsSelectors.TRANSLATION_OPTIONS_BACK_BUTTON)
@@ -206,7 +206,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .navigateToPage()
             .mozClick(MainMenuSelectors.MORE_BUTTON)
             .mozClick(MainMenuSelectors.TRANSLATE_BUTTON)
-        on.browserPage.verifyTranslationSheetWithReload(testPage.url.toString())
+        on.browserPage.mozVerifyElementsByGroup(BrowserPageSelectors.Group.TRANSLATED_PAGE_TRANSLATION_SHEET)
     }
 
     // TestRail link: https://mozilla.testrail.io/index.php?/cases/view/3167207
@@ -217,8 +217,8 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(testPage.url.toString())
-            .verifyTranslationSheetWithReload(testPage.url.toString())
-            .mozClickIfPresent(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
+            .verifyTranslationOfferWithReload(testPage.url.toString())
+            .mozClick(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
             .mozWaitUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
         on.browserPage
             .verifyPageContent("Article of the day")
@@ -240,8 +240,9 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(testPage.url.toString())
-            .verifyTranslationSheetWithReload(testPage.url.toString())
-            .mozClickIfPresent(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
+            .verifyTranslationOfferWithReload(testPage.url.toString())
+            .verifyPageContent(testPage.content)
+            .mozClick(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
             .mozWaitUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET_TRANSLATE_BUTTON)
         on.browserPage
             .verifyPageContent("Article of the day")
@@ -262,7 +263,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(firstTestPage.url.toString())
-            .verifyTranslationSheetWithReload(firstTestPage.url.toString())
+            .expandTranslationOffer(firstTestPage.url.toString())
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozVerifyElementIsSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
             .mozClick(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
@@ -281,7 +282,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozClick(MainMenuSelectors.MORE_BUTTON)
             .mozClick(MainMenuSelectors.TRANSLATE_BUTTON)
         on.browserPage
-            .verifyTranslationSheetWithReload(firstTestPage.url.toString())
+            .verifyTranslationSheetIsDisplayed()
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozVerifyElementIsNotSelected(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
             .mozClick(TranslationsSelectors.ALWAYS_OFFER_TO_TRANSLATE)
@@ -291,7 +292,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozClick(BrowserPageSelectors.TRANSLATION_DIALOG_CLOSE)
         on.tabDrawer.navigateToPage().closeAllTabs()
         on.home.navigateToPage()
-        on.browserPage.navigateToPage(secondTestPage).verifyTranslationSheetWithReload(secondTestPage)
+        on.browserPage.navigateToPage(secondTestPage).verifyTranslationOfferWithReload(secondTestPage)
     }
 
     // TestRail link: https://mozilla.testrail.io/index.php?/cases/view/2437108
@@ -310,7 +311,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
             .mozClick(MainMenuSelectors.MORE_BUTTON)
             .mozClick(MainMenuSelectors.TRANSLATE_BUTTON)
         on.browserPage
-            .verifyTranslationSheetWithReload(firstTestPage.url.toString())
+            .verifyTranslationSheetIsDisplayed()
             .mozClickIfPresent(BrowserPageSelectors.TRANSLATION_SHEET_NOT_NOW_BUTTON)
             .mozWaitUntilAbsent(BrowserPageSelectors.TRANSLATION_SHEET_NOT_NOW_BUTTON, TestAssetHelper.waitingTimeLong)
     }
@@ -324,7 +325,7 @@ class TranslationsTest : BaseTest(LaunchConfig(isPageLoadTranslationsPromptEnabl
 
         on.browserPage
             .navigateToPage(firstUrl.url.toString())
-            .verifyTranslationSheetWithReload(firstUrl.url.toString())
+            .expandTranslationOffer(firstUrl.url.toString())
             .mozClick(TranslationsSelectors.TRANSLATIONS_OPTIONS_BUTTON)
             .mozClick(TranslationsSelectors.TRANSLATION_SETTINGS_BUTTON)
         on.settingsTranslations

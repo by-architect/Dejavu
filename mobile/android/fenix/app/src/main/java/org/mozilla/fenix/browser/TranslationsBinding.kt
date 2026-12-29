@@ -5,7 +5,6 @@
 package org.mozilla.fenix.browser
 
 import androidx.annotation.VisibleForTesting
-import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -15,6 +14,7 @@ import kotlinx.coroutines.flow.mapNotNull
 import mozilla.components.browser.state.action.TranslationsAction
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.BrowserState
+import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.state.TranslationsState
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.translate.TranslationOperation
@@ -22,14 +22,12 @@ import mozilla.components.concept.engine.translate.initialFromLanguage
 import mozilla.components.concept.engine.translate.initialToLanguage
 import mozilla.components.lib.state.helpers.AbstractBinding
 import org.mozilla.fenix.GleanMetrics.Translations
-import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.store.BrowserScreenAction.PageTranslationStatusUpdated
 import org.mozilla.fenix.browser.store.BrowserScreenStore
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.appstate.AppAction.SnackbarAction
 import org.mozilla.fenix.components.appstate.snackbar.SnackbarState
 import org.mozilla.fenix.dejavu.browser.TranslationOffers
-import org.mozilla.fenix.ext.navigateSafe
 import org.mozilla.fenix.translations.TranslationsDialogFragment
 import org.mozilla.fenix.translations.TranslationsFlowState
 
@@ -40,9 +38,9 @@ import org.mozilla.fenix.translations.TranslationsFlowState
  * @param browserStore [BrowserStore] observed for any changes related to [TranslationsState].
  * @param browserScreenStore [BrowserScreenStore] integrating all browsing features.
  * @param appStore [AppStore] integrating all application wide features.
- * @param navController [NavController] used for navigation.
  * @param onTranslationStatusUpdate Invoked when the translation status of the current page is updated.
- * @param onShowTranslationsDialog Invoked when [TranslationsDialogFragment] should open automatically.
+ * @param onOfferTranslation Shows the translation bar for the given page.
+ * @param onShowTranslationsDialog Opens [TranslationsDialogFragment] to handle translation errors.
  * @param mainDispatcher The [CoroutineDispatcher] on which the state observation and updates will occur. Defaults to
  *   [Dispatchers.Main].
  */
@@ -50,8 +48,8 @@ class TranslationsBinding(
     private val browserStore: BrowserStore,
     private val browserScreenStore: BrowserScreenStore? = null,
     private val appStore: AppStore? = null,
-    private val navController: NavController? = null,
     private val onTranslationStatusUpdate: (PageTranslationStatus) -> Unit = { _ -> },
+    private val onOfferTranslation: (TabSessionState) -> Unit = {},
     private val onShowTranslationsDialog: () -> Unit = {},
     mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
 ) : AbstractBinding<BrowserState>(browserStore, mainDispatcher) {
@@ -71,7 +69,7 @@ class TranslationsBinding(
             flow
                 .mapNotNull { state -> state.selectedTab }
                 .distinctUntilChangedBy {
-                    Pair(it.translationsState, it.readerState)
+                    Triple(it.id, it.translationsState, it.readerState)
                 }
 
         // Applying the flows together
@@ -140,14 +138,15 @@ class TranslationsBinding(
                 }
                 // A translation offer is expected
                 if (isTranslationsActive && sessionTranslationsState.isOfferTranslate) {
-                    TranslationOffers.offered(state.sessionState)
                     browserStore.dispatch(
                         TranslationsAction.TranslateOfferAction(
                             tabId = state.sessionState.id,
                             isOfferTranslate = false,
                         )
                     )
-                    offerToTranslateCurrentPage()
+                    if (TranslationOffers.acceptEngineOffer(state.sessionState, browserTranslationsState)) {
+                        offerToTranslateCurrentPage(state.sessionState)
+                    }
                 } else if (isTranslationsActive && !state.sessionState.readerState.active) {
                     // Dejavu: offers to translate every site that can be, once while Dejavu runs, see TranslationOffers.
                     when (TranslationOffers.stepFor(state.sessionState, browserTranslationsState)) {
@@ -157,7 +156,7 @@ class TranslationsBinding(
                                 operation = TranslationOperation.FETCH_PAGE_SETTINGS,
                             ),
                         )
-                        TranslationOffers.Step.OFFER -> offerToTranslateCurrentPage()
+                        TranslationOffers.Step.OFFER -> offerToTranslateCurrentPage(state.sessionState)
                         TranslationOffers.Step.NONE -> Unit
                     }
                 }
@@ -168,7 +167,7 @@ class TranslationsBinding(
                         sessionTranslationsState.isExpectedTranslate &&
                         sessionTranslationsState.translationError != null
                 ) {
-                    offerToTranslateCurrentPage()
+                    onShowTranslationsDialog()
                 }
             }
     }
@@ -186,22 +185,11 @@ class TranslationsBinding(
         browserScreenStore?.dispatch(PageTranslationStatusUpdated(state))
     }
 
-    private fun offerToTranslateCurrentPage() =
-        when (appStore != null && navController != null) {
-            true -> {
-                recordTranslationStartTelemetry()
-
-                appStore.dispatch(SnackbarAction.SnackbarDismissed)
-
-                navController.navigateSafe(
-                    R.id.browserFragment,
-                    BrowserFragmentDirections.actionBrowserFragmentToTranslationsDialogFragment(),
-                )
-            }
-            false -> {
-                onShowTranslationsDialog()
-            }
-        }
+    private fun offerToTranslateCurrentPage(tab: TabSessionState) {
+        recordTranslationStartTelemetry()
+        appStore?.dispatch(SnackbarAction.SnackbarDismissed)
+        onOfferTranslation(tab)
+    }
 
     @VisibleForTesting
     internal fun recordTranslationStartTelemetry() {

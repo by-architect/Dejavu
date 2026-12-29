@@ -4,8 +4,6 @@
 
 package org.mozilla.fenix.browser
 
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -15,6 +13,7 @@ import io.mockk.verify
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
 import mozilla.components.browser.state.action.TranslationsAction
+import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.ReaderState
 import mozilla.components.browser.state.state.TranslationsBrowserState
@@ -31,7 +30,6 @@ import mozilla.components.concept.engine.translate.TranslationSupport
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.store.BrowserScreenAction.PageTranslationStatusUpdated
 import org.mozilla.fenix.browser.store.BrowserScreenStore
 import org.mozilla.fenix.components.AppStore
@@ -336,7 +334,7 @@ class TranslationsBindingTest {
         }
 
     @Test
-    fun `GIVEN translationState WHEN translation state isOfferTranslate is true THEN offer to translate the current page`() =
+    fun `GIVEN an engine offer WHEN the page is selected THEN show the bar once without opening the dialog`() =
         runTest {
             browserStore =
                 BrowserStore(
@@ -347,10 +345,11 @@ class TranslationsBindingTest {
                     )
                 )
 
+            val offers = mutableListOf<String>()
             val binding =
                 TranslationsBinding(
                     browserStore = browserStore,
-                    onTranslationStatusUpdate = onTranslationsActionUpdated,
+                    onOfferTranslation = { offers.add(it.id) },
                     onShowTranslationsDialog = onShowTranslationsDialog,
                     mainDispatcher = testDispatcher,
                 )
@@ -365,21 +364,18 @@ class TranslationsBindingTest {
             )
             testDispatcher.scheduler.advanceUntilIdle()
 
-            assertEquals(1, onShowTranslationsDialogCount)
+            assertEquals(listOf(tab.id), offers)
+            assertEquals(false, browserStore.state.selectedTab?.translationsState?.isOfferTranslate)
+            assertEquals(0, onShowTranslationsDialogCount)
         }
 
     @Test
-    fun `GIVEN store dependencies set WHEN translation state isOfferTranslate is true THEN offer to translate the current page`() =
+    fun `GIVEN store dependencies WHEN the browser offers to translate THEN show the bar without navigation`() =
         runTest {
             every { browserScreenStore.dispatch(any()) } just runs
             every { appStore.dispatch(any()) } just runs
 
-            val currentDestination: NavDestination = mockk()
-            every { currentDestination.id } returns R.id.browserFragment
-            val navController: NavController = mockk(relaxUnitFun = true)
-            every { navController.currentDestination } returns currentDestination
-            every { navController.navigate(any<Int>()) } just runs
-            val expectedNavigation = BrowserFragmentDirections.actionBrowserFragmentToTranslationsDialogFragment()
+            val offers = mutableListOf<String>()
             browserStore =
                 BrowserStore(
                     BrowserState(
@@ -395,7 +391,7 @@ class TranslationsBindingTest {
                         browserStore = browserStore,
                         browserScreenStore = browserScreenStore,
                         appStore = appStore,
-                        navController = navController,
+                        onOfferTranslation = { offers.add(it.id) },
                         onTranslationStatusUpdate = onTranslationsActionUpdated,
                         onShowTranslationsDialog = onShowTranslationsDialog,
                         mainDispatcher = testDispatcher,
@@ -415,7 +411,7 @@ class TranslationsBindingTest {
             assertEquals(0, onShowTranslationsDialogCount)
             verify { binding.recordTranslationStartTelemetry() }
             verify(atLeast = 1) { appStore.dispatch(SnackbarAction.SnackbarDismissed) }
-            verify { navController.navigate(expectedNavigation) }
+            assertEquals(listOf(tab.id), offers)
         }
 
     @Test

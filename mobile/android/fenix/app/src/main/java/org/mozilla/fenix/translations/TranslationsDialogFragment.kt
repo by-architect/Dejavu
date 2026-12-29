@@ -16,7 +16,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
@@ -29,25 +28,18 @@ import mozilla.components.browser.state.selector.findCustomTab
 import mozilla.components.browser.state.selector.findTabOrCustomTabOrSelectedTab
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.translate.Language
-import mozilla.components.concept.engine.translate.TranslationError
-import mozilla.components.feature.downloads.FileSizeFormatter
 import mozilla.components.lib.state.ext.observeAsComposableState
-import mozilla.components.support.base.feature.ViewBoundFeatureWrapper
 import org.mozilla.fenix.GleanMetrics.Translations
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.dejavu.browser.shownPopupTheme
 import org.mozilla.fenix.dejavu.ui.LocalPopupTheme
-import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.openToBrowser
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.nimbus.FxNimbus
 import org.mozilla.fenix.settings.SupportUtils
 import org.mozilla.fenix.theme.FirefoxTheme
-import org.mozilla.fenix.translations.preferences.downloadlanguages.DownloadLanguageFileDialog
-import org.mozilla.fenix.translations.preferences.downloadlanguages.DownloadLanguageFileDialogType
-import org.mozilla.fenix.translations.preferences.downloadlanguages.DownloadLanguagesFeature
 
 /** The page to show when the translation dialog opens. */
 enum class TranslationsDialogAccessPoint {
@@ -63,13 +55,9 @@ class TranslationsDialogFragment : DialogFragment() {
     private val appStore: AppStore by lazy { requireComponents.appStore }
     private val browserStore: BrowserStore by lazy { requireComponents.core.store }
 
-    private val translationDialogBinding = ViewBoundFeatureWrapper<TranslationsDialogBinding>()
-    private val downloadLanguagesFeature = ViewBoundFeatureWrapper<DownloadLanguagesFeature>()
-
     private lateinit var translationsDialogStore: TranslationsDialogStore
 
     private var isTranslationInProgress: Boolean? = null
-    private var isDataSaverEnabledAndWifiDisabled = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -122,14 +110,18 @@ class TranslationsDialogFragment : DialogFragment() {
                     LaunchedEffect(Unit) { dismissDialog() }
                 }
 
-                var showDownloadLanguageFileDialog by remember {
-                    mutableStateOf(false)
-                }
-
-                var revertAlwaysTranslateLanguageCheckBox by remember {
-                    mutableStateOf(false)
-                }
                 CompositionLocalProvider(LocalPopupTheme provides shownPopupTheme(args.sessionId)) {
+                    val translate =
+                        rememberTranslationRequest(translationsDialogStore, args.sessionId) {
+                            if (!showTranslation) {
+                                translationsDialogStore.dispatch(
+                                    TranslationsDialogAction.UpdatePageSettingsValue(
+                                        TranslationPageSettingsOption.AlwaysTranslateLanguage(),
+                                        false,
+                                    )
+                                )
+                            }
+                        }
                     TranslationsAnimation(showMainPage = showTranslation) { showMainPage ->
                         if (showMainPage) {
                             TranslationsDialogContent(
@@ -140,10 +132,7 @@ class TranslationsDialogFragment : DialogFragment() {
                                     Translations.action.record(Translations.ActionExtra("page_settings"))
                                     showTranslation = false
                                 },
-                                onShowDownloadLanguageFileDialog = {
-                                    showDownloadLanguageFileDialog = true
-                                    revertAlwaysTranslateLanguageCheckBox = false
-                                },
+                                onTranslate = translate,
                             )
                         } else {
                             TranslationsOptionsDialogContent(
@@ -152,38 +141,7 @@ class TranslationsDialogFragment : DialogFragment() {
                                 isTranslated = translationsDialogState.isTranslated,
                                 initialFrom = translationsDialogState.initialFrom,
                                 onBackClicked = { showTranslation = true },
-                                onTranslate = {
-                                    translate(
-                                        translationsDialogState = translationsDialogState,
-                                        onShowDownloadLanguageFileDialog = {
-                                            showDownloadLanguageFileDialog = true
-                                            revertAlwaysTranslateLanguageCheckBox = true
-                                        },
-                                    )
-                                },
-                            )
-                        }
-                    }
-
-                    if (showDownloadLanguageFileDialog) {
-                        translationsDialogState.translationDownloadSize?.size?.let { fileSize ->
-                            DownloadLanguageFileDialog(
-                                fileSize = fileSize,
-                                fileSizeFormatter = requireComponents.core.fileSizeFormatter,
-                                onConfirmDownload = {
-                                    showDownloadLanguageFileDialog = false
-                                },
-                                onCancel = {
-                                    showDownloadLanguageFileDialog = false
-                                    if (revertAlwaysTranslateLanguageCheckBox) {
-                                        translationsDialogStore.dispatch(
-                                            TranslationsDialogAction.UpdatePageSettingsValue(
-                                                TranslationPageSettingsOption.AlwaysTranslateLanguage(),
-                                                false,
-                                            )
-                                        )
-                                    }
-                                },
+                                onTranslate = translate,
                             )
                         }
                     }
@@ -192,49 +150,13 @@ class TranslationsDialogFragment : DialogFragment() {
         }
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        translationDialogBinding.set(
-            feature =
-                TranslationsDialogBinding(
-                    browserStore = browserStore,
-                    sessionId = args.sessionId,
-                    translationsDialogStore = translationsDialogStore,
-                    getTranslatedPageTitle = { localizedFrom, localizedTo ->
-                        requireContext()
-                            .getString(
-                                R.string.translations_bottom_sheet_title_translation_completed,
-                                localizedFrom,
-                                localizedTo,
-                            )
-                    },
-                ),
-            owner = this,
-            view = view,
-        )
-        translationsDialogStore.dispatch(TranslationsDialogAction.InitTranslationsDialog)
-
-        downloadLanguagesFeature.set(
-            feature =
-                DownloadLanguagesFeature(
-                    context = requireContext(),
-                    wifiConnectionMonitor = requireContext().components.wifiConnectionMonitor,
-                    onDataSaverAndWifiChanged = {
-                        isDataSaverEnabledAndWifiDisabled = it
-                    },
-                ),
-            owner = this,
-            view = view,
-        )
-    }
-
     @Composable
     private fun TranslationsDialogContent(
         learnMoreUrl: String,
         showPageSettings: Boolean,
         translationsDialogState: TranslationsDialogState,
         onSettingClicked: () -> Unit,
-        onShowDownloadLanguageFileDialog: () -> Unit,
+        onTranslate: () -> Unit,
     ) {
         val localView = LocalView.current
 
@@ -246,12 +168,7 @@ class TranslationsDialogFragment : DialogFragment() {
             onDismiss = ::dismiss,
             onSettingClicked = onSettingClicked,
             onLearnMoreClicked = { openBrowserAndLoad(learnMoreUrl) },
-            onPositiveButtonClicked = {
-                translate(
-                    translationsDialogState = translationsDialogState,
-                    onShowDownloadLanguageFileDialog = onShowDownloadLanguageFileDialog,
-                )
-            },
+            onPositiveButtonClicked = onTranslate,
             onNegativeButtonClicked = {
                 if (translationsDialogState.isTranslated || translationsDialogState.isTranslationInProgress) {
                     @Suppress("DEPRECATION")
@@ -288,48 +205,6 @@ class TranslationsDialogFragment : DialogFragment() {
 
                 translationsDialogStore.dispatch(TranslationsDialogAction.UpdateToSelectedLanguage(toLanguage))
             },
-        )
-    }
-
-    private fun translate(
-        translationsDialogState: TranslationsDialogState? = null,
-        onShowDownloadLanguageFileDialog: () -> Unit,
-    ) {
-        if (translationsDialogState?.error is TranslationError.CouldNotLoadLanguagesError) {
-            translationsDialogStore.dispatch(TranslationsDialogAction.FetchSupportedLanguages)
-        } else {
-            if (
-                isDataSaverEnabledAndWifiDisabled &&
-                    !requireComponents.settings.ignoreTranslationsDataSaverWarning &&
-                    translationsDialogState?.translationDownloadSize != null
-            ) {
-                onShowDownloadLanguageFileDialog()
-            } else {
-                translationsDialogStore.dispatch(TranslationsDialogAction.TranslateAction)
-            }
-        }
-    }
-
-    @Composable
-    private fun DownloadLanguageFileDialog(
-        fileSize: Long,
-        fileSizeFormatter: FileSizeFormatter,
-        onConfirmDownload: () -> Unit,
-        onCancel: () -> Unit,
-    ) {
-        var checkBoxEnabled by remember { mutableStateOf(false) }
-        DownloadLanguageFileDialog(
-            downloadLanguageDialogType = DownloadLanguageFileDialogType.TranslationRequest,
-            fileSizeFormatter = fileSizeFormatter,
-            fileSize = fileSize,
-            isCheckBoxEnabled = checkBoxEnabled,
-            onSavingModeStateChange = { checkBoxEnabled = it },
-            onConfirmDownload = {
-                requireComponents.settings.ignoreTranslationsDataSaverWarning = checkBoxEnabled
-                onConfirmDownload()
-                translationsDialogStore.dispatch(TranslationsDialogAction.TranslateAction)
-            },
-            onCancel = { onCancel() },
         )
     }
 

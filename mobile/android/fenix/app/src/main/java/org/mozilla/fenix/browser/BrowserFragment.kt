@@ -368,32 +368,38 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler {
     }
 
     private fun initTranslationsUpdates(context: Context, rootView: View) {
-        translationsBannerIntegration.set(
-            feature =
-                TranslationsBannerIntegration(
-                    settings = context.components.settings,
-                    browserStore = context.components.core.store,
-                    browserScreenStore = browserScreenStore,
-                    binding = binding,
-                    onExpand = {
-                        val directions = BrowserFragmentDirections.actionBrowserFragmentToTranslationsDialogFragment()
-                        findNavController().navigateSafe(R.id.browserFragment, directions)
-                    },
-                ),
-            owner = this,
-            view = rootView,
-        )
+        val navController = findNavController()
+        val banner =
+            TranslationsBannerIntegration(
+                settings = context.components.settings,
+                browserStore = context.components.core.store,
+                browserScreenStore = browserScreenStore,
+                binding = binding,
+                onExpand = {
+                    val directions = BrowserFragmentDirections.actionBrowserFragmentToTranslationsDialogFragment()
+                    navController.navigateSafe(R.id.browserFragment, directions)
+                },
+            )
+        translationsBannerIntegration.set(feature = banner, owner = this, view = rootView)
 
         if (FxNimbus.features.translations.value().mainFlowToolbarEnabled) {
+            viewLifecycleOwner.lifecycleScope.launch {
+                navController.currentBackStackEntryFlow.collect { entry ->
+                    if (entry.destination.id == R.id.translationsDialogFragment) banner.dismissOffer()
+                }
+            }
             translationsBinding.set(
                 feature =
                     TranslationsBinding(
                         browserStore = rootView.context.components.core.store,
                         browserScreenStore = browserScreenStore,
                         appStore = rootView.context.components.appStore,
-                        onTranslationStatusUpdate = {},
+                        onOfferTranslation = { tab ->
+                            if (navController.currentDestination?.id == R.id.browserFragment) {
+                                banner.offerTranslation(tab)
+                            }
+                        },
                         onShowTranslationsDialog = ::openTranslationsDialogFromToolbar,
-                        navController = findNavController(),
                     ),
                 owner = this,
                 view = rootView,

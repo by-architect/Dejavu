@@ -5,8 +5,10 @@
 package org.mozilla.fenix.browser
 
 import android.view.View
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.stringResource
@@ -17,9 +19,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import mozilla.components.browser.state.selector.selectedTab
+import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.lib.state.ext.flowScoped
 import mozilla.components.lib.state.ext.observeAsComposableState
@@ -30,7 +36,11 @@ import org.mozilla.fenix.R
 import org.mozilla.fenix.browser.store.BrowserScreenState
 import org.mozilla.fenix.browser.store.BrowserScreenStore
 import org.mozilla.fenix.databinding.FragmentBrowserBinding
+import org.mozilla.fenix.dejavu.browser.TranslationOffer
+import org.mozilla.fenix.dejavu.browser.currentBarsLayout
+import org.mozilla.fenix.dejavu.browser.navigationBarRoomPadding
 import org.mozilla.fenix.theme.FirefoxTheme
+import org.mozilla.fenix.translations.TranslationOfferBar
 import org.mozilla.fenix.translations.TranslationToolbar
 import org.mozilla.fenix.utils.Settings
 
@@ -55,6 +65,7 @@ class TranslationsBannerIntegration(
 ) : AbstractBinding<BrowserScreenState>(browserScreenStore, mainDispatcher) {
 
     private var browserFlowScope: CoroutineScope? = null
+    private val offer = MutableStateFlow<TranslationOffer?>(null)
 
     private val translationsBanner: ComposeView?
         get() = (binding.root.findViewById<View>(R.id.translationsBanner) as? ComposeView)
@@ -64,37 +75,55 @@ class TranslationsBannerIntegration(
         closeBrowserFlowScope()
     }
 
+    /** Show a translation offer only while its page is selected. */
+    fun offerTranslation(tab: TabSessionState) {
+        offer.value = TranslationOffer(tab.id, tab.content.url)
+    }
+
+    /** Clear the offer when the user opens the full translation controls from any entry point. */
+    fun dismissOffer() {
+        offer.value = null
+    }
+
     override suspend fun onState(flow: Flow<BrowserScreenState>) {
         flow
-            .distinctUntilChangedBy { it.pageTranslationStatus.isTranslated }
-            .collect {
-                if (it.pageTranslationStatus.isTranslated) {
-                    observeFullScreenMediaState()
-                    getViewOrInflate().let { banner ->
-                        banner.isVisible = true
-                        banner.behavior =
-                            TranslationsBannerBehavior(
-                                context = banner.context,
-                                isAddressBarAtBottom = settings.shouldUseBottomToolbar,
-                                isNavBarShown = settings.shouldUseExpandedToolbar,
-                            )
-                    }
-                } else {
-                    closeBrowserFlowScope()
+            .map { it.pageTranslationStatus.isTranslated }
+            .distinctUntilChanged()
+            .combine(offer, ::Pair)
+            .collect { (translated, page) ->
+                closeBrowserFlowScope()
+                if (!translated && page == null) {
                     // Ensure we're not inflating the stub just to hide it.
                     dismissBanner()
+                    return@collect
                 }
+                val banner = getViewOrInflate()
+                banner.behavior =
+                    TranslationsBannerBehavior(
+                        context = banner.context,
+                        isAddressBarAtBottom = settings.shouldUseBottomToolbar,
+                        isNavBarShown = settings.shouldUseExpandedToolbar,
+                    )
+                banner.setContent { TranslationsBannerHost(page) }
+                observePage(page)
             }
     }
 
-    private fun observeFullScreenMediaState() {
+    private fun observePage(page: TranslationOffer?) {
         browserFlowScope =
             browserStore.flowScoped(dispatcher = mainDispatcher) { flow ->
                 flow
-                    .map { state -> state.selectedTab?.mediaSessionState }
-                    .distinctUntilChangedBy { it?.fullscreen }
-                    .collect { mediaSessionState ->
-                        val isInFullScreen = mediaSessionState?.fullscreen == true
+                    .onEach { state ->
+                        if (page != null && !page.isCurrent(state)) {
+                            offer.compareAndSet(page, null)
+                        }
+                    }
+                    .map { state ->
+                        val tab = state.selectedTab
+                        tab?.mediaSessionState?.fullscreen == true || tab?.content?.fullScreen == true
+                    }
+                    .distinctUntilChanged()
+                    .collect { isInFullScreen ->
                         translationsBanner?.apply {
                             isVisible = !isInFullScreen
                             if (!isInFullScreen) {
@@ -119,49 +148,45 @@ class TranslationsBannerIntegration(
     }
 
     @Composable
-    private fun TranslationsBannerHost() {
-        val sourceLanguage =
-            browserScreenStore
-                .observeAsComposableState {
-                    it.pageTranslationStatus.fromSelectedLanguage?.localizedDisplayName ?: ""
-                }
-                .value
-        val targetLanguage =
-            browserScreenStore
-                .observeAsComposableState {
-                    it.pageTranslationStatus.toSelectedLanguage?.localizedDisplayName ?: ""
-                }
-                .value
-
+    private fun TranslationsBannerHost(page: TranslationOffer?) {
         val keyboardState by keyboardAsState()
-        val isKeyboardVisible = keyboardState == KeyboardState.Opened
+        if (keyboardState == KeyboardState.Opened) return
 
-        if (!isKeyboardVisible) {
-            FirefoxTheme {
-                TranslationToolbar(
-                    label =
-                        stringResource(
-                            R.string.translation_toolbar_translated_from_and_to,
-                            sourceLanguage,
-                            targetLanguage,
-                        ),
-                    onExpand = onExpand,
-                    onClose = {
-                        closeBrowserFlowScope()
-                        dismissBanner()
-                    },
-                )
+        FirefoxTheme {
+            val padding = if (currentBarsLayout().hasBarBelowPages) Modifier else Modifier.navigationBarRoomPadding()
+            Box(modifier = padding) {
+                if (page != null) {
+                    TranslationOfferBar(
+                        page = page,
+                        browserStore = browserStore,
+                        settings = settings,
+                        onExpand = onExpand,
+                        onClose = ::dismissOffer,
+                    )
+                } else {
+                    val status by browserScreenStore.observeAsComposableState { it.pageTranslationStatus }
+                    TranslationToolbar(
+                        label =
+                            stringResource(
+                                R.string.translation_toolbar_translated_from_and_to,
+                                status.fromSelectedLanguage?.localizedDisplayName.orEmpty(),
+                                status.toSelectedLanguage?.localizedDisplayName.orEmpty(),
+                            ),
+                        onExpand = onExpand,
+                        onClose = {
+                            closeBrowserFlowScope()
+                            dismissBanner()
+                        },
+                    )
+                }
             }
         }
     }
 
-    private fun getViewOrInflate() =
-        binding.root.findViewById(R.id.translationsBanner)
-            ?: binding.translationsBannerStub.inflate().also {
-                (it as? ComposeView)?.apply {
-                    setContent { TranslationsBannerHost() }
-                    setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-                }
+    private fun getViewOrInflate(): ComposeView =
+        translationsBanner
+            ?: (binding.translationsBannerStub.inflate() as ComposeView).apply {
+                setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             }
 
     private var View.behavior: CoordinatorLayout.Behavior<View>?
