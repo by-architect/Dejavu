@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Lägg till bokmärke</string>
     <string name="dejavu_menu_edit_bookmark">Redigera bokmärke</string>
     <string name="dejavu_menu_desktop_site">Webbplats för datorer</string>
+    <string name="dejavu_menu_page_zoom">Sidzoom</string>
     <string name="dejavu_menu_extensions">Tillägg</string>
     <string name="dejavu_menu_manage_extensions">Hantera tillägg</string>
     <string name="dejavu_menu_passwords">Lösenord</string>

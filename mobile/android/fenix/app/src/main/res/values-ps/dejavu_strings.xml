@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">یادنښه کول</string>
     <string name="dejavu_menu_edit_bookmark">یادنښه سمول</string>
     <string name="dejavu_menu_desktop_site">ډېسکټاپ سایټ</string>
+    <string name="dejavu_menu_page_zoom">د پاڼې لویوالی</string>
     <string name="dejavu_menu_extensions">وروستاړي</string>
     <string name="dejavu_menu_manage_extensions">وروستاړي اداره کول</string>
     <string name="dejavu_menu_passwords">پاسورډونه</string>

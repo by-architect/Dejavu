@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">Guardar en marcadores</string>
     <string name="dejavu_menu_edit_bookmark">Editar marcador</string>
     <string name="dejavu_menu_desktop_site">Sitio de escritorio</string>
+    <string name="dejavu_menu_page_zoom">Zoom de página</string>
     <string name="dejavu_menu_extensions">Extensiones</string>
     <string name="dejavu_menu_manage_extensions">Administrar extensiones</string>
     <string name="dejavu_menu_passwords">Contraseñas</string>

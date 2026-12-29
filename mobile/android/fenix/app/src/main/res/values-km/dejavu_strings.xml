@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">ចំណាំ</string>
     <string name="dejavu_menu_edit_bookmark">កែសម្រួលចំណាំ</string>
     <string name="dejavu_menu_desktop_site">គេហទំព័រលើកុំព្យូទ័រ</string>
+    <string name="dejavu_menu_page_zoom">ពង្រីកទំព័រ</string>
     <string name="dejavu_menu_extensions">ផ្នែកបន្ថែម</string>
     <string name="dejavu_menu_manage_extensions">គ្រប់គ្រងផ្នែកបន្ថែម</string>
     <string name="dejavu_menu_passwords">ពាក្យសម្ងាត់</string>

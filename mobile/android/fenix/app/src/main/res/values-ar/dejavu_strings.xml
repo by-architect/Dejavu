@@ -181,6 +181,7 @@
     <string name="dejavu_menu_bookmark_page">إضافة إلى العلامات</string>
     <string name="dejavu_menu_edit_bookmark">تعديل العلامة</string>
     <string name="dejavu_menu_desktop_site">نسخة سطح مكتب</string>
+    <string name="dejavu_menu_page_zoom">تكبير الصفحة وتصغيرها</string>
     <string name="dejavu_menu_extensions">الامتدادات</string>
     <string name="dejavu_menu_manage_extensions">إدارة الامتدادات</string>
     <string name="dejavu_menu_passwords">كلمات المرور</string>

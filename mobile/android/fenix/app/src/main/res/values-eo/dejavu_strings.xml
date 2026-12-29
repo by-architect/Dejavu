@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Legosigni</string>
     <string name="dejavu_menu_edit_bookmark">Redakti legosignon</string>
     <string name="dejavu_menu_desktop_site">Skribotabla retejo</string>
+    <string name="dejavu_menu_page_zoom">Paĝa skalo</string>
     <string name="dejavu_menu_extensions">Etendaĵoj</string>
     <string name="dejavu_menu_manage_extensions">Administri etendaĵojn</string>
     <string name="dejavu_menu_passwords">Pasvortoj</string>

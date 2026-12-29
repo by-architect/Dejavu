@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Ajouter aux marque-pages</string>
     <string name="dejavu_menu_edit_bookmark">Modifier le marque-page</string>
     <string name="dejavu_menu_desktop_site">Version ordinateur</string>
+    <string name="dejavu_menu_page_zoom">Zoom de la page</string>
     <string name="dejavu_menu_extensions">Extensions</string>
     <string name="dejavu_menu_manage_extensions">Gérer les extensions</string>
     <string name="dejavu_menu_passwords">Mots de passe</string>

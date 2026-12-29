@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Įtraukti į adresyną</string>
     <string name="dejavu_menu_edit_bookmark">Redaguoti adresyno įrašą</string>
     <string name="dejavu_menu_desktop_site">Komp. svetainė</string>
+    <string name="dejavu_menu_page_zoom">Puslapio mastelis</string>
     <string name="dejavu_menu_extensions">Plėtiniai</string>
     <string name="dejavu_menu_manage_extensions">Tvarkyti plėtinius</string>
     <string name="dejavu_menu_passwords">Slaptažodžiai</string>

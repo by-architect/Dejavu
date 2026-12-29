@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Добавяне в отметки</string>
     <string name="dejavu_menu_edit_bookmark">Редактиране на отметка</string>
     <string name="dejavu_menu_desktop_site">Настолна версия</string>
+    <string name="dejavu_menu_page_zoom">Мащаб на страницата</string>
     <string name="dejavu_menu_extensions">Разширения</string>
     <string name="dejavu_menu_manage_extensions">Управление на разширения</string>
     <string name="dejavu_menu_passwords">Пароли</string>

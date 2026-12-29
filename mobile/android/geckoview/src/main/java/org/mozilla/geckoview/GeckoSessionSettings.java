@@ -330,6 +330,8 @@ public final class GeckoSessionSettings implements Parcelable {
           false,
           Arrays.asList(VIEWPORT_MODE_MOBILE, VIEWPORT_MODE_DESKTOP));
 
+  private static final Key<Integer> PAGE_ZOOM = new Key<>("pageZoom");
+
   /** Key to specify which display-mode we should use. */
   private static final Key<Integer> DISPLAY_MODE =
       new Key<Integer>(
@@ -407,6 +409,7 @@ public final class GeckoSessionSettings implements Parcelable {
     mBundle.putInt(USER_AGENT_MODE.name, USER_AGENT_MODE_MOBILE);
     mBundle.putString(USER_AGENT_OVERRIDE.name, null);
     mBundle.putInt(VIEWPORT_MODE.name, VIEWPORT_MODE_MOBILE);
+    mBundle.putInt(PAGE_ZOOM.name, 100);
     mBundle.putInt(DISPLAY_MODE.name, DISPLAY_MODE_BROWSER);
     mBundle.putString(CONTEXT_ID.name, null);
     mBundle.putString(UNSAFE_CONTEXT_ID.name, null);
@@ -574,6 +577,23 @@ public final class GeckoSessionSettings implements Parcelable {
    */
   public void setViewportMode(@ViewportMode final int value) {
     setInt(VIEWPORT_MODE, value);
+  }
+
+  /**
+   * Dejavu: scale the entire page, including its layout.
+   *
+   * @param percent Zoom percentage between 50 and 200.
+   */
+  public void setPageZoom(final int percent) {
+    if (percent < 50 || percent > 200) {
+      throw new IllegalArgumentException("Page zoom must be between 50 and 200 percent");
+    }
+    setInt(PAGE_ZOOM, percent);
+  }
+
+  /** @return The page zoom in percent, initially 100. */
+  public int getPageZoom() {
+    return getInt(PAGE_ZOOM);
   }
 
   private void setInt(final Key<Integer> key, final int value) {

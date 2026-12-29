@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Lisa järjehoidjatesse</string>
     <string name="dejavu_menu_edit_bookmark">Muuda järjehoidjat</string>
     <string name="dejavu_menu_desktop_site">Töölaua versioon</string>
+    <string name="dejavu_menu_page_zoom">Lehe suum</string>
     <string name="dejavu_menu_extensions">Lisad</string>
     <string name="dejavu_menu_manage_extensions">Halda lisasid</string>
     <string name="dejavu_menu_passwords">Paroolid</string>

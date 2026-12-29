@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">അടയാളപ്പെടുത്തുക</string>
     <string name="dejavu_menu_edit_bookmark">അടയാളക്കുറിപ്പ് തിരുത്തുക</string>
     <string name="dejavu_menu_desktop_site">ഉപരിഫലക സൈറ്റു്</string>
+    <string name="dejavu_menu_page_zoom">പേജ് സൂം</string>
     <string name="dejavu_menu_extensions">വിപുലീകരണങ്ങൾ</string>
     <string name="dejavu_menu_manage_extensions">വിപുലീകരണങ്ങൾ കൈകാര്യം ചെയ്യുക</string>
     <string name="dejavu_menu_passwords">ഒളിവാക്കുകൾ</string>

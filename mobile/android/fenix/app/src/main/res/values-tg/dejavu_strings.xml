@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Хатбарак кардан</string>
     <string name="dejavu_menu_edit_bookmark">Таҳрири хатбарак</string>
     <string name="dejavu_menu_desktop_site">Барои компютери мизи корӣ</string>
+    <string name="dejavu_menu_page_zoom">Миқёси саҳифа</string>
     <string name="dejavu_menu_extensions">Васеъшавиҳо</string>
     <string name="dejavu_menu_manage_extensions">Идора кардани васеъшавиҳо</string>
     <string name="dejavu_menu_passwords">Ниҳонвожаҳо</string>

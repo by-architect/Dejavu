@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Betbelgi qoyıw</string>
     <string name="dejavu_menu_edit_bookmark">Betbelgini óńlew</string>
     <string name="dejavu_menu_desktop_site">Sayttıń kompyuter versiyası</string>
+    <string name="dejavu_menu_page_zoom">Bet masshtabı</string>
     <string name="dejavu_menu_extensions">Keńeytiwler</string>
     <string name="dejavu_menu_manage_extensions">Keńeytiwlerdi basqarıw</string>
     <string name="dejavu_menu_passwords">Paroller</string>

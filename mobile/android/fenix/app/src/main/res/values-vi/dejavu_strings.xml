@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">Đánh dấu trang</string>
     <string name="dejavu_menu_edit_bookmark">Chỉnh sửa dấu trang</string>
     <string name="dejavu_menu_desktop_site">Trang web cho máy tính</string>
+    <string name="dejavu_menu_page_zoom">Thu phóng trang</string>
     <string name="dejavu_menu_extensions">Tiện ích</string>
     <string name="dejavu_menu_manage_extensions">Quản lý tiện ích</string>
     <string name="dejavu_menu_passwords">Mật khẩu</string>

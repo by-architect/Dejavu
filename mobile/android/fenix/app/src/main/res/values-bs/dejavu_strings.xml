@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">Dodaj u oznake</string>
     <string name="dejavu_menu_edit_bookmark">Uredi oznaku</string>
     <string name="dejavu_menu_desktop_site">Desktop stranica</string>
+    <string name="dejavu_menu_page_zoom">Zumiranje stranice</string>
     <string name="dejavu_menu_extensions">Ekstenzije</string>
     <string name="dejavu_menu_manage_extensions">Upravljaj ekstenzijama</string>
     <string name="dejavu_menu_passwords">Lozinke</string>

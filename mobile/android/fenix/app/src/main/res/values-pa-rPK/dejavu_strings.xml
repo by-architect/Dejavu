@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">بُک مارک کرو</string>
     <string name="dejavu_menu_edit_bookmark">بُک مارک ایڈٹ کرو</string>
     <string name="dejavu_menu_desktop_site">ڈیسک‌ٹاپ سائٹ</string>
+    <string name="dejavu_menu_page_zoom">صفحے دا زوم</string>
     <string name="dejavu_menu_extensions">پھیلاؤ</string>
     <string name="dejavu_menu_manage_extensions">پھیلاؤ منیج کرو</string>
     <string name="dejavu_menu_passwords">پاس‌ورڈ</string>

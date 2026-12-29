@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Segnelibri</string>
     <string name="dejavu_menu_edit_bookmark">Modifiche segnelibri</string>
     <string name="dejavu_menu_desktop_site">Sît par scritori</string>
+    <string name="dejavu_menu_page_zoom">Ingrandiment de pagjine</string>
     <string name="dejavu_menu_extensions">Estensions</string>
     <string name="dejavu_menu_manage_extensions">Gjestìs estensions</string>
     <string name="dejavu_menu_passwords">Passwords</string>

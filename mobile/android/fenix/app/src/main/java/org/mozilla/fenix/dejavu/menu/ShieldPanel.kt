@@ -873,6 +873,7 @@ private fun ClearSiteDataDialog(host: String, onDismiss: () -> Unit, onCleared: 
                         ),
                         host = domain,
                     )
+                    fenix.settings.pageZoom.clear(fenix.core.store.state, domain)
                     onDismiss()
                     onCleared()
                 },

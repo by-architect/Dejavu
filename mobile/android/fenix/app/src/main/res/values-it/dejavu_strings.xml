@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Aggiungi ai segnalibri</string>
     <string name="dejavu_menu_edit_bookmark">Modifica segnalibro</string>
     <string name="dejavu_menu_desktop_site">Sito desktop</string>
+    <string name="dejavu_menu_page_zoom">Zoom pagina</string>
     <string name="dejavu_menu_extensions">Estensioni</string>
     <string name="dejavu_menu_manage_extensions">Gestisci estensioni</string>
     <string name="dejavu_menu_passwords">Password</string>

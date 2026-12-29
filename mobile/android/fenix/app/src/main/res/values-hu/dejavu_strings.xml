@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Könyvjelző</string>
     <string name="dejavu_menu_edit_bookmark">Könyvjelző szerkesztése</string>
     <string name="dejavu_menu_desktop_site">Asztali oldal</string>
+    <string name="dejavu_menu_page_zoom">Oldal nagyítása</string>
     <string name="dejavu_menu_extensions">Kiegészítők</string>
     <string name="dejavu_menu_manage_extensions">Kiegészítők kezelése</string>
     <string name="dejavu_menu_passwords">Jelszavak</string>

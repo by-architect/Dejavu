@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Segnapagina</string>
     <string name="dejavu_menu_edit_bookmark">Modifitgar il segnapagina</string>
     <string name="dejavu_menu_desktop_site">Per visur grond</string>
+    <string name="dejavu_menu_page_zoom">Zoom da la pagina</string>
     <string name="dejavu_menu_extensions">Extensiuns</string>
     <string name="dejavu_menu_manage_extensions">Administrar las extensiuns</string>
     <string name="dejavu_menu_passwords">Pleds-clav</string>

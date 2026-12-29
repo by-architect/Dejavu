@@ -374,6 +374,7 @@ private fun MoreMenuContent(
             return@MoreMenuSheet
         }
 
+        PageZoomRow(fenix.settings.pageZoom, current, fenix.core.store)
         MoreMenu(
             rows = remember(rowKeys, customActions) { MoreMenuLayout.resolve(rowKeys, customActions) }
                 .map { it.forSplitWays(state.splitWays, state.isSplit) }

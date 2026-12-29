@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">북마크</string>
     <string name="dejavu_menu_edit_bookmark">북마크 편집</string>
     <string name="dejavu_menu_desktop_site">데스크톱 사이트</string>
+    <string name="dejavu_menu_page_zoom">페이지 확대/축소</string>
     <string name="dejavu_menu_extensions">확장 기능</string>
     <string name="dejavu_menu_manage_extensions">확장 기능 관리</string>
     <string name="dejavu_menu_passwords">비밀번호</string>

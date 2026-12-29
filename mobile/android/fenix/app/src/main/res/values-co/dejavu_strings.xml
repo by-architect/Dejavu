@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Indettà</string>
     <string name="dejavu_menu_edit_bookmark">Mudificà l\'indetta</string>
     <string name="dejavu_menu_desktop_site">Versione urdinatore</string>
+    <string name="dejavu_menu_page_zoom">Zoom di a pagina</string>
     <string name="dejavu_menu_extensions">Estensioni</string>
     <string name="dejavu_menu_manage_extensions">Gestisce l\'estensioni</string>
     <string name="dejavu_menu_passwords">Parolle d\'intesa</string>

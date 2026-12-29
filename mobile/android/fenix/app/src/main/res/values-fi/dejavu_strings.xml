@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Kirjanmerkki</string>
     <string name="dejavu_menu_edit_bookmark">Muokkaa kirjanmerkkiä</string>
     <string name="dejavu_menu_desktop_site">Työpöytäsivusto</string>
+    <string name="dejavu_menu_page_zoom">Sivun zoomaus</string>
     <string name="dejavu_menu_extensions">Laajennukset</string>
     <string name="dejavu_menu_manage_extensions">Hallitse laajennuksia</string>
     <string name="dejavu_menu_passwords">Salasanat</string>

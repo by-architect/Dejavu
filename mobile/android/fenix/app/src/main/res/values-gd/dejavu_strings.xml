@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Comharra-lìn</string>
     <string name="dejavu_menu_edit_bookmark">Deasaich an comharra-lìn</string>
     <string name="dejavu_menu_desktop_site">An tionndadh desktop</string>
+    <string name="dejavu_menu_page_zoom">Sùm na duilleige</string>
     <string name="dejavu_menu_extensions">Leudachain</string>
     <string name="dejavu_menu_manage_extensions">Stiùirich na leudachain</string>
     <string name="dejavu_menu_passwords">Faclan-faire</string>

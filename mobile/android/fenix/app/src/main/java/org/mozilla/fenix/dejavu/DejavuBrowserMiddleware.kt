@@ -78,6 +78,7 @@ fun dejavuBrowserMiddleware(context: Context): List<Middleware<BrowserState, Bro
         SplitViewMiddleware(),
         VisitOriginsMiddleware(VisitOrigins.get(context), isVisited),
         WorkspaceHistoryMiddleware(),
+        context.components.settings.pageZoom,
         TabSleepMiddleware(),
         UBlockOriginPromptMiddleware(),
     )

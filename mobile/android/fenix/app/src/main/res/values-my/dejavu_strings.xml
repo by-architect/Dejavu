@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">စာမှတ်တင်ရန်</string>
     <string name="dejavu_menu_edit_bookmark">စာမှတ် တည်းဖြတ်ရန်</string>
     <string name="dejavu_menu_desktop_site">Desktop site</string>
+    <string name="dejavu_menu_page_zoom">စာမျက်နှာ ချဲ့/ချုံ့</string>
     <string name="dejavu_menu_extensions">ထပ်ဆောင်းများ</string>
     <string name="dejavu_menu_manage_extensions">ထပ်ဆောင်းများ စီမံရန်</string>
     <string name="dejavu_menu_passwords">စကားဝှက်များ</string>

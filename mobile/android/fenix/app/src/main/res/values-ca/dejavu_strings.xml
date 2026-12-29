@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">Desa a les adreces d\'interès</string>
     <string name="dejavu_menu_edit_bookmark">Edita l\'adreça d\'interès</string>
     <string name="dejavu_menu_desktop_site">Lloc d\'escriptori</string>
+    <string name="dejavu_menu_page_zoom">Zoom de la pàgina</string>
     <string name="dejavu_menu_extensions">Extensions</string>
     <string name="dejavu_menu_manage_extensions">Gestiona les extensions</string>
     <string name="dejavu_menu_passwords">Contrasenyes</string>

@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Кыстыргыч кую</string>
     <string name="dejavu_menu_edit_bookmark">Кыстыргычны төзәтү</string>
     <string name="dejavu_menu_desktop_site">Сайтның компьютер версиясе</string>
+    <string name="dejavu_menu_page_zoom">Бит масштабы</string>
     <string name="dejavu_menu_extensions">Киңәйтүләр</string>
     <string name="dejavu_menu_manage_extensions">Киңәйтүләрне идарә итү</string>
     <string name="dejavu_menu_passwords">Серсүзләр</string>

@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Lesezeichen hinzufügen</string>
     <string name="dejavu_menu_edit_bookmark">Lesezeichen bearbeiten</string>
     <string name="dejavu_menu_desktop_site">Desktop-Website</string>
+    <string name="dejavu_menu_page_zoom">Seitenzoom</string>
     <string name="dejavu_menu_extensions">Erweiterungen</string>
     <string name="dejavu_menu_manage_extensions">Erweiterungen verwalten</string>
     <string name="dejavu_menu_passwords">Passwörter</string>

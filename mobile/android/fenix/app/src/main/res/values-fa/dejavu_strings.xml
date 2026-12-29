@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">افزودن به نشانک‌ها</string>
     <string name="dejavu_menu_edit_bookmark">ویرایش نشانک</string>
     <string name="dejavu_menu_desktop_site">سایت مخصوص رایانه</string>
+    <string name="dejavu_menu_page_zoom">بزرگ‌نمایی صفحه</string>
     <string name="dejavu_menu_extensions">افزونه‌ها</string>
     <string name="dejavu_menu_manage_extensions">مدیریت افزونه‌ها</string>
     <string name="dejavu_menu_passwords">گذرواژه‌ها</string>

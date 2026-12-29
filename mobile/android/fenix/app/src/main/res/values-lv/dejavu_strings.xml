@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">Pievienot grāmatzīmēm</string>
     <string name="dejavu_menu_edit_bookmark">Rediģēt grāmatzīmi</string>
     <string name="dejavu_menu_desktop_site">Vietne datoram</string>
+    <string name="dejavu_menu_page_zoom">Lapas mērogs</string>
     <string name="dejavu_menu_extensions">Paplašinājumi</string>
     <string name="dejavu_menu_manage_extensions">Pārvaldīt paplašinājumus</string>
     <string name="dejavu_menu_passwords">Paroles</string>

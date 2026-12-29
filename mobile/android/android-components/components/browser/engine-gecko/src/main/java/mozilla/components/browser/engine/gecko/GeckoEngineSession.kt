@@ -568,6 +568,11 @@ class GeckoEngineSession(
         )
     }
 
+    /** Dejavu: zoom the page and its layout in this session. */
+    fun setPageZoom(percent: Int) {
+        geckoSession.settings.pageZoom = percent
+    }
+
     /** See [EngineSession.settings] */
     override fun toggleDesktopMode(enable: Boolean, reload: Boolean) {
         val currentMode = geckoSession.settings.userAgentMode

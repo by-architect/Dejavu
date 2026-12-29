@@ -1586,6 +1586,23 @@ class NavigationDelegateTest : BaseSessionTest() {
 
     @WithDisplay(width = 600, height = 200)
     @Test
+    fun pageZoomChangesLayoutWidth() {
+        mainSession.loadTestPath(VIEWPORT_PATH)
+        mainSession.waitForPageStop()
+        val original = mainSession.evaluateJS("window.innerWidth") as Double
+        for (percent in listOf(50, 200, 100)) {
+            mainSession.evaluateJS(
+                "window.resized = new Promise(resolve => " +
+                    "window.addEventListener('resize', () => resolve(window.innerWidth), { once: true })); void 0",
+            )
+            mainSession.settings.pageZoom = percent
+            val width = mainSession.waitForJS("window.resized") as Double
+            assertThat("Layout width at $percent%", width, closeTo(original * 100 / percent, 2.0))
+        }
+    }
+
+    @WithDisplay(width = 600, height = 200)
+    @Test
     fun viewportMode() {
         mainSession.loadTestPath(VIEWPORT_PATH)
         sessionRule.waitForPageStop()

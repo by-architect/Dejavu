@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">පොත්යොමු කරන්න</string>
     <string name="dejavu_menu_edit_bookmark">පොත්යොමුව සංස්කරණය කරන්න</string>
     <string name="dejavu_menu_desktop_site">වැඩතල අඩවිය</string>
+    <string name="dejavu_menu_page_zoom">පිටුවේ විශාලනය</string>
     <string name="dejavu_menu_extensions">දිගු</string>
     <string name="dejavu_menu_manage_extensions">දිගු කළමනාකරණය කරන්න</string>
     <string name="dejavu_menu_passwords">මුරපද</string>

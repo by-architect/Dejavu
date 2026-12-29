@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Σελιδοδείκτης</string>
     <string name="dejavu_menu_edit_bookmark">Επεξεργασία σελιδοδείκτη</string>
     <string name="dejavu_menu_desktop_site">Έκδοση υπολογιστή</string>
+    <string name="dejavu_menu_page_zoom">Ζουμ σελίδας</string>
     <string name="dejavu_menu_extensions">Επεκτάσεις</string>
     <string name="dejavu_menu_manage_extensions">Διαχείριση επεκτάσεων</string>
     <string name="dejavu_menu_passwords">Κωδικοί πρόσβασης</string>

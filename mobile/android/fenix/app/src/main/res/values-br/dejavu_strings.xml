@@ -180,6 +180,7 @@
     <string name="dejavu_menu_bookmark_page">Sined</string>
     <string name="dejavu_menu_edit_bookmark">Kemmañ ar sined</string>
     <string name="dejavu_menu_desktop_site">Lec’hienn urzhiataer</string>
+    <string name="dejavu_menu_page_zoom">Zoum ar bajenn</string>
     <string name="dejavu_menu_extensions">Askouezhioù</string>
     <string name="dejavu_menu_manage_extensions">Merañ an askouezhioù</string>
     <string name="dejavu_menu_passwords">Gerioù-tremen</string>

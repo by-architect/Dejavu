@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">ਬੁੱਕਮਾਰਕ ਕਰੋ</string>
     <string name="dejavu_menu_edit_bookmark">ਬੁੱਕਮਾਰਕ ਸੋਧੋ</string>
     <string name="dejavu_menu_desktop_site">ਡੈਸਕਟਾਪ ਸਾਈਟ</string>
+    <string name="dejavu_menu_page_zoom">ਸਫ਼ਾ ਜ਼ੂਮ</string>
     <string name="dejavu_menu_extensions">ਇਕਸਟੈਨਸ਼ਨਾਂ</string>
     <string name="dejavu_menu_manage_extensions">ਇਕਸਟੈਨਸ਼ਨਾਂ ਦਾ ਇੰਤਜ਼ਾਮ ਕਰੋ</string>
     <string name="dejavu_menu_passwords">ਪਾਸਵਰਡ</string>

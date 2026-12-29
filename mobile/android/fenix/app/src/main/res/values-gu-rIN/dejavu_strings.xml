@@ -229,6 +229,7 @@
     <string name="dejavu_menu_bookmark_page">બુકમાર્ક કરો</string>
     <string name="dejavu_menu_edit_bookmark">બુકમાર્કમાં ફેરફાર કરો</string>
     <string name="dejavu_menu_desktop_site">ડેસ્કટોપ સાઇટ</string>
+    <string name="dejavu_menu_page_zoom">પૃષ્ઠનું ઝૂમ</string>
     <string name="dejavu_menu_extensions">એક્સટેન્શન</string>
     <string name="dejavu_menu_manage_extensions">એક્સટેન્શનનું સંચાલન કરો</string>
     <string name="dejavu_menu_passwords">પાસવર્ડ</string>

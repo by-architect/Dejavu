@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Dodaj med zaznamke</string>
     <string name="dejavu_menu_edit_bookmark">Uredi zaznamek</string>
     <string name="dejavu_menu_desktop_site">Stran za namizja</string>
+    <string name="dejavu_menu_page_zoom">Povečava strani</string>
     <string name="dejavu_menu_extensions">Razširitve</string>
     <string name="dejavu_menu_manage_extensions">Upravljaj razširitve</string>
     <string name="dejavu_menu_passwords">Gesla</string>

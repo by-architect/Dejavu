@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">เพิ่มที่คั่นหน้า</string>
     <string name="dejavu_menu_edit_bookmark">แก้ไขที่คั่นหน้า</string>
     <string name="dejavu_menu_desktop_site">ไซต์เดสก์ท็อป</string>
+    <string name="dejavu_menu_page_zoom">ซูมหน้าเว็บ</string>
     <string name="dejavu_menu_extensions">ส่วนขยาย</string>
     <string name="dejavu_menu_manage_extensions">จัดการส่วนขยาย</string>
     <string name="dejavu_menu_passwords">รหัสผ่าน</string>

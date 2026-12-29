@@ -180,6 +180,7 @@
     <string name="dejavu_menu_bookmark_page">Leabharmharc</string>
     <string name="dejavu_menu_edit_bookmark">Cuir an leabharmharc in eagar</string>
     <string name="dejavu_menu_desktop_site">Suíomh deisce</string>
+    <string name="dejavu_menu_page_zoom">Zúm leathanaigh</string>
     <string name="dejavu_menu_extensions">Eisínteachtaí</string>
     <string name="dejavu_menu_manage_extensions">Bainistigh eisínteachtaí</string>
     <string name="dejavu_menu_passwords">Focail Faire</string>

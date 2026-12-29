@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Бетбелгі қою</string>
     <string name="dejavu_menu_edit_bookmark">Бетбелгіні түзету</string>
     <string name="dejavu_menu_desktop_site">Жұмыс үстелі сайты</string>
+    <string name="dejavu_menu_page_zoom">Бет масштабы</string>
     <string name="dejavu_menu_extensions">Кеңейтулер</string>
     <string name="dejavu_menu_manage_extensions">Кеңейтулерді басқару</string>
     <string name="dejavu_menu_passwords">Парольдер</string>

@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">புத்தகக்குறி இடு</string>
     <string name="dejavu_menu_edit_bookmark">புத்தகக்குறியைத் திருத்து</string>
     <string name="dejavu_menu_desktop_site">மேசைக்கணினி தளம்</string>
+    <string name="dejavu_menu_page_zoom">பக்க அளவு</string>
     <string name="dejavu_menu_extensions">நீட்சிகள்</string>
     <string name="dejavu_menu_manage_extensions">நீட்சிகளை நிர்வகி</string>
     <string name="dejavu_menu_passwords">கடவுச்சொற்கள்</string>

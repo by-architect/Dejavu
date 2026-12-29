@@ -229,6 +229,7 @@
     <string name="dejavu_menu_bookmark_page">বুকমার্ক করুন</string>
     <string name="dejavu_menu_edit_bookmark">বুকমার্ক সম্পাদনা করুন</string>
     <string name="dejavu_menu_desktop_site">ডেস্কটপ সাইট</string>
+    <string name="dejavu_menu_page_zoom">পাতার জুম</string>
     <string name="dejavu_menu_extensions">এক্সটেনশন</string>
     <string name="dejavu_menu_manage_extensions">এক্সটেনশন পরিচালনা করুন</string>
     <string name="dejavu_menu_passwords">পাসওয়ার্ড</string>

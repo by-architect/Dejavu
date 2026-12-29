@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">הוספה לסימניות</string>
     <string name="dejavu_menu_edit_bookmark">עריכת הסימנייה</string>
     <string name="dejavu_menu_desktop_site">אתר למחשבים</string>
+    <string name="dejavu_menu_page_zoom">גודל הדף</string>
     <string name="dejavu_menu_extensions">הרחבות</string>
     <string name="dejavu_menu_manage_extensions">ניהול הרחבות</string>
     <string name="dejavu_menu_passwords">ססמאות</string>

@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">სანიშნად დამატება</string>
     <string name="dejavu_menu_edit_bookmark">სანიშნის ჩასწორება</string>
     <string name="dejavu_menu_desktop_site">სრული საიტი</string>
+    <string name="dejavu_menu_page_zoom">გვერდის მასშტაბი</string>
     <string name="dejavu_menu_extensions">გაფართოებები</string>
     <string name="dejavu_menu_manage_extensions">გაფართოებების მართვა</string>
     <string name="dejavu_menu_passwords">პაროლები</string>

@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Dodaj zakładkę</string>
     <string name="dejavu_menu_edit_bookmark">Edytuj zakładkę</string>
     <string name="dejavu_menu_desktop_site">Wersja na komputery</string>
+    <string name="dejavu_menu_page_zoom">Powiększenie strony</string>
     <string name="dejavu_menu_extensions">Rozszerzenia</string>
     <string name="dejavu_menu_manage_extensions">Zarządzaj rozszerzeniami</string>
     <string name="dejavu_menu_passwords">Hasła</string>

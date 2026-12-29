@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Bæta við bókamerkjum</string>
     <string name="dejavu_menu_edit_bookmark">Breyta bókamerki</string>
     <string name="dejavu_menu_desktop_site">Vefsvæði fyrir borðtölvur</string>
+    <string name="dejavu_menu_page_zoom">Aðdráttur síðu</string>
     <string name="dejavu_menu_extensions">Forritsaukar</string>
     <string name="dejavu_menu_manage_extensions">Sýsla með forritsauka</string>
     <string name="dejavu_menu_passwords">Lykilorð</string>

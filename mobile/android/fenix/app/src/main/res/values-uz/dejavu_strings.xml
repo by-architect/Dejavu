@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Xatcho\'p qo\'yish</string>
     <string name="dejavu_menu_edit_bookmark">Xatcho\'pni tahrirlash</string>
     <string name="dejavu_menu_desktop_site">Saytning kompyuter versiyasi</string>
+    <string name="dejavu_menu_page_zoom">Sahifa masshtabi</string>
     <string name="dejavu_menu_extensions">Kengaytmalar</string>
     <string name="dejavu_menu_manage_extensions">Kengaytmalarni boshqarish</string>
     <string name="dejavu_menu_passwords">Parollar</string>

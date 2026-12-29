@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">خەتكۈچ قوي</string>
     <string name="dejavu_menu_edit_bookmark">خەتكۈچنى تەھرىرلە</string>
     <string name="dejavu_menu_desktop_site">ئۈستەل يۈزى تور بېكىتى</string>
+    <string name="dejavu_menu_page_zoom">بەت چوڭلۇقى</string>
     <string name="dejavu_menu_extensions">كېڭەيتمە</string>
     <string name="dejavu_menu_manage_extensions">كېڭەيتمىلەرنى باشقۇر</string>
     <string name="dejavu_menu_passwords">ئىم</string>

@@ -59,6 +59,8 @@ import org.mozilla.fenix.components.toolbar.ToolbarPosition
 import org.mozilla.fenix.crashes.crashReportOption
 import org.mozilla.fenix.debugsettings.addresses.EmptyAddressesDebugRegionRepository
 import org.mozilla.fenix.debugsettings.addresses.SharedPrefsAddressesDebugRegionRepository
+import org.mozilla.fenix.dejavu.browser.PageZoom
+import org.mozilla.fenix.dejavu.containers.DejavuContainerStorage
 import org.mozilla.fenix.dejavu.toKeywordJson
 import org.mozilla.fenix.dejavu.toKeywordMap
 import org.mozilla.fenix.ext.TALL_SCREEN_HEIGHT_DP
@@ -186,6 +188,10 @@ class Settings(
         get() = isCrashReportEnabledInBuild && crashReportOption() != CrashReportOption.Never
 
     override val preferences: SharedPreferences = appContext.getSharedPreferences(FENIX_PREFERENCES, MODE_PRIVATE)
+
+    internal val pageZoom by lazy {
+        PageZoom(preferences, isTemporary = { DejavuContainerStorage.get(appContext).isTemporary(it) })
+    }
 
     /** Indicates if the recent saved bookmarks functionality should be visible. */
     var showBookmarksHomeFeature by

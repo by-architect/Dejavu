@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Blêdwizer</string>
     <string name="dejavu_menu_edit_bookmark">Blêdwizer bewurkje</string>
     <string name="dejavu_menu_desktop_site">Desktopwebsite</string>
+    <string name="dejavu_menu_page_zoom">Sideskaal</string>
     <string name="dejavu_menu_extensions">Utwreidingen</string>
     <string name="dejavu_menu_manage_extensions">Utwreidingen beheare</string>
     <string name="dejavu_menu_passwords">Wachtwurden</string>

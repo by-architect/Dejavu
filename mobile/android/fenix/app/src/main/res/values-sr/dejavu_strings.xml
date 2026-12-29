@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">Додај у обележиваче</string>
     <string name="dejavu_menu_edit_bookmark">Уреди обележивач</string>
     <string name="dejavu_menu_desktop_site">За рачунаре</string>
+    <string name="dejavu_menu_page_zoom">Увећање странице</string>
     <string name="dejavu_menu_extensions">Проширења</string>
     <string name="dejavu_menu_manage_extensions">Управљај проширењима</string>
     <string name="dejavu_menu_passwords">Лозинке</string>

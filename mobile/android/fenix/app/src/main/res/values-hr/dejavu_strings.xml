@@ -178,6 +178,7 @@
     <string name="dejavu_menu_bookmark_page">Zabilježi</string>
     <string name="dejavu_menu_edit_bookmark">Uredi zabilješku</string>
     <string name="dejavu_menu_desktop_site">Desktop web-stranica</string>
+    <string name="dejavu_menu_page_zoom">Zumiranje stranice</string>
     <string name="dejavu_menu_extensions">Dodaci</string>
     <string name="dejavu_menu_manage_extensions">Upravljanje dodacima</string>
     <string name="dejavu_menu_passwords">Lozinke</string>

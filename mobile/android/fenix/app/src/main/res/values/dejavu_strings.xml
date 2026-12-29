@@ -522,6 +522,7 @@
     <string name="dejavu_menu_bookmark_page">Bookmark</string>
     <string name="dejavu_menu_edit_bookmark">Edit bookmark</string>
     <string name="dejavu_menu_desktop_site">Desktop site</string>
+    <string name="dejavu_menu_page_zoom">Page zoom</string>
     <!-- Hides the address bar, the actions bar and the phone's status and navigation bars, so the page fills the whole screen until a small button floating over it brings them back. -->
     <string name="dejavu_menu_full_screen">Full screen</string>
     <!-- The small button floating over a page in full screen, as screen readers read it, and the More menu's entry while the page is in full screen: brings the bars back. -->

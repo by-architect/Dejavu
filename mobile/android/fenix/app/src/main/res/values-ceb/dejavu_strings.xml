@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">i-Bookmark</string>
     <string name="dejavu_menu_edit_bookmark">i-Edit ang bookmark</string>
     <string name="dejavu_menu_desktop_site">Desktop site</string>
+    <string name="dejavu_menu_page_zoom">Zoom sa panid</string>
     <string name="dejavu_menu_extensions">Mga Extension</string>
     <string name="dejavu_menu_manage_extensions">Dumalahi ang mga extension</string>
     <string name="dejavu_menu_passwords">Mga Password</string>

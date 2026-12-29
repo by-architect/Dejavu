@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Segnalibbro</string>
     <string name="dejavu_menu_edit_bookmark">Modifica segnalibbro</string>
     <string name="dejavu_menu_desktop_site">Scito desktop</string>
+    <string name="dejavu_menu_page_zoom">Zoom da pagina</string>
     <string name="dejavu_menu_extensions">Estensioin</string>
     <string name="dejavu_menu_manage_extensions">Gestisci estensioin</string>
     <string name="dejavu_menu_passwords">Password</string>

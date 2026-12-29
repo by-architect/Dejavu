@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">ఇష్టాంశంగా గుర్తించు</string>
     <string name="dejavu_menu_edit_bookmark">ఇష్టాంశాన్ని సవరించు</string>
     <string name="dejavu_menu_desktop_site">డెస్క్‌టాప్ సైటు</string>
+    <string name="dejavu_menu_page_zoom">పేజీ జూమ్</string>
     <string name="dejavu_menu_extensions">పొడగింతలు</string>
     <string name="dejavu_menu_manage_extensions">పొడగింతలను నిర్వహించు</string>
     <string name="dejavu_menu_passwords">సంకేతపదాలు</string>

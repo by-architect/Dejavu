@@ -173,6 +173,7 @@ class DefaultDeleteBrowsingDataController(
             engine.clearData(Engine.BrowsingData.select(Engine.BrowsingData.ALL_SITE_SETTINGS))
         }
         dataStorage.permissions.deleteAllSitePermissions()
+        settings.pageZoom.clear(stores.browserStore.state)
     }
 
     override suspend fun deleteDownloads() {

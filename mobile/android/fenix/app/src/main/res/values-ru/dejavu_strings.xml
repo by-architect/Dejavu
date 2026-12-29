@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Добавить в закладки</string>
     <string name="dejavu_menu_edit_bookmark">Изменить закладку</string>
     <string name="dejavu_menu_desktop_site">Вид для ПК</string>
+    <string name="dejavu_menu_page_zoom">Масштаб страницы</string>
     <string name="dejavu_menu_extensions">Расширения</string>
     <string name="dejavu_menu_manage_extensions">Управление расширениями</string>
     <string name="dejavu_menu_passwords">Пароли</string>

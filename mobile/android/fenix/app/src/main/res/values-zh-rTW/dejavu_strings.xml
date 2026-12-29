@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">書籤</string>
     <string name="dejavu_menu_edit_bookmark">編輯書籤</string>
     <string name="dejavu_menu_desktop_site">桌面版網站</string>
+    <string name="dejavu_menu_page_zoom">頁面縮放</string>
     <string name="dejavu_menu_extensions">擴充套件</string>
     <string name="dejavu_menu_manage_extensions">管理擴充套件</string>
     <string name="dejavu_menu_passwords">密碼</string>

@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Přidat do záložek</string>
     <string name="dejavu_menu_edit_bookmark">Upravit záložku</string>
     <string name="dejavu_menu_desktop_site">Verze stránky pro počítač</string>
+    <string name="dejavu_menu_page_zoom">Přiblížení stránky</string>
     <string name="dejavu_menu_extensions">Rozšíření</string>
     <string name="dejavu_menu_manage_extensions">Spravovat rozšíření</string>
     <string name="dejavu_menu_passwords">Hesla</string>

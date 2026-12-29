@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Tilføj bogmærke</string>
     <string name="dejavu_menu_edit_bookmark">Rediger bogmærke</string>
     <string name="dejavu_menu_desktop_site">Desktop-version</string>
+    <string name="dejavu_menu_page_zoom">Sidezoom</string>
     <string name="dejavu_menu_extensions">Udvidelser</string>
     <string name="dejavu_menu_manage_extensions">Administrer udvidelser</string>
     <string name="dejavu_menu_passwords">Adgangskoder</string>

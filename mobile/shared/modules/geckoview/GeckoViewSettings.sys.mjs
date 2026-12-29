@@ -83,6 +83,9 @@ export class GeckoViewSettings extends GeckoViewModule {
     this.suspendMediaWhenInactive = settings.suspendMediaWhenInactive;
     this.allowJavascript = settings.allowJavascript;
     this.viewportMode = settings.viewportMode;
+    if (settings.pageZoom) {
+      this.browsingContext.fullZoom = settings.pageZoom / 100;
+    }
     this.useTrackingProtection = !!settings.useTrackingProtection;
 
     if (settings.isExtensionPopup) {

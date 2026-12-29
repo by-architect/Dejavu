@@ -2154,6 +2154,7 @@ package org.mozilla.geckoview {
     method @Nullable public String getContextId();
     method public int getDisplayMode();
     method public boolean getFullAccessibilityTree();
+    method public int getPageZoom();
     method public int getScreenId();
     method public boolean getSuspendMediaWhenInactive();
     method public boolean getUsePrivateMode();
@@ -2165,6 +2166,7 @@ package org.mozilla.geckoview {
     method public void setAllowJavascript(boolean);
     method public void setDisplayMode(int);
     method public void setFullAccessibilityTree(boolean);
+    method public void setPageZoom(int);
     method public void setSuspendMediaWhenInactive(boolean);
     method public void setUseTrackingProtection(boolean);
     method public void setUserAgentMode(int);

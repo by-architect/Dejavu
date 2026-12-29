@@ -179,6 +179,7 @@
     <string name="dejavu_menu_bookmark_page">Додати до закладок</string>
     <string name="dejavu_menu_edit_bookmark">Змінити закладку</string>
     <string name="dejavu_menu_desktop_site">Версія для комп’ютера</string>
+    <string name="dejavu_menu_page_zoom">Масштаб сторінки</string>
     <string name="dejavu_menu_extensions">Розширення</string>
     <string name="dejavu_menu_manage_extensions">Керування розширеннями</string>
     <string name="dejavu_menu_passwords">Паролі</string>

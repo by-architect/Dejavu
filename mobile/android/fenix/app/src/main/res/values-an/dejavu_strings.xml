@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Marcar</string>
     <string name="dejavu_menu_edit_bookmark">Editar marcador</string>
     <string name="dejavu_menu_desktop_site">Puesto d\'escritorio</string>
+    <string name="dejavu_menu_page_zoom">Zoom d’a pachina</string>
     <string name="dejavu_menu_extensions">Estensions</string>
     <string name="dejavu_menu_manage_extensions">Chestionar estensions</string>
     <string name="dejavu_menu_passwords">Contrasenyas</string>

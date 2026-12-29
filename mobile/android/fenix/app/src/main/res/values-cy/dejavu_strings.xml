@@ -181,6 +181,7 @@
     <string name="dejavu_menu_bookmark_page">Nod Tudalen</string>
     <string name="dejavu_menu_edit_bookmark">Golygu’r nod tudalen</string>
     <string name="dejavu_menu_desktop_site">Gwefan bwrdd gwaith</string>
+    <string name="dejavu_menu_page_zoom">Chwyddo’r dudalen</string>
     <string name="dejavu_menu_extensions">Estyniadau</string>
     <string name="dejavu_menu_manage_extensions">Rheoli estyniadau</string>
     <string name="dejavu_menu_passwords">Cyfrineiriau</string>

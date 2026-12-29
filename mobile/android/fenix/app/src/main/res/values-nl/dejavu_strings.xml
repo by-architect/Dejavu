@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Bladwijzer toevoegen</string>
     <string name="dejavu_menu_edit_bookmark">Bladwijzer bewerken</string>
     <string name="dejavu_menu_desktop_site">Desktopwebsite</string>
+    <string name="dejavu_menu_page_zoom">Paginazoom</string>
     <string name="dejavu_menu_extensions">Extensies</string>
     <string name="dejavu_menu_manage_extensions">Extensies beheren</string>
     <string name="dejavu_menu_passwords">Wachtwoorden</string>

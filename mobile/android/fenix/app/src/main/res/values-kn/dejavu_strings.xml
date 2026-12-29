@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡು</string>
     <string name="dejavu_menu_edit_bookmark">ಬುಕ್‌ಮಾರ್ಕ್ ಸಂಪಾದಿಸು</string>
     <string name="dejavu_menu_desktop_site">ಡೆಸ್ಕ್ಟಾಪ್ ಸೈಟ್</string>
+    <string name="dejavu_menu_page_zoom">ಪುಟದ ಝೂಮ್</string>
     <string name="dejavu_menu_extensions">ವಿಸ್ತರಣೆಗಳು</string>
     <string name="dejavu_menu_manage_extensions">ವಿಸ್ತರಣೆಗಳನ್ನು ನಿರ್ವಹಿಸು</string>
     <string name="dejavu_menu_passwords">ಪಾಸ್‌ವರ್ಡ್‌ಗಳು</string>

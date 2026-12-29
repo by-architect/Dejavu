@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Էջանշել</string>
     <string name="dejavu_menu_edit_bookmark">Խմբագրել էջանիշը</string>
     <string name="dejavu_menu_desktop_site">Ամբողջական կայք</string>
+    <string name="dejavu_menu_page_zoom">Էջի մասշտաբ</string>
     <string name="dejavu_menu_extensions">Ընդլայնումներ</string>
     <string name="dejavu_menu_manage_extensions">Կառավարել ընդլայնումները</string>
     <string name="dejavu_menu_passwords">Գաղտնաբառեր</string>

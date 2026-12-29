@@ -14,6 +14,7 @@ exclude: true
 ⚠️  breaking change and deprecation notices
 
 ## v162
+- Dejavu added [`GeckoSessionSettings.setPageZoom`][162.7] and [`getPageZoom`][162.8] to scale the whole page.
 - [`setKeepActive`][162.1] now returns whether a `GeckoView` skipped deactivating the session while it was kept active. ([bug 2075323]({{bugzilla}}2075323))
 - Added experimental [`GeckoRuntimeSettings.Builder.creditCardSecurityCodeEnabled`][162.2],
     [`GeckoRuntimeSettings.setCreditCardSecurityCodeEnabled`][162.3] and
@@ -32,6 +33,8 @@ exclude: true
 [162.4]: {{javadoc_uri}}/GeckoRuntimeSettings.html#getCreditCardSecurityCodeEnabled()
 [162.5]: {{javadoc_uri}}/IPProtectionController.AuthProvider.html#onTokenRejected(java.lang.String)
 [162.6]: {{javadoc_uri}}/SessionPdfFileSaver.html#save(boolean)
+[162.7]: {{javadoc_uri}}/GeckoSessionSettings.html#setPageZoom(int)
+[162.8]: {{javadoc_uri}}/GeckoSessionSettings.html#getPageZoom()
 
 ## v161
 - Added [`Autocomplete.CreditCard.securityCode`][161.1] and
@@ -2144,4 +2147,4 @@ to allow adding gecko profiler markers.
 [65.24]: {{javadoc_uri}}/CrashReporter.html#sendCrashReport(android.content.Context,android.os.Bundle,java.lang.String)
 [65.25]: {{javadoc_uri}}/GeckoResult.html
 
-[api-version]: ff90a3b6c849b34f6068a5fffecda17b62be894f
+[api-version]: b8716df50495815409b24c170c5a80afae0105d6

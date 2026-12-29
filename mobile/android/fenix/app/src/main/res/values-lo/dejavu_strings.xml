@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">ບຸກມາກ</string>
     <string name="dejavu_menu_edit_bookmark">ແກ້ໄຂບຸກມາກ</string>
     <string name="dejavu_menu_desktop_site">ໂຫມດເດັກສທັອບ</string>
+    <string name="dejavu_menu_page_zoom">ຊູມໜ້າເວັບ</string>
     <string name="dejavu_menu_extensions">ສ່ວນຂະຫຍາຍ</string>
     <string name="dejavu_menu_manage_extensions">ຈັດການສ່ວນຂະຫຍາຍ</string>
     <string name="dejavu_menu_passwords">ລະຫັດຜ່ານ</string>

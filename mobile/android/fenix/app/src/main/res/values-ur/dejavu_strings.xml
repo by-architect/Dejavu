@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">بک مارکس میں شامل کریں</string>
     <string name="dejavu_menu_edit_bookmark">بک مارک میں ترمیم کریں</string>
     <string name="dejavu_menu_desktop_site">ڈیسک ٹاپ سائٹ</string>
+    <string name="dejavu_menu_page_zoom">صفحے کا زوم</string>
     <string name="dejavu_menu_extensions">ایکسٹینشنز</string>
     <string name="dejavu_menu_manage_extensions">ایکسٹینشنز کا انتظام کریں</string>
     <string name="dejavu_menu_passwords">پاس ورڈز</string>

@@ -176,6 +176,7 @@
     <string name="dejavu_menu_bookmark_page">Markahang</string>
     <string name="dejavu_menu_edit_bookmark">Edit markah</string>
     <string name="dejavu_menu_desktop_site">Situs desktop</string>
+    <string name="dejavu_menu_page_zoom">Zoom kaca</string>
     <string name="dejavu_menu_extensions">Ekstensi</string>
     <string name="dejavu_menu_manage_extensions">Kelola ekstensi</string>
     <string name="dejavu_menu_passwords">Kruna sandi</string>

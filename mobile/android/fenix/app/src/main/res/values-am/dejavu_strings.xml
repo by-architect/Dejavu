@@ -200,6 +200,7 @@
     <string name="dejavu_menu_bookmark_page">እልባት አድርግ</string>
     <string name="dejavu_menu_edit_bookmark">እልባት አርትዕ</string>
     <string name="dejavu_menu_desktop_site">የዴስክቶፕ ድረ-ገፅ</string>
+    <string name="dejavu_menu_page_zoom">የገጽ ማጉላት</string>
     <string name="dejavu_menu_extensions">ቅጥያዎች</string>
     <string name="dejavu_menu_manage_extensions">ቅጥያዎችን ያስተዳድሩ</string>
     <string name="dejavu_menu_passwords">የይለፍ ቃሎች</string>

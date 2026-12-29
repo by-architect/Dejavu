@@ -177,6 +177,7 @@
     <string name="dejavu_menu_bookmark_page">Əlfəcin et</string>
     <string name="dejavu_menu_edit_bookmark">Əlfəcini redaktə et</string>
     <string name="dejavu_menu_desktop_site">Masaüstü saytı</string>
+    <string name="dejavu_menu_page_zoom">Səhifə miqyası</string>
     <string name="dejavu_menu_extensions">Əlavələr</string>
     <string name="dejavu_menu_manage_extensions">Əlavələri idarə et</string>
     <string name="dejavu_menu_passwords">Parollar</string>
