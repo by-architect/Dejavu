@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">Usap ka kiwa</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Gentosin genah</string>
     <string name="dejavu_settings_sidebar">Bilah samping tab ring layar ageng</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Anggén situs desktop sareng bilah samping miwah situs sélulér tanpa bilah samping</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sidhapang bilah samping kantos ngusap saking tepi kiwa</string>
     <string name="dejavu_settings_sidebar_handle">Tampilang gagang bilah samping</string>
     <string name="dejavu_settings_sidebar_look">Pangawak bilah samping</string>

@@ -640,6 +640,7 @@
     <string name="dejavu_settings_swipe_left">Scori a sanca</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Canbia spasio de laoro</string>
     <string name="dejavu_settings_sidebar">Bara laterałe de łe schede su schermi grandi</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Dòpara i siti desktop co ła bara laterałe e quei mobiłi sensa</string>
     <string name="dejavu_settings_sidebar_auto_hide">Cónda la bara laterałe fin che no te strisi dal bordo sanco</string>
     <string name="dejavu_settings_sidebar_handle">Mostra ła manegia de ła bara laterałe</string>
     <string name="dejavu_settings_sidebar_look">Aspeto de ła bara laterałe</string>

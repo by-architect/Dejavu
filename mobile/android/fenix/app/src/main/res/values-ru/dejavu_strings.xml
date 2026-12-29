@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Смахнуть влево</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Переключить рабочее пространство</string>
     <string name="dejavu_settings_sidebar">Боковая панель вкладок на больших экранах</string>
+    <string name="dejavu_settings_sidebar_desktop_site">С боковой панелью открывать версии сайтов для компьютера, без неё — мобильные</string>
     <string name="dejavu_settings_sidebar_auto_hide">Скрывать боковую панель, пока не смахнёте от левого края</string>
     <string name="dejavu_settings_sidebar_handle">Показывать ручку боковой панели</string>
     <string name="dejavu_settings_sidebar_look">Вид боковой панели</string>

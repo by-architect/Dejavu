@@ -35,6 +35,7 @@ import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.list.IconListItem
 import org.mozilla.fenix.compose.list.SwitchListItem
+import org.mozilla.fenix.dejavu.browser.applySidebarDesktopMode
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.theme.FirefoxTheme
 
@@ -45,11 +46,14 @@ import org.mozilla.fenix.theme.FirefoxTheme
 fun PreferenceFragmentCompat.setupTabSidebarCategory(onSidebarChanged: () -> Unit) {
     val settings = requireContext().components.settings
     val sidebar = findPreference<SwitchPreferenceCompat>(getString(R.string.pref_key_dejavu_sidebar)) ?: return
+    val desktop = findPreference<SwitchPreferenceCompat>(getString(R.string.pref_key_dejavu_sidebar_desktop_site))
     val autoHide = findPreference<SwitchPreferenceCompat>(getString(R.string.pref_key_dejavu_sidebar_auto_hide))
     val handle = findPreference<SwitchPreferenceCompat>(getString(R.string.pref_key_dejavu_sidebar_handle))
     val look = findPreference<Preference>(getString(R.string.pref_key_dejavu_sidebar_look))
     fun update() {
         sidebar.isChecked = settings.isVerticalTabsEnabled
+        desktop?.isChecked = settings.followSidebarForDesktopSite
+        desktop?.isEnabled = settings.isVerticalTabsEnabled || settings.followSidebarForDesktopSite
         autoHide?.isChecked = settings.isVerticalTabsAutoHide
         autoHide?.isEnabled = settings.isVerticalTabsEnabled
         handle?.isChecked = settings.isSidebarHandleShown
@@ -58,9 +62,17 @@ fun PreferenceFragmentCompat.setupTabSidebarCategory(onSidebarChanged: () -> Uni
     }
     update()
     sidebar.setOnPreferenceChangeListener { _, value ->
+        val previous = settings.sidebarDesktopMode
         settings.isVerticalTabsEnabled = value == true
+        requireContext().applySidebarDesktopMode(previous)
         update()
         onSidebarChanged()
+        true
+    }
+    desktop?.setOnPreferenceChangeListener { _, value ->
+        val previous = settings.sidebarDesktopMode
+        settings.followSidebarForDesktopSite = value == true
+        requireContext().applySidebarDesktopMode(previous)
         true
     }
     autoHide?.setOnPreferenceChangeListener { _, value ->

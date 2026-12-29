@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">អូសទៅឆ្វេង</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ប្ដូរចន្លោះការងារ</string>
     <string name="dejavu_settings_sidebar">របារចំហៀងផ្ទាំងលើអេក្រង់ធំ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ប្រើគេហទំព័រសម្រាប់កុំព្យូទ័រពេលមានរបារចំហៀង និងសម្រាប់ទូរសព្ទពេលគ្មាន</string>
     <string name="dejavu_settings_sidebar_auto_hide">លាក់របារចំហៀងរហូតដល់អ្នកអូសពីគែមឆ្វេង</string>
     <string name="dejavu_settings_sidebar_handle">បង្ហាញដងចាប់របារចំហៀង</string>
     <string name="dejavu_settings_sidebar_look">រូបរាងរបារចំហៀង</string>

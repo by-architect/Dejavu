@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ڕاکێشان بۆ چەپ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">گۆڕینی فەزا</string>
     <string name="dejavu_settings_sidebar">شریتی لاتەنیشتی تابەکان لەسەر شاشە گەورەکان</string>
+    <string name="dejavu_settings_sidebar_desktop_site">لەگەڵ تووڵی لاوەکی وەشانی کۆمپیوتەر و بەبێ ئەو وەشانی مۆبایل بەکاربهێنە</string>
     <string name="dejavu_settings_sidebar_auto_hide">شریتی لاتەنیشت بشارەوە تا لە لێوارە چەپەوە ڕایدەکێشیت</string>
     <string name="dejavu_settings_sidebar_handle">دەستگیرەی شریتی لاتەنیشت پیشان بدە</string>
     <string name="dejavu_settings_sidebar_look">ڕووخساری شریتی لاتەنیشت</string>

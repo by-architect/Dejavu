@@ -99,6 +99,9 @@
             android:key="@string/pref_key_dejavu_sidebar"
             android:title="@string/dejavu_settings_sidebar" />
         <androidx.preference.SwitchPreferenceCompat
+            android:key="@string/pref_key_dejavu_sidebar_desktop_site"
+            android:title="@string/dejavu_settings_sidebar_desktop_site" />
+        <androidx.preference.SwitchPreferenceCompat
             android:key="@string/pref_key_dejavu_sidebar_auto_hide"
             android:title="@string/dejavu_settings_sidebar_auto_hide" />
         <androidx.preference.SwitchPreferenceCompat

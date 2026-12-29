@@ -664,6 +664,7 @@
     <string name="dejavu_settings_swipe_left">Llithro i’r chwith</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Newid gweithle</string>
     <string name="dejavu_settings_sidebar">Bar ochr tabiau ar sgriniau mawr</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Defnyddio gwefannau bwrdd gwaith gyda’r bar ochr a gwefannau symudol hebddo</string>
     <string name="dejavu_settings_sidebar_auto_hide">Cuddio\'r bar ochr nes i chi lithro o\'r ymyl chwith</string>
     <string name="dejavu_settings_sidebar_handle">Dangos handlen y bar ochr</string>
     <string name="dejavu_settings_sidebar_look">Golwg y bar ochr</string>

@@ -73,7 +73,7 @@ fun dejavuBrowserMiddleware(context: Context): List<Middleware<BrowserState, Bro
         ClosingPinnedTabsMiddleware(),
         RemovedAllTabsMiddleware { syncIds -> DejavuSync.forgetTabs(context, syncIds) },
         PageOpenedTabsMiddleware(),
-        DesktopModeMemory(),
+        DesktopModeMemory(sidebarMode = { context.components.settings.sidebarDesktopMode }),
         BackgroundMediaMiddleware(),
         SplitViewMiddleware(),
         VisitOriginsMiddleware(VisitOrigins.get(context), isVisited),

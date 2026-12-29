@@ -664,6 +664,7 @@
     <string name="dejavu_settings_swipe_left">السحب لليسار</string>
     <string name="dejavu_settings_swipe_switch_workspaces">التبديل بين مساحات العمل</string>
     <string name="dejavu_settings_sidebar">الشريط الجانبي للألسنة على الشاشات الكبيرة</string>
+    <string name="dejavu_settings_sidebar_desktop_site">استخدم نسخة الحاسوب مع الشريط الجانبي ونسخة الهاتف بدونه</string>
     <string name="dejavu_settings_sidebar_auto_hide">إخفاء الشريط الجانبي حتى تسحب من الحافة اليسرى</string>
     <string name="dejavu_settings_sidebar_handle">إظهار مقبض الشريط الجانبي</string>
     <string name="dejavu_settings_sidebar_look">مظهر الشريط الجانبي</string>

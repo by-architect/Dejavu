@@ -640,6 +640,7 @@
     <string name="dejavu_settings_swipe_left">Deslizar para a esquerda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Trocar de espaço de trabalho</string>
     <string name="dejavu_settings_sidebar">Barra lateral de abas em telas grandes</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usar sites para computador com a barra lateral e sites para celular sem ela</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ocultar a barra lateral até deslizar a partir da borda esquerda</string>
     <string name="dejavu_settings_sidebar_handle">Mostrar a alça da barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aparência da barra lateral</string>

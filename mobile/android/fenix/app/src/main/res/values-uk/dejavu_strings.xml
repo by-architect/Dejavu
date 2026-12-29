@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Змахнути ліворуч</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Перемкнути робочий простір</string>
     <string name="dejavu_settings_sidebar">Бічна панель вкладок на великих екранах</string>
+    <string name="dejavu_settings_sidebar_desktop_site">З бічною панеллю відкривати версії сайтів для комп’ютера, без неї — мобільні</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ховати бічну панель, доки не проведете від лівого краю</string>
     <string name="dejavu_settings_sidebar_handle">Показувати ручку бічної панелі</string>
     <string name="dejavu_settings_sidebar_look">Вигляд бічної панелі</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">डावीकडे स्वाइप करा</string>
     <string name="dejavu_settings_swipe_switch_workspaces">कार्यक्षेत्र बदला</string>
     <string name="dejavu_settings_sidebar">मोठ्या स्क्रीनवर टॅबचा साइडबार</string>
+    <string name="dejavu_settings_sidebar_desktop_site">बाजूचा पट्टा असताना डेस्कटॉप साइट आणि नसताना मोबाइल साइट वापरा</string>
     <string name="dejavu_settings_sidebar_auto_hide">डाव्या काठावरून स्वाइप करेपर्यंत साइडबार लपवा</string>
     <string name="dejavu_settings_sidebar_handle">साइडबारचा हँडल दाखवा</string>
     <string name="dejavu_settings_sidebar_look">साइडबारचे स्वरूप</string>

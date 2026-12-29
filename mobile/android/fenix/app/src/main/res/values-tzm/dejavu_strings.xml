@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Zuɣer ɣer uẓelmaḍ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Beddel amkan n umahil</string>
     <string name="dejavu_settings_sidebar">ⴰⴼⵔⴰⴳ ⴰⵏⴰⵎⴰⵍ ⵏ ⵉⵎⵣⵍⴰⵢⵏ ⴳ ⵜⵉⵎⴰⵎⴰⵏⵉⵏ ⵉⵎⵇⵇⵓⵔⵏ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ⵙⵎⵔⵙ ⵉⵙⵎⴰⵍ ⵏ ⵜⵏⴰⵔⵉⵜ ⴷ ⵓⴼⵔⴰⴳ ⴰⵏⴰⵎⴰⵍ ⴷ ⵉⵙⵎⴰⵍ ⵏ ⵓⵜⵉⵍⵉⴼⵓⵏ ⴱⵍⴰ ⵏⵜⵜⴰ</string>
     <string name="dejavu_settings_sidebar_auto_hide">ⵙⵙⵓⴽⵔ ⴰⴼⵔⴰⴳ ⴰⵏⴰⵎⴰⵍ ⴰⵔ ⵜⵙⵙⵓⴼⴼⵍⴷ ⴷⴳ ⵓⵖⵯⵔⵉ ⵓⵎⴰⵢⵏⵓ</string>
     <string name="dejavu_settings_sidebar_handle">ⵙⴽⵏ ⵜⴰⵎⵓⵍⴰⵏⵜ ⵏ ⵓⴼⵔⴰⴳ ⴰⵏⴰⵎⴰⵍ</string>
     <string name="dejavu_settings_sidebar_look">ⴰⵏⴰⵎⴰⵍ ⵏ ⵓⴼⵔⴰⴳ</string>

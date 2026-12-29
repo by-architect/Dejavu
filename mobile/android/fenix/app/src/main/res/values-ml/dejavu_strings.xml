@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ഇടത്തേക്ക് സ്വൈപ്പ് ചെയ്യുക</string>
     <string name="dejavu_settings_swipe_switch_workspaces">പണിയിടം മാറുക</string>
     <string name="dejavu_settings_sidebar">വലിയ സ്ക്രീനുകളിൽ ടാബുകളുടെ സൈഡ്ബാർ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">സൈഡ്‌ബാർ ഉള്ളപ്പോൾ ഡെസ്ക്‌ടോപ്പ് സൈറ്റുകളും ഇല്ലാത്തപ്പോൾ മൊബൈൽ സൈറ്റുകളും ഉപയോഗിക്കുക</string>
     <string name="dejavu_settings_sidebar_auto_hide">ഇടത് അരികിൽ നിന്ന് സ്വൈപ്പ് ചെയ്യുന്നതുവരെ സൈഡ്ബാർ മറയ്ക്കുക</string>
     <string name="dejavu_settings_sidebar_handle">സൈഡ്ബാറിന്റെ ഹാൻഡിൽ കാണിക്കുക</string>
     <string name="dejavu_settings_sidebar_look">സൈഡ്ബാറിന്റെ രൂപം</string>

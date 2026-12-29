@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ಎಡಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ಕಾರ್ಯಕ್ಷೇತ್ರ ಬದಲಾಯಿಸಿ</string>
     <string name="dejavu_settings_sidebar">ದೊಡ್ಡ ಪರದೆಗಳಲ್ಲಿ ಟ್ಯಾಬ್‌ಗಳ ಪಕ್ಕದ ಪಟ್ಟಿ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ಬದಿಪಟ್ಟಿ ಇದ್ದಾಗ ಡೆಸ್ಕ್‌ಟಾಪ್ ತಾಣಗಳನ್ನು ಮತ್ತು ಇಲ್ಲದಾಗ ಮೊಬೈಲ್ ತಾಣಗಳನ್ನು ಬಳಸಿ</string>
     <string name="dejavu_settings_sidebar_auto_hide">ಎಡ ಅಂಚಿನಿಂದ ಸ್ವೈಪ್ ಮಾಡುವವರೆಗೆ ಪಕ್ಕದ ಪಟ್ಟಿಯನ್ನು ಮರೆಮಾಡಿ</string>
     <string name="dejavu_settings_sidebar_handle">ಪಕ್ಕದ ಪಟ್ಟಿಯ ಹ್ಯಾಂಡಲ್ ತೋರಿಸಿ</string>
     <string name="dejavu_settings_sidebar_look">ಪಕ್ಕದ ಪಟ್ಟಿಯ ರೂಪ</string>

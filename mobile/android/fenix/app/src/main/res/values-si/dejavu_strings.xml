@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">වමට ස්වයිප් කරන්න</string>
     <string name="dejavu_settings_swipe_switch_workspaces">අවකාශ මාරු කරන්න</string>
     <string name="dejavu_settings_sidebar">විශාල තිරවල පටිති පැති තීරුව</string>
+    <string name="dejavu_settings_sidebar_desktop_site">පැති තීරුව සමඟ පරිගණක අඩවි සහ එය නැති විට ජංගම අඩවි භාවිත කරන්න</string>
     <string name="dejavu_settings_sidebar_auto_hide">වම් කෙළවරෙන් ස්වයිප් කරන තුරු පැති තීරුව සඟවන්න</string>
     <string name="dejavu_settings_sidebar_handle">පැති තීරුවේ හැන්ඩලය පෙන්වන්න</string>
     <string name="dejavu_settings_sidebar_look">පැති තීරුවේ පෙනුම</string>

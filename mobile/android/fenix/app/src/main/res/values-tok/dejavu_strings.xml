@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">o tawa e poki tawa poka soto</string>
     <string name="dejavu_settings_swipe_switch_workspaces">o tawa kulupu poki ante</string>
     <string name="dejavu_settings_sidebar">lipu poka pi lipu mute lon ilo suli</string>
+    <string name="dejavu_settings_sidebar_desktop_site">lipu poka li lon la o kepeken nasin pi ilo suli. ante la o kepeken nasin pi ilo lili</string>
     <string name="dejavu_settings_sidebar_auto_hide">o len e lipu poka. sina pona e ona kepeken luka tawa tan poka sinpin</string>
     <string name="dejavu_settings_sidebar_handle">o pana e ilo luka pi lipu poka</string>
     <string name="dejavu_settings_sidebar_look">lukin pi lipu poka</string>

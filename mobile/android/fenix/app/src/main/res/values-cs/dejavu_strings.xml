@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Přejetí doleva</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Přepnout pracovní prostor</string>
     <string name="dejavu_settings_sidebar">Boční panel karet na velkých obrazovkách</string>
+    <string name="dejavu_settings_sidebar_desktop_site">S postranní lištou zobrazovat verze webů pro počítač, bez ní mobilní verze</string>
     <string name="dejavu_settings_sidebar_auto_hide">Skrýt boční panel, dokud nepřejedete od levého okraje</string>
     <string name="dejavu_settings_sidebar_handle">Zobrazit úchyt bočního panelu</string>
     <string name="dejavu_settings_sidebar_look">Vzhled bočního panelu</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Eslizar enta la cucha</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar d\'espacio de treballo</string>
     <string name="dejavu_settings_sidebar">Barra lateral de pestanyas en pantallas grans</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usar a versión d’escritorio con a barra lateral y a mobil sin ella</string>
     <string name="dejavu_settings_sidebar_auto_hide">Amagar a barra lateral dica que esliza dende o borde zurdo</string>
     <string name="dejavu_settings_sidebar_handle">Amostrar o tirador d\'a barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aspecto d\'a barra lateral</string>

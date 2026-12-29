@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Strjúka til vinstri</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Skipta um vinnusvæði</string>
     <string name="dejavu_settings_sidebar">Hliðarstika með flipum á stórum skjám</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Nota tölvuútgáfu vefsvæða með hliðarstiku og farsímaútgáfu án hennar</string>
     <string name="dejavu_settings_sidebar_auto_hide">Fela hliðarstikuna þar til strokið er frá vinstri brún</string>
     <string name="dejavu_settings_sidebar_handle">Sýna haldfang hliðarstikunnar</string>
     <string name="dejavu_settings_sidebar_look">Útlit hliðarstikunnar</string>

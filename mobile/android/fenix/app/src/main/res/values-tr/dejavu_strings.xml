@@ -658,6 +658,7 @@
     <string name="dejavu_settings_swipe_left">Sola kaydır</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Çalışma alanını değiştir</string>
     <string name="dejavu_settings_sidebar">Büyük ekranlarda sekme kenar çubuğu</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Kenar çubuğu varken masaüstü sitelerini, yokken mobil siteleri aç</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sol kenardan kaydırana kadar kenar çubuğunu gizle</string>
     <string name="dejavu_settings_sidebar_handle">Kenar çubuğu tutamacını göster</string>
     <string name="dejavu_settings_sidebar_look">Kenar çubuğunun görünümü</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Nei lofts feie</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Fan wurkromte wikselje</string>
     <string name="dejavu_settings_sidebar">Ljepblêdsidebalke op grutte skermen</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Mei sydbalke de kompjûterferzje fan websites brûke en sûnder de mobile ferzje</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sidebalke ferstopje oant jo fan de linkerrâne swipe</string>
     <string name="dejavu_settings_sidebar_handle">Handgreep fan de sidebalke toane</string>
     <string name="dejavu_settings_sidebar_look">Uterlik fan de sidebalke</string>

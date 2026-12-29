@@ -1712,6 +1712,12 @@ class Settings(
             default = { appContext.isLargeScreenSize() },
         )
 
+    var followSidebarForDesktopSite by
+        booleanPreference(appContext.getPreferenceKey(R.string.pref_key_dejavu_sidebar_desktop_site), default = false)
+
+    val sidebarDesktopMode: Boolean?
+        get() = if (followSidebarForDesktopSite) isTabSidebarShown(isInLargeWindow) else null
+
     /** Dejavu: hides the tab sidebar until a swipe from the edge of the screen shows it over the page. */
     var isVerticalTabsAutoHide by
         booleanPreference(appContext.getPreferenceKey(R.string.pref_key_dejavu_sidebar_auto_hide), default = false)

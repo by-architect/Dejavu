@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">کیڼ لور ته کش کړئ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ساحه بدل کړئ</string>
     <string name="dejavu_settings_sidebar">په لویو سکرینونو کې د ټابونو اړخیزه پټه</string>
+    <string name="dejavu_settings_sidebar_desktop_site">له اړخ‌پټې سره د کمپیوټر او له هغې پرته د موبایل سایټونه وکاروئ</string>
     <string name="dejavu_settings_sidebar_auto_hide">اړخیزه پټه پټه کړئ تر څو چې له کیڼې غاړې راکش کړئ</string>
     <string name="dejavu_settings_sidebar_handle">د اړخیزې پټې لاستی وښایاست</string>
     <string name="dejavu_settings_sidebar_look">د اړخیزې پټې بڼه</string>

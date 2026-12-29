@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Плъзгане наляво</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Смяна на работното пространство</string>
     <string name="dejavu_settings_sidebar">Странична лента с раздели на големи екрани</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Със странична лента отваряй версиите за компютър, а без нея — мобилните</string>
     <string name="dejavu_settings_sidebar_auto_hide">Скриване на страничната лента, докато плъзнете от левия край</string>
     <string name="dejavu_settings_sidebar_handle">Показване на дръжката на страничната лента</string>
     <string name="dejavu_settings_sidebar_look">Вид на страничната лента</string>

@@ -656,6 +656,7 @@
     <string name="dejavu_settings_swipe_left">Riklañ a-gleiz</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cheñch egor labour</string>
     <string name="dejavu_settings_sidebar">Barenn gostez an ivinelloù war ar skrammoù bras</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Ober gant al lec’hiennoù evit urzhiataer gant ar varenn gostez hag ar re evit pellgomzer hepti</string>
     <string name="dejavu_settings_sidebar_auto_hide">Kuzhat ar varenn gostez betek ma tennit eus tu kleiz</string>
     <string name="dejavu_settings_sidebar_handle">Diskouez dornell ar varenn gostez</string>
     <string name="dejavu_settings_sidebar_look">Neuz ar varenn gostez</string>

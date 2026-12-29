@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Правесці ўлева</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Пераключыць прастору</string>
     <string name="dejavu_settings_sidebar">Бакавая панэль укладак на вялікіх экранах</string>
+    <string name="dejavu_settings_sidebar_desktop_site">З бакавой панэллю адкрываць камп’ютарныя версіі сайтаў, без яе — мабільныя</string>
     <string name="dejavu_settings_sidebar_auto_hide">Хаваць бакавую панэль, пакуль не правядзяце ад левага краю</string>
     <string name="dejavu_settings_sidebar_handle">Паказваць ручку бакавой панэлі</string>
     <string name="dejavu_settings_sidebar_look">Выгляд бакавой панэлі</string>

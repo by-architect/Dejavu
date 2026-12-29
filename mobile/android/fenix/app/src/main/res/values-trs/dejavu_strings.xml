@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Deslizar hacia la izquierda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar de espacio de trabajo</string>
     <string name="dejavu_settings_sidebar">Barra lateral de rakïj ñanj riña pantalla nïn</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Barra lateral ✓ · Si luguâ eskritôrio\nBarra lateral ✗ · Si luguâ móvil</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ocultar la barra lateral hasta que deslices desde el borde izquierdo</string>
     <string name="dejavu_settings_sidebar_handle">Mostrar asa de la barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aspecto de la barra lateral</string>

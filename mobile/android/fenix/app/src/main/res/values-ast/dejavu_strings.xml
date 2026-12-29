@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Eslizar a la izquierda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar d\'espaciu de trabayu</string>
     <string name="dejavu_settings_sidebar">Barra llateral de llingüetes en pantalles grandes</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usar la versión pa ordenadores cola barra llateral y la móvil ensin ella</string>
     <string name="dejavu_settings_sidebar_auto_hide">Anubrir la barra llateral hasta que deslices dende\'l berbesu esquierdu</string>
     <string name="dejavu_settings_sidebar_handle">Amosar l\'asa de la barra llateral</string>
     <string name="dejavu_settings_sidebar_look">Aspeutu de la barra llateral</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Stryg til venstre</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Skift arbejdsområde</string>
     <string name="dejavu_settings_sidebar">Sidepanel med faner på store skærme</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Vis computersider med sidepanelet og mobilsider uden</string>
     <string name="dejavu_settings_sidebar_auto_hide">Skjul sidepanelet, indtil du stryger fra venstre kant</string>
     <string name="dejavu_settings_sidebar_handle">Vis sidepanelets håndtag</string>
     <string name="dejavu_settings_sidebar_look">Sidepanelets udseende</string>

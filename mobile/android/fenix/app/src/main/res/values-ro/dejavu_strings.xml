@@ -640,6 +640,7 @@
     <string name="dejavu_settings_swipe_left">Glisare spre stânga</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Comută spațiul de lucru</string>
     <string name="dejavu_settings_sidebar">Bară laterală de file pe ecrane mari</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Folosește versiunea pentru calculator cu bara laterală și versiunea mobilă fără ea</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ascunde bara laterală până glisezi de la marginea stângă</string>
     <string name="dejavu_settings_sidebar_handle">Afișează mânerul barei laterale</string>
     <string name="dejavu_settings_sidebar_look">Aspectul barei laterale</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Pyyhkäisy vasemmalle</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Vaihda työtilaa</string>
     <string name="dejavu_settings_sidebar">Välilehtien sivupalkki suurilla näytöillä</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Käytä sivupalkin kanssa tietokoneversioita ja ilman sitä mobiiliversioita</string>
     <string name="dejavu_settings_sidebar_auto_hide">Piilota sivupalkki, kunnes pyyhkäiset vasemmasta reunasta</string>
     <string name="dejavu_settings_sidebar_handle">Näytä sivupalkin kahva</string>
     <string name="dejavu_settings_sidebar_look">Sivupalkin ulkoasu</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">کشیدن به چپ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">رفتن به فضای کاری دیگر</string>
     <string name="dejavu_settings_sidebar">نوار کناری زبانه‌ها در صفحه‌های بزرگ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">با نوار کناری نسخهٔ رایانه و بدون آن نسخهٔ موبایل سایت‌ها را نمایش بده</string>
     <string name="dejavu_settings_sidebar_auto_hide">پنهان کردن نوار کناری تا زمان کشیدن از لبهٔ چپ</string>
     <string name="dejavu_settings_sidebar_handle">نمایش دستگیرهٔ نوار کناری</string>
     <string name="dejavu_settings_sidebar_look">ظاهر نوار کناری</string>

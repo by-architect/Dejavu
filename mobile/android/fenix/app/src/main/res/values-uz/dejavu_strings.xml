@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Chapga surish</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Ish maydonini almashtirish</string>
     <string name="dejavu_settings_sidebar">Katta ekranlarda varaqlar yon paneli</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Yon panel bilan saytlarning kompyuter, usiz esa mobil versiyasini ochish</string>
     <string name="dejavu_settings_sidebar_auto_hide">Chap chetdan surmaguningizcha yon panelni yashirish</string>
     <string name="dejavu_settings_sidebar_handle">Yon panel tutqichini ko\'rsatish</string>
     <string name="dejavu_settings_sidebar_look">Yon panel ko\'rinishi</string>

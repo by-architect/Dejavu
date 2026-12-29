@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Glissar a sinistra</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar de spatio de labor</string>
     <string name="dejavu_settings_sidebar">Barra lateral de schedas sur grande schermos</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usar sitos de scriptorio con le barra lateral e sitos mobile sin illo</string>
     <string name="dejavu_settings_sidebar_auto_hide">Celar le barra lateral usque tu glissa ab le margine sinistre</string>
     <string name="dejavu_settings_sidebar_handle">Monstrar le maniglia del barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aspecto del barra lateral</string>

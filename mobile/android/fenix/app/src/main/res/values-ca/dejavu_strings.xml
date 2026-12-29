@@ -640,6 +640,7 @@
     <string name="dejavu_settings_swipe_left">Lliscar cap a l\'esquerra</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Canviar d\'espai de treball</string>
     <string name="dejavu_settings_sidebar">Barra lateral de pestanyes en pantalles grans</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Utilitza la versió d’escriptori amb la barra lateral i la mòbil quan no hi sigui</string>
     <string name="dejavu_settings_sidebar_auto_hide">Amaga la barra lateral fins que llisquis des de la vora esquerra</string>
     <string name="dejavu_settings_sidebar_handle">Mostra la nansa de la barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aspecte de la barra lateral</string>

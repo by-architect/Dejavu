@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Scori a çampe</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiâ spazi di lavôr</string>
     <string name="dejavu_settings_sidebar">Sbare laterâl des schedis sui schermis grancj</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Dopre la version par scritori cu la sbare laterâl e chê mobile cence</string>
     <string name="dejavu_settings_sidebar_auto_hide">Plate la sbare laterâl fintremai che no strissis dal ôr çuest</string>
     <string name="dejavu_settings_sidebar_handle">Mostre la mane de sbare laterâl</string>
     <string name="dejavu_settings_sidebar_look">Aspiet de sbare laterâl</string>

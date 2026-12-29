@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Iscurre a manca</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambia ispàtziu de traballu</string>
     <string name="dejavu_settings_sidebar">Barra laterale de is ischedas in ischermos mannos</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Imprea sos sitos de iscrivania cun sa barra laterale e sos mòbiles chene</string>
     <string name="dejavu_settings_sidebar_auto_hide">Cua sa barra laterale fintzas a cando no iscurres dae s\'oru de sinistra</string>
     <string name="dejavu_settings_sidebar_handle">Ammustra sa manigia de sa barra laterale</string>
     <string name="dejavu_settings_sidebar_look">Aspetu de sa barra laterale</string>

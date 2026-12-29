@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Кашидан ба чап</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Иваз кардани фазо</string>
     <string name="dejavu_settings_sidebar">Навори паҳлӯии варақаҳо дар экранҳои калон</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Бо навори канорӣ нусхаи компютерии сомонаҳо ва бе он нусхаи мобилиро кушоед</string>
     <string name="dejavu_settings_sidebar_auto_hide">Навори паҳлӯро то кашидан аз канори чап пинҳон кунед</string>
     <string name="dejavu_settings_sidebar_handle">Дастаки навори паҳлӯро нишон диҳед</string>
     <string name="dejavu_settings_sidebar_look">Намуди навори паҳлӯ</string>

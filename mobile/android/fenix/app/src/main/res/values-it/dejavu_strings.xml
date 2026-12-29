@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Scorri verso sinistra</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambia spazio</string>
     <string name="dejavu_settings_sidebar">Barra laterale delle schede su schermi grandi</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usa i siti desktop con la barra laterale e quelli mobili senza</string>
     <string name="dejavu_settings_sidebar_auto_hide">Nascondi la barra laterale finché non scorri dal bordo sinistro</string>
     <string name="dejavu_settings_sidebar_handle">Mostra la maniglia della barra laterale</string>
     <string name="dejavu_settings_sidebar_look">Aspetto della barra laterale</string>

@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Przeciągnięcie w lewo</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Przełącz obszar roboczy</string>
     <string name="dejavu_settings_sidebar">Panel boczny kart na dużych ekranach</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Z panelem bocznym otwieraj wersje stron na komputer, a bez niego wersje mobilne</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ukryj panel boczny do czasu przesunięcia od lewej krawędzi</string>
     <string name="dejavu_settings_sidebar_handle">Pokaż uchwyt panelu bocznego</string>
     <string name="dejavu_settings_sidebar_look">Wygląd panelu bocznego</string>

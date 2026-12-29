@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ਖੱਬੇ ਸਵਾਈਪ ਕਰੋ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ਵਰਕਸਪੇਸ ਬਦਲੋ</string>
     <string name="dejavu_settings_sidebar">ਵੱਡੀਆਂ ਸਕਰੀਨਾਂ ਉੱਤੇ ਟੈਬਾਂ ਦੀ ਸਾਈਡਬਾਰ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ਬਾਹੀ ਨਾਲ ਡੈਸਕਟਾਪ ਸਾਈਟਾਂ ਅਤੇ ਬਾਹੀ ਤੋਂ ਬਿਨਾਂ ਮੋਬਾਈਲ ਸਾਈਟਾਂ ਵਰਤੋ</string>
     <string name="dejavu_settings_sidebar_auto_hide">ਖੱਬੇ ਕਿਨਾਰੇ ਤੋਂ ਸਵਾਈਪ ਕਰਨ ਤੱਕ ਸਾਈਡਬਾਰ ਨੂੰ ਲੁਕਾਓ</string>
     <string name="dejavu_settings_sidebar_handle">ਸਾਈਡਬਾਰ ਦਾ ਹੈਂਡਲ ਵਿਖਾਓ</string>
     <string name="dejavu_settings_sidebar_look">ਸਾਈਡਬਾਰ ਦੀ ਦਿੱਖ</string>

@@ -8,20 +8,26 @@ import io.mockk.clearMocks
 import io.mockk.mockk
 import io.mockk.verify
 import mozilla.components.browser.state.action.BrowserAction
+import mozilla.components.browser.state.action.ContentAction
 import mozilla.components.browser.state.action.DefaultDesktopModeAction
 import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.action.TabListAction
 import mozilla.components.browser.state.selector.findTab
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.createTab
+import mozilla.components.browser.state.state.recover.RecoverableTab
+import mozilla.components.browser.state.state.recover.TabState
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.EngineSession
 import mozilla.components.lib.state.Middleware
+import mozilla.components.support.test.robolectric.testContext
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mozilla.fenix.utils.Settings
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
@@ -29,7 +35,7 @@ class DesktopModeMemoryTest {
     private val shownSession: EngineSession = mockk(relaxed = true)
     private val awakeSession: EngineSession = mockk(relaxed = true)
 
-    private fun store(desktop: Boolean = false) = BrowserStore(
+    private fun store(desktop: Boolean = false, sidebarMode: () -> Boolean? = { null }) = BrowserStore(
         initialState = BrowserState(
             tabs = listOf(
                 createTab("https://shown.example/", id = "shown", engineSession = shownSession, desktopMode = desktop),
@@ -40,7 +46,7 @@ class DesktopModeMemoryTest {
             selectedTabId = "shown",
             desktopMode = desktop,
         ),
-        middleware = listOf(DesktopModeMemory(runOnMain = { it() }), stopEngineActions),
+        middleware = listOf(DesktopModeMemory(sidebarMode, runOnMain = { it() }), stopEngineActions),
     )
 
     // The engine's own middleware would switch the tab's session; this test has no engine.
@@ -49,6 +55,69 @@ class DesktopModeMemoryTest {
     }
 
     private fun BrowserStore.desktop(id: String) = state.findTab(id)!!.content.desktopMode
+
+    @Test
+    fun `following the sidebar is optional and uses the window layout even when the sidebar hides`() {
+        val settings = Settings(testContext)
+        settings.isVerticalTabsEnabled = true
+        settings.isInLargeWindow = true
+        assertNull(settings.sidebarDesktopMode)
+
+        settings.followSidebarForDesktopSite = true
+        settings.isVerticalTabsAutoHide = true
+        assertEquals(true, settings.sidebarDesktopMode)
+        settings.isInLargeWindow = false
+        assertEquals(false, settings.sidebarDesktopMode)
+        settings.isInLargeWindow = true
+        settings.isVerticalTabsEnabled = false
+        assertEquals(false, settings.sidebarDesktopMode)
+        settings.followSidebarForDesktopSite = false
+        assertNull(settings.sidebarDesktopMode)
+    }
+
+    @Test
+    fun `unfolding wins over a late saved choice and folding restores mobile for current and new tabs`() {
+        var sidebar = true
+        val store = store { sidebar }
+        store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(false))
+
+        assertTrue(store.state.desktopMode)
+        assertTrue(store.desktop("private"))
+        verify(exactly = 1) { shownSession.toggleDesktopMode(true, true) }
+        verify(exactly = 0) { awakeSession.toggleDesktopMode(true, true) }
+        store.dispatch(ContentAction.UpdateTabDesktopMode("shown", true))
+        store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(true))
+        verify(exactly = 1) { shownSession.toggleDesktopMode(true, true) }
+
+        sidebar = false
+        store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(false))
+        store.dispatch(TabListAction.AddTabAction(createTab("https://new.example/", id = "new")))
+        assertFalse(store.state.desktopMode)
+        assertFalse(store.desktop("asleep"))
+        assertFalse(store.desktop("new"))
+        verify(exactly = 1) { shownSession.toggleDesktopMode(false, true) }
+    }
+
+    @Test
+    fun `restored tabs follow the sidebar until the saved manual choice takes over again`() {
+        var sidebar: Boolean? = true
+        val store = store { sidebar }
+        store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(false))
+        store.dispatch(
+            TabListAction.RestoreAction(
+                listOf(RecoverableTab(null, TabState(id = "restored", url = "https://example.org"))),
+                restoreLocation = TabListAction.RestoreAction.RestoreLocation.BEGINNING,
+            ),
+        )
+        assertTrue(store.desktop("restored"))
+
+        sidebar = null
+        store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(false))
+        assertFalse(store.desktop("restored"))
+        assertFalse(store.state.desktopMode)
+        store.dispatch(EngineAction.ToggleDesktopModeAction("shown", enable = true))
+        assertTrue(store.desktop("restored"))
+    }
 
     @Test
     fun `switching a tab to the desktop site switches every tab and new tabs`() {

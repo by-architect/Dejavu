@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Солға сырғыту</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Жұмыс кеңістігін ауыстыру</string>
     <string name="dejavu_settings_sidebar">Үлкен экрандардағы беттер бүйір панелі</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Бүйірлік панельмен сайттардың компьютерлік нұсқасын, онсыз мобильді нұсқасын ашу</string>
     <string name="dejavu_settings_sidebar_auto_hide">Сол жақ жиектен сырғытқанша бүйір панелін жасыру</string>
     <string name="dejavu_settings_sidebar_handle">Бүйір панелінің тұтқасын көрсету</string>
     <string name="dejavu_settings_sidebar_look">Бүйір панелінің түрі</string>

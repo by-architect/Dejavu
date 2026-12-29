@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Tajurula\' pa moxq\'ab\'</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Tajala\' samajib\'äl</string>
     <string name="dejavu_settings_sidebar">Ruchi\'aj taq ruwi\' pa nima\' taq pantalla</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Tokisäx ri ruxaq ch’atal rik’in ri ruchi’aj chuqa’ ri ruxaq oyonib’äl we majun ruchi’aj</string>
     <string name="dejavu_settings_sidebar_auto_hide">Tijaq\' ri ruchi\'aj tikirib\'äl pa moxo\' chi rij ri pantalla</string>
     <string name="dejavu_settings_sidebar_handle">Tik\'ut ri rujiq\'ib\'al ruchi\'aj</string>
     <string name="dejavu_settings_sidebar_look">Rub\'anikil ruchi\'aj</string>

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">سولا سوروشدور</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ایش ساحه‌سینی دَییش</string>
     <string name="dejavu_settings_sidebar">نوار کناری زبانه‌ها در صفحه‌های بزرگ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">یان پنللە سایتلارین کامپیوتر، اونسوز موبایل نوسخه‌سینی آچ</string>
     <string name="dejavu_settings_sidebar_auto_hide">پنهان کردن نوار کناری تا زمان کشیدن از لبهٔ چپ</string>
     <string name="dejavu_settings_sidebar_handle">نمایش دستگیرهٔ نوار کناری</string>
     <string name="dejavu_settings_sidebar_look">ظاهر نوار کناری</string>

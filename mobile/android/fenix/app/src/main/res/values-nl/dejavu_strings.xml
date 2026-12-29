@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Naar links vegen</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Van werkruimte wisselen</string>
     <string name="dejavu_settings_sidebar">Tabbladzijbalk op grote schermen</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Met zijbalk desktopwebsites gebruiken en zonder zijbalk mobiele websites</string>
     <string name="dejavu_settings_sidebar_auto_hide">Zijbalk verbergen tot je vanaf de linkerrand veegt</string>
     <string name="dejavu_settings_sidebar_handle">Greep van de zijbalk tonen</string>
     <string name="dejavu_settings_sidebar_look">Uiterlijk van de zijbalk</string>

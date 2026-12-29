@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">ປັດໄປຊ້າຍ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ສະຫຼັບພື້ນທີ່ເຮັດວຽກ</string>
     <string name="dejavu_settings_sidebar">ແຖບຂ້າງຂອງແຖບໃນໜ້າຈໍໃຫຍ່</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ໃຊ້ເວັບໄຊເດັສທັອບເມື່ອມີແຖບຂ້າງ ແລະ ເວັບໄຊມືຖືເມື່ອບໍ່ມີ</string>
     <string name="dejavu_settings_sidebar_auto_hide">ເຊື່ອງແຖບຂ້າງຈົນກວ່າຈະປັດຈາກຂອບຊ້າຍ</string>
     <string name="dejavu_settings_sidebar_handle">ສະແດງຕົວຈັບຂອງແຖບຂ້າງ</string>
     <string name="dejavu_settings_sidebar_look">ໜ້າຕາຂອງແຖບຂ້າງ</string>

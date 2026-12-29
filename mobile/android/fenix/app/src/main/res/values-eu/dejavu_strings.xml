@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Pasatu ezkerrera</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Aldatu laneremuz</string>
     <string name="dejavu_settings_sidebar">Fitxen alboko barra pantaila handietan</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Erabili mahaigaineko bertsioa alboko barrarekin eta mugikorrekoa hura gabe</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ezkutatu alboko barra ezkerreko ertzetik hatza pasatu arte</string>
     <string name="dejavu_settings_sidebar_handle">Erakutsi alboko barraren heldulekua</string>
     <string name="dejavu_settings_sidebar_look">Alboko barraren itxura</string>

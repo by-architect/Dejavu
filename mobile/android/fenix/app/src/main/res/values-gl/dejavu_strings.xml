@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Desprazar cara á esquerda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar de espazo de traballo</string>
     <string name="dejavu_settings_sidebar">Barra lateral de lapelas en pantallas grandes</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usar a versión de escritorio coa barra lateral e a móbil sen ela</string>
     <string name="dejavu_settings_sidebar_auto_hide">Agochar a barra lateral ata que deslices desde o bordo esquerdo</string>
     <string name="dejavu_settings_sidebar_handle">Mostrar o asa da barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aspecto da barra lateral</string>

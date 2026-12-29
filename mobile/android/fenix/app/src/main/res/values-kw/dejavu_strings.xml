@@ -664,6 +664,7 @@
     <string name="dejavu_settings_swipe_left">Skubel dhe\'n kledh</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Chanjya tyller-ober</string>
     <string name="dejavu_settings_sidebar">Bar tenewen tabs war skrynyow bras</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Devnydhya gwiasvaow desktop gans an bar tenewen ha gwiasvaow kladow hebdho</string>
     <string name="dejavu_settings_sidebar_auto_hide">Cudha an bar tenewen bys pan wrêss skuba dhyworth an tu kledh</string>
     <string name="dejavu_settings_sidebar_handle">Diskwedhes dornel an bar tenewen</string>
     <string name="dejavu_settings_sidebar_look">Neus an bar tenewen</string>

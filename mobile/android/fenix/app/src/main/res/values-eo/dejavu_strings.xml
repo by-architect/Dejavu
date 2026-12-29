@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Ŝovi maldekstren</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Ŝanĝi laborspacon</string>
     <string name="dejavu_settings_sidebar">Flanka breto de langetoj sur grandaj ekranoj</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Kun la flanka strio uzi la komputilan version de retejoj, sen ĝi la poŝtelefonan</string>
     <string name="dejavu_settings_sidebar_auto_hide">Kaŝi la flankan breton ĝis vi ŝovas de la maldekstra rando</string>
     <string name="dejavu_settings_sidebar_handle">Montri la tenilon de la flanka breto</string>
     <string name="dejavu_settings_sidebar_look">Aspekto de la flanka breto</string>

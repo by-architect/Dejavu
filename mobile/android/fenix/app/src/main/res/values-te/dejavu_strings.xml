@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ఎడమవైపు స్వైప్ చేయండి</string>
     <string name="dejavu_settings_swipe_switch_workspaces">కార్యస్థలాన్ని మార్చండి</string>
     <string name="dejavu_settings_sidebar">పెద్ద స్క్రీన్‌లపై ట్యాబ్‌ల సైడ్‌బార్</string>
+    <string name="dejavu_settings_sidebar_desktop_site">పక్కపట్టీ ఉన్నప్పుడు డెస్క్‌టాప్ సైట్లను, లేనప్పుడు మొబైల్ సైట్లను వాడండి</string>
     <string name="dejavu_settings_sidebar_auto_hide">ఎడమ అంచు నుండి స్వైప్ చేసే వరకు సైడ్‌బార్‌ను దాచు</string>
     <string name="dejavu_settings_sidebar_handle">సైడ్‌బార్ హ్యాండిల్‌ను చూపు</string>
     <string name="dejavu_settings_sidebar_look">సైడ్‌బార్ రూపం</string>

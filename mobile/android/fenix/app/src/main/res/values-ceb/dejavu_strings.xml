@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">I-swipe pawala</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Balhin og workspace</string>
     <string name="dejavu_settings_sidebar">Sidebar sa mga tab sa dagkong screen</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Gamita ang desktop site kon adunay sidebar ug ang mobile site kon wala</string>
     <string name="dejavu_settings_sidebar_auto_hide">Tagoa ang sidebar hangtod mo i-swipe gikan sa wala nga ngilit</string>
     <string name="dejavu_settings_sidebar_handle">Ipakita ang gunitanan sa sidebar</string>
     <string name="dejavu_settings_sidebar_look">Hitsura sa sidebar</string>

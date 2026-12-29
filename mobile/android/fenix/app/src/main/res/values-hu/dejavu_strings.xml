@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Húzás balra</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Munkaterület váltása</string>
     <string name="dejavu_settings_sidebar">Lapfül-oldalsáv nagy képernyőn</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Oldalsávval az asztali, nélküle a mobilos webhelyek megnyitása</string>
     <string name="dejavu_settings_sidebar_auto_hide">Oldalsáv elrejtése, amíg a bal szélről be nem húzza</string>
     <string name="dejavu_settings_sidebar_handle">Az oldalsáv fogantyújának megjelenítése</string>
     <string name="dejavu_settings_sidebar_look">Az oldalsáv megjelenése</string>

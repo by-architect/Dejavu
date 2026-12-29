@@ -4,8 +4,10 @@
 
 package org.mozilla.fenix.dejavu.browser
 
+import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import kotlinx.coroutines.launch
 import mozilla.components.browser.state.action.BrowserAction
 import mozilla.components.browser.state.action.ContentAction
 import mozilla.components.browser.state.action.DefaultDesktopModeAction
@@ -17,6 +19,24 @@ import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.concept.engine.EngineSession
 import mozilla.components.lib.state.Middleware
 import mozilla.components.lib.state.Store
+import org.mozilla.fenix.browser.desktopmode.DefaultDesktopModeRepository
+import org.mozilla.fenix.ext.components
+
+internal fun Context.applySidebarDesktopMode(previous: Boolean?) {
+    val app = applicationContext
+    val components = app.components
+    val desktop = components.settings.sidebarDesktopMode
+    if (previous == desktop) return
+    val store = components.core.store
+    if (desktop != null) {
+        store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(desktop))
+    } else {
+        components.applicationScope.launch {
+            val manual = DefaultDesktopModeRepository(app).getDesktopBrowsingEnabled()
+            store.dispatch(DefaultDesktopModeAction.DesktopModeUpdated(manual))
+        }
+    }
+}
 
 /**
  * Desktop mode follows the user's last choice everywhere (#295): switching a tab to the desktop or the mobile site
@@ -32,6 +52,7 @@ import mozilla.components.lib.state.Store
  * the main thread.
  */
 internal class DesktopModeMemory(
+    private val sidebarMode: () -> Boolean? = { null },
     private val runOnMain: (() -> Unit) -> Unit = { Handler(Looper.getMainLooper()).post(it) },
 ) : Middleware<BrowserState, BrowserAction> {
     // The awake tabs that switched while they were not shown, and reload in their mode once they are.
@@ -39,6 +60,7 @@ internal class DesktopModeMemory(
 
     // Set while this switches the default itself, so that switch is not followed a second time.
     private var following = false
+    private var followingSidebar = false
 
     override fun invoke(
         store: Store<BrowserState, BrowserAction>,
@@ -66,6 +88,17 @@ internal class DesktopModeMemory(
             is DefaultDesktopModeAction.ToggleDesktopMode -> {
                 next(action)
                 if (!following) follow(store, store.state.desktopMode, switched = null)
+            }
+            is DefaultDesktopModeAction.DesktopModeUpdated -> {
+                // The saved manual choice can arrive after the first window size. Leave that choice on disk.
+                val desktop = sidebarMode()
+                next(if (desktop == null) action else action.copy(newValue = desktop))
+                if (desktop != null || followingSidebar) follow(store, store.state.desktopMode, switched = null)
+                followingSidebar = desktop != null
+            }
+            is TabListAction.RestoreAction -> {
+                next(action)
+                if (sidebarMode() != null) follow(store, store.state.desktopMode, switched = null)
             }
             is TabListAction.SelectTabAction -> {
                 next(action)

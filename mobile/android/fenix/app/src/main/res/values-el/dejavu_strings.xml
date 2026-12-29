@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Σύρσιμο αριστερά</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Εναλλαγή χώρου εργασίας</string>
     <string name="dejavu_settings_sidebar">Πλαϊνή γραμμή καρτελών σε μεγάλες οθόνες</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Με την πλαϊνή γραμμή να ανοίγουν οι εκδόσεις για υπολογιστή και χωρίς αυτήν οι εκδόσεις για κινητά</string>
     <string name="dejavu_settings_sidebar_auto_hide">Απόκρυψη της πλαϊνής γραμμής μέχρι να σύρετε από το αριστερό άκρο</string>
     <string name="dejavu_settings_sidebar_handle">Εμφάνιση λαβής πλαϊνής γραμμής</string>
     <string name="dejavu_settings_sidebar_look">Εμφάνιση πλαϊνής γραμμής</string>

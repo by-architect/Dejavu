@@ -640,6 +640,7 @@
     <string name="dejavu_settings_swipe_left">Prevlačenje ulijevo</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Promjena radnog prostora</string>
     <string name="dejavu_settings_sidebar">Bočna traka kartica na velikim ekranima</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Uz bočnu traku koristi verzije stranica za računar, a bez nje mobilne</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sakrij bočnu traku dok ne prevučete s lijeve ivice</string>
     <string name="dejavu_settings_sidebar_handle">Prikaži ručku bočne trake</string>
     <string name="dejavu_settings_sidebar_look">Izgled bočne trake</string>

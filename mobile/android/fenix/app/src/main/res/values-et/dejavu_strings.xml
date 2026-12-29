@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Libista vasakule</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Vaheta tööruumi</string>
     <string name="dejavu_settings_sidebar">Kaartide külgriba suurtel ekraanidel</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Kuva külgribaga saitide arvutiversioon ja ilma selleta mobiiliversioon</string>
     <string name="dejavu_settings_sidebar_auto_hide">Peida külgriba, kuni pühid vasakust servast</string>
     <string name="dejavu_settings_sidebar_handle">Näita külgriba käepidet</string>
     <string name="dejavu_settings_sidebar_look">Külgriba välimus</string>

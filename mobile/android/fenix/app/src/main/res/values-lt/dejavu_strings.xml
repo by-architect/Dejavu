@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Perbraukti į kairę</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Perjungti darbo erdvę</string>
     <string name="dejavu_settings_sidebar">Skirtukų šoninė juosta dideliuose ekranuose</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Su šonine juosta rodyti kompiuteriams skirtas svetaines, be jos – mobiliąsias</string>
     <string name="dejavu_settings_sidebar_auto_hide">Slėpti šoninę juostą, kol perbrauksite nuo kairiojo krašto</string>
     <string name="dejavu_settings_sidebar_handle">Rodyti šoninės juostos rankenėlę</string>
     <string name="dejavu_settings_sidebar_look">Šoninės juostos išvaizda</string>

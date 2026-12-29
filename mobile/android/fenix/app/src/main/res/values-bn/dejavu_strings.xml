@@ -665,6 +665,7 @@
     <string name="dejavu_settings_swipe_left">বাঁয়ে সোয়াইপ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">ওয়ার্কস্পেস বদলান</string>
     <string name="dejavu_settings_sidebar">বড় স্ক্রিনে ট্যাবের সাইডবার</string>
+    <string name="dejavu_settings_sidebar_desktop_site">সাইডবার থাকলে ডেস্কটপ সাইট আর না থাকলে মোবাইল সাইট দেখান</string>
     <string name="dejavu_settings_sidebar_auto_hide">বাম প্রান্ত থেকে সোয়াইপ না করা পর্যন্ত সাইডবার লুকান</string>
     <string name="dejavu_settings_sidebar_handle">সাইডবারের হ্যান্ডেল দেখান</string>
     <string name="dejavu_settings_sidebar_look">সাইডবারের চেহারা</string>

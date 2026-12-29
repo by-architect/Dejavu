@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">向左滑动</string>
     <string name="dejavu_settings_swipe_switch_workspaces">切换工作区</string>
     <string name="dejavu_settings_sidebar">在大屏幕上显示标签页侧边栏</string>
+    <string name="dejavu_settings_sidebar_desktop_site">使用侧边栏时打开桌面版网站，否则打开移动版网站</string>
     <string name="dejavu_settings_sidebar_auto_hide">隐藏侧边栏，从左边缘滑动后显示</string>
     <string name="dejavu_settings_sidebar_handle">显示侧边栏手柄</string>
     <string name="dejavu_settings_sidebar_look">侧边栏外观</string>

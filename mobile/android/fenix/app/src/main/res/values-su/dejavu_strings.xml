@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">Usap ka kenca</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Pindah rohangan</string>
     <string name="dejavu_settings_sidebar">Bar samping tab dina layar gedé</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Anggo situs désktop upami aya bilah sisi sareng situs sélulér upami teu aya</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sumputkeun bar samping nepi ka anjeun ngusap ti sisi kénca</string>
     <string name="dejavu_settings_sidebar_handle">Témbongkeun gagang bar samping</string>
     <string name="dejavu_settings_sidebar_look">Tampilan bar samping</string>

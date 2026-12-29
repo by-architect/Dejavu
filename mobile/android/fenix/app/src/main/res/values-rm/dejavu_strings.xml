@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Stritgar a sanestra</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Midar il spazi da lavur</string>
     <string name="dejavu_settings_sidebar">Trav laterala da las tabs sin grond visur</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Utilisar la versiun per visur grond cun la trav laterala e la versiun mobila senza</string>
     <string name="dejavu_settings_sidebar_auto_hide">Zuppar la trav laterala fin che ti stritgas dal ur sanester</string>
     <string name="dejavu_settings_sidebar_handle">Mussar il maun da la trav laterala</string>
     <string name="dejavu_settings_sidebar_look">Aspect da la trav laterala</string>

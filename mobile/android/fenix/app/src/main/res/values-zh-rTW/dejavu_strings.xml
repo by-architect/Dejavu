@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">向左滑動</string>
     <string name="dejavu_settings_swipe_switch_workspaces">切換工作區</string>
     <string name="dejavu_settings_sidebar">在大螢幕上顯示分頁側邊欄</string>
+    <string name="dejavu_settings_sidebar_desktop_site">使用側邊欄時開啟電腦版網站，否則開啟行動版網站</string>
     <string name="dejavu_settings_sidebar_auto_hide">隱藏側邊欄，從左邊緣滑動後顯示</string>
     <string name="dejavu_settings_sidebar_handle">顯示側邊欄把手</string>
     <string name="dejavu_settings_sidebar_look">側邊欄外觀</string>

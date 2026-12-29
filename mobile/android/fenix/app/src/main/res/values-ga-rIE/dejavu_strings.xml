@@ -656,6 +656,7 @@
     <string name="dejavu_settings_swipe_left">Svaidhpeáil ar chlé</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Aistrigh spás oibre</string>
     <string name="dejavu_settings_sidebar">Barra taoibh na gcluaisíní ar scáileáin mhóra</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Úsáid leagan deisce le barra taoibh agus leagan soghluaiste gan é</string>
     <string name="dejavu_settings_sidebar_auto_hide">Folaigh an barra taoibh go dtí go scuabfaidh tú ón imeall clé</string>
     <string name="dejavu_settings_sidebar_handle">Taispeáin láimhseáil an bharra taoibh</string>
     <string name="dejavu_settings_sidebar_look">Cuma an bharra taoibh</string>

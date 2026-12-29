@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Grad-shlaighd gu clì</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Tagh àite-obrach eile</string>
     <string name="dejavu_settings_sidebar">Bàr-taoibh nan taba air sgrìnean mòra</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Cleachd làraichean desktop leis a’ bhàr-thaoibh agus làraichean mobile às aonais</string>
     <string name="dejavu_settings_sidebar_auto_hide">Cuir am bàr-taoibh am falach gus an grad-shlaighd thu on oir chlì</string>
     <string name="dejavu_settings_sidebar_handle">Seall làmh-chrann a\' bhàir-thaoibh</string>
     <string name="dejavu_settings_sidebar_look">Coltas a\' bhàr-thaoibh</string>

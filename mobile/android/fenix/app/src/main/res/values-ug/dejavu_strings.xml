@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">سولغا سۈرۈش</string>
     <string name="dejavu_settings_swipe_switch_workspaces">خىزمەت دائىرىسىنى ئالماشتۇرۇش</string>
     <string name="dejavu_settings_sidebar">چوڭ ئېكراندىكى بەتكۈچ يان تاقىتى</string>
+    <string name="dejavu_settings_sidebar_desktop_site">يان بالداق باردا كومپيۇتېر نەشرىنى، يوقتا كۆچمە نەشرىنى ئاچ</string>
     <string name="dejavu_settings_sidebar_auto_hide">سول گىرۋەكتىن سۈرگۈچە يان تاقاقتىنى يوشۇر</string>
     <string name="dejavu_settings_sidebar_handle">يان تاقاقنىڭ تۇتقۇچىنى كۆرسەت</string>
     <string name="dejavu_settings_sidebar_look">يان تاقاقنىڭ كۆرۈنۈشى</string>

@@ -665,6 +665,7 @@
     <string name="dejavu_settings_swipe_left">बाएं स्वाइप करें</string>
     <string name="dejavu_settings_swipe_switch_workspaces">वर्कस्पेस बदलें</string>
     <string name="dejavu_settings_sidebar">बड़ी स्क्रीन पर टैब साइडबार</string>
+    <string name="dejavu_settings_sidebar_desktop_site">साइडबार के साथ डेस्कटॉप साइटें और उसके बिना मोबाइल साइटें खोलें</string>
     <string name="dejavu_settings_sidebar_auto_hide">बाएँ किनारे से स्वाइप करने तक साइडबार छिपाएँ</string>
     <string name="dejavu_settings_sidebar_handle">साइडबार का हैंडल दिखाएँ</string>
     <string name="dejavu_settings_sidebar_look">साइडबार का रूप</string>

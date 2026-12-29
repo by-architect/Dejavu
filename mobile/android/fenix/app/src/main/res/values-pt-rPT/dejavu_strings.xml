@@ -640,6 +640,7 @@
     <string name="dejavu_settings_swipe_left">Deslizar para a esquerda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Mudar de espaço de trabalho</string>
     <string name="dejavu_settings_sidebar">Barra lateral de separadores em ecrãs grandes</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usar a versão para computador com a barra lateral e a versão móvel sem ela</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ocultar a barra lateral até deslizar a partir do limite esquerdo</string>
     <string name="dejavu_settings_sidebar_handle">Mostrar a pega da barra lateral</string>
     <string name="dejavu_settings_sidebar_look">Aspeto da barra lateral</string>

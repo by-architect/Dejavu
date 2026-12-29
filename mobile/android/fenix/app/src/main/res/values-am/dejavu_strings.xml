@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ወደ ግራ ያንሸራትቱ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">የስራ ቦታዎችን ቀይር</string>
     <string name="dejavu_settings_sidebar">በትላልቅ ማያ ገጾች ላይ የትር የጎን አሞሌ</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ከጎን አሞሌው ጋር የኮምፒውተር ጣቢያዎችን፣ ያለ እሱ የሞባይል ጣቢያዎችን ተጠቀም</string>
     <string name="dejavu_settings_sidebar_auto_hide">ከግራ ጠርዝ እስክትጎትት ድረስ የጎን አሞሌውን ደብቅ</string>
     <string name="dejavu_settings_sidebar_handle">የጎን አሞሌ እጀታ አሳይ</string>
     <string name="dejavu_settings_sidebar_look">የጎን አሞሌ ገጽታ</string>

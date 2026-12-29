@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Zuɣer ɣer zelmeḍ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Beddel amkan n umahil</string>
     <string name="dejavu_settings_sidebar">Afeggag adisan n yiccaren ɣef yismawen ameqqran</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Seqdec ismal n tnarit s ufeggag adisan, ismal n tiliɣri war ma yella</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ffer afeggag adisan almi tessawḍeḍ seg yidis azelmaḍ</string>
     <string name="dejavu_settings_sidebar_handle">Sken tabaɛḍit n ufeggag adisan</string>
     <string name="dejavu_settings_sidebar_look">Udem n ufeggag adisan</string>

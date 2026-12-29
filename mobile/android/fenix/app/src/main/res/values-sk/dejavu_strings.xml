@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Potiahnutie doľava</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Prepnúť pracovný priestor</string>
     <string name="dejavu_settings_sidebar">Bočný panel kariet na veľkých obrazovkách</string>
+    <string name="dejavu_settings_sidebar_desktop_site">S bočným panelom zobrazovať verzie stránok pre počítač, bez neho mobilné verzie</string>
     <string name="dejavu_settings_sidebar_auto_hide">Skryť bočný panel, kým neprejdete prstom od ľavého okraja</string>
     <string name="dejavu_settings_sidebar_handle">Zobraziť úchyt bočného panela</string>
     <string name="dejavu_settings_sidebar_look">Vzhľad bočného panela</string>

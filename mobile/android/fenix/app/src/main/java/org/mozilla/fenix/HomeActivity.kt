@@ -148,6 +148,7 @@ import org.mozilla.fenix.dejavu.ExternalLinkAsk
 import org.mozilla.fenix.dejavu.actions.ShareChoices
 import org.mozilla.fenix.dejavu.browser.HighRefreshRate
 import org.mozilla.fenix.dejavu.browser.TabSleepMiddleware
+import org.mozilla.fenix.dejavu.browser.applySidebarDesktopMode
 import org.mozilla.fenix.dejavu.settings.DejavuPreferenceCards
 import org.mozilla.fenix.dejavu.settings.PageBackdropCallbacks
 import org.mozilla.fenix.dejavu.settings.SettingsPane
@@ -522,7 +523,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             browsingModeManager = createBrowsingModeManager(intent)
             setupTheme()
             // Dejavu: the tab strip and the sidebar follow the size of this window, see Settings.isInLargeWindow.
-            components.settings.isInLargeWindow = AcornWindowSize.isLargeWindow(this)
+            updateSidebarWindow()
 
             super.onCreate(savedInstanceState)
         }
@@ -1081,10 +1082,17 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
         )
     }
 
+    private fun updateSidebarWindow() {
+        if (this is ExternalAppBrowserActivity) return
+        val settings = components.settings
+        val previous = settings.sidebarDesktopMode
+        settings.isInLargeWindow = AcornWindowSize.isLargeWindow(this)
+        applySidebarDesktopMode(previous)
+    }
+
     final override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // Dejavu: the tab strip and the sidebar follow the size of this window, see Settings.isInLargeWindow.
-        components.settings.isInLargeWindow = AcornWindowSize.isLargeWindow(this)
+        updateSidebarWindow()
 
         // Diagnostic breadcrumb for "Display already aquired" crash:
         // https://github.com/mozilla-mobile/android-components/issues/7960

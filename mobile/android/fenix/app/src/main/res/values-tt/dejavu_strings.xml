@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Сулга шудыру</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Эш өлкәсен алыштыру</string>
     <string name="dejavu_settings_sidebar">Зур экраннарда табламалар ян панеле</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Ян панеле булганда сайтларның компьютер версиясен, булмаганда мобиль версиясен ачу</string>
     <string name="dejavu_settings_sidebar_auto_hide">Сул читтән шудырганчы ян панельне яшерү</string>
     <string name="dejavu_settings_sidebar_handle">Ян панель тоткасын күрсәтү</string>
     <string name="dejavu_settings_sidebar_look">Ян панель күренеше</string>

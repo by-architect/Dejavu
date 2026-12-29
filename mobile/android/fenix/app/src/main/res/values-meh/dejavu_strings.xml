@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Deslizar hacia la izquierda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar de espacio de trabajo</string>
     <string name="dejavu_settings_sidebar">Barra lateral ña̱ tab xa̱a̱ ni̱ pantalla ndɨchi</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Barra lateral ✓ · Sitio de escritorio\nBarra lateral ✗ · Sitio móvil</string>
     <string name="dejavu_settings_sidebar_auto_hide">Nakani barra lateral ka̱ʼa̱n ku̱ndɨ̱ʼɨ̱ ña̱ kuni̱ ni̱ ya̱ʼa ñuu</string>
     <string name="dejavu_settings_sidebar_handle">Nu̱ni barra lateral ña̱ kitan</string>
     <string name="dejavu_settings_sidebar_look">Ña̱ ndiko barra lateral</string>

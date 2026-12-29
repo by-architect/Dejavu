@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Nalěwo pótegnuś</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Źěłowy rum změniś</string>
     <string name="dejavu_settings_sidebar">Bocna rědka rejtarkow na wjelikich ekranach</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Z bocneju rědku desktopowe sedła wužywaś, bźez njeje mobilne</string>
     <string name="dejavu_settings_sidebar_auto_hide">Bocnu rědku schowaś, až pśeśěgnjoš wót lěweje kšomy</string>
     <string name="dejavu_settings_sidebar_handle">Rucku bocneje rědki pokazaś</string>
     <string name="dejavu_settings_sidebar_look">Wugląd bocneje rědki</string>

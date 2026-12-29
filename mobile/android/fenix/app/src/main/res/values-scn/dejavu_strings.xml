@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Tira a manca</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cancia spazziu di travagghiu</string>
     <string name="dejavu_settings_sidebar">Barra laterali di li schedi supra schermi granni</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Usa li siti dû scagnu câ barra laterali e chiddi mòbbili senza</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ammuccia a barra laterali finu a quannu strisci di l\'oriu manciùni</string>
     <string name="dejavu_settings_sidebar_handle">Mustra a mànigha di a barra laterali</string>
     <string name="dejavu_settings_sidebar_look">Aspettu di a barra laterali</string>

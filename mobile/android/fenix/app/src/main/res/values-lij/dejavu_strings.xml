@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Scorri a manca</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cangia spaçio de travaggio</string>
     <string name="dejavu_settings_sidebar">Bara de-o lòu di schede inscë schermi grandi</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Deuvia i sciti desktop co-a bara de-o lòu e quelli mòbili sensa</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ascondi a bara de-o lòu fin che no ti strixi da-o bòrdo schinco</string>
     <string name="dejavu_settings_sidebar_handle">Mostra a manega da bara de-o lòu</string>
     <string name="dejavu_settings_sidebar_look">Aspeto da bara de-o lòu</string>

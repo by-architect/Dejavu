@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Fërkim majtas</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Ndërroni hapësirë pune</string>
     <string name="dejavu_settings_sidebar">Shiriti anësor i skedave në ekrane të mëdhenj</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Përdor sajte për kompjuter kur ka anështyllë dhe për celular kur nuk ka</string>
     <string name="dejavu_settings_sidebar_auto_hide">Fshihe shiritin anësor derisa të rrëshqasësh nga skaji i majtë</string>
     <string name="dejavu_settings_sidebar_handle">Shfaq doreza e shiritit anësor</string>
     <string name="dejavu_settings_sidebar_look">Pamja e shiritit anësor</string>

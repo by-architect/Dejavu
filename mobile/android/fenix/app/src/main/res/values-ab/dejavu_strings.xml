@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Армарахь ишьҭыҵ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Аҭыԥқәа рыԥсахра</string>
     <string name="dejavu_settings_sidebar">Абларҭақәа рпанель аекранқәа дуқәа рҟны</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Апанель анааԥшуа акомпьютер аԥшра ахархәара, уи ада ателефон аԥшра</string>
     <string name="dejavu_settings_sidebar_auto_hide">Апанель аԥшәма, аекран алевара аҟнытә ахәара ҟаҵәаанӡа</string>
     <string name="dejavu_settings_sidebar_handle">Апанель аручка аарԥшра</string>
     <string name="dejavu_settings_sidebar_look">Апанель аԥшра</string>

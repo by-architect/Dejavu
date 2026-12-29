@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Fà sguillà à manca</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambià di spaziu di travagliu</string>
     <string name="dejavu_settings_sidebar">Barra laterale di i tabs nant\'à i schermi grandi</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Aduprà a versione urdinatore cù a barra laterale è a versione mobile senza</string>
     <string name="dejavu_settings_sidebar_auto_hide">Piattà a barra laterale sin\'à chì strisciate da u latu mancinu</string>
     <string name="dejavu_settings_sidebar_handle">Mustrà a manu di a barra laterale</string>
     <string name="dejavu_settings_sidebar_look">Aspettu di a barra laterale</string>

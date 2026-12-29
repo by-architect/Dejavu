@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Glisser vers la gauche</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Changer d’espace</string>
     <string name="dejavu_settings_sidebar">Barre latérale des onglets sur grand écran</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Afficher la version pour ordinateur avec la barre latérale et la version mobile sans elle</string>
     <string name="dejavu_settings_sidebar_auto_hide">Masquer la barre latérale jusqu\'à un balayage depuis le bord gauche</string>
     <string name="dejavu_settings_sidebar_handle">Afficher la poignée de la barre latérale</string>
     <string name="dejavu_settings_sidebar_look">Apparence de la barre latérale</string>

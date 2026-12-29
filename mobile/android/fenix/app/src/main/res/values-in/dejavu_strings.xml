@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">Geser ke kiri</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Pindah ruang kerja</string>
     <string name="dejavu_settings_sidebar">Bilah samping tab di layar besar</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Gunakan situs desktop dengan bilah samping dan situs seluler tanpanya</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sembunyikan bilah samping sampai Anda menggeser dari tepi kiri</string>
     <string name="dejavu_settings_sidebar_handle">Tampilkan gagang bilah samping</string>
     <string name="dejavu_settings_sidebar_look">Tampilan bilah samping</string>

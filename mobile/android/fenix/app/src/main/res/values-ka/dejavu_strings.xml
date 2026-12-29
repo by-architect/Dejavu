@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">გადაფურცვლა მარცხნივ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">სივრცის გადართვა</string>
     <string name="dejavu_settings_sidebar">ჩანართების გვერდითი პანელი დიდ ეკრანებზე</string>
+    <string name="dejavu_settings_sidebar_desktop_site">გვერდითი ზოლით საიტების კომპიუტერული ვერსიის ჩვენება, მის გარეშე კი მობილურის</string>
     <string name="dejavu_settings_sidebar_auto_hide">გვერდითი პანელის დამალვა, სანამ მარცხენა კიდიდან არ გადაუსვამთ</string>
     <string name="dejavu_settings_sidebar_handle">გვერდითი პანელის სახელურის ჩვენება</string>
     <string name="dejavu_settings_sidebar_look">გვერდითი პანელის იერსახე</string>

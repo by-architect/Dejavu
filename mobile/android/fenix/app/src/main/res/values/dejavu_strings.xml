@@ -1404,12 +1404,14 @@
     <!-- The choice of no action for a way of swiping: swiping a tab that way then turns to the next workspace. -->
     <string name="dejavu_settings_swipe_switch_workspaces">Switch workspaces</string>
     <string name="pref_key_dejavu_sidebar" translatable="false">pref_key_vertical_tabs</string>
+    <string name="pref_key_dejavu_sidebar_desktop_site" translatable="false">pref_key_dejavu_sidebar_desktop_site</string>
     <string name="pref_key_dejavu_sidebar_auto_hide" translatable="false">pref_key_vertical_tabs_auto_hide</string>
     <string name="pref_key_dejavu_sidebar_handle" translatable="false">pref_key_dejavu_sidebar_handle</string>
     <string name="pref_key_dejavu_sidebar_width" translatable="false">pref_key_dejavu_sidebar_width</string>
     <string name="pref_key_dejavu_sidebar_look" translatable="false">pref_key_dejavu_sidebar_look</string>
     <!-- Switch in Customize, Bars: shows the home screen as a sidebar of tabs next to pages on large screens. -->
     <string name="dejavu_settings_sidebar">Tab sidebar on large screens</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Use desktop sites with the sidebar and mobile sites without it</string>
     <!-- Switch in Customize, Bars: the sidebar stays hidden until the user swipes from the left edge of the screen. -->
     <string name="dejavu_settings_sidebar_auto_hide">Hide the sidebar until you swipe from the left edge</string>
     <!-- Switch in Customize, Bars: draws a small handle at the edge that pulls the hidden sidebar out. -->

@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Nach links wischen</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Arbeitsbereich wechseln</string>
     <string name="dejavu_settings_sidebar">Tab-Seitenleiste auf großen Bildschirmen</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Mit Seitenleiste Desktop-Websites öffnen, ohne Seitenleiste mobile Websites</string>
     <string name="dejavu_settings_sidebar_auto_hide">Seitenleiste ausblenden, bis man vom linken Rand wischt</string>
     <string name="dejavu_settings_sidebar_handle">Griff der Seitenleiste anzeigen</string>
     <string name="dejavu_settings_sidebar_look">Aussehen der Seitenleiste</string>

@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Przesuń na lewo</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Zmiyń plac</string>
     <string name="dejavu_settings_sidebar">Sajtowy panel kart na srogich ekranach</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Ze sajtowym paneleym używej wersyje na kōmputry, a bez niego mobilnyj</string>
     <string name="dejavu_settings_sidebar_auto_hide">Skryj sajtowy panel, aże przesuniesz ôd lewy krawynźi</string>
     <string name="dejavu_settings_sidebar_handle">Pokoż rynczka sajtowego panelu</string>
     <string name="dejavu_settings_sidebar_look">Wyglōnd sajtowego panelu</string>

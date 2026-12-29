@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">Ra sí òsì</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Yí ibi-iṣẹ́ padà</string>
     <string name="dejavu_settings_sidebar">Ọpá ẹ̀gbẹ́ àwọn táàbù lórí àwọn ojú-ìwé ńlá</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Lo ẹ̀dà kọ̀ǹpútà nígbà tí ọ̀pá ẹ̀gbẹ́ bá wà àti ẹ̀dà alágbèéká tí kò bá sí</string>
     <string name="dejavu_settings_sidebar_auto_hide">Fi ọpá ẹ̀gbẹ́ pamọ́ títí tí o ó fi fà láti etí òsì</string>
     <string name="dejavu_settings_sidebar_handle">Fi ọwọ́ ọpá ẹ̀gbẹ́ hàn</string>
     <string name="dejavu_settings_sidebar_look">Ìrísí ọpá ẹ̀gbẹ́</string>

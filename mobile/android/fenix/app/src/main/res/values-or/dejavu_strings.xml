@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">ବାମକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">କାର୍ଯ୍ୟକ୍ଷେତ୍ର ବଦଳାନ୍ତୁ</string>
     <string name="dejavu_settings_sidebar">ବଡ଼ ସ୍କ୍ରିନରେ ଟାବ୍ ସାଇଡବାର</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ପାର୍ଶ୍ୱପଟି ଥିଲେ ଡେସ୍କଟପ୍ ସାଇଟ୍ ଏବଂ ନଥିଲେ ମୋବାଇଲ୍ ସାଇଟ୍ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="dejavu_settings_sidebar_auto_hide">ବାମ ଧାରରୁ ସ୍ୱାଇପ୍ ନକରିବା ପର୍ଯ୍ୟନ୍ତ ସାଇଡବାର ଲୁଚାନ୍ତୁ</string>
     <string name="dejavu_settings_sidebar_handle">ସାଇଡବାରର ହ୍ୟାଣ୍ଡଲ୍ ଦେଖାନ୍ତୁ</string>
     <string name="dejavu_settings_sidebar_look">ସାଇଡବାରର ଦୃଶ୍ୟ</string>

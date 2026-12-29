@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Ber bi çepê bikişîne</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Qadê biguherîne</string>
     <string name="dejavu_settings_sidebar">Kêşeya tabên alî li ser ekranên mezin</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Bi kêşeya alî malperên sermaseyê û bêyî wê malperên mobîl bikar bîne</string>
     <string name="dejavu_settings_sidebar_auto_hide">Kêşeya alî veşêre heta ku ji kêla çepê bikişînî</string>
     <string name="dejavu_settings_sidebar_handle">Destgira kêşeya alî nîşan bide</string>
     <string name="dejavu_settings_sidebar_look">Xuyakirina kêşeya alî</string>

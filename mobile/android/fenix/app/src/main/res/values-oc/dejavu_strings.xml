@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Far lisar cap a esquèrra</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar d’espaci de trabalh</string>
     <string name="dejavu_settings_sidebar">Barra laterala dels onglets suls ecrans grands</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Utilizar la version per ordenador amb la barra laterala e la version mobila sens ela</string>
     <string name="dejavu_settings_sidebar_auto_hide">Amagar la barra laterala fins qu\'una lisada dempuèi la bordadura esquèrra</string>
     <string name="dejavu_settings_sidebar_handle">Afichar la manilha de la barra laterala</string>
     <string name="dejavu_settings_sidebar_look">Aspècte de la barra laterala</string>

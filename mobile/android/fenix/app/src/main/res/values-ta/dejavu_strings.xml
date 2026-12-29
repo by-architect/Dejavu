@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">இடதுபுறம் ஸ்வைப் செய்</string>
     <string name="dejavu_settings_swipe_switch_workspaces">பணியிடத்தை மாற்று</string>
     <string name="dejavu_settings_sidebar">பெரிய திரைகளில் தாவல்களின் பக்கப்பட்டி</string>
+    <string name="dejavu_settings_sidebar_desktop_site">பக்கப்பட்டி இருந்தால் கணினித் தளங்களையும் இல்லையெனில் கைப்பேசித் தளங்களையும் பயன்படுத்து</string>
     <string name="dejavu_settings_sidebar_auto_hide">இடது ஓரத்திலிருந்து ஸ்வைப் செய்யும் வரை பக்கப்பட்டியை மறை</string>
     <string name="dejavu_settings_sidebar_handle">பக்கப்பட்டியின் கைப்பிடியைக் காட்டு</string>
     <string name="dejavu_settings_sidebar_look">பக்கப்பட்டியின் தோற்றம்</string>

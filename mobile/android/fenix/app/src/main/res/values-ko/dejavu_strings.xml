@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">왼쪽으로 스와이프</string>
     <string name="dejavu_settings_swipe_switch_workspaces">작업 공간 전환</string>
     <string name="dejavu_settings_sidebar">큰 화면에서 탭 사이드바 사용</string>
+    <string name="dejavu_settings_sidebar_desktop_site">사이드바를 사용할 때는 데스크톱 사이트를, 그 외에는 모바일 사이트를 열기</string>
     <string name="dejavu_settings_sidebar_auto_hide">왼쪽 가장자리에서 밀 때까지 사이드바 숨기기</string>
     <string name="dejavu_settings_sidebar_handle">사이드바 핸들 표시</string>
     <string name="dejavu_settings_sidebar_look">사이드바 모양</string>

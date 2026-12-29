@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">ဘယ်ဘက်သို့ ပွတ်ဆွဲ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">လုပ်ငန်းခွင် ပြောင်းရန်</string>
     <string name="dejavu_settings_sidebar">မျက်နှာပြင်ကြီးများပေါ်တွင် တက်ဘ်ဘေးဘား</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ဘေးဘားရှိလျှင် ကွန်ပျူတာသုံးဆိုက်၊ မရှိလျှင် မိုဘိုင်းသုံးဆိုက်ကို ဖွင့်ပါ</string>
     <string name="dejavu_settings_sidebar_auto_hide">ဘယ်ဘက်အစွန်းမှ ပွတ်ဆွဲသည်အထိ ဘေးဘားကို ဝှက်ထားမည်</string>
     <string name="dejavu_settings_sidebar_handle">ဘေးဘား၏ လက်ကိုင်ကို ပြမည်</string>
     <string name="dejavu_settings_sidebar_look">ဘေးဘား၏ ပုံစံ</string>

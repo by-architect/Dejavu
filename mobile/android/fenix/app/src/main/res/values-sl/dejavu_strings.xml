@@ -648,6 +648,7 @@
     <string name="dejavu_settings_swipe_left">Poteg v levo</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Preklop delovnega prostora</string>
     <string name="dejavu_settings_sidebar">Stranska vrstica zavihkov na velikih zaslonih</string>
+    <string name="dejavu_settings_sidebar_desktop_site">S stransko vrstico uporabi namizne različice strani, brez nje pa mobilne</string>
     <string name="dejavu_settings_sidebar_auto_hide">Skrij stransko vrstico, dokler ne podrsate z levega roba</string>
     <string name="dejavu_settings_sidebar_handle">Pokaži ročaj stranske vrstice</string>
     <string name="dejavu_settings_sidebar_look">Videz stranske vrstice</string>

@@ -624,6 +624,7 @@
     <string name="dejavu_settings_swipe_left">ปัดไปทางซ้าย</string>
     <string name="dejavu_settings_swipe_switch_workspaces">สลับพื้นที่ทำงาน</string>
     <string name="dejavu_settings_sidebar">แถบข้างของแท็บบนหน้าจอใหญ่</string>
+    <string name="dejavu_settings_sidebar_desktop_site">ใช้เว็บไซต์สำหรับเดสก์ท็อปเมื่อมีแถบข้าง และเว็บไซต์สำหรับมือถือเมื่อไม่มี</string>
     <string name="dejavu_settings_sidebar_auto_hide">ซ่อนแถบข้างจนกว่าจะปัดจากขอบซ้าย</string>
     <string name="dejavu_settings_sidebar_handle">แสดงที่จับของแถบข้าง</string>
     <string name="dejavu_settings_sidebar_look">รูปลักษณ์ของแถบข้าง</string>

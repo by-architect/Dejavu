@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Սահեցնել ձախ</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Փոխել տարածքը</string>
     <string name="dejavu_settings_sidebar">Ներդիրների կողագոտի մեծ էկրաններում</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Կողագոտու դեպքում բացել կայքերի համակարգչային տարբերակը, առանց դրա՝ բջջայինը</string>
     <string name="dejavu_settings_sidebar_auto_hide">Թաքցնել կողագոտին, մինչև սահեցնեք ձախ եզրից</string>
     <string name="dejavu_settings_sidebar_handle">Ցուցադրել կողագոտու բռնակը</string>
     <string name="dejavu_settings_sidebar_look">Կողագոտու տեսքը</string>

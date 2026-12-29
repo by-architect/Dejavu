@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Sola sürüşdür</string>
     <string name="dejavu_settings_swipe_switch_workspaces">İş sahələri arasında keç</string>
     <string name="dejavu_settings_sidebar">Böyük ekranlarda vərəq yan paneli</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Yan panel olduqda saytların kompüter, olmadıqda mobil versiyasını aç</string>
     <string name="dejavu_settings_sidebar_auto_hide">Sol kənardan sürüşdürənə qədər yan paneli gizlət</string>
     <string name="dejavu_settings_sidebar_handle">Yan panelin tutacağını göstər</string>
     <string name="dejavu_settings_sidebar_look">Yan panelin görünüşü</string>

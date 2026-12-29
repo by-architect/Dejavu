@@ -665,6 +665,7 @@
     <string name="dejavu_settings_swipe_left">ડાબે સ્વાઇપ કરો</string>
     <string name="dejavu_settings_swipe_switch_workspaces">વર્કસ્પેસ બદલો</string>
     <string name="dejavu_settings_sidebar">મોટી સ્ક્રીન પર ટૅબનો સાઇડબાર</string>
+    <string name="dejavu_settings_sidebar_desktop_site">સાઇડબાર હોય ત્યારે ડેસ્કટૉપ સાઇટ અને ન હોય ત્યારે મોબાઇલ સાઇટ વાપરો</string>
     <string name="dejavu_settings_sidebar_auto_hide">ડાબી કિનારીથી સ્વાઇપ ન કરો ત્યાં સુધી સાઇડબાર છુપાવો</string>
     <string name="dejavu_settings_sidebar_handle">સાઇડબારનું હેન્ડલ બતાવો</string>
     <string name="dejavu_settings_sidebar_look">સાઇડબારનો દેખાવ</string>

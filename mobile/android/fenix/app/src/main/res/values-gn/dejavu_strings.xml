@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Erova asu gotyo</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Emoambue tembiapo renda</string>
     <string name="dejavu_settings_sidebar">Tendayke kyta tapykuépe ñemoñe\'ẽ guasu rehe</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Eipuru tenda mesa arigua tendayke ndive ha pumbyry rehegua hese’ỹ</string>
     <string name="dejavu_settings_sidebar_auto_hide">Mbo\'y tendayke kyta peve nde rembojere ijyvate gotyo</string>
     <string name="dejavu_settings_sidebar_handle">Ehechauka tendayke kyta ruguái</string>
     <string name="dejavu_settings_sidebar_look">Tendayke kyta ñemoha\'ã</string>

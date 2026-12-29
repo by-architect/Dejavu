@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Deslizar hacia la izquierda</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Cambiar de espacio de trabajo</string>
     <string name="dejavu_settings_sidebar">Barra lateral de pestañas ich nojoch pantallas</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Sitio de escritorio yéetel barra lateral, sitio móvil wa ma’ yaniki’</string>
     <string name="dejavu_settings_sidebar_auto_hide">Ocultar le barra lateral tak ka swipeik ti\' le xaman</string>
     <string name="dejavu_settings_sidebar_handle">Ilik u asa le barra lateral</string>
     <string name="dejavu_settings_sidebar_look">U wíinklil le barra lateral</string>

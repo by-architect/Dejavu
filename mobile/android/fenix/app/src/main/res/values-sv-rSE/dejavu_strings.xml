@@ -632,6 +632,7 @@
     <string name="dejavu_settings_swipe_left">Svep åt vänster</string>
     <string name="dejavu_settings_swipe_switch_workspaces">Växla arbetsyta</string>
     <string name="dejavu_settings_sidebar">Flikarnas sidofält på stora skärmar</string>
+    <string name="dejavu_settings_sidebar_desktop_site">Visa datorversionen med sidofältet och mobilversionen utan</string>
     <string name="dejavu_settings_sidebar_auto_hide">Dölj sidofältet tills du sveper från vänster kant</string>
     <string name="dejavu_settings_sidebar_handle">Visa sidofältets handtag</string>
     <string name="dejavu_settings_sidebar_look">Sidofältets utseende</string>
