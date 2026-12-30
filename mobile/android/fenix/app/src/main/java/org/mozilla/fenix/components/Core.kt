@@ -276,6 +276,10 @@ class Core(
             )
             .also {
                 WebCompatFeature.install(it)
+                it.installBuiltInWebExtension(
+                    id = "webcompat@dejavu",
+                    url = "resource://android/assets/extensions/dejavu-webcompat/",
+                )
                 // Dejavu: the engine turns Safe Browsing on as it starts, so it follows the privacy settings again.
                 val safeBrowsing = context.components.settings.safeBrowsingEnabled
                 it.settings.safeBrowsingPolicy = GoogleSafeBrowsing.policy(safeBrowsing)
