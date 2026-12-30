@@ -8,7 +8,6 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
@@ -35,6 +33,7 @@ import mozilla.components.browser.icons.compose.WithIcon
 import mozilla.components.compose.base.utils.inComposePreview
 import mozilla.components.ui.icons.R as iconsR
 import org.mozilla.fenix.components.components
+import org.mozilla.fenix.compose.FAVICON_ROUNDED_CORNER_SHAPE
 import org.mozilla.fenix.dejavu.ui.iconPainter
 
 /** The spinner's size, of the icon it stands in for. */
@@ -42,11 +41,11 @@ private const val LOADING_SCALE = 0.7f
 private val LOADING_STROKE = 2.dp
 
 /**
- * The icon of the site at [url], round. An icon the icon cache does not have yet, as for tabs synced from other devices
- * or imported that never loaded here, is fetched from the site while a spinner stands in for it, see [MissingIcons];
- * a globe stands in for a site without one, instead of a made up letter. The icon of a private tab is its own [icon]
- * when it has one, or else loaded like private browsing does ([isPrivate]): never with the cookies of normal browsing,
- * never kept on disk, and never fetched by itself.
+ * The icon of the site at [url]. An icon the icon cache does not have yet, as for tabs synced from other devices or
+ * imported that never loaded here, is fetched from the site while a spinner stands in for it, see [MissingIcons]; a
+ * globe stands in for a site without one, instead of a made up letter. The icon of a private tab is its own [icon] when
+ * it has one, or else loaded like private browsing does ([isPrivate]): never with the cookies of normal browsing, never
+ * kept on disk, and never fetched by itself.
  */
 @Composable
 internal fun SiteIcon(
@@ -62,8 +61,7 @@ internal fun SiteIcon(
             Image(
                 bitmap = bitmap,
                 contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = modifier.size(size).clip(CircleShape),
+                modifier = modifier.size(size).clip(FAVICON_ROUNDED_CORNER_SHAPE),
             )
         }
         inComposePreview -> DefaultSiteIcon(size, modifier)
@@ -99,12 +97,12 @@ private fun LoadedSiteIcon(
     modifier: Modifier,
 ) {
     when {
-        loaded.source != Source.GENERATOR -> Image(
-            painter = loaded.painter,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = modifier.size(size).clip(CircleShape),
-        )
+        loaded.source != Source.GENERATOR ->
+            Image(
+                painter = loaded.painter,
+                contentDescription = null,
+                modifier = modifier.size(size).clip(FAVICON_ROUNDED_CORNER_SHAPE),
+            )
         fetch == null -> DefaultSiteIcon(size, modifier)
         else -> MissingSiteIcon(url, fetch, size, modifier)
     }

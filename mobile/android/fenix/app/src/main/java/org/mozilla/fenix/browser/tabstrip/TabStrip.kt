@@ -10,7 +10,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -60,7 +59,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -720,29 +718,20 @@ private fun TabStripIcon(
     icon: Bitmap?,
     isPrivate: Boolean,
 ) {
-    Box(
-        modifier = Modifier.size(tabStripIconSize).clip(CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (icon != null && !icon.isRecycled) {
-            Image(
-                bitmap = icon.asImageBitmap(),
-                contentDescription = null,
-                modifier = Modifier.size(tabStripIconSize).clip(CircleShape),
-            )
-        } else if (url == ABOUT_HOME_URL) {
-            Favicon(
-                imageResource = R.drawable.ic_firefox,
-                size = tabStripIconSize,
-            )
-        } else {
-            // Dejavu: the site's icon as on the home screen, fetched from the site for a tab that never loaded here.
-            SiteIcon(
-                url = url,
-                size = tabStripIconSize,
-                isPrivate = isPrivate,
-            )
-        }
+    val bitmap = icon?.takeUnless { it.isRecycled }
+    if (bitmap == null && url == ABOUT_HOME_URL) {
+        Favicon(
+            imageResource = R.drawable.ic_firefox,
+            size = tabStripIconSize,
+        )
+    } else {
+        // Dejavu: the site's icon as on the home screen, fetched from the site for a tab that never loaded here.
+        SiteIcon(
+            url = url,
+            size = tabStripIconSize,
+            isPrivate = isPrivate,
+            icon = bitmap,
+        )
     }
 }
 
