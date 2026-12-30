@@ -388,6 +388,31 @@ class TabsUseCasesTest {
     }
 
     @Test
+    fun `RestoreUseCase reports auto-closed tabs together even when no tabs remain`() =
+        runTest(testDispatcher) {
+            val expired =
+                listOf("https://example.com", "https://example.org").map {
+                    createTab(it, lastAccess = 0, createdAt = 0).toRecoverableTab()
+                }
+            val storage: SessionStorage = mock()
+            whenever(storage.restore(any())).thenAnswer { invocation ->
+                val restore = invocation.getArgument<(RecoverableTab) -> Boolean>(0)
+                assertTrue(expired.none(restore))
+                null
+            }
+            val closed = mutableListOf<List<String>>()
+
+            tabsUseCases.restore(
+                storage = storage,
+                tabTimeoutInMs = DAY_IN_MS,
+                onTabsAutoClosed = { tabs -> closed.add(tabs.map { it.id }) },
+            )
+
+            assertEquals(listOf(expired.map { it.state.id }), closed)
+            assertTrue(store.state.restoreComplete)
+        }
+
+    @Test
     fun `GIVEN the previous browser session has not yet been restored WHEN the user opens a new tab THEN the restored tabs should be placed before the newly opened tab`() =
         runTest(testDispatcher) {
             val newTab = createTab("https://www.example.org")

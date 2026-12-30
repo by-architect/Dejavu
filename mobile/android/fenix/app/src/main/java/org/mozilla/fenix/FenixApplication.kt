@@ -124,6 +124,7 @@ import org.mozilla.fenix.dejavu.backup.AutoBackup
 import org.mozilla.fenix.dejavu.backup.GeckoPrefs
 import org.mozilla.fenix.dejavu.browser.UBlockOrigin
 import org.mozilla.fenix.dejavu.dejavuKeepsTab
+import org.mozilla.fenix.dejavu.onTabsAutoClosed
 import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.dejavu.ui.DejavuAccent
 import org.mozilla.fenix.dejavu.ui.DejavuIcons
@@ -517,6 +518,7 @@ open class FenixApplication : Application(), Provider, ThemeProvider {
         components.useCases.tabsUseCases.restore(
             storage = sessionStorage,
             tabTimeoutInMs = components.settings.getTabTimeout(),
+            onTabsAutoClosed = { onTabsAutoClosed(this@FenixApplication, it) },
             keepTab = dejavuKeepsTab(this@FenixApplication),
         )
 

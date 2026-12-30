@@ -795,4 +795,6 @@
     <string name="dejavu_settings_high_refresh_rate">Wysoko czynstotliwość ôdświyżanio</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Zajty przewijajōm sie z nojsrogszōm czynstotliwościōm ekranu, np. 120 Hz. Używo trocha wiyncyj bateryje.</string>
     <string name="mozac_support_base_obscured_touch_ignored">Inkszo aplikacyjo je pokazowano nad %1$s, tōż te tkniyńcie ôstało zignorowane dlo twojij bezpieczności. Zastŏw filtry ekranu, miyrniki gibkości abo pływajōnce bōmble i sprōbuj zaś.</string>
+    <string name="dejavu_settings_archive_tabs">Archiwizuj autōmatycznie zawarte karty</string>
+    <string name="dejavu_archived_tabs">Zarchiwizowane karty</string>
 </resources>

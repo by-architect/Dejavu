@@ -13,6 +13,7 @@ import mozilla.telemetry.glean.private.NoExtras
 import org.mozilla.fenix.GleanMetrics.Events
 import org.mozilla.fenix.GleanMetrics.Tabs
 import org.mozilla.fenix.R
+import org.mozilla.fenix.dejavu.workspaces.TabArchive
 import org.mozilla.fenix.e2e.SystemInsetsPaddedFragment
 import org.mozilla.fenix.ext.requireComponents
 import org.mozilla.fenix.ext.showToolbar
@@ -42,7 +43,7 @@ class TabsSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
 
     override fun onResume() {
         super.onResume()
-        // Dejavu: this screen only chooses when unpinned tabs close.
+        // Dejavu: when unpinned tabs close and whether to archive them.
         showToolbar(getString(R.string.dejavu_settings_autoclose_tabs))
 
         setupPreferences()
@@ -88,6 +89,17 @@ class TabsSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFragm
 
         listRadioButton.onClickListener(::sendTabViewTelemetry)
         gridRadioButton.onClickListener(::sendTabViewTelemetry)
+
+        val archive = requirePreference<SwitchPreferenceCompat>(R.string.pref_key_dejavu_archive_tabs)
+        archive.isChecked = requireComponents.settings.archiveAutoClosedTabs
+        archive.isEnabled = requireComponents.settings.getTabTimeout() != Long.MAX_VALUE
+        archive.onPreferenceChangeListener = SharedPreferenceUpdater()
+        archive.summary = TabArchive(requireContext()).path
+
+        radioManual.setOnPreferenceChangeListener { _, manual ->
+            archive.isEnabled = manual != true
+            true
+        }
 
         radioManual.onClickListener(::enableInactiveTabsSetting)
         radioOneDay.onClickListener(::disableInactiveTabsSetting)

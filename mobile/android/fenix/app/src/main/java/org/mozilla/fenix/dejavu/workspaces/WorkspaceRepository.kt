@@ -398,6 +398,9 @@ class WorkspaceRepository private constructor(context: Context) {
     /** Pins open tabs in their workspaces, optionally inside [parentId]. Tabs that are already pinned are skipped. */
     fun pinTabs(sources: List<PinSource>, parentId: String? = null) = mutate { state -> state.withPins(sources, parentId) }
 
+    internal fun archiveTabs(sources: List<PinSource>, archive: TabArchive) =
+        mutate(saveNow = true) { state -> archive.addTo(state, sources) }
+
     /** Removes pinned tabs. Their open tabs stay open as normal tabs. */
     fun unpin(pinIds: Set<String>) = mutate { state ->
         val removed = state.pins.filter { it.id in pinIds && !it.isFolder }

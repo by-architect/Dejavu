@@ -331,20 +331,27 @@ class TabsUseCases(
          * @param storage the [SessionStorage] to restore state from.
          * @param tabTimeoutInMs the amount of time in milliseconds after which inactive tabs will be discarded and not
          *   restored. Defaults to Long.MAX_VALUE, meaning all tabs will be restored by default.
+         * @param onTabsAutoClosed Receives expired tabs together on the background thread before restore completes,
+         *   while the app still knows which workspace each tab belonged to.
          * @param keepTab Tells which tabs to restore even when they have been inactive for longer than
          *   [tabTimeoutInMs]. Called on a background thread.
          */
         suspend operator fun invoke(
             storage: SessionStorage,
             tabTimeoutInMs: Long = Long.MAX_VALUE,
+            onTabsAutoClosed: suspend (List<TabState>) -> Unit = {},
             keepTab: (RecoverableTab) -> Boolean = { false },
         ) =
             withContext(ioDispatcher) {
                 val now = currentTimeMillis()
+                val closed = mutableListOf<TabState>()
                 val state = storage.restore {
                     val lastActiveTime = maxOf(it.state.lastAccess, it.state.createdAt)
-                    now - lastActiveTime <= tabTimeoutInMs || keepTab(it)
+                    val restore = now - lastActiveTime <= tabTimeoutInMs || keepTab(it)
+                    if (!restore) closed.add(it.state)
+                    restore
                 }
+                if (closed.isNotEmpty()) onTabsAutoClosed(closed)
                 if (state != null) {
                     withContext(mainDispatcher) {
                         invoke(

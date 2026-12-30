@@ -795,4 +795,6 @@
     <string name="dejavu_settings_high_refresh_rate">Didelis atnaujinimo dažnis</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Puslapiai slenka didžiausiu jūsų ekrano dažniu, pvz., 120 Hz. Naudoja šiek tiek daugiau baterijos.</string>
     <string name="mozac_support_base_obscured_touch_ignored">Virš „%1$s“ rodoma kita programa, todėl jūsų saugumui šio bakstelėjimo nepaisyta. Išjunkite ekrano filtrus, greičio matuoklius arba slankiuosius burbulus ir bandykite dar kartą.</string>
+    <string name="dejavu_settings_archive_tabs">Archyvuoti automatiškai užvertas korteles</string>
+    <string name="dejavu_archived_tabs">Archyvuotos kortelės</string>
 </resources>

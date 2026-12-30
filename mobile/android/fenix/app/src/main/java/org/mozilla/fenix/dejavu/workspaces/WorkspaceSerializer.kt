@@ -149,7 +149,8 @@ internal object WorkspaceSerializer {
                             .putOpt("openTitle", pin.openTitle)
                             .put("createdAt", pin.createdAt)
                             .put("updatedAt", pin.updatedAt)
-                            .putOpt("color", pin.color),
+                            .putOpt("color", pin.color)
+                            .putOpt("archiveKey", pin.archiveKey),
                     )
                 }
             },
@@ -205,6 +206,7 @@ internal object WorkspaceSerializer {
         createdAt = optLong("createdAt", now),
         updatedAt = optLong("updatedAt", now),
         color = optStringOrNull("color"),
+        archiveKey = optStringOrNull("archiveKey"),
     )
 
     private fun WorkspaceTheme.toJson() = JSONObject()

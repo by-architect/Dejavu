@@ -323,6 +323,9 @@
     <string name="dejavu_preferences_close_unpinned_tabs">Close unpinned tabs</string>
     <!-- Settings entry and screen title for closing unpinned tabs on their own after a day, a week or a month. -->
     <string name="dejavu_settings_autoclose_tabs">Auto-close tabs</string>
+    <string name="pref_key_dejavu_archive_tabs" translatable="false">pref_key_dejavu_archive_tabs</string>
+    <string name="dejavu_settings_archive_tabs">Archive auto-closed tabs</string>
+    <string name="dejavu_archived_tabs">Archived tabs</string>
 
     <!-- Menu of a long-pressed link -->
     <string name="dejavu_link_open_in_split_view">Open in split view</string>

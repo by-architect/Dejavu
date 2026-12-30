@@ -116,6 +116,7 @@ enum class PinKind(val key: String) {
  * @property updatedAt Last change time in milliseconds, used to resolve sync conflicts.
  * @property color Color of a folder, named like the colors of Firefox's tab groups: blue, purple, cyan, orange, yellow,
  *   pink, green, red or gray. Local to this device and never synced.
+ * @property archiveKey Identifies an archive folder or an auto-closed tab across restarts and renames. Local only.
  */
 data class PinnedItem(
     val id: String,
@@ -135,6 +136,7 @@ data class PinnedItem(
     val createdAt: Long,
     val updatedAt: Long,
     val color: String? = null,
+    val archiveKey: String? = null,
 ) {
     val isFolder: Boolean
         get() = kind == PinKind.FOLDER

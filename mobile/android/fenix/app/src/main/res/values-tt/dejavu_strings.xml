@@ -779,4 +779,6 @@
     <string name="dejavu_settings_high_refresh_rate">Югары яңарту ешлыгы</string>
     <string name="dejavu_settings_high_refresh_rate_summary">Битләр экраныгызның иң тиз ешлыгында әйләнә, мәсәлән 120 Гц. Батареяне бераз күбрәк тота.</string>
     <string name="mozac_support_base_obscured_touch_ignored">%1$s өстендә башка кушымта күрсәтелә, шуңа күрә сезнең куркынычсызлык өчен бу кагылу исәпкә алынмады. Экран фильтрларын, тизлек үлчәгечләрен яки йөзүче күбекләрне сүндерегез, аннары кабат тырышып карагыз.</string>
+    <string name="dejavu_settings_archive_tabs">Автоматик ябылган табларны архивлау</string>
+    <string name="dejavu_archived_tabs">Архивланган таблар</string>
 </resources>

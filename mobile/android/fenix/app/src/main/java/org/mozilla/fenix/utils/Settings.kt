@@ -987,6 +987,12 @@ class Settings(
             default = false,
         )
 
+    var archiveAutoClosedTabs by
+        booleanPreference(
+            appContext.getPreferenceKey(R.string.pref_key_dejavu_archive_tabs),
+            default = false,
+        )
+
     var allowThirdPartyRootCerts by
         booleanPreference(
             appContext.getPreferenceKey(R.string.pref_key_allow_third_party_root_certs),
