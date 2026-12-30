@@ -79,6 +79,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.selector.findTab
+import mozilla.components.browser.state.selector.selectedTab
+import mozilla.components.browser.state.state.BrowserState
+import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.base.images.ImageLoadRequest
 import mozilla.components.lib.state.ext.observeAsComposableState
 import org.mozilla.fenix.R
@@ -370,7 +373,9 @@ internal object TabZoom {
             when (current) {
                 is Zoom.In -> {
                     if (!current.opened) progress.grow(current::openTab)
-                    withTimeoutOrNull(REVEAL_TIMEOUT_MS) { awaitPageDrawn() }
+                    withTimeoutOrNull(REVEAL_TIMEOUT_MS) {
+                        awaitPageDrawn(context.components.core.store, current.tabId, current.picture != null)
+                    }
                     shown.animateTo(0f, tween(REVEAL_MS))
                 }
                 is Zoom.Out -> {
@@ -538,12 +543,21 @@ internal suspend fun Animatable<Float, AnimationVector1D>.grow(open: () -> Unit)
     }
 }
 
-/** Waits until the browser draws a page, which it can picture only once it does. */
-private suspend fun awaitPageDrawn() {
+internal fun BrowserState.canRevealTab(tabId: String, hasPreview: Boolean): Boolean {
+    val tab = selectedTab ?: return false
+    return tab.id == tabId && tab.engineState.engineSession != null && (!hasPreview || tab.content.firstContentfulPaint)
+}
+
+/** A screenshot can succeed while Gecko is still drawing only the loading background. */
+private suspend fun awaitPageDrawn(store: BrowserStore, tabId: String, hasPreview: Boolean) {
     while (true) {
         delay(DRAWN_POLL_MS)
+        if (!store.state.canRevealTab(tabId, hasPreview)) continue
         val view = PagePictures.shownGeckoView ?: continue
-        if (captureTopEdge(view, 1)?.valueOrNull() != null) return
+        val session = view.session ?: continue
+        val edge = captureTopEdge(view, 1)?.valueOrNull() ?: continue
+        edge.recycle()
+        if (view.session === session && store.state.canRevealTab(tabId, hasPreview)) return
     }
 }
 

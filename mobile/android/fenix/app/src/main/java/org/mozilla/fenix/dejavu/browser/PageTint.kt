@@ -4,10 +4,8 @@
 
 package org.mozilla.fenix.dejavu.browser
 
-import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.graphics.drawable.Drawable
 import android.util.LruCache
 import android.view.View
 import android.view.ViewGroup
@@ -36,7 +34,8 @@ import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.EngineView
 import mozilla.components.lib.state.ext.flow
 import org.mozilla.fenix.components.AppStore
-import org.mozilla.fenix.dejavu.ui.hasBlackSurface
+import org.mozilla.fenix.dejavu.ui.browserSurfaceColor
+import org.mozilla.geckoview.GeckoSession
 import org.mozilla.geckoview.GeckoView
 import org.mozilla.geckoview.captureColumn
 import org.mozilla.geckoview.captureRow
@@ -51,9 +50,6 @@ private const val REMEMBERED_TABS = 32
 // Colors this close count as one, so a page's background wins over a logo or text crossing its top edge.
 private const val COLOR_BUCKET = 0xF0F0F0
 private const val OPAQUE = 0xFF shl 24
-
-// What the engine fills the part of a page it has not painted yet with, as long as no page color is known.
-private const val DARK_CLEAR = 0xFF2A2A2E.toInt()
 
 /**
  * Paints the space above the page in the color along its top edge while the address bar shows. The system bars'
@@ -73,12 +69,12 @@ internal class PageTint(
 ) {
     private var tinted: Int? = null
     private var clearedTo: Int? = null
-    private var untintedEngine: Drawable? = null
     private val untinted = behindPage.background
-    private val blackSurface = window.context.hasBlackSurface
+    private val surface = window.context.browserSurfaceColor
 
     /** Follows the page of the selected tab of [browserStore] while [owner] is resumed. */
     fun start(owner: LifecycleOwner, browserStore: BrowserStore, appStore: AppStore) {
+        geckoView()?.setPageFill(surface, initial = true)
         owner.lifecycleScope.launch {
             owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 val searches = appStore.flow().map { it.searchState.isSearchActive }.distinctUntilChanged()
@@ -98,8 +94,9 @@ internal class PageTint(
 
     private suspend fun updatePage(browserStore: BrowserStore, tabId: String, painted: Boolean) {
         // A tab shown again takes its color at once, before its page is pictured.
-        val match = matchPageColor.value && !blackSurface
-        if (match) rememberedColors[tabId]?.let(::tint) else untint()
+        val match = matchPageColor.value && surface != Color.BLACK
+        val colors = if (match) rememberedColors[tabId] else null
+        if (colors == null) untint() else tint(colors)
         if (!painted || window.isFullScreen) return
         if (match) {
             watchColors(browserStore) { tintLike(tabId) }
@@ -143,7 +140,14 @@ internal class PageTint(
         val view = engineView.asView()
         val location = IntArray(2)
         var top = Int.MIN_VALUE
+        val gecko = geckoView()
+        var session: GeckoSession? = null
         val listener = ViewTreeObserver.OnPreDrawListener {
+            // GeckoView resets the fill each time it attaches a session, even for an already painted tab.
+            if (session !== gecko?.session) {
+                session = gecko?.session
+                session?.compositorController?.clearColor = clearedTo ?: surface
+            }
             view.getLocationInWindow(location)
             if (location[1] != top) {
                 top = location[1]
@@ -198,14 +202,7 @@ internal class PageTint(
         }
         if (colors.side != clearedTo) {
             clearedTo = colors.side
-            geckoView()?.let { view ->
-                // The view's own white shows where its surface is not as big as the view yet, the engine's fill where
-                // it has not painted its bigger surface yet. Only the fill changes: covering the view, as
-                // coverUntilFirstPaint does, would hide a page that already painted until the next one loads.
-                if (untintedEngine == null) untintedEngine = view.background
-                view.setBackgroundColor(colors.side)
-                view.session?.compositorController?.clearColor = colors.side
-            }
+            geckoView()?.setPageFill(colors.side)
         }
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = isLightPage
@@ -220,13 +217,7 @@ internal class PageTint(
         }
         if (clearedTo != null) {
             clearedTo = null
-            geckoView()?.let { view ->
-                view.background = untintedEngine
-                untintedEngine = null
-                val night = view.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                view.session?.compositorController?.clearColor =
-                    if (night == Configuration.UI_MODE_NIGHT_YES) DARK_CLEAR else Color.WHITE
-            }
+            geckoView()?.setPageFill(surface)
         }
         restoreTheme()
     }
@@ -253,6 +244,17 @@ internal class PageTint(
                 side = rememberedColors[tabId]?.side ?: color,
             ))
         }
+    }
+}
+
+/** Cover only a new view. Covering an attached session could hide an already painted page until the next load. */
+internal fun GeckoView.setPageFill(color: Int, initial: Boolean = false) {
+    setBackgroundColor(color)
+    val current = session
+    if (initial && current == null) {
+        coverUntilFirstPaint(color)
+    } else {
+        current?.compositorController?.clearColor = color
     }
 }
 

@@ -7,6 +7,7 @@ package org.mozilla.fenix.dejavu.browser
 import android.content.ComponentCallbacks2
 import io.mockk.mockk
 import mozilla.components.browser.state.action.BrowserAction
+import mozilla.components.browser.state.action.ContentAction
 import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.action.SystemAction
 import mozilla.components.browser.state.state.BrowserState
@@ -15,6 +16,8 @@ import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.EngineSession
 import mozilla.components.lib.state.Middleware
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -38,6 +41,37 @@ class TabSleepMiddlewareTest {
 
     private fun recordSleeping(): Middleware<BrowserState, BrowserAction> = { _, next, action ->
         if (action is EngineAction.SuspendEngineSessionAction) sleeping += action.tabId else next(action)
+    }
+
+    @Test
+    fun `awake tabs can reveal their page immediately but only for the selected tab`() {
+        store.dispatch(ContentAction.UpdateFirstContentfulPaintStateAction("shown", true))
+        store.dispatch(ContentAction.UpdateFirstContentfulPaintStateAction("b", true))
+
+        assertTrue(store.state.canRevealTab("shown", hasPreview = true))
+        assertFalse(store.state.canRevealTab("b", hasPreview = true))
+        assertFalse(store.state.canRevealTab("missing", hasPreview = false))
+    }
+
+    @Test
+    fun `sleeping regular and private tabs keep the preview until the new session paints`() {
+        for (isPrivate in listOf(false, true)) {
+            val tab = createTab("https://example.com", private = isPrivate, engineSession = session)
+            val browser = BrowserStore(
+                initialState = BrowserState(tabs = listOf(tab), selectedTabId = tab.id),
+                middleware = listOf(TabSleepMiddleware()),
+            )
+            browser.dispatch(ContentAction.UpdateFirstContentfulPaintStateAction(tab.id, true))
+            browser.dispatch(EngineAction.UnlinkEngineSessionAction(tab.id))
+            assertFalse(browser.state.canRevealTab(tab.id, hasPreview = false))
+
+            browser.dispatch(EngineAction.LinkEngineSessionAction(tab.id, mockk(relaxed = true)))
+            assertFalse(browser.state.canRevealTab(tab.id, hasPreview = true))
+            assertTrue(browser.state.canRevealTab(tab.id, hasPreview = false))
+
+            browser.dispatch(ContentAction.UpdateFirstContentfulPaintStateAction(tab.id, true))
+            assertTrue(browser.state.canRevealTab(tab.id, hasPreview = true))
+        }
     }
 
     @Test

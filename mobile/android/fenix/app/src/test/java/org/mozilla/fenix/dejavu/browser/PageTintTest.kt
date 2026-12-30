@@ -6,14 +6,46 @@ package org.mozilla.fenix.dejavu.browser
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.verify
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mozilla.geckoview.GeckoSession
+import org.mozilla.geckoview.GeckoView
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class PageTintTest {
     private val header = 0xFFEAECF0.toInt()
+
+    @Test
+    fun `a new view uses the browser surface until first paint without saving a page tint as its default`() {
+        val view = mockk<GeckoView>(relaxed = true)
+        every { view.session } returns null
+
+        view.setPageFill(Color.BLACK, initial = true)
+        view.setPageFill(header)
+
+        verify { view.setBackgroundColor(Color.BLACK) }
+        verify(exactly = 1) { view.coverUntilFirstPaint(Color.BLACK) }
+        verify(exactly = 0) { view.coverUntilFirstPaint(header) }
+    }
+
+    @Test
+    fun `an attached session changes the unpainted area without covering the page`() {
+        val view = mockk<GeckoView>(relaxed = true)
+        val session = mockk<GeckoSession>(relaxed = true)
+        every { view.session } returns session
+
+        view.setPageFill(Color.BLACK, initial = true)
+        view.setPageFill(header)
+
+        verify { session.compositorController.clearColor = Color.BLACK }
+        verify { session.compositorController.clearColor = header }
+        verify(exactly = 0) { view.coverUntilFirstPaint(any()) }
+    }
 
     @Test
     fun `the page's background wins over a logo crossing its top edge`() {

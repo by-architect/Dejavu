@@ -23,6 +23,7 @@ import mozilla.components.browser.state.action.EngineAction
 import mozilla.components.browser.state.action.InitAction
 import mozilla.components.browser.state.action.SystemAction
 import mozilla.components.browser.state.action.TabListAction
+import mozilla.components.browser.state.selector.findTab
 import mozilla.components.browser.state.state.BrowserState
 import mozilla.components.browser.state.state.TabSessionState
 import mozilla.components.concept.engine.mediasession.MediaSession
@@ -68,6 +69,11 @@ internal class TabSleepMiddleware : Middleware<BrowserState, BrowserAction> {
         when (action) {
             is InitAction -> startTicker(store)
             is SystemAction.LowMemoryAction -> if (isLowOnMemory(action.level)) sleepAllButRecent(store)
+            is EngineAction.UnlinkEngineSessionAction -> {
+                if (store.state.findTab(action.tabId)?.content?.firstContentfulPaint == true) {
+                    store.dispatch(ContentAction.UpdateFirstContentfulPaintStateAction(action.tabId, false))
+                }
+            }
             // A tab woke up, or one that could not sleep before now can.
             is EngineAction.LinkEngineSessionAction -> sleepOverLimit(store, alsoKeep = action.tabId)
             is TabListAction.SelectTabAction -> sleepOverLimit(store)
