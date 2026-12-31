@@ -125,9 +125,12 @@ class NotificationsDelegateTest {
 
         notificationsDelegate.bindToActivity(activity)
         assertEquals(1, notificationsDelegate.notificationPermissionHandler.size)
+        notificationsDelegate.requestNotificationPermission()
+        assertTrue(notificationsDelegate.isRequestingPermission)
 
         notificationsDelegate.unBindActivity(activity)
         assertEquals(0, notificationsDelegate.notificationPermissionHandler.size)
+        assertFalse(notificationsDelegate.isRequestingPermission)
     }
 
     @Test
@@ -257,6 +260,8 @@ class NotificationsDelegateTest {
 
         // Simulate permission granted
         callbackCaptor.value.onActivityResult(true)
+        assertFalse(notificationsDelegate.isRequestingPermission)
+        callbackCaptor.value.onActivityResult(false)
 
         verify(onPermissionGranted).invoke()
         verify(onPermissionRejected, never()).invoke()
@@ -292,6 +297,8 @@ class NotificationsDelegateTest {
 
         // Simulate permission rejected
         callbackCaptor.value.onActivityResult(false)
+        assertFalse(notificationsDelegate.isRequestingPermission)
+        callbackCaptor.value.onActivityResult(true)
 
         verify(onPermissionRejected).invoke()
         verify(onPermissionGranted, never()).invoke()

@@ -26,19 +26,16 @@ typealias OnPermissionRejected = () -> Unit
  * Handles showing notifications and asking permission, if needed.
  *
  * @param notificationManagerCompat a reference to [NotificationManagerCompat].
- * @property onPermissionGranted optional callback for handling permission acceptance.
- * @property onPermissionRejected optional callback for handling permission refusal.
  */
 class NotificationsDelegate(val notificationManagerCompat: NotificationManagerCompat) {
     private val logger = Logger("NotificationsDelegate")
 
-    var isRequestingPermission: Boolean = false
-        private set
+    val isRequestingPermission: Boolean
+        get() = pendingResult != null
 
     @VisibleForTesting internal var permissionRequestsCount: Int = 0
 
-    private var onPermissionGranted: OnPermissionGranted = {}
-    private var onPermissionRejected: OnPermissionRejected = {}
+    private var pendingResult: ((Boolean) -> Unit)? = null
 
     @VisibleForTesting
     internal val notificationPermissionHandler: MutableMap<AppCompatActivity, ActivityResultLauncher<String>> =
@@ -49,12 +46,9 @@ class NotificationsDelegate(val notificationManagerCompat: NotificationManagerCo
     fun bindToActivity(activity: AppCompatActivity) {
         val activityResultLauncher =
             activity.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-                isRequestingPermission = false
-                if (granted) {
-                    onPermissionGranted.invoke()
-                } else {
-                    onPermissionRejected.invoke()
-                }
+                val result = pendingResult
+                pendingResult = null
+                result?.invoke(granted)
             }
 
         notificationPermissionHandler[activity] = activityResultLauncher
@@ -64,6 +58,9 @@ class NotificationsDelegate(val notificationManagerCompat: NotificationManagerCo
     @Suppress("unused")
     fun unBindActivity(activity: AppCompatActivity) {
         notificationPermissionHandler.remove(activity)
+        if (notificationPermissionHandler.isEmpty() && !activity.isChangingConfigurations) {
+            pendingResult = null
+        }
     }
 
     /** Checks if the post permission notification was previously granted. */
@@ -155,24 +152,22 @@ class NotificationsDelegate(val notificationManagerCompat: NotificationManagerCo
             return
         }
 
-        this.onPermissionGranted = onPermissionGranted
-        this.onPermissionRejected = onPermissionRejected
-
         if (showPermissionRationale) {
             showPermissionRationale(onPermissionGranted, onPermissionRejected)
-        } else {
-            isRequestingPermission = false
+            return
+        }
+
+        val launcher =
             notificationPermissionHandler.entries
                 .firstOrNull {
                     it.key.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
                 }
-                ?.value
-                ?.also {
-                    isRequestingPermission = true
-                    permissionRequestsCount++
-                }
-                ?.launch(POST_NOTIFICATIONS)
+                ?.value ?: return
+        pendingResult = { granted ->
+            if (granted) onPermissionGranted() else onPermissionRejected()
         }
+        permissionRequestsCount++
+        launcher.launch(POST_NOTIFICATIONS)
     }
 
     /**

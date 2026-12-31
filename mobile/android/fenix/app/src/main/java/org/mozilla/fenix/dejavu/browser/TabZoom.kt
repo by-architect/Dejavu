@@ -336,7 +336,8 @@ internal object TabZoom {
                     override fun onViewAttachedToWindow(view: View) = Unit
 
                     override fun onViewDetachedFromWindow(view: View) {
-                        if (zoom === next && next.changedScreen && view.context.isRestarting) carry(next)
+                        if (zoom !== next) return
+                        if (next.changedScreen && view.context.isRestarting) carry(next) else finish(next)
                     }
                 },
             )

@@ -167,10 +167,14 @@ internal object PageGenie {
     }
 
     fun finish(view: GenieView) {
+        release(view)
+        view.post(view::remove)
+    }
+
+    fun release(view: GenieView) {
         view.stop()
         if (awaited === view) awaited = null
         if (genie === view) genie = null
-        view.post(view::remove)
     }
 
     private fun pageCreated(fragment: Fragment, page: View) {
@@ -446,7 +450,7 @@ internal class GenieView(context: Context, val button: PageGenie.Button, private
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
-        stop()
+        PageGenie.release(this)
     }
 
     override fun onDraw(canvas: Canvas) {

@@ -11,7 +11,6 @@ import android.os.Build
 import android.view.ViewTreeObserver
 import android.view.textclassifier.TextClassifier
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -21,9 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.content.getSystemService
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
 import mozilla.components.support.ktx.kotlin.isUrl
 import mozilla.components.support.utils.ClipboardHandler
@@ -37,29 +34,29 @@ import mozilla.components.support.utils.ClipboardHandler
 internal fun rememberClipboardHasLink(): Boolean {
     val context = LocalContext.current
     val view = LocalView.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
     // The app's own, as the system service can keep a listener's clipboard, and the activity of its context, long after
     // the listener was removed: each switch between private and normal browsing starts the activity again.
     val clipboard = remember { context.applicationContext.getSystemService<ClipboardManager>() }
     var hasLink by remember { mutableStateOf(false) }
     var checks by remember { mutableIntStateOf(0) }
 
-    DisposableEffect(clipboard, lifecycle, view) {
+    LifecycleResumeEffect(clipboard, view) {
+        val observer = view.viewTreeObserver
         val onClipChanged = ClipboardManager.OnPrimaryClipChangedListener { checks++ }
-        val onResume = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) checks++ }
         val onFocus = ViewTreeObserver.OnWindowFocusChangeListener { focused -> if (focused) checks++ }
+        checks++
         clipboard?.addPrimaryClipChangedListener(onClipChanged)
-        lifecycle.addObserver(onResume)
-        view.viewTreeObserver.addOnWindowFocusChangeListener(onFocus)
-        onDispose {
+        observer.addOnWindowFocusChangeListener(onFocus)
+        onPauseOrDispose {
+            checks = 0
             clipboard?.removePrimaryClipChangedListener(onClipChanged)
-            lifecycle.removeObserver(onResume)
-            view.viewTreeObserver.removeOnWindowFocusChangeListener(onFocus)
+            (if (observer.isAlive) observer else view.viewTreeObserver).removeOnWindowFocusChangeListener(onFocus)
         }
     }
 
     // The system finds the links in a new clip a moment after it was copied.
     LaunchedEffect(checks) {
+        if (checks == 0) return@LaunchedEffect
         repeat(CLASSIFICATION_TRIES) {
             val found = clipboard?.linkState(context)
             if (found != null) {
