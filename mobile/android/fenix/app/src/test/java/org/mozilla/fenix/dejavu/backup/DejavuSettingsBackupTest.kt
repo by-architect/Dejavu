@@ -77,6 +77,7 @@ class DejavuSettingsBackupTest {
             setExternalLinkAsk(true)
             setEssentialsPerContainer(true)
             setMoreMenuRows(listOf(listOf("share", "find")))
+            amoledDisabledHosts = setOf("example.org", "example.com")
             setMoreMenuEditHidden(true)
             setSystemBarsHidden(true)
             setMatchPageColor(false)
@@ -118,7 +119,18 @@ class DejavuSettingsBackupTest {
 
         assertEquals(before - "customActions" - "welcomeSeen", after - "customActions" - "welcomeSeen")
         assertEquals(HistoryGrouping.FOLDER, newSettings().historyGrouping)
+        assertEquals(setOf("example.org", "example.com"), newSettings().amoledDisabledHosts)
         assertEquals(TabSort.LAST_USED, newSettings().tabSort("qa"))
+    }
+
+    @Test
+    fun `old menus gain the page shortcuts once and remember their removal`() {
+        prefs.edit { putString("more_menu_rows", """[["share","private_tab"]]""") }
+        val upgraded = newSettings()
+        assertEquals(listOf("share", "private_tab", "amoled_pages"), upgraded.moreMenuRows.value.flatten())
+        upgraded.removeFromMoreMenu("amoled_pages")
+        upgraded.removeFromMoreMenu("private_tab")
+        assertEquals(listOf(listOf("share")), newSettings().moreMenuRows.value)
     }
 
     @Test

@@ -60,6 +60,7 @@ internal class DejavuTabCommands(
         item.newThing?.let { settings.markNewThingSeen(it.key) }
         val pin = workspaces.pinOf(tab.id)
         when (item) {
+            MoreMenuItem.AMOLED_PAGES -> components.core.amoledPages.toggle(tab)
             MoreMenuItem.SAVE_PAGE -> SavePage.save(appContext, tab)
             MoreMenuItem.SAVE_AS_PDF -> sessionUseCases.saveToPdf(tab.id)
             MoreMenuItem.SCREENSHOT -> FullPageScreenshot.take(context, components, tab)

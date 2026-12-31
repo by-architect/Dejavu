@@ -97,9 +97,7 @@ class DejavuSettings private constructor(context: Context) {
     private val _externalLinkContainer =
         MutableStateFlow(ContainerPick.fromKey(prefs.getString(KEY_EXTERNAL_LINK_CONTAINER, null)))
     private val _externalLinkAsk = MutableStateFlow(prefs.getBoolean(KEY_EXTERNAL_LINK_ASK, false))
-    private val _moreMenuRows = MutableStateFlow(
-        MoreMenuLayout.normalized(MoreMenuLayout.fromJson(prefs.getString(KEY_MORE_MENU_ROWS, null)) ?: MoreMenuLayout.DEFAULT),
-    )
+    private val _moreMenuRows = MutableStateFlow(readMoreMenuRows())
     private val _moreMenuEditHidden = MutableStateFlow(prefs.getBoolean(KEY_MORE_MENU_EDIT_HIDDEN, false))
     private val _systemBarsHidden = MutableStateFlow(prefs.getBoolean(KEY_SYSTEM_BARS_HIDDEN, false))
     private val _matchPageColor = MutableStateFlow(prefs.getBoolean(KEY_MATCH_PAGE_COLOR, true))
@@ -185,6 +183,10 @@ class DejavuSettings private constructor(context: Context) {
 
     /** Rows of the browser's "More" menu, as keys of its entries. See [MoreMenuLayout]. */
     val moreMenuRows: StateFlow<List<List<String>>> = _moreMenuRows.asStateFlow()
+
+    internal var amoledDisabledHosts: Set<String>
+        get() = prefs.getStringSet(KEY_AMOLED_DISABLED_HOSTS, emptySet()).orEmpty()
+        set(hosts) = prefs.edit { putStringSet(KEY_AMOLED_DISABLED_HOSTS, hosts) }
 
     /** Whether the "More" menu hides its button that opens the menu's settings. */
     val moreMenuEditHidden: StateFlow<Boolean> = _moreMenuEditHidden.asStateFlow()
@@ -426,7 +428,23 @@ class DejavuSettings private constructor(context: Context) {
 
     fun setMoreMenuRows(rows: List<List<String>>) {
         _moreMenuRows.value = MoreMenuLayout.normalized(rows)
-        prefs.edit { putString(KEY_MORE_MENU_ROWS, MoreMenuLayout.toJson(_moreMenuRows.value)) }
+        prefs.edit {
+            putString(KEY_MORE_MENU_ROWS, MoreMenuLayout.toJson(_moreMenuRows.value))
+            putBoolean(KEY_PAGE_SHORTCUTS_ADDED, true)
+        }
+    }
+
+    private fun readMoreMenuRows(): List<List<String>> {
+        val saved = MoreMenuLayout.fromJson(prefs.getString(KEY_MORE_MENU_ROWS, null)) ?: return MoreMenuLayout.DEFAULT
+        val rows = MoreMenuLayout.normalized(saved)
+        if (prefs.getBoolean(KEY_PAGE_SHORTCUTS_ADDED, false)) return rows
+        val missing = MoreMenuLayout.PAGE_SHORTCUTS - rows.flatten().toSet()
+        val upgraded = if (missing.isEmpty()) rows else rows + listOf(missing)
+        prefs.edit {
+            putString(KEY_MORE_MENU_ROWS, MoreMenuLayout.toJson(upgraded))
+            putBoolean(KEY_PAGE_SHORTCUTS_ADDED, true)
+        }
+        return upgraded
     }
 
     fun setMoreMenuEditHidden(hidden: Boolean) {
@@ -794,6 +812,8 @@ class DejavuSettings private constructor(context: Context) {
         private const val KEY_EXTERNAL_LINK_CONTAINER = "external_link_container"
         private const val KEY_EXTERNAL_LINK_ASK = "external_link_ask"
         private const val KEY_MORE_MENU_ROWS = "more_menu_rows"
+        private const val KEY_PAGE_SHORTCUTS_ADDED = "page_shortcuts_added"
+        private const val KEY_AMOLED_DISABLED_HOSTS = "amoled_disabled_hosts"
         private const val KEY_MORE_MENU_EDIT_HIDDEN = "more_menu_edit_hidden"
         private const val KEY_SYSTEM_BARS_HIDDEN = "system_bars_hidden"
         private const val KEY_MATCH_PAGE_COLOR = "match_page_color"

@@ -34,10 +34,12 @@ enum class MoreMenuItem(
     REFRESH("refresh", R.string.dejavu_menu_refresh, R.drawable.dejavu_ic_refresh_24),
     READER_VIEW("reader_view", R.string.dejavu_menu_reader_view, iconsR.drawable.mozac_ic_reader_view_24),
     NEW_TAB("new_tab", R.string.dejavu_menu_new_tab, R.drawable.dejavu_ic_new_tab_24),
+    PRIVATE_TAB("private_tab", R.string.dejavu_new_private_tab, R.drawable.dejavu_ic_private_tab_24),
     FIND_IN_PAGE("find_in_page", R.string.dejavu_menu_find_in_page, R.drawable.dejavu_ic_find_in_page_24),
     BOOKMARK_PAGE("bookmark_page", R.string.dejavu_menu_bookmark_page, R.drawable.dejavu_ic_bookmark_add_24),
     DESKTOP_SITE("desktop_site", R.string.dejavu_menu_desktop_site, iconsR.drawable.mozac_ic_device_desktop_24),
     FULL_SCREEN("full_screen", R.string.dejavu_menu_full_screen, R.drawable.dejavu_ic_full_screen_24),
+    AMOLED_PAGES("amoled_pages", R.string.dejavu_menu_amoled_pages, iconsR.drawable.mozac_ic_themes_24),
     EXTENSIONS("extensions", R.string.dejavu_menu_extensions, R.drawable.dejavu_ic_extensions_24),
     PASSWORDS("passwords", R.string.dejavu_menu_passwords, R.drawable.dejavu_ic_passwords_24),
     BOOKMARKS("bookmarks", R.string.dejavu_menu_bookmarks, R.drawable.dejavu_ic_bookmarks_24),
@@ -144,6 +146,7 @@ val RowAction.menuKey: String?
  */
 object MoreMenuLayout {
     const val MAX_PER_ROW = 4
+    internal val PAGE_SHORTCUTS = listOf(MoreMenuItem.AMOLED_PAGES.key, MoreMenuItem.PRIVATE_TAB.key)
 
     val DEFAULT: List<List<String>> = listOf(
         listOf(MoreMenuItem.BACK.key, MoreMenuItem.FORWARD.key, MoreMenuItem.REFRESH.key, TabAction.CLOSE.key),
@@ -161,6 +164,7 @@ object MoreMenuLayout {
             MoreMenuItem.SAVE_AS_PDF.key,
         ),
         listOf(TabAction.SLEEP.key, TabAction.COPY_LINK.key, MoreMenuItem.OPEN_IN_APP.key, MoreMenuItem.SPLIT_VIEW.key),
+        PAGE_SHORTCUTS,
     )
 
     /** Whether the entry with [key] fills a row on its own. */

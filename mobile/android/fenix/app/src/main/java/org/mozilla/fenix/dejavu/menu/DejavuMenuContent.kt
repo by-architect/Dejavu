@@ -440,6 +440,7 @@ internal fun moreMenuState(
         isLoading = tab.content.loading,
         isBookmarked = isBookmarked,
         isDesktopMode = isDesktopMode,
+        amoledEnabled = fenix.core.amoledPages.enabledFor(tab),
         isPinned = pin != null && !pin.essential,
         isEssential = pin?.essential == true,
         isPinChanged = pin?.url != null && pin.url != url,
@@ -512,13 +513,14 @@ private class MenuActions(
             }
             MoreMenuEntry.Home, MoreMenuEntry.Search -> return
         }
-        if (item == MoreMenuItem.NEW_TAB) {
+        if (item == MoreMenuItem.NEW_TAB || item == MoreMenuItem.PRIVATE_TAB) {
+            val private = tab.content.private || item == MoreMenuItem.PRIVATE_TAB
             if (closer != null) {
-                closer.close { openNewTab(navController, tab) }
+                closer.close { openNewTab(navController, tab, private = private) }
                 return
             }
             dismiss()
-            openNewTab(navController, tab)
+            openNewTab(navController, tab, private = private)
             return
         }
         // The floating menu shrinks back into its bar before full screen view hides the bar.

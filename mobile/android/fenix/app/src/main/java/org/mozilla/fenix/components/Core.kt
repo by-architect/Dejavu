@@ -6,8 +6,8 @@ package org.mozilla.fenix.components
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.StrictMode
 import androidx.annotation.VisibleForTesting
-import androidx.core.content.ContextCompat
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
@@ -119,6 +119,7 @@ import org.mozilla.fenix.components.search.ApplicationSearchMiddleware
 import org.mozilla.fenix.components.search.SearchMigration
 import org.mozilla.fenix.components.search.SearchWidgetMiddleware
 import org.mozilla.fenix.dejavu.PrivateNewTabMiddleware
+import org.mozilla.fenix.dejavu.browser.AmoledPages
 import org.mozilla.fenix.dejavu.browser.CallsAndLocation
 import org.mozilla.fenix.dejavu.browser.DejavuMouse
 import org.mozilla.fenix.dejavu.browser.GoogleSafeBrowsing
@@ -130,6 +131,7 @@ import org.mozilla.fenix.dejavu.browser.SearchTelemetryExtensions
 import org.mozilla.fenix.dejavu.dejavuBrowserMiddleware
 import org.mozilla.fenix.dejavu.history.NoHistoryClosedTabsMiddleware
 import org.mozilla.fenix.dejavu.history.WorkspaceHistory
+import org.mozilla.fenix.dejavu.settings.DejavuSettings
 import org.mozilla.fenix.downloads.DownloadService
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.isLargeWindow
@@ -175,6 +177,10 @@ class Core(
     visualCompletenessQueue: RunWhenReadyQueue,
     @Suppress("UnusedPrivateProperty") private val applicationScope: CoroutineScope,
 ) {
+    internal val amoledPages by lazy {
+        strictMode.allowViolation(StrictMode::allowThreadDiskReads) { AmoledPages(DejavuSettings.get(context)) }
+    }
+
     /** The browser engine component initialized based on the build configuration (see build variants). */
     val engine: Engine by lazy {
         val defaultSettings =
@@ -192,11 +198,7 @@ class Core(
                 loginAutofillEnabled = context.components.settings.shouldAutofillLogins,
                 creditCardSecurityCodeEnabled = context.components.settings.isCreditCardSecurityCodeEnabled,
                 enterpriseRootsEnabled = context.components.settings.allowThirdPartyRootCerts,
-                clearColor =
-                    ContextCompat.getColor(
-                        context,
-                        R.color.fx_mobile_surface,
-                    ),
+                clearColor = pageClearColor(),
                 httpsOnlyMode = context.components.settings.getHttpsOnlyMode(),
                 dohSettingsMode = context.components.settings.getDohSettingsMode(),
                 dohProviderUrl = context.components.settings.dohProviderUrl,
@@ -453,6 +455,7 @@ class Core(
 
                 // Dejavu: the extension that copies pages for "Save page" listens in every tab.
                 SavePage.install(engine, this)
+                amoledPages.install(engine, this, context.components.settings.shouldUseOledTheme)
 
                 // Dejavu: the extension of mouse support is in every page while it is on, and out of them while off.
                 DejavuMouse.apply(engine, this, context.components.settings.isMouseSupportEnabled)
@@ -762,6 +765,20 @@ class Core(
             inDark -> PreferredColorScheme.Dark
             else -> PreferredColorScheme.Light
         }
+    }
+
+    private fun pageClearColor(): Int = context.getColor(
+        when {
+            context.components.settings.shouldUseOledTheme -> R.color.fx_mobile_oled_surface
+            getPreferredColorScheme() == PreferredColorScheme.Dark -> R.color.dejavuGray10
+            else -> R.color.dejavuGray97
+        },
+    )
+
+    internal fun applyPreferredColorScheme() {
+        engine.settings.clearColor = pageClearColor()
+        engine.settings.preferredColorScheme = getPreferredColorScheme()
+        amoledPages.setTheme(context.components.settings.shouldUseOledTheme)
     }
 
     /** Gets a [SearchEngineSelectorConfig] for the app and device. */

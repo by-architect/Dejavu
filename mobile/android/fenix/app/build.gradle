@@ -572,6 +572,7 @@ if (file('proprietary.gradle').exists()) {
 
 // Dejavu: version each built-in extension by its files so Gecko replaces it when they change.
 def extensionVersions = [
+    updateAmoledExtensionVersion: 'dejavu-amoled',
     updateBuiltInExtensionVersion: 'dejavu-save-page',
     updateWebCompatExtensionVersion: 'dejavu-webcompat',
 ].collect { taskName, extension ->

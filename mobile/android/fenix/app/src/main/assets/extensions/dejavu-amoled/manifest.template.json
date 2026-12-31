@@ -1,0 +1,18 @@
+{
+  "manifest_version": 2,
+  "name": "Dejavu AMOLED pages",
+  "version": "${version}",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "amoled@dejavu"
+    }
+  },
+  "permissions": ["geckoViewAddons", "nativeMessaging", "nativeMessagingFromContent"],
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["amoled.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

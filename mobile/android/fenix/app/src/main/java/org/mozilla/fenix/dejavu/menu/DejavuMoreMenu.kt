@@ -94,6 +94,7 @@ data class MoreMenuState(
     val isLoading: Boolean = false,
     val isBookmarked: Boolean = false,
     val isDesktopMode: Boolean = false,
+    val amoledEnabled: Boolean? = null,
     val isPinned: Boolean = false,
     val isEssential: Boolean = false,
     val isPinChanged: Boolean = false,
@@ -162,6 +163,7 @@ private fun MoreMenuItem.look(state: MoreMenuState): EntryLook {
             default.copy(enabled = state.isWebPage)
         }
         MoreMenuItem.DESKTOP_SITE -> default.copy(active = state.isDesktopMode)
+        MoreMenuItem.AMOLED_PAGES -> default.amoledLook(state.amoledEnabled)
         MoreMenuItem.FULL_SCREEN -> if (state.isFullScreen) {
             val label = stringResource(R.string.dejavu_menu_exit_full_screen)
             EntryLook(label, R.drawable.dejavu_ic_full_screen_exit_24, active = true)
@@ -213,11 +215,19 @@ private fun MoreMenuItem.look(state: MoreMenuState): EntryLook {
         // Reader view and the PDF viewer are the browser's own pages, which the page saver cannot read.
         MoreMenuItem.SAVE_PAGE -> default.copy(enabled = state.isWebPage && !state.isInReaderView && !state.isPdf)
         MoreMenuItem.SCREENSHOT -> default.copy(enabled = state.isWebPage && state.allowsScreenshots)
-        MoreMenuItem.NEW_TAB, MoreMenuItem.EXTENSIONS, MoreMenuItem.PASSWORDS, MoreMenuItem.BOOKMARKS,
+        MoreMenuItem.NEW_TAB, MoreMenuItem.PRIVATE_TAB, MoreMenuItem.EXTENSIONS, MoreMenuItem.PASSWORDS,
+        MoreMenuItem.BOOKMARKS,
         MoreMenuItem.DOWNLOADS, MoreMenuItem.HISTORY, MoreMenuItem.SETTINGS, MoreMenuItem.CLEAR_DATA,
         MoreMenuItem.CLEAR_DATA_AND_QUIT,
         -> default
     }
+}
+
+@Composable
+private fun EntryLook.amoledLook(on: Boolean?): EntryLook = when (on) {
+    true -> copy(label = stringResource(R.string.dejavu_menu_amoled_on), active = true)
+    false -> copy(label = stringResource(R.string.dejavu_menu_amoled_off))
+    null -> copy(enabled = false)
 }
 
 /** The entries of the "More" menu that do nothing for a tab of a device on the account. */

@@ -19,12 +19,13 @@ class ReaderViewEntryTest {
     }
 
     @Test
-    fun `every entry of the default menu exists, five rows with the extensions on one of their own`() {
+    fun `every entry of the default menu exists with extensions on their own row`() {
         val rows = MoreMenuLayout.resolve(MoreMenuLayout.DEFAULT, emptyList())
 
         assertEquals(MoreMenuLayout.DEFAULT.map { it.size }, rows.map { it.size })
         assertEquals(listOf(MoreMenuEntry.BuiltIn(MoreMenuItem.EXTENSIONS)), rows[2])
-        assertEquals(5, rows.size)
+        assertEquals(listOf("amoled_pages", "private_tab"), rows.last().map { it.key })
+        assertEquals(6, rows.size)
     }
 
     @Test

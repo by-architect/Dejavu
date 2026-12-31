@@ -196,6 +196,10 @@
     <string name="dejavu_menu_bookmark_page">Yer imi ekle</string>
     <string name="dejavu_menu_edit_bookmark">Yer imini düzenle</string>
     <string name="dejavu_menu_desktop_site">Masaüstü sitesi</string>
+    <string name="dejavu_amoled_summary">Tarayıcıda ve web sayfalarında siyah arka plan kullanın. Diğer menüsünden AMOLED’i her site için açıp kapatabilirsiniz.</string>
+    <string name="dejavu_menu_amoled_pages">AMOLED sayfalar</string>
+    <string name="dejavu_menu_amoled_on">AMOLED açık</string>
+    <string name="dejavu_menu_amoled_off">AMOLED kapalı</string>
     <string name="dejavu_menu_extensions">Uzantılar</string>
     <string name="dejavu_menu_manage_extensions">Uzantıları yönet</string>
     <string name="dejavu_menu_passwords">Parolalar</string>

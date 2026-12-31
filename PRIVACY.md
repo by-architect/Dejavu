@@ -14,6 +14,9 @@ other services to work. Every connection Dejavu makes is listed below, with what
 Dejavu stores your browsing history, bookmarks, open tabs, workspaces, pinned tabs, essentials, folders, containers,
 saved logins, addresses and cards, cookies and site data, downloads and settings on your device.
 
+The **Pure black (OLED)** theme adjusts web page colors on your device. Dejavu remembers sites where you turn
+AMOLED off. Changes made in private tabs stay in memory until you close the last private tab.
+
 You can delete this data in **Settings**, then **Delete browsing data**. Deleting your history also deletes what
 Dejavu keeps of the pages you visited: the workspace each page was opened in, which History can group pages by, and
 the page a closed pinned tab reopens on. Uninstalling Dejavu deletes its internal storage. Downloads and backups

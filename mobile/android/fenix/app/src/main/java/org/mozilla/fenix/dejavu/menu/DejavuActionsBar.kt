@@ -351,6 +351,7 @@ internal fun runActionsBarEntry(context: Context, navController: NavController, 
     if (commands.run(item, workspaces)) return
     when (item) {
         MoreMenuItem.NEW_TAB -> openNewTab(navController, tab)
+        MoreMenuItem.PRIVATE_TAB -> openNewTab(navController, tab, private = true)
         MoreMenuItem.ADD_TO_HOME_SCREEN ->
             navController.nav(
                 R.id.browserFragment,

@@ -679,7 +679,7 @@ private fun applyTheme(activity: Activity, components: Components, choice: Theme
     if (AppCompatDelegate.getDefaultNightMode() == choice.mode && wasOled == settings.shouldUseOledTheme) return
     AppCompatDelegate.setDefaultNightMode(choice.mode)
     activity.recreate()
-    components.core.engine.settings.preferredColorScheme = components.core.getPreferredColorScheme()
+    components.core.applyPreferredColorScheme()
     components.useCases.sessionUseCases.reload.invoke()
 }
 

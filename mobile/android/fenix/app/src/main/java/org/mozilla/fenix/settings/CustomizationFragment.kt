@@ -383,9 +383,7 @@ open class CustomizationFragment : PreferenceFragmentCompat(), SystemInsetsPadde
         isOledThemeApplied = useOledTheme
         AppCompatDelegate.setDefaultNightMode(mode)
         activity?.recreate()
-        with(requireComponents.core) {
-            engine.settings.preferredColorScheme = getPreferredColorScheme()
-        }
+        requireComponents.core.applyPreferredColorScheme()
         requireComponents.useCases.sessionUseCases.reload.invoke()
     }
 
