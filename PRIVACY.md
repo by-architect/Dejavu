@@ -112,8 +112,8 @@ or an icon host it links to. These requests reveal your IP address. Private tabs
 
 ### Buy me a coffee
 
-When the **Buy me a coffee** row or its page is visible in **Settings**, Dejavu asks GitHub for the current month,
-the total donated toward the $50 goal and public supporter names. It checks again every 15 minutes. GitHub receives
+When the **Buy me a coffee** row or its page is visible in **Settings**, Dejavu asks GitHub for the current month's
+total toward the $50 goal and public supporter names grouped by month. It checks again every 15 minutes. GitHub receives
 the request without cookies, browsing history or an account identifier.
 
 The public file on GitHub includes only display names from public contributions. Previous versions can remain in

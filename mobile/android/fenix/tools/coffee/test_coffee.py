@@ -45,7 +45,7 @@ class CoffeeTest(unittest.TestCase):
             "current_page": 1,
             "last_page": 1,
             "data": [
-                coffee(1, supporter_name="Private", support_note="Private"),
+                coffee(1, supporter_name="Private", support_visibility=1),
                 coffee(
                     2,
                     supporter_name="Ada",
@@ -55,6 +55,13 @@ class CoffeeTest(unittest.TestCase):
                     payer_email="ada@example.org",
                     payer_name="Billing name",
                 ),
+                coffee(
+                    3,
+                    supporter_name="Sam",
+                    support_visibility=0,
+                    support_hidden=0,
+                    support_note="Private message",
+                ),
             ],
         }
         output = io.StringIO()
@@ -63,10 +70,15 @@ class CoffeeTest(unittest.TestCase):
         fetch.assert_called_once_with("test-key", 1)
         self.assertEqual(
             json.loads(output.getvalue()),
-            {"month": "2026-12", "usdCents": 1000, "supporters": ["Ada"]},
+            {
+                "month": "2026-12",
+                "usdCents": 1500,
+                "supporters": ["Ada", "Sam"],
+                "history": {},
+            },
         )
 
-    def test_only_public_names_for_this_month_once_across_pages(self):
+    def test_only_public_names_once_per_utc_month_across_pages(self):
         def public(identifier, name, **changes):
             fields = {
                 "support_visibility": "1",
@@ -79,7 +91,7 @@ class CoffeeTest(unittest.TestCase):
             1: [
                 public(1, "  Zoë  "),
                 public(2, "hidden", support_hidden=1),
-                public(3, "private", support_visibility="0"),
+                public(3, "private", support_visibility="0", support_hidden="1"),
                 public(4, "Someone"),
                 public(5, "anonymous"),
                 public(6, "private@example.com"),
@@ -90,7 +102,7 @@ class CoffeeTest(unittest.TestCase):
                 public(8, "zoë"),
                 public(9, "last month", support_created_on="2026-12-01T00:30:00+02:00"),
                 public(10, "next month", support_created_on="2027-01-01T00:00:00Z"),
-                public(11, "李\n明", support_currency="EUR"),
+                public(11, "李\n明", support_currency="EUR", support_visibility="0"),
                 public(12, None, payer_name="Never use the billing name"),
             ],
         }
@@ -104,12 +116,56 @@ class CoffeeTest(unittest.TestCase):
         )
         self.assertEqual(
             snapshot,
-            {"month": "2026-12", "usdCents": 4000, "supporters": ["Zoë", "李 明"]},
+            {
+                "month": "2026-12",
+                "usdCents": 4000,
+                "supporters": ["Zoë", "李 明"],
+                "history": {"2026-11": ["last month"]},
+            },
         )
+
+    def test_new_year_moves_public_names_to_history_and_rechecks_privacy(self):
+        def payment(identifier, name, **changes):
+            return coffee(identifier, supporter_name=name, support_hidden=0, **changes)
+
+        payments = [
+            payment(1, "Ada", support_created_on="2025-12-01"),
+            payment(2, "Ada", support_note="Private message", payer_email="a@b.co"),
+            payment(3, "ada"),
+            payment(4, "Bob", support_created_on="2026-11-30"),
+            payment(5, "Refunded", is_refunded=1),
+            payment(6, "Zero", support_coffees=0),
+            payment(7, "anonymous"),
+            payment(8, "private@example.org"),
+            coffee(9, supporter_name="Hidden", support_hidden=1),
+        ]
+
+        def fetch(number):
+            return {"current_page": number, "last_page": 1, "data": payments}
+
+        december = monthly_goal("2026-12", fetch)
+        self.assertEqual(december["supporters"], ["Ada"])
+        january = monthly_goal("2027-01", fetch)
+        self.assertEqual(
+            january,
+            {
+                "month": "2027-01",
+                "usdCents": 0,
+                "supporters": [],
+                "history": {"2026-12": ["Ada"], "2026-11": ["Bob"], "2025-12": ["Ada"]},
+            },
+        )
+        self.assertEqual(list(january["history"]), ["2026-12", "2026-11", "2025-12"])
+        self.assertEqual(monthly_goal("2027-01", fetch), january)
+        payments[1]["support_hidden"] = 1
+        payments[2]["refunded_at"] = "2027-01-03"
+        self.assertNotIn("2026-12", monthly_goal("2027-01", fetch)["history"])
 
     def test_no_supporters_is_a_valid_empty_month(self):
         goal = monthly_goal("2026-12", lambda _: {"error": "No supporters"})
-        self.assertEqual(goal, {"month": "2026-12", "usdCents": 0, "supporters": []})
+        self.assertEqual(
+            goal, {"month": "2026-12", "usdCents": 0, "supporters": [], "history": {}}
+        )
 
     def test_failed_snapshot_writes_nothing(self):
         output = io.StringIO()
@@ -132,7 +188,7 @@ class CoffeeTest(unittest.TestCase):
         page = {"data": payments, "current_page": 1, "last_page": 1}
         self.assertEqual(
             monthly_goal("2026-12", lambda _: page),
-            {"month": "2026-12", "usdCents": 520, "supporters": []},
+            {"month": "2026-12", "usdCents": 520, "supporters": [], "history": {}},
         )
         self.assertEqual(monthly_goal("2027-01", lambda _: page)["usdCents"], 0)
 
@@ -175,6 +231,7 @@ class CoffeeTest(unittest.TestCase):
                                 "month": now.strftime("%Y-%m"),
                                 "usdCents": 500,
                                 "supporters": [],
+                                "history": {},
                             },
                         )
                 fetch.assert_called_once_with(1)

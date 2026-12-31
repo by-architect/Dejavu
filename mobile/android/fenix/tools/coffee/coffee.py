@@ -2,7 +2,7 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
-"""Write the monthly coffee total and public display names for GitHub or serve them over USB."""
+"""Write the current coffee total and public names by month or serve them over USB."""
 
 import json
 import sys
@@ -36,8 +36,7 @@ def current_month():
 
 
 def public_name(payment):
-    if payment.get("support_visibility") not in (1, "1"):
-        return None
+    # Buy Me a Coffee's support_visibility controls only the message.
     if payment.get("support_hidden") not in (0, "0"):
         return None
     name = payment.get("supporter_name")
@@ -67,7 +66,8 @@ def monthly_goal(month, fetch):
             )
             if created.tzinfo is not None:
                 created = created.astimezone(timezone.utc)
-            if created.strftime("%Y-%m") != month:
+            paid_month = created.strftime("%Y-%m")
+            if paid_month > month:
                 continue
             if payment.get("is_refunded") not in (None, 0, "0") or payment.get(
                 "refunded_at"
@@ -76,6 +76,9 @@ def monthly_goal(month, fetch):
             if payment["support_id"] in seen:
                 continue
             seen.add(payment["support_id"])
+            name = public_name(payment)
+            if paid_month != month and not name:
+                continue
             amount = (
                 Decimal(payment["support_coffee_price"])
                 * payment["support_coffees"]
@@ -83,16 +86,25 @@ def monthly_goal(month, fetch):
             )
             if not amount.is_finite() or amount < 0 or amount != int(amount):
                 raise ValueError("Invalid coffee amount")
-            if payment["support_currency"] == "USD":
+            if paid_month == month and payment["support_currency"] == "USD":
                 cents += int(amount)
-            if amount > 0 and (name := public_name(payment)):
-                supporters.setdefault(name.casefold(), name)
+            if amount > 0 and name:
+                supporters.setdefault(paid_month, {}).setdefault(name.casefold(), name)
         if number == page["last_page"]:
             break
         if number > page["last_page"] or not page["data"]:
             raise ValueError("Incomplete coffee page")
         number += 1
-    return {"month": month, "usdCents": cents, "supporters": list(supporters.values())}
+    current = supporters.pop(month, {})
+    return {
+        "month": month,
+        "usdCents": cents,
+        "supporters": list(current.values()),
+        "history": {
+            key: list(supporters[key].values())
+            for key in sorted(supporters, reverse=True)
+        },
+    }
 
 
 class CoffeeServer(HTTPServer):

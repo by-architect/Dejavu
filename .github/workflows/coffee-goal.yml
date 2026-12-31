@@ -5,7 +5,7 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
   push:
-    branches: [main, 5.0.1, v5.0.1]
+    branches: [main]
     paths:
       - .github/workflows/coffee-goal.yml
       - mobile/android/fenix/tools/coffee/coffee.py
@@ -18,11 +18,11 @@ concurrency:
 
 jobs:
   update:
-    if: github.repository == 'by-architect/Dejavu'
+    if: github.repository == 'by-architect/Dejavu' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Get the monthly total and public supporter names
+      - name: Get the current total and public supporter names by month
         env:
           BMC_TOKEN: ${{ secrets.BMC_TOKEN }}
         run: |
@@ -30,7 +30,7 @@ jobs:
             -o "$RUNNER_TEMP/coffee.py"
           python3 "$RUNNER_TEMP/coffee.py" --snapshot <<< "$BMC_TOKEN" > "$RUNNER_TEMP/coffee.json"
 
-      - name: Publish the month, total and public names on the coffee-goal branch
+      - name: Publish the current total and monthly lists on the coffee-goal branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

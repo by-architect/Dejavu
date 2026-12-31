@@ -25,8 +25,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import java.io.IOException
 import java.math.BigDecimal
 import java.text.NumberFormat
+import java.time.Instant
 import java.time.YearMonth
 import java.time.ZoneOffset
+import java.time.format.DateTimeParseException
 import java.time.format.TextStyle
 import java.util.Currency
 import java.util.concurrent.TimeUnit
@@ -39,6 +41,7 @@ import kotlinx.coroutines.launch
 import mozilla.components.concept.fetch.Client
 import mozilla.components.concept.fetch.Request
 import mozilla.components.concept.fetch.Response
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import org.mozilla.fenix.R
@@ -158,13 +161,19 @@ internal fun Context.coffeeProgress(month: YearMonth, cents: Int?, loading: Bool
     return getString(R.string.dejavu_coffee_progress, monthName, raised, goal)
 }
 
-internal data class CoffeeMonth(val month: YearMonth, val usdCents: Int? = null, val supporters: List<String>? = null)
+internal data class CoffeeMonth(
+    val month: YearMonth,
+    val usdCents: Int? = null,
+    val supporters: List<String>? = null,
+    val history: Map<YearMonth, List<String>> = emptyMap(),
+)
 
 internal fun coffeeMonths(client: Client) = flow {
     while (true) {
         val month = YearMonth.now(ZoneOffset.UTC)
         emit(fetchCoffeeMonth(client, month) ?: CoffeeMonth(month))
-        delay(REFRESH_MS)
+        val nextMonth = month.plusMonths(1).atDay(1).atStartOfDay(ZoneOffset.UTC).toInstant()
+        delay(minOf(REFRESH_MS, nextMonth.toEpochMilli() - Instant.now().toEpochMilli()))
     }
 }
     .flowOn(Dispatchers.IO)
@@ -183,18 +192,7 @@ internal fun fetchCoffeeMonth(client: Client, month: YearMonth): CoffeeMonth? {
     return try {
         client.fetch(request).use { response ->
             if (response.status != Response.SUCCESS) return null
-            val goal = JSONObject(response.body.string())
-            if (goal.optString("month") != month.toString()) return null
-            val cents = (goal.opt("usdCents") as? Int)?.takeIf { it >= 0 } ?: return null
-            val supporters =
-                goal.optJSONArray("supporters")?.let { names ->
-                    (0 until names.length())
-                        .mapNotNull { index ->
-                            (names.opt(index) as? String)?.trim()?.takeIf { it.isNotEmpty() && '@' !in it }
-                        }
-                        .distinctBy { it.lowercase() }
-                }
-            CoffeeMonth(month, cents, supporters)
+            JSONObject(response.body.string()).coffeeMonth(month)
         }
     } catch (_: IOException) {
         null
@@ -202,3 +200,38 @@ internal fun fetchCoffeeMonth(client: Client, month: YearMonth): CoffeeMonth? {
         null
     }
 }
+
+private fun JSONObject.coffeeMonth(month: YearMonth): CoffeeMonth? {
+    val published = parseMonth(optString("month"))?.takeIf { it <= month } ?: return null
+    val cents = (opt("usdCents") as? Int)?.takeIf { it >= 0 } ?: return null
+    val supporters = optJSONArray("supporters")?.publicNames()
+    val history = sortedMapOf<YearMonth, List<String>>(reverseOrder())
+    optJSONObject("history")?.let { past ->
+        for (key in past.keys()) {
+            val date = parseMonth(key) ?: continue
+            val names = past.optJSONArray(key)?.publicNames().orEmpty()
+            if (date < published && names.isNotEmpty()) history[date] = names
+        }
+    }
+    return if (published == month) {
+        CoffeeMonth(month, cents, supporters, history)
+    } else {
+        // GitHub can still serve last month's snapshot just after midnight UTC.
+        if (!supporters.isNullOrEmpty()) history[published] = supporters
+        history.takeIf { it.isNotEmpty() }?.let { CoffeeMonth(month, history = it) }
+    }
+}
+
+private fun parseMonth(value: String): YearMonth? =
+    try {
+        YearMonth.parse(value)
+    } catch (_: DateTimeParseException) {
+        null
+    }
+
+private fun JSONArray.publicNames(): List<String> =
+    (0 until length())
+        .mapNotNull { index ->
+            (opt(index) as? String)?.trim()?.takeIf { it.isNotEmpty() && '@' !in it && "://" !in it }
+        }
+        .distinctBy { it.lowercase() }

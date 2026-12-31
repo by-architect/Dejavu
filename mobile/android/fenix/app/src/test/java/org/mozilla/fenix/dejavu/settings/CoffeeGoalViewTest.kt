@@ -72,7 +72,31 @@ class CoffeeGoalViewTest {
             {"support_note":"message"},"","private@example.org"],"support_note":"never show"}"""
         assertEquals(CoffeeMonth(month, 3000, listOf("Ada", "Emre")), fetch(data))
         assertEquals(emptyList<String>(), fetch("""{"month":"2026-12","usdCents":0,"supporters":[]}""")?.supporters)
-        assertNull(fetch("""{"month":"2026-11","usdCents":100,"supporters":["Old"]}"""))
+    }
+
+    @Test
+    fun `a delayed update moves old names into history without carrying over the total`() {
+        val data = """{"month":"2026-11","usdCents":100,"supporters":["Old"],"history":{"2025-12":["Ada"]}}"""
+        val result = fetch(data)!!
+        assertNull(result.usdCents)
+        assertNull(result.supporters)
+        assertEquals(month, result.month)
+        assertEquals(listOf("Old"), result.history[month.minusMonths(1)])
+        assertEquals(listOf("Ada"), result.history[month.minusYears(1)])
+        assertNull(fetch("""{"month":"2027-01","usdCents":100,"supporters":["Future"]}"""))
+    }
+
+    @Test
+    fun `lists are newest first with public names deduplicated separately in each month`() {
+        val data = """{"month":"2026-12","usdCents":500,"supporters":["Ada"],"history":{
+          "2025-12":["Emre"], "2026-10":[], "2026-11":["Ada","ada"," Bob ","mail@example.org",null],
+          "2027-01":["Future"], "2026-12":["Duplicate"], "bad":["Wrong"], "2026-07":{"note":"hidden"}
+        }}"""
+        val result = fetch(data)!!
+        assertEquals(listOf("Ada"), result.supporters)
+        assertEquals(listOf(month.minusMonths(1), month.minusYears(1)), result.history.keys.toList())
+        assertEquals(listOf("Ada", "Bob"), result.history[month.minusMonths(1)])
+        assertEquals(result, fetch(data))
     }
 
     @Test

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
@@ -35,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
@@ -44,6 +46,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.fragment.findNavController
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 import org.mozilla.fenix.R
 import org.mozilla.fenix.dejavu.DejavuLinks
 import org.mozilla.fenix.ext.openToBrowser
@@ -74,8 +78,12 @@ class DejavuCoffeeFragment : DejavuComposeFragment(R.string.dejavu_coffee_title)
 }
 
 @Composable
-private fun CoffeePage(month: CoffeeMonth?, retry: () -> Unit, donate: () -> Unit) {
+internal fun CoffeePage(month: CoffeeMonth?, retry: () -> Unit, donate: () -> Unit) {
     val supporters = month?.supporters
+    val locale = LocalConfiguration.current.locales[0]
+    val monthLabel = remember(locale) {
+        DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "yMMMM"), locale)
+    }
     LazyColumn(contentPadding = PaddingValues(vertical = 16.dp)) {
         item {
             Column(Modifier.settingsCard(0, 1).padding(16.dp)) {
@@ -122,24 +130,31 @@ private fun CoffeePage(month: CoffeeMonth?, retry: () -> Unit, donate: () -> Uni
                     }
                 }
             supporters.isEmpty() -> item { SettingsHint(stringResource(R.string.dejavu_coffee_empty)) }
-            else ->
-                itemsIndexed(supporters, key = { _, name -> name }) { index, name ->
-                    Row(
-                        modifier =
-                            Modifier.fillMaxWidth()
-                                .settingsCard(index, supporters.size)
-                                .padding(horizontal = 16.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        SupporterAvatar(name)
-                        Spacer(Modifier.width(16.dp))
-                        Text(
-                            name,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
+            else -> supporterRows(month.month, supporters)
+        }
+        month?.history?.forEach { (date, names) ->
+            item(key = date.toString()) { SettingsHeader(monthLabel.format(date)) }
+            supporterRows(date, names)
+        }
+    }
+}
+
+private fun LazyListScope.supporterRows(month: YearMonth, names: List<String>) {
+    itemsIndexed(names, key = { _, name -> "$month/$name" }) { index, name ->
+        Row(
+            modifier =
+                Modifier.fillMaxWidth()
+                    .settingsCard(index, names.size)
+                    .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            SupporterAvatar(name)
+            Spacer(Modifier.width(16.dp))
+            Text(
+                name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
         }
     }
 }
